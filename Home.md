@@ -1,6 +1,7 @@
 ### Main Pages
 
 * [Introduction to pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to-pomelo)
+* [architecture over view of pomelo]
 * [quick start]
 * [development guide]
 * [tutorial]
