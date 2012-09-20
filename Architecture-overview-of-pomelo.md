@@ -1,0 +1,1 @@
+the typical architecture of game server
