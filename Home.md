@@ -1,6 +1,6 @@
 ### Main Pages
 
-* [Introduction of pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-of-pomelo)
+* [Introduction to pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to-pomelo)
 * [quick start]
 * [development guide]
 * [tutorial]
