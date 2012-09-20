@@ -15,9 +15,9 @@
 
 ### 相关文章
 
-* [node.js game development guide for infoq](https://github.com/LearnBoost/socket.io/wiki/Nginx-and-Socket.io)
+* [node.js game development guide for infoq]
 
 ### Presentations and slides
 
-* [hujs 2012 (slides)](http://www.slideshare.net/3rdEden/socketio-8284496)
+* [hujs 2012 (slides)]
 
