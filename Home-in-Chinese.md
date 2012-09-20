@@ -23,5 +23,5 @@
 
 ### 在线demo
 
-* [lord of pomelo] (http://pomelo.netease.com/lordofpomelo
+* [lord of pomelo] (http://pomelo.netease.com/lordofpomelo)
 
