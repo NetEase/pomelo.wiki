@@ -1,6 +1,6 @@
 ### 文档
 
-* [pomelo介绍](https://github.com/NetEase/pomelo/wiki/Introduction-of-pomelo)
+* [pomelo介绍](https://github.com/NetEase/pomelo/wiki/pomelo%E4%BB%8B%E7%BB%8D)
 * [快速使用指南]
 * [开发入门]
 * [tutorial]
@@ -19,5 +19,4 @@
 ### Presentations and slides
 
 * [hujs 2012 (slides)](http://www.slideshare.net/3rdEden/socketio-8284496)
-
 
