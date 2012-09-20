@@ -17,7 +17,7 @@
 
 * [node.js game development guide for infoq]
 
-### Presentations and slides
+### 演示
 
 * [hujs 2012 (slides)]
 
