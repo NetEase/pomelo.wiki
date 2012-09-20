@@ -1,6 +1,7 @@
 ### 文档
 
 * [pomelo介绍](https://github.com/NetEase/pomelo/wiki/pomelo%E4%BB%8B%E7%BB%8D)
+* [pomelo架构概览]
 * [快速使用指南]
 * [开发入门]
 * [tutorial]
