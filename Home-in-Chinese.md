@@ -18,7 +18,10 @@
 ### FAQ
 
 * [How do I contribute to pomelo?]
-
+* [demo can not login] 
+** browser need websocket   http://websocketstest.com/
+** 端口被占用， 修改server.json
+* [命令行不能使用]
 
 ### 相关文章
 
