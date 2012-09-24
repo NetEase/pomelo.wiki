@@ -22,6 +22,7 @@
 ** browser need websocket   http://websocketstest.com/
 ** 端口被占用， 修改server.json
 * [命令行不能使用]
+* [非javascript的客户端， 如何使用]
 
 ### 相关文章
 
