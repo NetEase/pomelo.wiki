@@ -7,7 +7,8 @@
 * [tutorial]
 * [api文档]
 * [命令行文档]
-
+* [lord of pomelo介绍]
+* [pomelo完整文档]
 
 ### FAQ
 
