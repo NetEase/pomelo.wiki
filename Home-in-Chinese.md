@@ -1,14 +1,19 @@
-### 文档
+### 上手文档
 
 * [pomelo介绍](https://github.com/NetEase/pomelo/wiki/pomelo%E4%BB%8B%E7%BB%8D)
 * [pomelo架构概览]
 * [快速使用指南]
 * [开发入门]
 * [tutorial]
+* [lord of pomelo介绍]
+
+### 参考文档
 * [api文档]
 * [命令行文档]
-* [lord of pomelo介绍]
-* [pomelo完整文档]
+* [pomelo框架参考]
+* [pomelo库参考]
+* [pomelo工具参考]
+* [pomelo性能参考]
 
 ### FAQ
 
@@ -26,4 +31,3 @@
 ### 在线demo
 
 * [lord of pomelo] (http://pomelo.netease.com/lordofpomelo)
-
