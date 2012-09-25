@@ -23,7 +23,7 @@
 ** browser need websocket   http://websocketstest.com/
 ** 端口被占用， 修改server.json
 * [如何在某个进程的命令行添加参数， 如调试端口等]
-* [命令行工具不能使用]
+* [pomelo服务器支持哪些操作系统]
 * [非javascript的客户端， 是否可以使用pomelo]
 * [产品环境扩展到多台服务器， 如何配置]
 
