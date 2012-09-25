@@ -4,7 +4,8 @@
 * [pomelo架构概览]
 * [快速使用指南]
 * [tutorial]
-* [lord of pomelo介绍]
+* [lord of pomelo安装指南]
+* [lord of pomelo开发简介]
 
 ### 参考文档
 * [api文档]
