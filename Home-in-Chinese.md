@@ -18,8 +18,6 @@
 
 ### FAQ
 
-* [How do I contribute to pomelo?]
-
 * 使用nodejs开发相对于使用传统语言，C++等，是否会有性能问题？
 * 我想使用pomelo，那是不是意味着我的服务端都要用nodejs开发呢？
 * [demo can not login] 
@@ -29,6 +27,7 @@
 * [pomelo服务器支持哪些操作系统]
 * [非javascript的客户端， 是否可以使用pomelo]
 * [产品环境扩展到多台服务器， 如何配置]
+* [How do I contribute to pomelo?]
 
 ### 相关文章
 
