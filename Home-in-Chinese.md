@@ -21,8 +21,9 @@
 * [demo can not login] 
 ** browser need websocket   http://websocketstest.com/
 ** 端口被占用， 修改server.json
-* [命令行不能使用]
-* [非javascript的客户端， 如何使用]
+* [如何在某个进程的命令行添加参数， 如调试端口等]
+* [命令行工具不能使用]
+* [非javascript的客户端， 是否可以使用pomelo]
 
 ### 相关文章
 
