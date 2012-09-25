@@ -19,6 +19,9 @@
 ### FAQ
 
 * [How do I contribute to pomelo?]
+
+* 使用nodejs开发相对于使用传统语言，C++等，是否会有性能问题？
+* 我想使用pomelo，那是不是意味着我的服务端都要用nodejs开发呢？
 * [demo can not login] 
 ** browser need websocket   http://websocketstest.com/
 ** 端口被占用， 修改server.json
