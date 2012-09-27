@@ -24,8 +24,8 @@
 * 我想使用pomelo，那是不是意味着我的服务端都要用nodejs开发呢？
 >是的，现阶段pomelo还不支持跨语言扩展。
 * [demo can not login] 
-** browser need websocket   http://websocketstest.com/
-** 端口被占用， 修改server.json
+> browser need websocket   http://websocketstest.com/
+> 端口被占用， 修改server.json
 * [如何在某个进程的命令行添加参数， 如调试端口等]
 * [pomelo服务器支持哪些操作系统]
 * [非javascript的客户端， 是否可以使用pomelo]
