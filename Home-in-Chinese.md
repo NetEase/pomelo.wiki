@@ -28,6 +28,7 @@
 > 端口被占用， 修改server.json
 * [如何在某个进程的命令行添加参数， 如调试端口等]
 * [pomelo服务器支持哪些操作系统]
+> pomelo已经在linux和mac上进行了完整的测试，在windows上现在还存在问题。
 * [非javascript的客户端， 是否可以使用pomelo]
 * [产品环境扩展到多台服务器， 如何配置]
 * [How do I contribute to pomelo?]
