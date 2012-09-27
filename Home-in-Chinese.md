@@ -30,6 +30,7 @@
 * [pomelo服务器支持哪些操作系统]
 > pomelo已经在linux和mac上进行了完整的测试，在windows上现在还存在问题。
 * [非javascript的客户端， 是否可以使用pomelo]
+> pomelo 支持任何实现了websocket协议的客户端。
 * [产品环境扩展到多台服务器， 如何配置]
 * [How do I contribute to pomelo?]
 
