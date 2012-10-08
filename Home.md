@@ -21,7 +21,6 @@
 
 * [hujs 2012 (slides)](http://www.slideshare.net/3rdEden/socketio-8284496)
 
-### [chinese documents] (https://github.com/Netease/pomelo)
-
+### [chinese documents] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)
 
 
