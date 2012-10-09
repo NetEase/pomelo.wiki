@@ -9,7 +9,7 @@
 
 ### 参考文档
 * [api文档]
-* [命令行文档]
+* [命令行文档](https://github.com/NetEase/pomelo/wiki/命令行文档)
 * [app.js配置参考]
 * [pomelo框架参考]
 * [pomelo库参考]
