@@ -68,3 +68,5 @@ pomelo命令会自动创建目录helloWorld，并初始化该项目。
 
 ## 安装管理控制台
 >git clone https://github.com/NetEase/pomelo-admin-web.git
+>cd pomelo-admin-web
+>node app
