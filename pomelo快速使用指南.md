@@ -7,7 +7,7 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 可以使用下面两种方式建立一个新的项目
 ### 方式一
   * pomelo init 后添加项目路径参数：pomelo init ./helloWorld。pomelo命令会自动创建目录helloWorld，并初始化该项目。
-### 方式二
+### 方式三
   * 本地新建目录：mkdir helloWorld
   * 进入新建目录：cd  helloWorld
   * 初始化项目：pomelo init .
