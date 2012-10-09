@@ -23,6 +23,7 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 启动项目前须用”npm install -d”命令安装该项目所依赖的包，然后通过以下两种方式启动：
 * pomelo start [development|production]
 * node app [development|production]
+
 参数development和production代表项目运行的环境，开发环境或线上环境 ，默认参数是development。
 
 ## 服务器状态查看
