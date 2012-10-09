@@ -1,0 +1,151 @@
+# Tutorial----分布式聊天服务器
+
+## 为什么是聊天？
+Pomelo是一款游戏服务器框架， 为什么tutorial会从聊天开始?
+pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进程的应用框架。除了在library部分有一部分游戏专用的库，其余部分框架完全可用于开发高实时web应用。而且与现在有的node.js高实时应用框架如derby、socketstream、meteor等比起来有更好的可伸缩性。
+由于游戏在场景管理、客户端动画等方面有一定的复杂性，并不适合作为pomelo的入门应用。聊天应用通常是node.js入门接触的第一个应用，因此更适合做tutorial。
+一般node.js的入门应用是一个基于socket.io开发的普通聊天室， 由于它是基于单进程的node.js开发的， 在可扩展性上打了一定折扣。例如要扩展到类似irc那样的多频道聊天室， 频道数量的增多必然会导致单进程的node.js支撑不住。
+而基于pomelo框架开发的聊天应用天生就是多进程的，可以非常容易地扩展服务器类型和数量。
+
+## 从单进程到多进程，从socket.io到pomelo
+一个基于socket.io的原生聊天室应用架构， 以[uberchat] (http://github.com/joshmarshall/uberchat )为例。 它的应用架构是这样的：
+
+ 
+
+服务端由单个node.js进程组成的chat server来接收websocket请求。
+
+
+它有以下缺点：
+1、可扩展性差， 只支持单进程的node.js， 无法根据room/channel分区， 也无法把广播的压力与处理逻辑的压力分开。
+2、代码量多， 基于socket.io做了简单封装，服务端就写了约430行代码。
+
+
+用pomelo来写这个框架可完全克服了以上缺点。
+
+基于pomelo的聊天室运行架构。
+我们要搭建的pomelo聊天室具有如下的运行架构：
+
+ 
+
+在这个架构里， 前端的frontend server也就是connector专门负责承载连接， 后端的聊天服务器则是处理具体逻辑的地方。
+这样扩展的运行架构有如下优势：
+1、	负载分离，将承载连接的逻辑与后端的业务处理逻辑分离是非常必要的。尤其是广播密集型应用（游戏和聊天都是）， 密集的广播与网络通讯会占掉大量的资源，经过分离后业务逻辑的处理能力就不受广播影响了。
+2、	因为有了前、后端两层的架构，用户随意切换channel或房间都不用前端重连前端的websocket。
+3、可扩展性好。用户数的扩展可以通过扩展connector进程数量支撑。频道的扩展可以通过哈希分区等算法负载均衡到多台chat服务器。理论上这个架构可以实现无限频道、无限用户的扩展。
+
+下文我们将开始用pomelo搭建这个架构，我们将发现搭建如此复杂的架构竟然只需要区区50行代码。
+
+## 初始化代码结构
+通过以下命令可初始化应用的代码结构：
+>pomelo init
+
+代码结构图如下：
+
+ 
+
+说明：
+game-server目录: 游戏服务器， 所有的游戏服务器逻辑都放在这个目录下
+web-server目录： 游戏用到的web服务器（包括登录逻辑）、客户端的js、css和静态资源等
+
+测试初始化：
+
+先安装npm包
+>cd game-server && npm install –d
+>cd web-server && npm install –d
+
+启动游戏服务器：
+>cd game-server && node app
+
+启动web服务器：
+>cd web-server && node app
+
+测试是否跑通， 用浏览器 http://localhost:3001
+如果运行成功，将出现如下页面：
+
+`
+pomelo图标
+
+welcome to pomelo!
+`
+
+
+## 开始聊天逻辑代码编写
+聊天室的逻辑包括以下几个部分：
+	用户进入聊天室， 这部分逻辑负责把用户信息注册到session，并让用户加入聊天室的channel
+	用户发起聊天，并由服务端接收。它包括了用户从客户端发起请求，服务端接收请求部分的功能
+	广播用户的聊天， 每个同聊天室的客户端收到请求并显示聊天内容
+	用户退出， 这部分需要做一些清理工作，包括清理session和channel相关信息。
+
+
+### 用户进入聊天室
+实现的功能效果如下图：
+用户输入用户名、聊天室名，加入聊天室
+
+#### 客户端
+客户端需要发请求给服务端， 第一次请求要给connector进程，因为首次进入时需要把session信息注册上去（此tutorial中页面相关代码、布局等略去）。
+
+`
+pomelo.request(‘connector.entryHandler.enter’, function(){
+}); 
+`
+
+以上请求串’connector.entryHandler.enter’分别代表了服务器类型，服务端对就文件和对应的方法名。
+
+#### 服务端
+connector接收消息无需任何配置，只要在connector/handler/ 下新建文件entryHandler.js。我们可以看到无需任何配置， 并实现enter方法，服务端自动会执行对应的handler，以下是handler的代码：
+ 
+`
+handler.enter = function(request, session, next) {
+	session.set(‘username’, username);
+	session.userLogined(uid);
+	session.on(‘closing’, onUserLeave);
+}
+`
+
+#### 用户发起聊天并由服务器接收
+客户端代码：
+`
+Pomelo.request(‘chat.chatHandler.send’),
+`
+
+服务端代码：
+`
+Handler.send = function(request, session, next) {
+}
+`
+
+#### 服务器端广播消息，并由客户端接收
+服务端，在上述的send方法中加入广播代码
+`
+var channel = channelService.getChannel();
+channel.pushMessage();
+`
+
+客户端，所有频道的内的用户收到消息并显示：
+`
+pomelo.on(‘message’, function() {
+}
+`
+
+### 退出房间
+Session断开时
+
+Remote rpc调用
+
+## 跑起来
+### 配置servers.json
+服务器的数量
+
+### 运行
+node app
+
+##  scale up
+这里我们可以看到在pomelo中扩展服务器的数量是如此的easy。
+
+现在的运行架构：
+
+扩展成更多服务器，只要修改配置文件servers.json
+
+
+扩展后的运行架构：
+
