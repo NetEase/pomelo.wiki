@@ -72,3 +72,7 @@ pomelo命令会自动创建目录helloWorld，并初始化该项目。
 >cd pomelo-admin-web
 
 >node app
+
+浏览器中访问： http://localhost:3005， 就可以打开管理控制台界面。
+
+如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.
