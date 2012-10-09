@@ -31,8 +31,9 @@ pomelo命令会自动创建目录helloWorld，并初始化该项目。
 
 ## 启动项目
 启动项目前须用”npm install -d”命令安装该项目所依赖的包，然后通过以下两种方式启动：
-* >pomelo start [development|production]
-* >node app [development|production]
+>pomelo start [development|production]
+
+>node app [development|production]
 
 参数development和production代表项目运行的环境，开发环境或线上环境 ，默认参数是development。
 
@@ -49,7 +50,7 @@ pomelo命令会自动创建目录helloWorld，并初始化该项目。
 ## 关闭项目
 可以使用以下两种方式关闭项目：
 
-### >pomelo stop
+### pomelo stop
 这种方式具有以下特点：
 * 前端服务器会断开连接，阻止新玩家进入游戏，用户体验好。
 * 各服务器按顺序关闭自身的功能，保证游戏逻辑正常。
@@ -57,7 +58,7 @@ pomelo命令会自动创建目录helloWorld，并初始化该项目。
 
 推荐使用该方式，安全性高。
 
-### >pomelo kill
+### pomelo kill
 该方式直接kill掉项目进程，比较粗暴，安全性低，开发环境下可以使用，产品环境慎用。 
 
 # 管理控制台(pomelo-admin-web)
