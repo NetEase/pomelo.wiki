@@ -1,24 +1,30 @@
 # 简介
 pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开发框架和相关的扩展组件（库和工具包）， 可以帮助你避免游戏开发中枯燥的重复劳动和底层逻辑。
+
 # 安装
 使用npm(node包管理工具)全局安装pomelo: npm install pomelo -g。
+
 # 使用方法
 
 ## 新建项目
 可以使用下面两种方式建立一个新的项目：
+
 ### 方式一
-  * pomelo init 后添加项目路径参数：pomelo init ./helloWorld，pomelo命令会自动创建目录helloWorld，并初始化该项目
+  * pomelo init 后添加项目路径参数：pomelo init ./helloWorld，pomelo命令会自动创建目录helloWorld，并初始化该项目。
+
 ### 方式二
   * 本地新建目录：mkdir helloWorld
   * 进入新建目录：cd  helloWorld
   * 初始化项目：pomelo init .
 新建立的项目结构如图(1)所示：
 （目录结构的分析待目录重构之后进行）
+
 ## 启动项目
 启动项目前须用”npm install -d”命令安装该项目所依赖的包，然后通过以下两种方式启动：
 * pomelo start [development|production]
 * node app [development|production]
 参数development和production代表项目运行的环境，开发环境或线上环境 ，默认参数是development。
+
 ## 服务器状态查看
 使用pomelo list命令查看各服务器状态，如图(2):
 服务器状态可以查看6种状态信息：
@@ -28,8 +34,10 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 * cpuAvg：该服务器占用的CPU使用率。
 * memAvg：该服务器占用的内存使用率。
 * time：该服务器启动时间。
+
 ## 关闭项目
 可以使用以下两种方式关闭项目：
+
 ### pomelo stop
 这种方式具有以下特点：
 * 前端服务器会断开连接，阻止新玩家进入游戏，用户体验好。
@@ -38,6 +46,7 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 …………推荐使用该方式，安全性高。
 ### pomelo kill
 该方式直接kill掉项目进程，比较粗暴，安全性低，开发环境下可以使用，产品环境慎用。 
+
 # 管理控制台
 管理控制台是以web的形式提供了以下功能：
 * 监控服务器状态、日志、在线用户和场景数据等。
