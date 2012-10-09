@@ -3,7 +3,7 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 
 # 安装
 使用npm(node包管理工具)全局安装pomelo: 
->npm install pomelo -g。
+>npm install pomelo -g
 
 # 使用方法
 
