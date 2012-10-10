@@ -14,4 +14,11 @@ app.start();
 首先根据pomelo创建一个应用；然后对该应用进行基本的配置，包括设置应用名称、设置应用所在目录、然后会进行pomelo的默认配置，这些配置都是创建一个项目必要条件；最后配置完成后就可以启动项目。
 # 详细配置说明
 ## filter配置
+当一个客户端的请求到达服务器后，经过filter链和handler处理，最后生成响应返回给客户端。Handler是业务逻辑实现的地方，filter则是准备工作和清理工作实现的地方，方便代码模块化和复用。pomelo本身提供以下三种filter，开发者可以根据需要配置不同的filter。
+* mailBoxFilter
+
+mailBoxFilter主要负责记录rpc调用消耗的时间，同时会将所有的rpc调用在日志中输出，该filter对应用性能消耗较大，建议仅在开发过程中使用。
+* serialFilter
+
+* timeFilter
 ## 服务器配置
