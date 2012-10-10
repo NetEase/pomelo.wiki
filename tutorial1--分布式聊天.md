@@ -100,10 +100,10 @@ welcome to pomelo!
 #### 客户端
 客户端需要发请求给服务端， 第一次请求要给connector进程，因为首次进入时需要把session信息注册上去（此tutorial中页面相关代码、布局等略去）。
 
-`
-pomelo.request(‘connector.entryHandler.enter’, function(){
+```javascript
+pomelo.request('connector.entryHandler.enter', function(){
 }); 
-`
+```
 
 以上请求字符串’connector.entryHandler.enter’分别代表了服务器类型、服务端相应的文件名及对应的方法名。
 
@@ -111,70 +111,110 @@ pomelo.request(‘connector.entryHandler.enter’, function(){
 connector接收消息无需任何配置，只要在connector/handler/ 下新建文件entryHandler.js。我们可以看到无需任何配置， 并实现enter方法，服务端自动会执行对应的handler，以下是handler的代码(为了使得应用更简单，该聊天应用直接使用用户名作为用户的唯一标识)：
 
 ```javascript
-andler.enter = function(request, session, next) {    
-
+handler.enter = function(request, session, next) {    
         var uid = request.username;
-
 	session.userLogined(uid);
-
 	session.on('closing', onUserLeave);
-
-       }
+};
 ```
 
 
 #### 服务端将用户加到channel
 通过调用rpc方法，将登录的用户加入到channel中。
 
-`app.rpc.chat.chatRemote.add(session, uid, opts, function(data){});`
+```javascript
+app.rpc.chat.chatRemote.add(session, uid, opts, function(data){});
+```
 
 其中app是pomelo的对象，app.rpc表明了是前后台服务器的Remote rpc调用，后面的参数分别代表服务器的名称、对应的文件名称及方法名。为了实现这个rpc调用，则只需要在对应的chat/remote/中新建文件chatRemote.js，并实现add方法。
 
-`handler.add = function(uid, opts, cb){
+```javascript
+handler.add = function(uid, opts, cb){
     var channel = channelService.getLocalChannelSync(opts); 
     if(!!channel)
         channel.add(uid, null, cb);
-};`
+};
+```
+
 在add方法中，首先从pomelo提供的channelService中取出channel,然后将用户加入到channel中即可。这样就完成了一个完整的rpc调用，在pomelo里复杂的rpc调用就是这么简单。
  
 
 #### 用户发起聊天并由服务器接收
 客户端代码：
-`
-pomelo.request(‘chat.chatHandler.send’);
-`
+
+```javascript
+pomelo.request('chat.chatHandler.send');
+```
 
 服务端代码：
-`
-Handler.send = function(request, session, next) {
+
+```javascript
+handler.send = function(request, session, next) {
 };
-`
+```
 
 #### 服务器端广播消息，并由客户端接收
 服务端，在上述的send方法中加入广播代码：
-`
+
+```javascript
 var channel = channelService.getChannel();
 channel.pushMessage();
-`
+```
 
 客户端，所有频道的内的用户收到消息并显示：
-`
-pomelo.on(‘message’, function() {
+
+```javascript
+pomelo.on('message', function() {
 };
-`
+```
 
 ### 退出房间
-Session断开时
+session断开时，通过rpc调用将用户从channel中移除。
 
-Remote rpc调用
+```javascript
+app.rpc.chat.chatRemote.kick(session, session.uid, null);
+```
+
+跟用户进入房间一样，在chatRemote中加入对应的kick方法就能够实现用户退出房间的功能。
+
+```javascript
+handler.kick = function(uid,cb){
+    var opts = {name:'pomelo'},channel;
+    channel = channelService.getLocalChannelSync(opts);
+    if (!!channel) {
+        channel.leave(uid,null,cb);
+    }
+};
+```
 
 ## 跑起来
 ### 配置servers.json
-服务器的数量开发者可以根据用户的数量来确定，如果需要增加服务器只需要在这个配置文件中增加一行配置即可。
-`{}`
+具体配置文件如下：
+```json
+{
+  "development":{
+       "connector":[
+            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
+        ],
+       "chat":[
+            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
+        ]
+   },
+  "production":{
+       "connector":[
+            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
+        ],
+       "chat":[
+            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
+        ]   
+    }
+}
+```
+服务器的数量开发者可以根据用户的数量来确定，如果需要增加某个类型的服务器只需要在配置文件中相应的位置增加一行配置指定id、host及端口号即可。
+
 
 ### 运行
-pomelo start
+`$:pomelo start`
 
 ##  scale up
 这里我们可以看到在pomelo中扩展服务器的数量是如此的easy。
