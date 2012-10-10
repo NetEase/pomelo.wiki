@@ -29,3 +29,19 @@ app.proxy.client.filter(pomelo.timeFilter);
 ```
 
 ## 服务器配置
+服务器的配置主要由configure()方法完成，该方法主要包括三种使用方式：
+```javascript
+app.configure(function(){
+});
+```
+这种配置将对所有的模式（development/production）下的所有服务器生效。
+```javascript
+app.configure('development', function(){
+});
+```
+这种配置则只针对固定某个模式下所有服务器生效。
+```javascript
+app.configure('development', 'chat', function(){
+});
+```
+这种配置则针对development模式下的chat服务器生效。
