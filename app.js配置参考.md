@@ -61,3 +61,4 @@ app.configure('development|production', 'area', function(){
      initArea();
 });
 ```
+## router配置
