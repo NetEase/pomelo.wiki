@@ -122,14 +122,14 @@ connector接收消息无需任何配置，只要在connector/handler/ 下新建�
 
 `app.rpc.chat.chatRemote.add(session, uid, opts, function(data){});`
 
-其中app是pomelo的对象，app.rpc表明了是调用后台服务器，后面的三个参数分别代表服务器名称、对应的文件名称及方法名。在对应的chat/remote/中新建文件chatRemote.js，并实现add方法。
+其中app是pomelo的对象，app.rpc表明了是前后台服务器的Remote rpc调用，后面的参数分别代表服务器的名称、对应的文件名称及方法名。为了实现这个rpc调用，则只需要在对应的chat/remote/中新建文件chatRemote.js，并实现add方法。
 
 `handler.add = function(uid, opts, cb){
     var channel = channelService.getLocalChannelSync(opts); 
     if(!!channel)
         channel.add(uid, null, cb);
 };`
-在add方法中，首先从pomelo提供的channelService中取出channel,然后将用户加入到channel中即可。这样就完成了完整的rpc调用。
+在add方法中，首先从pomelo提供的channelService中取出channel,然后将用户加入到channel中即可。这样就完成了一个完整的rpc调用，在pomelo里复杂的rpc调用就是这么简单。
  
 
 #### 用户发起聊天并由服务器接收
