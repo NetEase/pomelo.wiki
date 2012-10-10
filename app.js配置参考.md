@@ -4,7 +4,7 @@ app.js是pomelo项目的入口，在使用pomelo命令行创建一个新项目�
 var pomelo = require('pomelo');
 var app = pomelo.createApp();
 
-app.set('name', 'projectofpomelo');
+app.set('name', 'nameofproject');
 app.set('dirname', __dirname);
 app.defaultConfiguration();
 
