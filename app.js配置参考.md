@@ -9,5 +9,5 @@ app.set('dirname', __dirname);
 app.defaultConfiguration();
 
 app.start();
-
 ```
+首先根据pomelo创建一个应用；然后对该应用进行基本的配置，包括设置应用名称、设置应用所在目录、然后会进行pomelo的默认配置，这些配置都是创建一个项目必要条件；最后配置完成后就可以启动项目。
