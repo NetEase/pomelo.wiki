@@ -52,3 +52,12 @@ app.configure('development|production', function(){
      app.set('mysql', app.get('dirname')+'/config/mysql.json');
 });
 ```
+另外也可以选择在具体的服务器中进行应用的配置，例如：
+```javascript
+var initArea = function(){
+   //area init
+};
+app.configure('development|production', 'area', function(){
+     initArea();
+});
+```
