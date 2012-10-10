@@ -1,3 +1,5 @@
+ [Home in chinese] (https:  github.com NetEase pomelo wiki Home in Chinese)
+
 ### Main Pages
 
 * [Introduction to pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to-pomelo)
@@ -21,6 +23,5 @@
 
 * [hujs 2012 (slides)](http://www.slideshare.net/3rdEden/socketio-8284496)
 
-### 
 
 
