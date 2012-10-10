@@ -66,11 +66,11 @@ web-server目录： 游戏用到的web服务器（包括登录逻辑）、客户
 
 启动游戏服务器：
 
-`$:cd game-server && node app`
+`$:cd game-server && pomelo start`
 
 启动web服务器：
 
-`$:cd web-server && node app`
+`$:cd web-server && pomelo start`
 
 测试是否运行成功， 在浏览器中输入 http://localhost:3001
 如果运行成功，将出现如下页面：
