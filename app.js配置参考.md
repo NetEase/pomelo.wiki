@@ -23,8 +23,9 @@ app.enable('mailBoxFilter');
 ```javascript
 app.proxy.client.filter(pomelo.serialFilter);
 ```
-* timeFilter：
+* timeFilter： 主要负责统计请求的相应时间。
 ```javascript
 app.proxy.client.filter(pomelo.timeFilter);
 ```
+
 ## 服务器配置
