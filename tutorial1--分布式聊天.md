@@ -58,7 +58,7 @@ web-server目录： 游戏用到的web服务器（包括登录逻辑）、客户
 
 测试初始化：
 
-先安装npm包
+ 安装npm包
 
 `$:cd game-server && npm install –d`
 
@@ -84,10 +84,10 @@ welcome to pomelo!
 
 ## 开始聊天逻辑代码编写
 聊天室的逻辑包括以下几个部分：
-* 	用户进入聊天室: 这部分逻辑负责把用户信息注册到session，并让用户加入聊天室的channel
-* 	用户发起聊天: 这部分包括了用户从客户端发起请求，服务端接收请求等功能
-* 	广播用户的聊天: 所有在同一个聊天室的客户端收到请求并显示聊天内容
-* 	用户退出: 这部分需要做一些清理工作，包括清理session和channel相关信息
+* 	用户进入聊天室：这部分逻辑负责把用户信息注册到session，并让用户加入聊天室的channel。
+* 	用户发起聊天： 这部分包括了用户从客户端发起请求，服务端接收请求等功能。
+* 	广播用户的聊天： 所有在同一个聊天室的客户端收到请求并显示聊天内容。
+* 	用户退出： 这部分需要做一些清理工作，包括清理session和channel相关信息。
 
 
 ### 用户进入聊天室
@@ -102,7 +102,7 @@ pomelo.request(‘connector.entryHandler.enter’, function(){
 }); 
 `
 
-以上请求串’connector.entryHandler.enter’分别代表了服务器类型，服务端对就文件和对应的方法名。
+以上请求字符串’connector.entryHandler.enter’分别代表了服务器类型、服务端相应的文件名及对应的方法名。
 
 #### 服务端
 connector接收消息无需任何配置，只要在connector/handler/ 下新建文件entryHandler.js。我们可以看到无需任何配置， 并实现enter方法，服务端自动会执行对应的handler，以下是handler的代码：
