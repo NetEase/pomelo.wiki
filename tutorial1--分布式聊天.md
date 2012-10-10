@@ -110,13 +110,12 @@ pomelo.request(‘connector.entryHandler.enter’, function(){
 #### 服务端
 connector接收消息无需任何配置，只要在connector/handler/ 下新建文件entryHandler.js。我们可以看到无需任何配置， 并实现enter方法，服务端自动会执行对应的handler，以下是handler的代码(为了使得应用更简单，该聊天应用直接使用用户名作为用户的唯一标识)：
 
-`
-handler.enter = function(request, session, next) {
+`handler.enter = function(request, session, next) {
 	var uid = request.username;
 	session.userLogined(uid);
 	session.on(‘closing’, onUserLeave);
-}
-`
+}`
+
 
 #### 服务端将用户加到channel
 通过调用rpc方法，将登录的用户加入到channel中。
