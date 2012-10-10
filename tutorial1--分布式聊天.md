@@ -128,13 +128,13 @@ handler.enter = function(request, session, next) {
 #### 用户发起聊天并由服务器接收
 客户端代码：
 `
-pomelo.request(‘chat.chatHandler.send’),
+pomelo.request(‘chat.chatHandler.send’);
 `
 
 服务端代码：
 `
 Handler.send = function(request, session, next) {
-}
+};
 `
 
 #### 服务器端广播消息，并由客户端接收
@@ -147,7 +147,7 @@ channel.pushMessage();
 客户端，所有频道的内的用户收到消息并显示：
 `
 pomelo.on(‘message’, function() {
-}
+};
 `
 
 ### 退出房间
