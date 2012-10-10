@@ -45,3 +45,9 @@ app.configure('development', 'chat', function(){
 });
 ```
 这种配置则针对development模式下的chat服务器生效。
+在configure中开发者可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局配置mysql的启动文件：
+```javascript
+app.configure('development|production', function(){
+     app.set('mysql', app.get('dirname')+'/config/mysql.json');
+});
+```
