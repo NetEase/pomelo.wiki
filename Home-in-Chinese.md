@@ -20,7 +20,7 @@
 
 ### 相关文章
 
-* [node.js game development guide for infoq]
+* [node.js之网游服务器实践](http://www.infoq.com/cn/articles/nodeJs-online-game)
 
 ### 演示
 
