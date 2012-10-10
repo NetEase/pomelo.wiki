@@ -15,10 +15,16 @@ app.start();
 # 详细配置说明
 ## filter配置
 当一个客户端的请求到达服务器后，经过filter链和handler处理，最后生成响应返回给客户端。Handler是业务逻辑实现的地方，filter则是准备工作和清理工作实现的地方，方便代码模块化和复用。pomelo本身提供以下三种filter，开发者可以根据需要配置不同的filter。
-* mailBoxFilter
-
-mailBoxFilter主要负责记录rpc调用消耗的时间，同时会将所有的rpc调用在日志中输出，该filter对应用性能消耗较大，建议仅在开发过程中使用。
-* serialFilter
-
-* timeFilter
+* mailBoxFilter：主要负责记录rpc调用消耗的时间，同时会将所有的rpc调用在日志中输出，该filter对应用性能消耗较大，建议仅在开发过程中使用。
+```javascript
+app.enable('mailBoxFilter');
+```
+* serialFilter： 主要负责保证所有从客户端到服务端的请求能够按顺序地发送。
+```javascript
+app.proxy.client.filter(pomelo.serialFilter);
+```
+* timeFilter：
+```javascript
+app.proxy.client.filter(pomelo.timeFilter);
+```
 ## 服务器配置
