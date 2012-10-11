@@ -22,15 +22,11 @@ pomelo将填补这个空白， 打造一款完全开源的高性能（并发）�
 * 提供完整的开源游戏demo参考。 一个超过1万行代码的游戏demo，使开发者可以随时借鉴demo的设计与开发思路。
 
 ## 如何使用pomelo开发
-通过以下参考资料将使我们很快地熟悉pomelo开发：
-* pomelo架构概览  
-* 上手指南 
-* 开发入门
-* tutorial
+通过以下参考资料将使我们很快地熟悉pomelo的全貌与开发过程：
+* pomelo架构概览(https://github.com/NetEase/pomelo/wiki/pomelo%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)  
+* 快速使用指南(https://github.com/NetEase/pomelo/wiki/pomelo%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
+* tutorial(https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)
 
 通过demo代码的学习将使你熟悉一个完整MMO游戏的开发：
 * 游戏demo介绍---lord of pomelo
-
-通过以下文档将使你更全面地了解pomelo
-* pomelo api参考
 
