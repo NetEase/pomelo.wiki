@@ -28,19 +28,17 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 建表sql文件位置：./config/schema/Pomelo.sql
 
 * 安装mysql数据库(略)
-* 登录mysql
+* 登录mysql:
 
 `mysql –u用户名 –p密码`
 
 登录成功提示符：mysql>
-* 创建数据库
+* 创建数据库:
 
 `mysql> create database Pomelo;`
-* 选择数据库
+* 选择数据库:
 
 `mysql> use Pomelo;`
-* 导入sql文件
+* 导入sql文件:
 
 `mysql> source ./config/schema/Pomelo.sql;`
-
-* 
