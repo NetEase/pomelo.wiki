@@ -14,7 +14,7 @@
 * [app.js配置参考](https://github.com/NetEase/pomelo/wiki/app.js配置参考)
 * [pomelo框架参考]
 * [pomelo库参考]
-* [pomelo工具参考]
+* [pomelo工具参考](https://github.com/NetEase/pomelo/wiki/工具参考)
 * [pomelo性能参考]
 
 
