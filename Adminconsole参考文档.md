@@ -1,4 +1,5 @@
 #adminConsole 参考文档  
+##adminConsole简介    
 adminConsole 是 pomelo 框架中用于监控的模块，它采用‘类插件’的开发模式，开发者可以很方便的扩展具体的监控模块逻辑，目前在 adminConsole 中，集成的监控模块有如下几个：  
 
 + systemInfo  
