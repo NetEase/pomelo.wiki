@@ -61,3 +61,71 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
       }
     }
 ```
+
+将development环境下的的数据库修改成自己的配置。
+# 运行游戏
+选择以下两种方式中的任何一种都可以运行游戏。
+* `node app`
+* `pomelo start` (pomelo的安装方法参考[pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南))
+
+# 访问游戏
+本地运行，则直接访问 http://localhost:3001 或者 http://127.0.0.1:3001
+
+浏览器需支持websocket，推荐使用chrome。
+
+# 相关问题解决办法
+1. 端口冲突
+
+修改服务器配置文件config/server.json,内容如下：
+```json
+{
+	"development":
+    {
+      "connector": [
+  		{"id": "connector-server-1", "host": "127.0.0.1", "port": 4050, "wsPort":3050},
+  		{"id": "connector-server-2", "host": "127.0.0.1", "port": 4051, "wsPort":3051},
+  		{"id": "connector-server-3", "host": "127.0.0.1", "port": 4052, "wsPort":3052},
+  		{"id": "connector-server-4", "host": "127.0.0.1", "port": 4053, "wsPort":3053}
+	  ],
+	  "area": [
+	  	{"id": "area-server-1", "host": "127.0.0.1", "port": 8050, "area": 1},
+	  	{"id": "area-server-2", "host": "127.0.0.1", "port": 8051, "area": 2},
+	  	{"id": "area-server-3", "host": "127.0.0.1", "port": 8052, "area": 3}
+	  ],
+	  "status": [
+	  	{"id": "status-server-1", "host": "127.0.0.1", "port": 9050}
+	  ],
+  	"chat":[
+    {"id":"chat-server-1","host":"127.0.0.1","port":6050}
+    ],
+    "path": [
+	  	{"id": "path-server-1", "host": "127.0.0.1", "port": 7050}
+	  ] 
+    },
+	"production":
+    {
+	  "connector": [
+	  	{"id": "connector-server-1", "host": "app47v4.photo.163.org", "port": 4050, "wsPort":3050}
+	  ],
+	  "area": [
+	  	{"id": "area-server-1", "host": "app47v2.photo.163.org", "port": 8050, "area": 1},
+	  	{"id": "area-server-2", "host": "app47v2.photo.163.org", "port": 8051, "area": 2},
+	  	{"id": "area-server-3", "host": "app47v2.photo.163.org", "port": 8052, "area": 3}
+	  ],
+	  "status": [
+	  	{"id": "status-server-1", "host": "app47v4.photo.163.org", "port": 9050}
+	  ]
+    }
+}
+```
+该配置文件分别定义了development和production环境下的各个服务器的配置信息，包括服务器类型，地址，端口号等。端口冲突问题可以修改相应的端口号。
+
+或者修改文件public/js/config/config.js，内容如下：
+```json
+
+BASE_URL: "http://127.0.0.1:3015",
+IMAGE_URL: "http://192.168.147.207:81"
+```
+BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址。
+
+
