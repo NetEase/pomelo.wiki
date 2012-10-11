@@ -39,7 +39,6 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 `mysql> source ./config/schema/Pomelo.sql;`
 ## 修改数据库配置
 数据库配置文件为./config/mysql.json
-
     {
 	    "development":
         {
@@ -49,7 +48,6 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
           "user" : "xy",
           "password" : "dev"
         },
-
 	    "production":
         {
          "host" : "app47v2.photo.163.org",
