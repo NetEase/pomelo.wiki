@@ -1,4 +1,3 @@
-
 #pomelo架构概览
 
 ## pomelo为什么采用node.js开发？
@@ -115,4 +114,5 @@ app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
 Rpc框架目前在底层采用socket.io作为通讯协议，但协议对上层是透明的，以后可以替换成任意的协议。
 
 ## 总结
-Pomelo框架提供了完整的多进程、高实时应用框架，使我们在开发游戏或其它高实时应用时非常方便。
+有了以上这三块基础框架， 用pomelo开发一个可扩展性很好的应用基石有了。 在这三块的基本上，配合pomelo提供的游戏开发库， 和相关工具集，开发游戏服务器将变得非常方便。 后面的tutorial将带我们进入开发游戏应用的实际案例。
+
