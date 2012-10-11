@@ -48,16 +48,16 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
           "database" : "Pomelo",
           "user" : "xy",
           "password" : "dev"
-    },
+        },
 
-	"production":
-    {
-     "host" : "app47v2.photo.163.org",
-      "port" : "3306",
-      "database" : "Pomelo",
-      "user" : "xy",
-      "password" : "dev"
-    }
+	    "production":
+        {
+         "host" : "app47v2.photo.163.org",
+          "port" : "3306",
+          "database" : "Pomelo",
+          "user" : "xy",
+          "password" : "dev"
+        }
     }
 
      
