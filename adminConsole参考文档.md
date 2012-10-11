@@ -28,3 +28,13 @@ adminConsole 是 pomelo 框架中用于监控的模块，它采用‘类插件�
 
 + profiler  
 该模块集成了chrome控制台下面的 Profiles 性能分析工具，可以用来对Pomelo服务器端的代码进行性能分析  
+
+##adminConsole安装与使用  
+>git clone https://github.com/NetEase/pomelo-admin-web.git
+
+>cd pomelo-admin-web
+
+>node app
+
+浏览器中访问： http://localhost:3005， 就可以打开管理控制台界面。
+如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.
