@@ -29,3 +29,8 @@
 在各个需要监控进程中启动（包括master进程）。启动后连接并注册到masterAgent，负责与masterAgent之间的通讯。  
 + module  
 监控模块接口，实现监控相关的具体逻辑。定义三个回调接口，分别对应于master，monitor和client上的逻辑。  
+
+## 自定义监控模块开发  
+adminConsole 采用‘类插件’的开发模式，因此为 adminConsole 开发一个新的监控模块是很容易的  
+下面就通过一个 adminConsole helloPomelo 模块来进行说明：   
+进行开发前请先仔细阅读上面的介绍文档以及 [adminConsole-api-文档](https://github.com/NetEase/pomelo/wiki/adminConsole-api-文档)  
