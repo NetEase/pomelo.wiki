@@ -128,4 +128,20 @@ IMAGE_URL: "http://192.168.147.207:81"
 ```
 BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址。
 
+# 配置文件汇总说明
+* config/master.json
 
+master服务器的配置信息，包括development和production环境下的服务器地址、端口号等。
+
+master服务器负责启动、关闭其他各服务器，并监控所有服务器的状态信息。
+* config/servers.json
+
+area、connector、status等服务器的配置信息，包括包括development和production环境下的服务器地址、端口号等。由于connector是前端服务器，用于接收并转发玩家的请求，所以会有websocket port。
+
+* config/mysql.json
+
+数据库配置信息，在安装lord of pomelo之后需要根据自己数据安装的实际情况修改development环境的参数。
+
+* public/js/config/config.js
+
+客户端图片等静态资源及http访问地址的配置。
