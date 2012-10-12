@@ -62,4 +62,5 @@ app.configure('development|production', 'area', function(){
      initArea();
 });
 ```
+
 # 一个完整样例参考
