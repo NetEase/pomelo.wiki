@@ -37,6 +37,23 @@ app.configure('development', 'chat', function(){
 });
 ```
 这种配置则针对development模式下的chat服务器生效。
+
+在configure中开发者可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局配置mysql的启动文件：
+```javascript
+app.configure('development|production', function(){
+     app.set('mysql', app.get('dirname')+'/config/mysql.json');
+});
+```
+另外也可以选择在具体的服务器中进行应用的配置，例如：
+```javascript
+var initArea = function(){
+   //area init
+};
+app.configure('development|production', 'area', function(){
+     initArea();
+});
+```
+
 # 加载component
 component是pomelo的组件，主要包括：master、monitor、logger、proxy、handler、remote、server、sync和connection，其主要功能如下：
 * master： master组件主要负责启动master服务器。
@@ -67,21 +84,6 @@ app.filter(pomelo.timeFilter);
 handler是在用户创建的服务器的目录下，每一个服务器的目录下至少都有一个handler目录和一个remote目录，分别存放应用业务逻辑实现的代码和调用后台服务器的代码。handler主要是负责处理用户请求的业务逻辑并将生成的相应返回给客户端。例如用户发送请求：
 
 
-在configure中开发者可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局配置mysql的启动文件：
-```javascript
-app.configure('development|production', function(){
-     app.set('mysql', app.get('dirname')+'/config/mysql.json');
-});
-```
-另外也可以选择在具体的服务器中进行应用的配置，例如：
-```javascript
-var initArea = function(){
-   //area init
-};
-app.configure('development|production', 'area', function(){
-     initArea();
-});
-```
 
 # 一个完整样例参考
 ```javascript
