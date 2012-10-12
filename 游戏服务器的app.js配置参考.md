@@ -31,11 +31,11 @@ app.enable('mailBoxFilter');
 ```
 * serialFilter： 主要负责保证所有从客户端到服务端的请求能够按顺序地发送。
 ```javascript
-app.proxy.client.filter(pomelo.serialFilter);
+app.filter(pomelo.serialFilter);
 ```
 * timeFilter： 主要负责统计请求的相应时间。
 ```javascript
-app.proxy.client.filter(pomelo.timeFilter);
+app.filter(pomelo.timeFilter);
 ```
 
 ## 服务器配置
