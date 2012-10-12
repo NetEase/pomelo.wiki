@@ -23,6 +23,20 @@ app.set('server',server);
 var server = app.get('server');
 ```
 
+应用的状态信息可以通过enable和disable来激活和关闭，例如要激活或者关闭应用的schedulerService状态，具体代码如下：
+
+```javascript
+app.enable('schedulerService');
+app.disable('schedulerService');
+```
+
+同时，用户可以通过enabled和disabled对相应的状态进行判断，如果该状态存在则返回true,反之返回false。例如需要判断schedulerService是否激活，具体代码如下：
+
+```javascript
+app.enabled('schedulerService');
+app.disabled('schedulerService');
+```
+
 # app.configure规则
 服务器的配置主要由configure()方法完成，该方法主要包括三种使用方式：
 
