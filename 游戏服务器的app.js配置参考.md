@@ -64,7 +64,7 @@ app.configure('development|production', 'area', function(){
 # 加载component
 component是pomelo的组件，主要包括：master、monitor、logger、proxy、handler、remote、server、sync和connection，其主要功能如下：
 * master： master组件主要负责启动master服务器。
-* monitor： monitor组件主要负责监控各个服务器，同时所有服务器节点会定期向master服务器发送心跳包和当期服务器的基本信息包括cpu使用情况，内存使用情况等。
+* monitor： monitor组件主要负责监控各个服务器，同时所有服务器节点会定期向master服务器发送心跳包和当期服务器的基本信息主要包括cpu和内存使用情况。
 * logger： logger组件主要负责启动服务器中日志记录服务。
 * proxy：  proxy组件主要负责生成服务器rpc客户端，由于系统中存在多个服务器进程，不同服务器进程之间相互通信需要通过rpc调用（master服务器除外）。
 * handler：handler组件主要负责加载前端服务器中的handler目录下的文件。
