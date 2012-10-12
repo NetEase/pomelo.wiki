@@ -64,3 +64,64 @@ app.configure('development|production', 'area', function(){
 ```
 
 # 一个完整样例参考
+```javascript
+var pomelo = require('pomelo');
+var world = require('./app/domain/world');
+var area = require('./app/domain/area/area');
+var dataApi = require('./app/util/dataApi');
+var pathRemote = require('./app/path/remote/pathFindingRemote');
+var routeCalculator = require('./app/util/routeCalculator');
+
+/**
+ * Init app for client
+ */
+var app = pomelo.createApp();
+app.set('name','lord of pomelo');
+app.set('dirname', __dirname);
+app.set('calculator', routeCalculator);
+app.defaultConfiguration();
+
+/**
+ * Init area
+ */
+var initArea = function() {
+	app.set('areas', __dirname + '/config/areasMap.json');
+	var areaMap = app.get('areas');
+	// reverse the server id to area id map
+	var areaIdMap = {};
+	for(var serverId in areaMap) {
+		areaIdMap[areaMap[serverId]] = serverId;
+	}
+	app.set('areaIdMap', areaIdMap);
+};
+
+
+app.configure('production|development', function() {
+	if(app.serverType !== 'master') {
+		initArea();
+	}
+	app.set('mysql', app.get('dirname') + '/config/mysql.json');
+});
+
+app.configure('production|development', 'area', function(){
+	var areaId = app.get('areas')[app.serverId];
+	if(!areaId || areaId < 0) {
+		throw new Error('load area config failed');
+	}
+	world.init(dataApi.area.all());
+	area.init(dataApi.area.findById(areaId));
+});
+
+app.configure('production|development', 'path', function(){
+	pathRemote.init();
+});
+
+
+app.configure('production|development', 'area|login|connector|master', function(){
+	var dbclient = require('./app/dao/mysql/mysql').init(app);
+	app.load(pomelo.sync,{path:__dirname + '/app/dao/mapping',dbclient:dbclient});
+});
+
+app.start();
+
+```
