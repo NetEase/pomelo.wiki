@@ -1,6 +1,18 @@
 在pomelo中有两个app.js，它们分别在game-server目录和web-server目录下，分别对应游戏服务器与web服务器，并且它们都是各自服务器的入口。以下内容主要是针对game-server中的app.js的配置说明。
 
 # 应用入口设置
+app.js是pomelo项目的入口，在使用pomelo命令行创建一个新项目时，会根据项目的相关信息生成默认的app.js文件。其主要内容如下：
+```javascript
+var pomelo = require('pomelo');
+var app = pomelo.createApp();
+
+app.set('name', 'nameofproject');
+app.set('dirname', __dirname);
+app.defaultConfiguration();
+
+app.start();
+```
+首先根据pomelo创建一个应用；然后对该应用进行基本的配置，包括设置应用名称、设置应用所在目录、然后会进行pomelo的默认配置，这些配置都是创建一个项目必要条件；最后配置完成后就可以启动项目。
 # 设置变量与状态
 # app.configure规则
 服务器的配置主要由configure()方法完成，该方法主要包括三种使用方式：
@@ -51,21 +63,3 @@ app.configure('development|production', 'area', function(){
 });
 ```
 # 一个完整样例参考
-
-
-# 默认配置说明
-app.js是pomelo项目的入口，在使用pomelo命令行创建一个新项目时，会根据项目的相关信息生成默认的app.js文件。其主要内容如下：
-```javascript
-var pomelo = require('pomelo');
-var app = pomelo.createApp();
-
-app.set('name', 'nameofproject');
-app.set('dirname', __dirname);
-app.defaultConfiguration();
-
-app.start();
-```
-首先根据pomelo创建一个应用；然后对该应用进行基本的配置，包括设置应用名称、设置应用所在目录、然后会进行pomelo的默认配置，这些配置都是创建一个项目必要条件；最后配置完成后就可以启动项目。
-# 详细配置说明
-## 服务器配置
-
