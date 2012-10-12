@@ -91,9 +91,6 @@ app.filter(pomelo.serialFilter);
 app.filter(pomelo.timeFilter);
 ```
 
-handler是在用户创建的服务器的目录下，每一个服务器的目录下至少都有一个handler目录和一个remote目录，分别存放应用业务逻辑实现的代码和调用后台服务器的代码。handler主要是负责处理用户请求的业务逻辑并将生成的相应返回给客户端。例如用户发送请求：
-
-
 
 # 一个完整样例参考
 ```javascript
