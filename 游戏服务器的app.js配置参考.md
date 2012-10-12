@@ -4,7 +4,8 @@
 # 设置变量与状态
 # app.configure规则
 # 加载component
-# 配置filter
+# 配置router
+# 配置filter（只介绍handler）
 # 一个完整样例参考
 
 
