@@ -19,6 +19,7 @@ app.start();
 app.set('server',server);
 var server = app.get('server');
 ```
+
 # app.configure规则
 服务器的配置主要由configure()方法完成，该方法主要包括三种使用方式：
 ```javascript
