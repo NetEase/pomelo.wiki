@@ -73,7 +73,7 @@ component是pomelo的组件，主要包括：master、monitor、logger、proxy�
 * sync： sync组件主要负责启动数据同步模块并对外提供数据同步功能。
 * connection: connection组件主要负责启动用户连接信息的统计服务。
 
-系统会默认加载大多数组件，用户也能够通过load方法加载组件，例如：
+系统会默认加载大多数组件，用户也能够根据应用的需要自定义组件。组件的加载主要是使用load方法，例如：
 ```javascript
 app.load(pomelo.proxy);
 ```
