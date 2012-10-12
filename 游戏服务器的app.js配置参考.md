@@ -71,6 +71,7 @@ component是pomelo的组件，主要包括：master、monitor、logger、proxy�
 * remote： remote组件主要负责加载后端服务器的服务并生成服务器rpc服务端。
 * server：server组件主要负责启动前端服务器。
 * sync： sync组件主要负责启动数据同步模块并对外提供数据同步功能。
+* connection: connection组件主要负责启动用户连接信息的统计服务。
 系统会默认加载大多数组件，用户也能够通过load方法加载组件，例如：
 ```javascript
 app.load(pomelo.proxy);
