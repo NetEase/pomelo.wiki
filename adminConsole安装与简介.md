@@ -1,6 +1,7 @@
 #adminConsole 参考文档  
-##adminConsole简介    
+##adminConsole简介     
 adminConsole 是 pomelo 框架中用于监控的模块，可以通过 web 端的方式来对游戏服务器集群的运行状态，性能，日志等进行实时的监控，它采用‘类插件’的开发模式，开发者可以很方便的扩展具体的监控模块逻辑，目前在 adminConsole 中，集成的监控模块有如下几个：  
+![adminConsole](http://storage.aliyun.com/pomelo/adminConsole.png) 
 
 + systemInfo  
 用于监控各个服务器上的系统信息，包括 loadavg,men,CPU(I/0),DISK(I/0)  
@@ -37,4 +38,4 @@ adminConsole 是 pomelo 框架中用于监控的模块，可以通过 web 端的
 >node app
 
 浏览器中访问： http://localhost:3005， 就可以打开管理控制台界面。
-如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.
+如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.  
