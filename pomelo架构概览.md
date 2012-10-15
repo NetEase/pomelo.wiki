@@ -1,5 +1,6 @@
 #pomelo架构概览
 
+***
 
 ## pomelo为什么采用node.js开发？
 node.js与游戏服务器的特性惊人的吻合。 在node.js的官方定义中， fast、scalable、realtime、network这几个特性都是游戏服务器非常重要的特性。
