@@ -4,7 +4,7 @@
 * 我想使用pomelo，那是不是意味着我的服务端都要用nodejs开发呢？
 >是的，现阶段pomelo还不支持跨语言扩展。
 * 本地demo(lorf of pomelo)登陆不进去
-> 浏览器不支持websocket,需适应chrome等支持websocket的浏览器。可以使用网站 http://websocketstest.com/ 检测是否支持websocket; 端口被占用， 修改server.json
+> 浏览器不支持websocket,需适应chrome等支持websocket的浏览器。可以使用网站 http://websocketstest.com/ 检测是否支持websocket; 端口被占用，修改./config/server.json。
 * 如何在某个进程的命令行添加参数， 如调试端口等？
 > 修改配置文件config/server.json，为目标服务器添加args参数，例如为connector服务器添加参数如下：
 `“connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
