@@ -14,4 +14,6 @@
 * [产品环境扩展到多台服务器， 如何配置]
 > 如果只是简单的并行扩展，只需要在/config/server.js中对应服务器类型中加入一行新的server配置就可以了。如果是业务逻辑的拆分，则需要根据具体业务逻辑而定。
 * [How do I contribute to pomelo?]
+
+> ssh, multiserver support
 > You can follow us on github, and contribute code or modules to pomelo project.
