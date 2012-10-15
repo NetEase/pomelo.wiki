@@ -77,3 +77,9 @@ pomelo命令会自动创建目录helloWorld，并初始化该项目。
 
 浏览器中访问： http://localhost:3005， 就可以打开管理控制台界面。
 如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.
+# producation环境背景知识
+producation环境下，服务器需支持ssh协议：
+* [Getting Started with SSH](http://kimmo.suominen.com/docs/ssh/)
+* [What is an SSH Agent](http://en.wikipedia.org/wiki/Ssh-agent)
+* [How SSH Agent Forwarding Works](http://unixwiz.net/techtips/ssh-agent-forwarding.html)
+* [What are deploy keys?](https://help.github.com/articles/managing-deploy-keys)
