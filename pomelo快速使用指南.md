@@ -5,6 +5,8 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 使用npm(node包管理工具)全局安装pomelo: 
 >npm install pomelo -g
 
+可以通过命令`git clone https://github.com/NetEase/pomelo.git`下载源代码。
+
 # 使用方法
 
 ## 新建项目
