@@ -79,39 +79,39 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 修改服务器配置文件config/server.json,内容如下：
 ```json
 {
-	"development":
+  "development":
     {
       "connector": [
-  		{"id": "connector-server-1", "host": "127.0.0.1", "port": 4050, "wsPort":3050},
-	  ],
-	  "area": [
-	  	{"id": "area-server-1", "host": "127.0.0.1", "port": 8050, "area": 1},
-	  	{"id": "area-server-2", "host": "127.0.0.1", "port": 8051, "area": 2},
-	  	{"id": "area-server-3", "host": "127.0.0.1", "port": 8052, "area": 3}
-	  ],
-	  "status": [
-	  	{"id": "status-server-1", "host": "127.0.0.1", "port": 9050}
-	  ],
-  	"chat":[
-    {"id":"chat-server-1","host":"127.0.0.1","port":6050}
-    ],
-    "path": [
-	  	{"id": "path-server-1", "host": "127.0.0.1", "port": 7050}
-	  ] 
+  	{"id": "connector-server-1", "host": "127.0.0.1", "port": 4050, "wsPort":3050},
+      ],
+      "area": [
+	{"id": "area-server-1", "host": "127.0.0.1", "port": 8050, "area": 1},
+	{"id": "area-server-2", "host": "127.0.0.1", "port": 8051, "area": 2},
+	{"id": "area-server-3", "host": "127.0.0.1", "port": 8052, "area": 3}
+      ],
+      "status": [
+	{"id": "status-server-1", "host": "127.0.0.1", "port": 9050}
+      ],
+      "chat":[
+        {"id":"chat-server-1","host":"127.0.0.1","port":6050}
+      ],
+      "path": [
+	{"id": "path-server-1", "host": "127.0.0.1", "port": 7050}
+      ] 
     },
-	"production":
+  "production":
     {
-	  "connector": [
-	  	{"id": "connector-server-1", "host": "app47v4.photo.163.org", "port": 4050, "wsPort":3050}
-	  ],
-	  "area": [
-	  	{"id": "area-server-1", "host": "app47v2.photo.163.org", "port": 8050, "area": 1},
-	  	{"id": "area-server-2", "host": "app47v2.photo.163.org", "port": 8051, "area": 2},
-	  	{"id": "area-server-3", "host": "app47v2.photo.163.org", "port": 8052, "area": 3}
-	  ],
-	  "status": [
-	  	{"id": "status-server-1", "host": "app47v4.photo.163.org", "port": 9050}
-	  ]
+      "connector": [
+	{"id": "connector-server-1", "host": "app47v4.photo.163.org", "port": 4050, "wsPort":3050}
+      ],
+      "area": [
+	{"id": "area-server-1", "host": "app47v2.photo.163.org", "port": 8050, "area": 1},
+	{"id": "area-server-2", "host": "app47v2.photo.163.org", "port": 8051, "area": 2},
+	{"id": "area-server-3", "host": "app47v2.photo.163.org", "port": 8052, "area": 3}
+      ],
+      "status": [
+	 {"id": "status-server-1", "host": "app47v4.photo.163.org", "port": 9050}
+      ]
     }
 }
 ```
