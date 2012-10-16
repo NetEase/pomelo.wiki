@@ -128,9 +128,6 @@ var world = require('./app/domain/world');
 var dataApi = require('./app/util/dataApi');
 var routeCalculator = require('./app/util/routeCalculator');
 
-/**
- * Init app for client
- */
 var app = pomelo.createApp();
 app.set('name','lord of pomelo');
 app.set('dirname', __dirname);
