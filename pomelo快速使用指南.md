@@ -38,7 +38,9 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 
 ## 服务器状态查看
 使用"pomelo list"命令查看各服务器状态，如图(2):
-![test](http://pomelo.netease.com/resource/logo2.png)
+
+![test](http://pomelo.netease.com/resource/pomeloList.png)
+
 服务器状态可以查看6种状态信息：
 * serverId：服务器的serverId，同config配置表中的id。
 * serverType：服务器的serverType，同config配置表中的type。
