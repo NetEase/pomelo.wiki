@@ -23,18 +23,13 @@ app.set('server',server);
 var server = app.get('server');
 ```
 
-应用的状态信息可以通过enable和disable来激活和关闭，例如要激活或者关闭应用的schedulerService状态，具体代码如下：
+应用的状态信息可以通过enable和disable来激活和关闭，例如要激活或者关闭应用的schedulerService状态，同时，用户可以通过enabled和disabled对相应的状态进行判断，如果该状态存在则返回true,反之返回false。具体代码如下：
 
 ```javascript
-app.enable('schedulerService');
-app.disable('schedulerService');
-```
-
-同时，用户可以通过enabled和disabled对相应的状态进行判断，如果该状态存在则返回true,反之返回false。例如需要判断schedulerService是否激活，具体代码如下：
-
-```javascript
-app.enabled('schedulerService');
-app.disabled('schedulerService');
+app.enable('filter');
+app.enabled('filter'); //返回true
+app.disable('filter');
+app.disabled('filter'); //返回true
 ```
 
 用户可以通过loadConfig和loadService加载配置文件和服务，加载后文件中的参数将直接挂载到application对象上。例如需要加载mysql.json文件，具体代码如下：
@@ -52,7 +47,8 @@ app.disabled('schedulerService');
 
 ```javascript
 app.loadConfig('mysql.json');
-var host = app.mysql.host;
+var host = app.mysql.host; //返回 127.0.0.1
+app.loadService('scheduleService');
 ```
 
 
