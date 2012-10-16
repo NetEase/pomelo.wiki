@@ -78,8 +78,9 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 
 浏览器中访问： http://localhost:3005， 就可以打开管理控制台界面。
 如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.
-# producation环境背景知识
-producation环境下，如果是多服务器配置，则各服务器需支持ssh协议：
+# production环境背景知识
+production环境下，如果游戏服务器各进程运行在多服务器上，则各服务器需支持ssh agent forward。
+以下文档是ssh agent forward配置的说明：
 * [Getting Started with SSH](http://kimmo.suominen.com/docs/ssh/)
 * [What is an SSH Agent](http://en.wikipedia.org/wiki/Ssh-agent)
 * [How SSH Agent Forwarding Works](http://unixwiz.net/techtips/ssh-agent-forwarding.html)
