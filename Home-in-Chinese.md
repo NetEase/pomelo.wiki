@@ -9,7 +9,7 @@
 * [FAQ] (https://github.com/NetEase/pomelo/wiki/%E4%B8%AD%E6%96%87FAQ)
 
 ### 参考文档
-* [api文档]
+* [api文档][api文档](http://pomelo.netease.com/api.html)
 * [命令行文档](https://github.com/NetEase/pomelo/wiki/命令行文档)
 * [游戏服务器的app.js配置参考](https://github.com/NetEase/pomelo/wiki/游戏服务器的app.js配置参考)
 * [pomelo框架参考]
