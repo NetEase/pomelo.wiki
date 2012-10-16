@@ -3,17 +3,14 @@
 ***
 
 ## pomelo为什么采用node.js开发？
-node.js与游戏服务器的特性惊人的吻合。 在node.js的官方定义中， fast、scalable、realtime、network这几个特性都是游戏服务器非常重要的特性。
-游戏服务器是个网络密集型的应用， 对实时性要求极高。而node.js在网络io上的优势完全符合了这个要求。node.js开发游戏服务器的优势总结：
+node.js与游戏服务器的特性惊人的吻合。 在node.js的官方定义中， fast、scalable、realtime、network这几个特性都非常符合游戏服务器的要求。游戏服务器是个网络密集型的应用，对实时性要求极高，而node.js在网络io上的优势也完全可以满足这点。使用node.js开发游戏服务器的优势总结：
 *  io与可伸缩性的优势。io密集型的应用采用node.js是最合适的， 可达到最好的可伸缩性。
 *  多进程单线程的应用架构。node.js天生采用单线程， 使它在处理复杂逻辑的时候无需考虑线程同步、锁、死锁等一系列问题， 减少了很多逻辑错误。 由多进程node.js组成的服务器群是最理想的应用架构。
 *  语言优势。使用javascript开发可以实现快速迭代，如果客户端使用html 5，更可实现代码共用。
 
 ## 游戏服务器的运行架构
 
-一个真正高可扩展的游戏运行架构必须是多进程的。
- google的[gritsgame](http://code.google.com/p/gritsgame/),  mozilla的[browserquest](https://github.com/mozilla/BrowserQuest) 都采用了node.js作为游戏服务器， 但它们都采用了单进程的node.js服务器， 这使它们支撑的在线用户是很有限的。 （这两个游戏主要是作为html 5游戏的demo）。
-要想实现很好的扩展性， 必须采用多进程的架构。
+一个真正高可扩展的游戏运行架构必须是多进程的。google的[gritsgame](http://code.google.com/p/gritsgame/),  mozilla的[browserquest](https://github.com/mozilla/BrowserQuest) 都采用了node.js作为游戏服务器开发语言， 但它们都采用了单进程的node.js服务器，缺乏扩展性，这使它们可以支撑的在线用户是很有限的（这两个游戏主要是作为html 5游戏的demo）。而多进程的架构可以很好的实现游戏服务器的的扩展性，达到支撑较多在线用户、降低服务器压力等要求。
 
 ### 一个典型的多进程MMO运行架构， 如下图所示：
 
@@ -22,18 +19,18 @@ node.js与游戏服务器的特性惊人的吻合。 在node.js的官方定义�
 说明： 上图中的方块表示进程， 定义上等同于“服务器“
 
 #### 运行架构说明：
-* 客户端通过websocket长连接连到connector服务器群
-* connector负责承载连接，并把请求转发到后端的服务器群
-* 后端的服务器群主要包括按场景分区的场景服务器， 还有聊天服务器、状态服务器等， 负责各自的业务逻辑。真实的案例中还会有各种其它类型的服务器。
-* 后端服务器处理完逻辑后把结果返回给connector， 再由connector广播回给客户端
+* 客户端通过websocket长连接连到connector服务器群。
+* connector负责承载连接，并把请求转发到后端的服务器群。
+* 后端的服务器群主要包括按场景分区的场景服务器(area)， 还有聊天服务器(chat)、状态服务器等(status)， 负责各自的业务逻辑。真实的案例中还会有各种其它类型的服务器。
+* 后端服务器处理完逻辑后把结果返回给connector， 再由connector广播回给客户端。
 * master负责统一管理这些服务器。
 
 ### 游戏运行架构与web应用运行架构的区别
-这个游戏运行架构乍一看与web应用运行架构很类似，connector类似于web应用的apache/nginx等web服务器，后端的服务器群类似于web应用中的应用服务器（如tomcat），但实际上存在着很大的差别：
+这个游戏运行架构表面上看与web应用运行架构很类似，connector类似于web应用的apache/nginx等web服务器，后端的服务器群类似于web应用中的应用服务器（如tomcat），但实际上存在着很大的差别：
 * 长连接与短连接。web应用使用基于http的短连接以达到最大的可扩展性，游戏应用采用基于socket(websocket)的长连接，以达到最大的实时性。
 * 分区策略不同。web应用的分区可以根据负载均衡自由决定， 而游戏则是基于场景(area)的分区模式， 这使同场景的玩家跑在一个进程内， 以达到最少的跨进程调用。
 * 有状态和无状态。web应用是无状态的， 可以达到无限的扩展。 而游戏应用则是有状态的， 由于基于场景的分区策略，它的请求必须路由到指定的服务器， 这也使游戏达不到web应用同样的可扩展性。
-* 广播模式和request/response模式。web应用采用了基于request/response的请求响应模式。而游戏应用则更经常地使用广播， 由于玩家在游戏里的行动要实时地通知场景中的其它玩家， 必须通过广播的模式实时发送。这也使游戏在网络通信上的要求高于web应用。
+* 广播模式和request/response模式。web应用采用了基于request/response的请求响应模式。而游戏应用则更频繁地使用广播， 由于玩家在游戏里的行动要实时地通知场景中的其它玩家， 必须通过广播的模式实时发送。这也使游戏在网络通信上的要求高于web应用。
 
 ### 如此复杂的运行架构， 我们需要一个框架来简化开发
 游戏的运行架构很复杂，要想支撑起如此复杂的运行架构，必须要有一个框架来简化开发。
@@ -49,31 +46,36 @@ pomelo的组成如下图所示：
 但pomelo最核心的还是framework本身， 它是一个高实时多进程的应用框架， 它不仅能支撑起游戏的运行架构，也可以支撑对扩展性、实时性要求很高的应用（如分布式的聊天应用）。
 
 ### pomelo的架构设计目标
-#### 服务器（进程）的抽象与扩展
+* 服务器（进程）的抽象与扩展
+
 在web应用中， 每个服务器是无状态、对等的， 开发者无需通过框架或容器来管理服务器。
 但游戏应用不同， 游戏的服务器中有很多类型。这需要框架来支持服务器类型的扩展， 也支持服务器数量的扩展。
 
-#### 客户端的请求、响应、广播
+* 客户端的请求、响应、广播
+
 客户端的请求、响应与web应用是类似的， 但框架是基于长连接的， 实现模式与http请求有一定差别。
 广播是游戏服务器最频繁的操作， 需要方便的API， 并且在性能上达到极致。
 
-#### 服务器间的通讯、调用
+* 服务器间的通讯、调用
+
 尽管框架尽量避免跨进程调用，但进程间的通讯是必须的， 因此需要一个方便好用的rpc框架来支撑。
+
+下面分别对这三个目标进行详细的分析：
 
 ### 服务器（进程）的抽象与扩展介绍
 
 #### 服务器的抽象与分类
-我们把游戏服务器做了抽象， 抽象成为两类：前端服务器和后端服务器， 如图：
+该架构把游戏服务器做了抽象， 抽象成为两类：前端服务器和后端服务器， 如图：
 
 ![服务器抽象](http://pomelo.netease.com/resource/serverAbstraction.png)
  
-前端服务器的职责：
+前端服务器(frontend)的职责：
  * 负责承载客户端请求的连接
  * 维护session信息
  * 把请求转发到后端
  * 把后端需要广播的消息发到前端
 
-后端服务器的职责：
+后端服务器(backend)的职责：
  * 处理业务逻辑， 包括rpc和前端请求的逻辑
  * 把消息推送回前端
 
@@ -90,33 +92,59 @@ pomelo的组成如下图所示：
  
 图中的chat、connector、status三个目录代表三类服务器类型， 每个目录下的handler与remote决定了这个服务器的行为（对外接口）。 开发者只要往handler与remote目录填代码， 就可以实现某一类的服务器。这让服务器实现起来非常方便。
 让服务器动起来， 只要填一份配置文件servers.json就可以让服务器快速动起来。
-配置文件内容如下图所示：
+配置文件内容如下所示：
  
+```json
+{
+ "development":
+    {
+     "connector": [
+  	{"id": "connector-server-1", "host": "127.0.0.1", "port": 4050, "wsPort":3050},
+  	{"id": "connector-server-2", "host": "127.0.0.1", "port": 4051, "wsPort":3051}
+      ],
+      "area": [
+	 {"id": "area-server-1", "host": "127.0.0.1", "port": 8050, "area": 1},
+	 {"id": "area-server-2", "host": "127.0.0.1", "port": 8051, "area": 2}
+      ],
+      "status": [
+	 {"id": "status-server-1", "host": "127.0.0.1", "port": 9050}
+      ],
+      "chat":[
+         {"id":"chat-server-1","host":"127.0.0.1","port":6050}
+       ]
+    }
+}
+```
 
 
 ###  客户端请求与响应、广播的抽象介绍
 所有的web应用框架都实现了请求与响应的抽象。尽管游戏应用是基于长连接的， 但请求与响应的抽象跟web应用很类似。
 下图的代码是一个request请求示例：
  
-请求的api与web应用的ajax请求很象，基于Convention over configuration的原则， 请求不需要任何配置。 请求的route字符串：chat.chatHandler.send， 它可以将请求分发到chat服务器上chatHandler文件定义的send方法。
-handler接口请求方法的定义如下图所示：
+请求的api与web应用的ajax请求很象，基于Convention over configuration的原则， 请求不需要任何配置。 如下图所示，请求的route字符串：chat.chatHandler.send， 它可以将请求分发到chat服务器上chatHandler文件定义的send方法。
  
 ![请求示例](http://pomelo.netease.com/resource/request.png)
-Pomelo的框架里还实现了request的filter机制，广播/组播机制，这会在具体文档中进行深入分析。
 
-###  服务器间rpc调用的抽象介绍
-服务器间的rpc调用也实现了零配置。实例如下图所示：
+Pomelo的框架里还实现了request的filter机制，广播/组播机制，详细介绍见[pomelo框架参考](#)。
+
+###  服务器间RPC调用的抽象介绍
+架构中各服务器之间的通讯主要是通过底层RPC框架来完成的，该RPC框架主要解决了进程间消息的路由和RPC底层通讯协议的选择两个问题。
+服务器间的RPC调用也实现了零配置。实例如下图所示：
  
 ![rpc调用](http://pomelo.netease.com/resource/rpcInterface.png)
-上图的remote目录里定义了一个rpc接口： chatRemote.js，它的接口定义如下：
+
+上图的remote目录里定义了一个RPC接口： chatRemote.js，它的接口定义如下：
+```
 chatRemote.kick = function(uid, player, cb) {
 }
-其它服务器（rpc客户端）只要通过以下接口就可以实现rpc调用：
+```
+其它服务器（RPC客户端）只要通过以下接口就可以实现RPC调用：
+```
 app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
 });
+```
 这个调用会根据特定的路由规则转发到特定的服务器。（如场景服务的请求会根据玩家在哪个场景直接转发到对应的server）。
-Rpc框架目前在底层采用socket.io作为通讯协议，但协议对上层是透明的，以后可以替换成任意的协议。
+RPC框架目前在底层采用socket.io作为通讯协议，但协议对上层是透明的，以后可以替换成任意的协议。
 
 ## 总结
-有了以上这三块基础框架， 用pomelo开发一个可扩展性很好的应用基石有了。 在这三块的基本上，配合pomelo提供的游戏开发库， 和相关工具集，开发游戏服务器将变得非常方便。 后面的tutorial将带我们进入开发游戏应用的实际案例。
-
+有了以上这三块基础框架， 用pomelo开发一个可扩展性很好的应用基石有了。 在这三块的基本上，配合pomelo提供的游戏开发库， 和相关工具集，开发游戏服务器将变得非常方便。 后面的[tutorial](https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)将带我们进入开发游戏应用的实际案例。
