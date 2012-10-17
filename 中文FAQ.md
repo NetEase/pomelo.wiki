@@ -1,9 +1,10 @@
 * 使用nodejs开发相对于使用传统语言，C++等，是否会有性能问题？
->基于V8的Node.JS代码本身已经十分快速了，当然，对于一些计算密集型操作，JS还是会有一些先天的不足。但是，通过良好的架构设计是可以避免这一问题的。在我们开发游戏demo的过程中，nodejs的性能并没有成为系统的瓶颈，我们甚至在一些性能指标上得到了比传统语言平台更好的性能！
+>基于V8的Node.JS代码本身已经十分快速了，而node.js带给我们的io优势更是传统语言无法比拟的。 node.js唯一的劣势是计算密集型的操作，但是，通过良好的架构设计是可以避免这一问题的。在我们开发游戏demo的过程中，nodejs的性能并没有成为系统的瓶颈，我们甚至在一些性能指标上得到了比传统语言平台更好的性能！
 
 * 我想使用pomelo，那是不是意味着我的服务端都要用nodejs开发呢？
 >现阶段pomelo还不支持跨语言扩展。但执行编译成js的语言都可以使用， 如coffeescript。
-* 本地demo(lorf of pomelo)登陆不进去
+
+* 本地demo(lord of pomelo)登陆不进去
 > 可能出现的情况如下：
    浏览器不支持websocket,需要chrome等支持websocket的浏览器。可以使用网站 http://websocketstest.com/ 检测是否支持websocket; 端口被占用，修改./config/server.json。
 
