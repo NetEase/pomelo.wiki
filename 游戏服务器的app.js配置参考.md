@@ -53,8 +53,18 @@ app.loadService('scheduleService');
 
 
 # app.configure规则
-服务器的配置主要由configure()方法完成，该方法主要包括三种使用方式：
+服务器的配置主要由configure()方法完成，完整的app.configure配置参数如：
+```javascript
+app.configure([env], [serverType], [function]);
+```
+前两个参数是可选的， 以下是参数说明：
+>env: 运行环境， 可设成development, production或development|production
+>serverType: 服务器类型，设置了这个参数只会对当前类型服务器做初始化，不设置则对所有服务器执行初始化function 
+>function: 具体的初始化操作， 内部可以写任何js方法
 
+以下是一些配置实例：
+
+##＃ 实例一
 ```javascript
 app.configure(function(){
 });
@@ -62,17 +72,23 @@ app.configure(function(){
 
 这种配置将对所有的模式（development/production）下的所有服务器生效。
 
+
+### 实例二
 ```javascript
 app.configure('development', function(){
 });
 ```
+
 这种配置则只针对固定某个模式下所有服务器生效。
+
+### 实例三
 ```javascript
 app.configure('development', 'chat', function(){
 });
 ```
 
 这种配置则针对development模式下的chat服务器生效。
+
 
 在configure中开发者可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局配置mysql的启动文件：
 ```javascript
