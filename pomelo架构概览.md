@@ -120,10 +120,10 @@ pomelo的组成如下图所示：
 所有的web应用框架都实现了请求与响应的抽象。尽管游戏应用是基于长连接的， 但请求与响应的抽象跟web应用很类似。
 下图的代码是一个request请求示例：
  
-请求的api与web应用的ajax请求很象，基于Convention over configuration的原则， 请求不需要任何配置。 如下图所示，请求的route字符串：chat.chatHandler.send， 它可以将请求分发到chat服务器上chatHandler文件定义的send方法。
- 
 ![请求示例](http://pomelo.netease.com/resource/request.png)
 
+请求的api与web应用的ajax请求很象，基于Convention over configuration的原则， 请求不需要任何配置。 如下图所示，请求的route字符串：chat.chatHandler.send， 它可以将请求分发到chat服务器上chatHandler文件定义的send方法。
+ 
 Pomelo的框架里还实现了request的filter机制，广播/组播机制，详细介绍见[pomelo框架参考](#)。
 
 ###  服务器间RPC调用的抽象介绍
