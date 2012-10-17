@@ -24,7 +24,7 @@
 
 ### 演示
 
-* [hujs 2012 (slides)](http://pomelo.netease.com/wiki/ppt/game-server-dev-hujs.pptx)
+* [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
 
 ### 在线demo
 
