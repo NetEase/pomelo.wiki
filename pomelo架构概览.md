@@ -9,7 +9,7 @@ node.js自身特点与游戏服务器的特性惊人的吻合。 在node.js的�
 
 ## 游戏服务器的运行架构
 
-一个真正高可扩展的游戏运行架构必须是多进程的。google的[gritsgame](http://code.google.com/p/gritsgame/),  mozilla的[browserquest](https://github.com/mozilla/BrowserQuest) 都采用了node.js作为游戏服务器开发语言， 但它们都采用了单进程的node.js服务器，缺乏扩展性，这使它们可以支撑的在线用户是很有限的（这两个游戏主要是作为html 5游戏的demo）。而多进程的架构可以很好的实现游戏服务器的的扩展性，达到支撑较多在线用户、降低服务器压力等要求。
+一个真正高可扩展的游戏运行架构必须是多进程的。google的[gritsgame](http://code.google.com/p/gritsgame/),  mozilla的[browserquest](https://github.com/mozilla/BrowserQuest) 都采用了node.js作为游戏服务器开发语言， 但它们都采用了单进程的node.js服务器，缺乏扩展性，这使它们可以支撑的在线用户数量是很有限的（这两个游戏主要是作为HTML5游戏的demo）。而多进程的架构可以很好的实现游戏服务器的的扩展性，达到支撑较多在线用户、降低服务器压力等要求。
 
 ### 一个典型的多进程MMO运行架构， 如下图所示：
 
