@@ -35,12 +35,11 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 
 启动项目必须分别启动game-server(游戏服务器)和web-server(web服务器)。
 
-game-server(游戏服务器)启动方式：
+game-server(游戏服务器)启动可以在以下两种方式中选个一种：
 >cd game-server && pomelo start [development|production] [--daemon]
 
 >cd game-server && node app [development|production]
 
-以上两种启动方式选择任何一种都行。
 
 web-server(web服务器)启动方式：
 
