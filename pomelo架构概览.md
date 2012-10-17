@@ -147,5 +147,4 @@ app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
 RPC框架目前在底层采用socket.io作为通讯协议，但协议对上层是透明的，以后可以替换成任意的协议。
 
 ## 总结
-上面的
-有了以上这三块基础框架， 用pomelo开发一个可扩展性很好的应用基石有了。 在这三块的基本上，配合pomelo提供的游戏开发库， 和相关工具集，开发游戏服务器将变得非常方便。 后面的[tutorial](https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)将带我们进入开发游戏应用的实际案例。
+上面的三个基本框架，很好的解决了服务器的抽象与扩展，客户端的请求、响应与广播，服务器之间的通讯等关键问题，成为pomelo框架开发可扩展性应用的基石。在这三块的基本上，配合pomelo提供的游戏开发库和相关工具集，开发游戏服务器将变得非常方便。 后面的[tutorial](https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)将带我们进入开发游戏应用的实际案例。
