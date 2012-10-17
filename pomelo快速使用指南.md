@@ -25,7 +25,7 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
   * 初始化项目：
 >pomelo init .
 
-新建立的项目结构如图(1)所示：
+新建立的项目结构如下图所示：
 （目录结构的分析待目录重构之后进行）
 
 ## 启动项目
@@ -41,7 +41,7 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 
 
 ## 服务器状态查看
-使用"pomelo list"命令查看各服务器状态，如图(2):
+使用"pomelo list"命令查看各服务器状态，如下图所示:
 
 ![test](http://pomelo.netease.com/resource/pomeloList.png)
 
