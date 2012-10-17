@@ -1,8 +1,8 @@
-#Pomelo介绍 
+#pomelo介绍 
 
 pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开发框架和相关的扩展组件（库和工具包）， 可以帮助你避免游戏开发中枯燥的重复劳动和底层逻辑。
 
-## 特性
+## pomelo特性
 * 快速、易上手的游戏开发模型和api
 * 高可伸缩的多进程架构， 支持MMO的场景分区和其它各类分区策略
 * 方便的服务器扩展机制，可快速扩展服务器类型和数量
@@ -19,7 +19,7 @@ pomelo将填补这个空白， 打造一款完全开源的高性能（并发）�
 * 使用非常容易， 开发模型与web应用的开发类似，基于convention over configuration的理念， 几乎零配置， api的设计也很精简， 很容易上手。
 * 提供完整的开源MMO游戏demo参考(基于HTML 5)。 一个超过1万行代码的游戏demo，使开发者可以随时借鉴demo的设计与开发思路。
 
-## 如何使用pomelo开发
+## 如何使用pomelo开发？
 通过以下参考资料将使我们很快地熟悉pomelo的全貌与开发过程：
 * [pomelo架构概览](https://github.com/NetEase/pomelo/wiki/pomelo%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)  
 * [快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
