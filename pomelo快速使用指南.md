@@ -38,15 +38,17 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 game-server(游戏服务器)启动方式：
 >cd game-server && pomelo start [development|production] [--daemon]
 
-或
-
 >cd game-server && node app [development|production]
+
+以上两种启动方式选择任何一种都行。
 
 web-server(web服务器)启动方式：
 
 >cd web-server && node app
 
 参数development和production代表项目运行的环境，开发环境或线上环境 ，默认参数是development，前台运行。选择参数"--daemon"，项目会在后台运行。
+
+daemon模式运行项目需安装forever模块，安装命令：`npm install forever -g`
 
 
 ## 服务器状态查看
