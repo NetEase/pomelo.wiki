@@ -29,12 +29,16 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 （目录结构的分析待目录重构之后进行）
 
 ## 启动项目
-启动项目前须用”npm install -d”命令安装该项目所依赖的包，然后通过以下两种方式启动：
+启动项目前须用`npm install -d`命令安装该项目所依赖的包:
+>npm install -d
+
+然后通过以下两种方式启动：
 >pomelo start [development|production]
 
 >node app [development|production]
 
 参数development和production代表项目运行的环境，开发环境或线上环境 ，默认参数是development。
+
 
 ## 服务器状态查看
 使用"pomelo list"命令查看各服务器状态，如图(2):
@@ -80,7 +84,8 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.
 # production环境背景知识
 production环境下，如果游戏服务器各进程运行在多服务器上，则各服务器需支持ssh agent forward。
-以下文档是ssh agent forward配置的说明：
+
+##以下文档是ssh agent forward配置的说明：
 * [Getting Started with SSH](http://kimmo.suominen.com/docs/ssh/)
 * [What is an SSH Agent](http://en.wikipedia.org/wiki/Ssh-agent)
 * [How SSH Agent Forwarding Works](http://unixwiz.net/techtips/ssh-agent-forwarding.html)
