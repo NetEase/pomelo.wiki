@@ -107,7 +107,8 @@ app.configure('development|production', 'area', function(){
 ```
 
 # 加载component
-component是pomelo的组件，主要包括：master、monitor、logger、proxy、handler、remote、server、sync和connection，其主要功能如下：
+component是pomelo的组件，它是具有生命周期的应用组件，通常在系统初始化时载入。
+系统自带的component如下：master、monitor、logger、proxy、handler、remote、server、sync和connection，其主要功能如下：
 * master： master组件主要负责启动master服务器。
 * monitor： monitor组件主要负责监控各个服务器，同时所有服务器节点会定期向master服务器发送心跳包和当期服务器的基本信息主要包括cpu和内存使用情况。
 * logger： logger组件主要负责启动服务器中日志记录服务。
@@ -118,10 +119,12 @@ component是pomelo的组件，主要包括：master、monitor、logger、proxy�
 * sync： sync组件主要负责启动数据同步模块并对外提供数据同步功能。
 * connection: connection组件主要负责启动用户连接信息的统计服务。
 
-系统会默认加载大多数组件，用户也能够根据应用的需要自定义组件。组件的加载主要是使用load方法，例如：
+系统会默认加载大多数组件。组件的加载主要是使用load方法，例如：
 ```javascript
-app.load(pomelo.proxy);
+app.load(pomelo.proxy, [options]);  //options参数可选
 ```
+
+用户可根据应用需求自定义组件，自定义组件的开始可参考[自定义组件开发参考](https://github.com/NetEase/pomelo/wiki/游戏服务器的app.js配置参考)
 
 
 # 配置router
