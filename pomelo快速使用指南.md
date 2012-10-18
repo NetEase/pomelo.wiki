@@ -29,6 +29,8 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
 
 ![新建项目目录结构](http://pomelo.netease.com/resource/helloWorldFolder.png)
 
+该目录结构很清楚的表达的游戏项目的逻辑
+
 ## 启动项目
 
 启动项目前须用`npm install -d`命令安装该项目所依赖的包:
