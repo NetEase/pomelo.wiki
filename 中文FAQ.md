@@ -15,8 +15,10 @@
 * pomelo服务器支持哪些操作系统？
 > 支持Linux和Mac操作系, Windows系统还没有完整测试过。
 * 非javascript的客户端， 是否可以使用pomelo？
-> pomelo是基于socket.io开发的， 目前socket.io几乎有所有平台的客户端开发包，支持任何实现了websocket协议的客户端。
+> pomelo是基于socket.io开发的， 目前socket.io几乎支持所有平台的客户端开发包，支持任何实现了websocket协议的客户端。可参考[socket.io下的wiki](https://github.com/LearnBoost/socket.io/wiki) 
+* 开发环境的启动与产品环境下的启动有什么不同?
+> 开发环境一般使用start-game.sh或node app启动游戏服务器即可。而产品环境下启动一般使用daemon模式， 需使用命令： pomelo start production --daemon， 注：daemon模式需要系统安装forever模块。
 * 产品环境扩展到多台服务器， 如何配置？
-> 如果只是简单的并行扩展，只需要在/config/server.json中对应服务器类型中加入一行新的server配置就可以了。如果是业务逻辑的拆分，则需要根据具体业务逻辑而定。
+> 如果只是简单的并行扩展，只需要在/config/server.json中对应服务器类型中加入一行新的server配置就可以了。如果是业务逻辑的拆分，则需要根据具体业务逻辑而定。 另外， 多服务器的启动需要ssh agent forward支持， 参考快速使用指南的参考文档。
 * How do I contribute to pomelo?
 > You can follow us on github, and contribute code or modules to pomelo project.
