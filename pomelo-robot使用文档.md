@@ -1,5 +1,5 @@
 #pomelo-robot
-pomelo-robot 模块是测试POMELO游戏框架的性能工具，也可使用其他基于SOCKET。IO的服务测试。
+pomelo-robot 模块是测试POMELO游戏框架的性能工具，也可使用其他基于SOCKET.IO的服务测试。
 
 
 本模块可以使用在本地单机的测试模式，也可以使用分布式的测试模式。
@@ -14,10 +14,9 @@ pomelo-robot 模块通过沙箱的方式执行用户自定义的JavaScript脚本
 新建NODEJS工程
 安装依赖
 npm install pomelo-robot
-实现以下的业务代码及自定义脚本LORD。JS。
+实现以下的业务代码及自定义脚本LORD.JS。
 
 ``` javascript
-
 
 var Robot = require('pomelo-robot').Robot;
 //developer custom data source with data application
