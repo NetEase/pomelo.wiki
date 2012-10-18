@@ -77,3 +77,13 @@ pro.clientHandler = function(agent, msg, cb) {
         cb(null, agent.get(Module.moduleId) || {});
 };
 ```
+
++ 然后在项目目录下的 app.js 中，添加注册模块的代码  
+``` js
+app.configure('production|development', function() {
+});
+```
+在configure里面添加如下代码就完成了 helloPomelo 监控模块的注册工作  
+``` js
+app.registerAdmin('helloPomelo',new helloPomelo());
+```
