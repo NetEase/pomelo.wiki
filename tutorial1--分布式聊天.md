@@ -225,3 +225,7 @@ handler.kick = function(uid,cb){
 
 
 扩展后的运行架构：
+
+# tutorial源码获取
+通过以下命令可获得tutorial源代码：
+> git clone https://github.com/NetEase/pomelo-chat.git
