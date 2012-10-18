@@ -52,7 +52,7 @@ web-server是用express框架搭建的web服务器，以文件app.js作为入口
 
 启动项目必须分别启动game-server(游戏服务器)和web-server(web服务器)。
 
->cd game-server && pomelo start
+>cd game-server && node app
 
 >cd web-server && node app
 
