@@ -47,22 +47,20 @@ web-server是用express框架搭建的web服务器，以文件app.js作为入口
 
 ## 启动项目
 
-启动项目前须用`npm install -d`命令安装该项目所依赖的包:
->npm install -d
+在不同的环境下运行，项目的启动方式稍有不同：
+#### development环境
 
 启动项目必须分别启动game-server(游戏服务器)和web-server(web服务器)。
 
-game-server(游戏服务器)启动可以在以下两种方式中选个一种：
->cd game-server && pomelo start [development|production] [--daemon]
-
->cd game-server && node app [development|production]
-
-
-web-server(web服务器)启动方式：
+>cd game-server && pomelo start
 
 >cd web-server && node app
 
-参数development和production代表项目运行的环境，开发环境或线上环境 ，默认参数是development，前台运行。选择参数"--daemon"，项目会在后台运行。
+#### production环境
+
+>pomelo start production [--daemon]
+
+项目默认是前台运行，若想后台运行项目，请选择参数"--daemon"。
 
 daemon模式运行项目需安装forever模块，安装命令：`npm install forever -g`
 
