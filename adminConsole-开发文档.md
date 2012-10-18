@@ -86,4 +86,41 @@ app.configure('production|development', function() {
 在configure里面添加如下代码就完成了 helloPomelo 监控模块的注册工作  
 ``` js
 app.registerAdmin('helloPomelo',new helloPomelo());
-```
+```  
+
++ 然后我们可以在 adminConsole web 项目中的 views 文件夹下，添加一个 helloPomelo.html 来进行简单的测试  
+``` html
+<html>
+	<head>
+		<title></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script src="/js/socket.io.js"></script>
+		<script src="/js/util/protocol.js"></script>
+		<script src="/js/client.js"></script>
+	</head>
+	<body>
+		<div id = 'main'></div>
+		<script type="text/javascript">
+			var client = window.client = new ConsoleClient();
+			var host = 'localhost';
+			var port = '3005';
+			client.connect('xxx', host, port, function(err){
+				if(err) throw err;
+				client.request('helloPomelo',null,function(err,msg){
+					var dom = document.getElementById('main');
+					for(var key in msg){
+						var elem = document.createElement('p');
+						elem.innerText = msg[key]['body'];
+						dom.appendChild(elem);
+					}
+					console.log(msg);
+				});
+			});
+		</script>
+	</body>	
+</html>
+```  
++ 启动项目主程序以及 adminConsole web   
+打开浏览器，输入 [http://0.0.0.0:7001/module/helloPomelo](http://0.0.0.0:7001/module/helloPomelo)  
+就可以看到从游戏服务器集群中获取到的数据  
+![helloPomelo](http://oss.aliyuncs.com/pomelo/1.png)
