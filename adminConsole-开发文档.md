@@ -29,9 +29,51 @@
 在各个需要监控进程中启动（包括master进程）。启动后连接并注册到masterAgent，负责与masterAgent之间的通讯。  
 + module  
 监控模块接口，实现监控相关的具体逻辑。定义三个回调接口，分别对应于master，monitor和client上的逻辑。  
-具体参见[adminConsole-api-文档](https://github.com/NetEase/pomelo/wiki/adminConsole-api-文档) 
 
 ## 自定义监控模块开发  
 adminConsole 采用‘类插件’的开发模式，因此为 adminConsole 开发一个新的监控模块是很容易的  
-下面就通过一个 adminConsole helloPomelo 模块来进行说明：   
-进行开发前请先仔细阅读上面的介绍文档以及 [adminConsole-api-文档](https://github.com/NetEase/pomelo/wiki/adminConsole-api-文档)  
+下面就通过一个 adminConsole helloPomelo 模块来进行说明  
+通过请求该监控模块，我们可以从游戏服务器集群中，得到 xxx hello Pomelo (其中 xxx 指的是 serverId)   
+进行开发前请先仔细阅读上面的介绍文档以及 [adminConsole-api-文档]()  
+
++ 首先我们要在项目路径下 game-server/app/modules/ 文件夹下面新建一个 helloPomelo.js 文件  
+``` js
+var Module = function(app, opts) {
+	opts = opts || {};
+	this.type = opts.type || 'pull';  // 设置该参数，表明该模块监控是由 master 主动拉数据
+	this.interval = opts.interval || 5; //master 主动拉数据间隔
+};
+
+Module.moduleId = 'helloPomelo';
+
+module.exports = Module;
+
+var pro = Module.prototype;
+
+pro.monitorHandler = function(agent, msg) {
+	var word = agent.id + ' hello pomelo';
+        //把 monitor 监控的数据 notify 给 master 
+	agent.notify(Module.moduleId, {serverId: agent.id, body: word});
+};
+
+pro.masterHandler = function(agent, msg) {
+        //如果没有消息，则notify 所有的 monitor 拉取数据
+	if(!msg) {
+		agent.notifyAll(Module.moduleId);
+		return;
+	}
+        //收集从 monitor 拉取的数据
+	var data = agent.get(Module.moduleId);
+	if(!data) {
+		data = {};
+		agent.set(Module.moduleId, data);
+	}
+
+	data[msg.serverId] = msg;
+};
+
+pro.clientHandler = function(agent, msg, cb) {
+	//客户端请求，直接返回 master 中cache的数据
+        cb(null, agent.get(Module.moduleId) || {});
+};
+```
