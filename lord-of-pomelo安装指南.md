@@ -25,7 +25,7 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 # 创建mysql数据库
 
 ## 创建数据库
-建表sql文件位置：./config/schema/Pomelo.sql
+建表sql文件位置：./game-server/config/schema/Pomelo.sql
 
 * 安装mysql数据库(略)
 * 登录mysql:
@@ -36,10 +36,10 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 * 选择数据库:
 `mysql> use Pomelo;`
 * 导入sql文件:
-`mysql> source ./config/schema/Pomelo.sql;`
+`mysql> source ./game-server/config/schema/Pomelo.sql;`
 
 ## 修改数据库配置
-数据库配置文件为./config/mysql.json
+数据库配置文件为./game-server/config/mysql.json
 ```json
 
     {
@@ -65,7 +65,7 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 将development环境下的的数据库修改成自己的配置。
 # 运行游戏
 选择以下两种方式中的任何一种都可以运行游戏。
-* `node app`
+* `cd game-server && node app`
 * `pomelo start` (pomelo的安装方法参考[pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南))
 
 # 访问游戏
@@ -76,7 +76,7 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 # 相关问题解决办法
 1. 端口冲突
 
-修改服务器配置文件config/server.json,内容如下：
+修改服务器配置文件./game-server/config/server.json,内容如下：
 ```json
 {
   "development":
@@ -117,7 +117,7 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 ```
 该配置文件分别定义了development和production环境下的各个服务器的配置信息，包括服务器类型，地址，端口号等。端口冲突问题可以修改相应的端口号。
 
-或者修改文件public/js/config/config.js，内容如下：
+或者修改文件./web-server/public/js/config/config.js，内容如下：
 ```json
 
 BASE_URL: "http://127.0.0.1:3015",
@@ -126,19 +126,19 @@ IMAGE_URL: "http://192.168.147.207:81"
 BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址。
 
 # 配置文件汇总说明
-* config/master.json
+* ./game-server/config/master.json
 
 master服务器的配置信息，包括development和production环境下的服务器地址、端口号等。
 
 master服务器负责启动、关闭其他各服务器，并监控所有服务器的状态信息。
-* config/servers.json
+* ./game-server/config/servers.json
 
 area、connector、status等服务器的配置信息，包括包括development和production环境下的服务器地址、端口号等。由于connector是前端服务器，用于接收并转发玩家的请求，所以会有websocket port。
 
-* config/mysql.json
+* ./game-server/config/mysql.json
 
 数据库配置信息，在安装lord of pomelo之后需要根据自己数据安装的实际情况修改development环境的参数。
 
-* public/js/config/config.js
+* ./web-server/public/js/config/config.js
 
 客户端图片等静态资源及http访问地址的配置。
