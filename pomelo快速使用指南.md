@@ -25,11 +25,25 @@ pomelo是基于node.js的高性能游戏服务器框架。它包括基础的开�
   * 初始化项目：
 >pomelo init .
 
+  * 安装依赖包：
+>sh npm-install.sh
+
 新建立的项目结构如下图所示：
 
 ![新建项目目录结构](http://pomelo.netease.com/resource/helloWorldFolder.png)
 
-该目录结构很清楚的表达的游戏项目的逻辑
+该目录结构很清楚的表达的游戏项目的逻辑，分别在各个目录下填写相关代码，即可快速开发游戏。下面对各个目录进行简要分析：
+
+### game-server
+game-server是用pomelo框架搭建的游戏服务器，以文件app.js作为入口，运行游戏的所有逻辑和功能。在接下来的开发中，所有游戏逻辑、功能等代码都在该目录下进行。
+#### config
+config包括了游戏服务器的所有配置信息。配置信息以JSON文件的格式进行定义，包含有日志、master服务器和其他服务器的配置信息。该目录还可以进行扩展，对数据库配置信息、地图信息和数值表等信息进行定义。
+### logs
+logs存放了游戏服务器所有的日志信息。
+### shared
+shared存放一些前后端、game-server与web-server共用代码。
+### web-server
+web-server是用express框架搭建的web服务器，以文件app.js作为入口。
 
 ## 启动项目
 
