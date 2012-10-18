@@ -20,7 +20,7 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 `cd lordofpomelo`
 
 安装依赖包：
-`npm install -d`
+`sh npm-install.sh`
 
 # 创建mysql数据库
 
