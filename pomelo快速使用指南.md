@@ -64,6 +64,8 @@ web-server是用express框架搭建的web服务器，以文件app.js作为入口
 
 daemon模式运行项目需安装forever模块，安装命令：`npm install forever -g`
 
+启动项目后，用支持websocket的浏览器(推荐使用chrome)访问 http://localhost:3001 或者 http://127.0.0.1:3001 即可。
+
 
 ## 服务器状态查看
 使用"pomelo list"命令查看各服务器状态，如下图所示:
