@@ -143,30 +143,27 @@ app.filter(pomelo.timeFilter);
 # 一个完整样例参考
 ```javascript
 var pomelo = require('pomelo');
-var world = require('./app/domain/world');
-var dataApi = require('./app/util/dataApi');
-var routeCalculator = require('./app/util/routeCalculator');
-
+var routeUtil = require('./app/util/routeUtil');
+/**
+ * Init app for client.
+ */
 var app = pomelo.createApp();
-app.set('name','lord of pomelo');
+app.set('name', 'chatofpomelo');
 app.set('dirname', __dirname);
-app.set('calculator', routeCalculator);
 app.defaultConfiguration();
 
 
+// app configure
 app.configure('production|development', function() {
-	if(app.serverType !== 'master') {
-		initArea();
-	}
-	app.set('mysql', app.get('dirname') + '/config/mysql.json');
+	// route configures
+	app.route('chat', routeUtil.chat);
+	app.route('connector', routeUtil.connector);
+        
+        // filter configures
+	app.filter(pomelo.timeoutFilter());
 });
 
-
-app.configure('production|development', 'area|login|connector|master', function(){
-	var dbclient = require('./app/dao/mysql/mysql').init(app);
-	app.load(pomelo.sync,{path:__dirname + '/app/dao/mapping',dbclient:dbclient});
-});
-
+// start app
 app.start();
 
 ```
