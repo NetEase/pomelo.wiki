@@ -191,8 +191,6 @@ app.configure('production|development', function() {
        
        // mysql configures
         app.loadConfig('mysql', app.get('dirname') + '/config/mysql.json');
-
-       
 });
 
 // start app
