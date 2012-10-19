@@ -128,6 +128,11 @@ app.load(pomelo.proxy, [options]);  //options参数可选
 
 
 # 配置router
+router主要负责路由信息的维护，路由计算，路由结果缓存等工作，并能根据需要切换路由策略，更新路由信息等。用户可以自定义不同服务器的不同路由规则，然后在app.js中进行配置即可。例如为connector服务器配置路由规则：
+```javascript
+app.route('chat', routeUtil.chat);
+```
+
 # 配置filter
 当一个客户端请求到达服务器后，经过filter链和handler处理，最后生成响应返回给客户端。handler是业务逻辑实现的地方，filter则是准备工作和清理工作实现的地方，方便代码模块化和复用。pomelo本身提供了一些filter，另外用户可以根据应用的需要自定义filter。filter的配置如下：
 * serialFilter： 主要负责保证所有从客户端到服务端的请求能够按顺序地发送。
