@@ -180,8 +180,19 @@ app.configure('production|development', function() {
 	app.route('chat', routeUtil.chat);
 	app.route('connector', routeUtil.connector);
         
+        // remote configures
+	app.set('remoteConfig', {
+		cacheMsg: true, 
+		interval: 30
+	});
+
         // filter configures
-	app.filter(pomelo.timeoutFilter());
+	app.filter(pomelo.timeoutFilter());	
+       
+       // mysql configures
+        app.loadConfig('mysql', app.get('dirname') + '/config/mysql.json');
+
+       
 });
 
 // start app
