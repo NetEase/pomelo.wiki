@@ -24,7 +24,10 @@ pomelo将填补这个空白， 打造一款完全开源的高性能（并发）�
 * [pomelo架构概览](https://github.com/NetEase/pomelo/wiki/pomelo%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)  
 * [快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 * [tutorial](https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)
+* [FAQ](https://github.com/NetEase/pomelo/wiki/%E4%B8%AD%E6%96%87FAQ)
 
 通过demo代码的学习将使你熟悉一个完整MMO游戏的开发：
 * 游戏demo介绍---lord of pomelo
 
+所有资料的首页：
+* [pomelo中文首页](https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)
