@@ -89,28 +89,28 @@ pomelo的组成如下图所示：
 以下是示例图：
 ![目录结构](http://pomelo.netease.com/resource/directory.png)
  
-图中的chat、connector、status三个目录代表三类服务器类型， 每个目录下的handler与remote决定了这个服务器的行为（对外接口）。 开发者只要往handler与remote目录填代码， 就可以实现某一类的服务器。这让服务器实现起来非常方便。
+图中的connector, area, chat三个目录代表三类服务器类型， 每个目录下的handler与remote决定了这个服务器的行为（对外接口）。 开发者只要往handler与remote目录填代码， 就可以实现某一类的服务器。这让服务器实现起来非常方便。
 让服务器动起来， 只要填一份配置文件servers.json就可以让服务器快速动起来。
 配置文件内容如下所示：
  
 ```json
 {
- "development":
+  "development":
     {
-     "connector": [
-  	{"id": "connector-server-1", "host": "127.0.0.1", "port": 4050, "wsPort":3050},
-  	{"id": "connector-server-2", "host": "127.0.0.1", "port": 4051, "wsPort":3051}
-      ],
-      "area": [
-	 {"id": "area-server-1", "host": "127.0.0.1", "port": 8050, "area": 1},
-	 {"id": "area-server-2", "host": "127.0.0.1", "port": 8051, "area": 2}
-      ],
-      "status": [
-	 {"id": "status-server-1", "host": "127.0.0.1", "port": 9050}
-      ],
-      "chat":[
-         {"id":"chat-server-1","host":"127.0.0.1","port":6050}
-       ]
+    "connector": [
+      {"id": "connector-server-1", "host": "127.0.0.1", "port": 3150, "wsPort":3010},
+      {"id": "connector-server-2", "host": "127.0.0.1", "port": 3151, "wsPort":3011},
+      {"id": "connector-server-3", "host": "127.0.0.1", "port": 3152, "wsPort":3012},
+      {"id": "connector-server-4", "host": "127.0.0.1", "port": 3153, "wsPort":3013}
+    ],
+    "area": [
+      {"id": "area-server-1", "host": "127.0.0.1", "port": 3250, "area": 1},
+      {"id": "area-server-2", "host": "127.0.0.1", "port": 3251, "area": 2},
+      {"id": "area-server-3", "host": "127.0.0.1", "port": 3252, "area": 3}
+    ],
+    "chat":[
+      {"id":"chat-server-1","host":"127.0.0.1","port":3450}
+    ]
     }
 }
 ```
