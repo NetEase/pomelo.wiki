@@ -144,4 +144,4 @@ area、connector、status等服务器的配置信息，包括包括development�
 客户端图片等静态资源及http访问地址的配置。
 
 # 登陆问题说明
-Lorf of pomelo提供了注册新用户以及使用github, google, facebook, twitter和新浪微博授权的方式进行登陆。在使用github等授权方式进行登陆的时候需要自己通过OAuth授权认证，然后在修改配置信息./web-server/config/oauth.json。
+Lorf of pomelo提供了注册新用户以及使用github, google, facebook, twitter和新浪微博授权的方式进行登陆。在使用github等授权方式进行登陆的时候需要自己通过OAuth授权认证，然后修改配置信息./web-server/config/oauth.json。
