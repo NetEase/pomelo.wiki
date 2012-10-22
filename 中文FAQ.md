@@ -20,5 +20,9 @@
 > 开发环境一般使用start-game.sh或node app启动游戏服务器即可。而产品环境下启动一般使用daemon模式， 需使用命令： pomelo start production --daemon， 注：daemon模式需要系统安装forever模块。
 * 产品环境扩展到多台服务器， 如何配置？
 > 如果只是简单的并行扩展，只需要在/config/server.json中对应服务器类型中加入一行新的server配置就可以了。如果是业务逻辑的拆分，则需要根据具体业务逻辑而定。 另外， 多服务器的启动需要ssh agent forward支持， 参考快速使用指南的参考文档。
+
+> 后台进程在跑，没kill掉，导致端口冲突
+本地可使用shutdown.sh命令， production环境必须用pomelo start, pomelo stop
+
 * How do I contribute to pomelo?
 > You can follow us on github, and contribute code or modules to pomelo project.
