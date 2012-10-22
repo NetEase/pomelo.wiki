@@ -223,7 +223,7 @@ handler.kick = function(uid,cb){
 
 扩展成更多服务器，只要修改配置文件servers.json。
 
-## 配置router
+### 配置router
 当扩展成多台服务器后,需要为不同类型的服务器添加不同的路由配置。这里主要是connector服务器和chat服务器的路由配置，为了减少应用复杂度，我们根据房间名和用户id进行hash处理，详细的配置说明可以参考app.js配置说明。具体代码如下：
 ```javascript
 exp.chat = function(session, msg, app, cb) {
