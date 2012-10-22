@@ -29,3 +29,7 @@
 ### 在线demo
 
 * [lord of pomelo] (http://pomelo.netease.com/lordofpomelo)
+
+### 官方首页
+
+* [pomelo官网](http://pomelo.netease.com)
