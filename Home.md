@@ -1,19 +1,25 @@
  
 
-### Main Pages
+### User guide
 
 * [Introduction to pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to-pomelo)
 * [architecture over view of pomelo]
-* [quick start]
-* [development guide]
-* [tutorial]
-* [api documents]
+* [Quick start guide] 
+* [Tutorial]
+* [Installation guide of lordofpomelo]
+* [Development introduction of lordofpomelo]
+* [FAQ]
 
 
-### FAQ
+### Referenced document
 
-* [How do I contribute to pomelo?]
-
+* [Api document]
+* [Command line document]
+* [Reference configuration of app.js]
+* [Framework reference of pomelo]
+* [Library reference of pomleo]
+* [Tools reference of pomelo]
+* [Performance reference of pomelo]
 
 ### Articles and Recipes
 
@@ -27,4 +33,3 @@
 ***
 ## [Home in chinese] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)
 ***
-
