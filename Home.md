@@ -21,10 +21,6 @@
 * [Tools reference of pomelo](https://github.com/NetEase/pomelo/wiki/Tools-reference-of-pomelo)
 * [Performance reference of pomelo](https://github.com/NetEase/pomelo/wiki/Performance-reference-of-pomelo)
 
-### Articles and Recipes
-
-* [node.js game development guide for infoq](https://github.com/LearnBoost/socket.io/wiki/Nginx-and-Socket.io)
-
 ### Presentations and slides
 
 * [hujs 2012 (slides)](http://www.slideshare.net/3rdEden/socketio-8284496)
