@@ -12,3 +12,7 @@ Lord of pomelo（简称LOP）是一个基于pomelo框架开发的MMO RPG游戏De
 
 如图所示，Game-server的服务器也分为两种类型：Fronted Server和Backend Server，frontend server 是一组websocket服务器集群，用来和websoket客户端直接通讯，用来处理客户端的消息通讯，负责消息的转发，过滤，以及向Clients广播后端消息的功能。
 Backend Server则主要用来处理游戏逻辑，包括多种不同类型的游戏服务器。其中，场景服务器是最重要的游戏服务器，主要负责游戏场景的维护，游戏中实时数据的更新和保存，已经游戏场景的定时更新和维护等功能，这些功能是通过其中的多个模块已经其他的服务器来协同完成的。同时，场景服务器也采取了可扩展的形式，每个场景对应一个对立的场景服务器，可以通过场景的增加来分散单个服务器压力，分散负载。
+
+##Lord of Pomelo 代码分析
+* [Lord of Pomelo 代码结构](https://github.com/NetEase/pomelo/wiki/Lord-of-Pomelo-%E4%BB%A3%E7%A0%81%E7%BB%84%E7%BB%87)
+* [Lord of Pomelo服务器介绍](https://github.com/NetEase/pomelo/wiki/Lord-of-Pomelo-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D)
