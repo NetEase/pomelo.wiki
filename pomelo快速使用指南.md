@@ -110,7 +110,7 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 浏览器中访问： http://localhost:3005， 就可以打开管理控制台界面。
 如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.
 # production环境背景知识
-production环境下，如果游戏服务器各进程运行在多服务器上，则各服务器需支持ssh agent forward。
+production环境下，如果游戏服务器各进程运行在多服务器上，则各服务器需支持ssh agent forward， 并且项目在所有服务器里的目录是一致的。
 
 ##以下文档是ssh agent forward配置的说明：
 * [Getting Started with SSH](http://kimmo.suominen.com/docs/ssh/)
