@@ -3,23 +3,23 @@
 ### User guide
 
 * [Introduction to pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to-pomelo)
-* [architecture over view of pomelo]
-* [Quick start guide] 
-* [Tutorial]
-* [Installation guide of lordofpomelo]
-* [Development introduction of lordofpomelo]
-* [FAQ]
+* [architecture over view of pomelo](https://github.com/NetEase/pomelo/wiki/Architecture-overview-of-pomelo)
+* [Quick start guide](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)
+* [Tutorial](https://github.com/NetEase/pomelo/wiki/Tutorial)
+* [Installation guide of lordofpomelo](https://github.com/NetEase/pomelo/wiki/Installation-guide-of-lordofpomelo)
+* [Development introduction of lordofpomelo](https://github.com/NetEase/pomelo/wiki/Development-introduction-of-lordofpomelo)
+* [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
 
 ### Referenced document
 
-* [Api document]
-* [Command line document]
-* [Reference configuration of app.js]
-* [Framework reference of pomelo]
-* [Library reference of pomleo]
-* [Tools reference of pomelo]
-* [Performance reference of pomelo]
+* [Api document](https://github.com/NetEase/pomelo/wiki/Api-document)
+* [Command line document](https://github.com/NetEase/pomelo/wiki/Command-line-document)
+* [Reference configuration of app.js](https://github.com/NetEase/pomelo/wiki/Reference-configuration-of-app.js)
+* [Framework reference of pomelo](https://github.com/NetEase/pomelo/wiki/Framework-reference-of-pomelo)
+* [Library reference of pomleo](https://github.com/NetEase/pomelo/wiki/Library-reference-of-pomleo)
+* [Tools reference of pomelo](https://github.com/NetEase/pomelo/wiki/Tools-reference-of-pomelo)
+* [Performance reference of pomelo](https://github.com/NetEase/pomelo/wiki/Performance-reference-of-pomelo)
 
 ### Articles and Recipes
 
