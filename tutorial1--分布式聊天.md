@@ -204,15 +204,7 @@ handler.kick = function(uid,cb){
        "chat":[
             { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
         ]
-   },
-  "production":{
-       "connector":[
-            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
-        ],
-       "chat":[
-            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
-        ]   
-    }
+   }
 }
 ```
 服务器的数量开发者可以根据用户的数量来确定，如果需要增加某个类型的服务器只需要在配置文件中相应的位置增加一行配置指定id、host及端口号即可。
@@ -250,27 +242,7 @@ handler.kick = function(uid,cb){
         "chat":[
             { "id":"chat-server-3", "host":"127.0.0.1", "port":6052 }
         ]
-   },
-  "production":{
-          "connector":[
-            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
-        ],
-       "connector":[
-            { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 }
-        ],
-       "connector":[
-            { "id":"connector-server-2", "host":"127.0.0.1", "port":3052 }
-        ],
-       "chat":[
-            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
-        ],
-        "chat":[
-            { "id":"chat-server-2", "host":"127.0.0.1", "port":6051 }
-        ],
-        "chat":[
-            { "id":"chat-server-3", "host":"127.0.0.1", "port":6052 }
-        ]
-    }
+   }
 }
 ```
 
