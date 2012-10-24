@@ -29,4 +29,5 @@ app.start();
 * server：server组件主要负责启动前端服务器。
 * sync： sync组件主要负责启动数据同步模块并对外提供数据同步功能。
 * connection: connection组件主要负责启动用户连接信息的统计服务。
+
 组件同时是具有生命周期的，其生命周期可以包括before start, start, after start, stop等。在组件中可以定义这些方法，应用服务器会在不同的运行阶段执行组件不同生命周期的方法。
