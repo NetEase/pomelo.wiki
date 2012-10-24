@@ -69,7 +69,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 测试初始化：
 
- 安装npm包
+安装npm包
 
 `$:sh npm-install.sh`
 
