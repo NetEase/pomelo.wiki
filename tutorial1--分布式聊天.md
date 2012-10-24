@@ -81,8 +81,8 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 `$:cd web-server && node app.js`
 
-测试是否运行成功， 在浏览器中输入 http://localhost:3001
-如果运行成功，将出现如下页面：
+客户端通过websocket向游戏服务器发送socket请求，连接成功后服务器向客户端返回响应信息。测试是否运行成功， 在浏览器中输入 http://localhost:3001
+如果web服务器运行成功，将出现如下页面：
 
 ![welcome page](http://pomelo.netease.com/resource/welcome.png)
 
