@@ -4,9 +4,11 @@
 * 我想使用pomelo，那是不是意味着我的服务端都要用nodejs开发呢？
 >现阶段pomelo还不支持跨语言扩展。但执行编译成js的语言都可以使用， 如coffeescript。
 
-* 本地demo(lord of pomelo)登陆不进去
-> 可能出现的情况如下：
-   浏览器不支持websocket,需要chrome等支持websocket的浏览器。可以使用网站 http://websocketstest.com/ 检测是否支持websocket; 端口被占用，修改./config/server.json。
+* 使用pomelo start命令与使用game-server/node app.js启动game server有什么区别？
+> 使用pomelo start时， 系统会在文件中记住每个已经启动进程的pid， 这样可以方便地使用pomelo stop命令将所有相关进程关掉。使用node app.js有可能在特定情况下出现后台进程没杀干净的情况，这时重新启应用会出现端口冲突。一般建议用pomelo start。
+
+* 后台进程在跑，没有kill干净，导致端口冲突，怎么处理?
+> 本地调试可参考game-server/bin/shutdown.sh命令简单粗暴地将所有后台所有node进程kill掉。 production环境必须用pomelo start, pomelo stop来完成。 
 
 * 如何在某个进程的命令行添加参数， 如调试端口等？
 > 修改配置文件config/server.json，为目标服务器添加args参数，例如为connector服务器添加参数如下：
@@ -21,8 +23,10 @@
 * 产品环境扩展到多台服务器， 如何配置？
 > 如果只是简单的并行扩展，只需要在/config/server.json中对应服务器类型中加入一行新的server配置就可以了。如果是业务逻辑的拆分，则需要根据具体业务逻辑而定。 另外， 多服务器的启动需要ssh agent forward支持， 参考快速使用指南的参考文档。
 
-> 后台进程在跑，没kill掉，导致端口冲突
-本地可使用shutdown.sh命令， production环境必须用pomelo start, pomelo stop
+
+* 本地demo(lord of pomelo)登陆不进去
+> 可能出现的情况如下：
+   浏览器不支持websocket,需要chrome等支持websocket的浏览器。可以使用网站 http://websocketstest.com/ 检测是否支持websocket; 端口被占用，修改./config/server.json。
 
 * How do I contribute to pomelo?
-> You can follow us on github, and contribute code or modules to pomelo project.
+> Welcome anyone contribute code to pomelo, we will put your name on the contributor list. You can follow us on github, and contribute code or modules to pomelo project.
