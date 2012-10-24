@@ -67,7 +67,6 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 必须分别启动game-server和web-server。
 game-server的启动方式：
 
-* `cd game-server && node app`
 * `pomelo start` (pomelo的安装方法参考[pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南))
 
 web-server的启动方式：
