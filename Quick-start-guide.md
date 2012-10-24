@@ -48,7 +48,7 @@ to run client.
 
 #### web-server
 
-Web server made of express receives player's requests. 
+Web server made of express receives requests from players. 
 
 ### Start project
 
@@ -63,5 +63,34 @@ Runing in daemon, the module 'forever' should be installed by command `npm insta
 
 After project started, you can visit website of 'http://localhost:3001' or 'http://127.0.0.1:3001' by browser with
 websocket support.
+
+### Query server status
+
+Query server status with command `pomelo list`, and the result is shown as follows:
+
+
+The result shows six kinds of state:
+
+* serverId: the id of server which is same with configuration
+* serverType: the type of server which is same with configuration
+* pid: the pid of process corresponds to server 
+* cpuAvg: the cpu utilization rate of server
+* memAvg: the memory utilization rate of server
+* time: the start time of this project
+
+### Close project
+
+Both command `pomelo stop` and `pomelo kill` can close the project. The command `pomelo stop` is recommended for some
+reasons as follows:
+
+* front-end server disconnect to keep players from coming in 
+* Guarantee game logic with closing all of the servers by certain order
+* Ensure data integrity with writing plays' infomation to the database in time 
+ 
+Please avoid the way with command `pomelo kill` in production environment for it killing process without any remedies. 
+
+## Install adminConsole
+
+
 
 
