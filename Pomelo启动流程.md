@@ -19,3 +19,4 @@ app.start();
 从上面的代码可以看出，开发者首先需要在项目中引入pomelo框架，然后创建application，接着完成一些基本的应用配置，最后应用就可以启动了。当app.js运行起来后，pomelo会根据游戏的配置启动不同的服务器及相关组件。
 
 ### 服务器及组件启动
+在启动应用后，应用首先会加载pomelo中的components，包括：handler, logger, master, monitor, proxy, remote, server, sync。Component是连接服务器和相关组件的桥梁，不同的服务器会选择性加载不同的组件；另外开发者可以根据应用的需求，对不同服务器进行配置从而加载不同的组件。对于master服务器，只需要加载master组件，在该组件中会启动master组件，接着在master服务器则会启动其它所有的服务器。
