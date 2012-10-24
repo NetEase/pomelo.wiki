@@ -53,9 +53,8 @@ web-server是用express框架搭建的web服务器，以文件app.js作为入口
 
 >cd web-server && node app
 
-在不同的环境下运行，项目的启动方式稍有不同：
-
-项目默认是前台运行，若想后台运行项目，请选择参数"--daemon"。
+在不同的环境下运行，项目的启动方式稍有不同,如果是开发环境则选择development参数或者不选，如果是产品环境
+则必须选择production参数。项目默认是前台运行，若想后台运行项目，请选择参数"--daemon"。
 
 daemon模式运行项目需安装forever模块，安装命令：`npm install forever -g`
 
