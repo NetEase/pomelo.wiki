@@ -8,7 +8,8 @@
 * [Tutorial](https://github.com/NetEase/pomelo/wiki/Tutorial)
 * [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
-### demo guide
+### Demo guide
+* [Demo introduction](http://pomelo.netease.com/demo.html)
 * [Installation guide of lordofpomelo](https://github.com/NetEase/pomelo/wiki/Installation-guide-of-lordofpomelo)
 * [Development introduction to lordofpomelo](https://github.com/NetEase/pomelo/wiki/Development-introduction-to-lordofpomelo)
 
