@@ -246,7 +246,12 @@ handler.kick = function(uid,cb){
 }
 ```
 
-这样我们就轻松地由之前的单台connector服务器和单台chat服务器扩展成多台connector服务器和多台chat服务器的架构。
+这样我们就轻松地由之前的单台connector、chat服务器扩展成多台connector、chat服务器的架构。由于客户端通过websocket可以连接多个connector服务器，为了平衡不同connector服务器的负载需要增加一个gate服务器，gate服务器主要负责为用户分配connector服务器，在这里我们简单地根据用户名进行hash处理从而选择用户登录的connector服务器。
+
+
+扩展后的运行架构如下图：
+
+![multi chat](http://pomelo.netease.com/resource/multi_chat.png)
 
 ### 配置router
 当扩展成多台服务器后,需要为不同类型的服务器添加不同的路由配置。这里主要是connector服务器和chat服务器的路由配置，为了减少应用复杂度，我们根据房间名和用户id进行hash处理，详细的配置说明可以参考[app.js配置说明](https://github.com/NetEase/pomelo/wiki/%E6%B8%B8%E6%88%8F%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84app.js%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83)。具体代码如下：
@@ -273,13 +278,6 @@ exp.connector = function(session, msg, app, cb) {
 	cb(null, session.frontendId);
 };
 ```
-
-
-
-
-扩展后的运行架构如下图：
-
-![multi chat](http://pomelo.netease.com/resource/multi_chat.png)
 
 # tutorial源码获取
 通过以下命令可获得tutorial源代码：
