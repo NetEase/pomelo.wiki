@@ -4,6 +4,11 @@
 * 我想使用pomelo，那是不是意味着我的服务端都要用nodejs开发呢？
 >现阶段pomelo还不支持跨语言扩展。但执行编译成js的语言都可以使用， 如coffeescript。
 
+* pomelo服务器支持哪些操作系统？
+> 支持Linux和Mac操作系, Windows系统还没有完整测试过。
+* 非javascript的客户端， 是否可以使用pomelo？
+> pomelo是基于socket.io开发的， 目前socket.io几乎支持所有语言的客户端开发包，支持任何实现了websocket协议的客户端。可参考[socket.io的wiki](https://github.com/LearnBoost/socket.io/wiki) 
+
 * 使用pomelo start命令与使用game-server/node app.js启动game server有什么区别？
 > 使用pomelo start时， 系统会在文件中记住每个已经启动进程的pid， 这样可以方便地使用pomelo stop命令将所有相关进程关掉。使用node app.js有可能在特定情况下出现后台进程没杀干净的情况，这时重新启应用会出现端口冲突。一般建议用pomelo start。
 
@@ -14,10 +19,6 @@
 > 修改配置文件config/server.json，为目标服务器添加args参数，例如为connector服务器添加参数如下：
 `“connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
 "args":"--debug=[port], --trace, --prof, --gc"}]`
-* pomelo服务器支持哪些操作系统？
-> 支持Linux和Mac操作系, Windows系统还没有完整测试过。
-* 非javascript的客户端， 是否可以使用pomelo？
-> pomelo是基于socket.io开发的， 目前socket.io几乎支持所有语言的客户端开发包，支持任何实现了websocket协议的客户端。可参考[socket.io的wiki](https://github.com/LearnBoost/socket.io/wiki) 
 * 开发环境的启动与产品环境下的启动有什么不同?
 > 开发环境一般使用start-game.sh或node app启动游戏服务器即可。而产品环境下启动一般使用daemon模式， 需使用命令： pomelo start production --daemon， 注：daemon模式需要系统安装forever模块。
 * 产品环境扩展到多台服务器， 如何配置？
