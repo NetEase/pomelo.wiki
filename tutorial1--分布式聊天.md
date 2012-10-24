@@ -269,6 +269,11 @@ exp.chat = function(session, msg, app, cb) {
     cb(null, res.id);
 };
 ```
+```javascript
+app.configure('production|development', function() {
+       app.route('chat', routeUtil.chat);
+});
+```
 
 # tutorial源码获取
 通过以下命令可获得tutorial源代码：
