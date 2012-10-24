@@ -14,7 +14,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 ## 从单进程到多进程，从socket.io到pomelo
 一个基于socket.io的原生聊天室应用架构， 以[uberchat] (http://github.com/joshmarshall/uberchat )为例。 
 
-它的应用架构是这样的：
+它的应用架构如下图所示：
 
 ![uberchat](http://pomelo.netease.com/resource/uberchat.png)
  
@@ -223,7 +223,7 @@ handler.kick = function(uid,cb){
 ##  scale up
 这里我们可以看到在pomelo中扩展服务器的数量是如此的easy。
 
-现在的运行架构：
+现在的运行架构如下图：
 
 ![single chat](http://pomelo.netease.com/resource/single_chat.png)
 
@@ -258,7 +258,7 @@ exp.connector = function(session, msg, app, cb) {
 
 
 
-扩展后的运行架构：
+扩展后的运行架构如下图：
 
 ![multi chat](http://pomelo.netease.com/resource/multi_chat.png)
 
