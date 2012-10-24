@@ -12,7 +12,7 @@
 * [api文档](http://pomelo.netease.com/api.html)
 * [命令行文档](https://github.com/NetEase/pomelo/wiki/命令行文档)
 * [游戏服务器的app.js配置参考](https://github.com/NetEase/pomelo/wiki/游戏服务器的app.js配置参考)
-* [pomelo框架参考]
+* [pomelo框架参考](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework)
 * [pomelo库参考](https://github.com/NetEase/pomelo/wiki/库参考)
 * [pomelo工具参考](https://github.com/NetEase/pomelo/wiki/工具参考)
 * [pomelo性能参考](https://github.com/NetEase/pomelo/wiki/pomelo%E6%80%A7%E8%83%BD%E5%8F%82%E8%80%83)
