@@ -13,7 +13,7 @@ node.js自身特点与游戏服务器的特性惊人的吻合。 在node.js的�
 
 ### 一个典型的多进程MMO运行架构， 如下图所示：
 
- ![MMO运行架构](http://pomelo.netease.com/resource/mmoArchitecture.png)
+ ![MMO运行架构](http://pomelo.netease.com/resource/documentImage/mmoArchitecture.png)
 
 说明： 上图中的方块表示进程， 定义上等同于“服务器“
 
@@ -39,7 +39,7 @@ pomelo正是这样一个框架，它使我们用最少的代码， 最清晰的�
 
 pomelo的组成如下图所示：
 
- ![pomelo框架](http://pomelo.netease.com/resource/pomeloFramework.png)
+ ![pomelo框架](http://pomelo.netease.com/resource/documentImage/pomeloFramework.png)
 
 除了框架之外，pomelo还包括了一些类库和工具集。 库里面的ai、aoi、data-sync等模块都是开发MMO游戏必备的库， 工具集里的机器人、管理控制台、命令行工具等也都各有重要的作用。
 但pomelo最核心的还是framework本身， 它是一个高实时多进程的应用框架， 它不仅能支撑起游戏的运行架构，也可以支撑对扩展性、实时性要求很高的应用（如分布式的聊天应用）。
@@ -66,7 +66,7 @@ pomelo的组成如下图所示：
 #### 服务器的抽象与分类
 该架构把游戏服务器做了抽象， 抽象成为两类：前端服务器和后端服务器， 如图：
 
-![服务器抽象](http://pomelo.netease.com/resource/serverAbstraction.png)
+![服务器抽象](http://pomelo.netease.com/resource/documentImage/serverAbstraction.png)
  
 前端服务器(frontend)的职责：
  * 负责承载客户端请求的连接
@@ -87,7 +87,7 @@ pomelo的组成如下图所示：
 利用目录结构与服务器对应的形式， 可以快速实现服务器的抽象。
 目录结构可以认为是被序列到磁盘上的服务器范本。
 以下是示例图：
-![目录结构](http://pomelo.netease.com/resource/directory.png)
+![目录结构](http://pomelo.netease.com/resource/documentImage/directory.png)
  
 图中的connector, area, chat三个目录代表三类服务器类型， 每个目录下的handler与remote决定了这个服务器的行为（对外接口）。 开发者只要往handler与remote目录填代码， 就可以实现某一类的服务器。这让服务器实现起来非常方便。
 让服务器动起来， 只要填一份配置文件servers.json就可以让服务器快速动起来。
@@ -120,7 +120,7 @@ pomelo的组成如下图所示：
 所有的web应用框架都实现了请求与响应的抽象。尽管游戏应用是基于长连接的， 但请求与响应的抽象跟web应用很类似。
 下图的代码是一个request请求示例：
  
-![请求示例](http://pomelo.netease.com/resource/request.png)
+![请求示例](http://pomelo.netease.com/resource/documentImage/request.png)
 
 请求的api与web应用的ajax请求很象，基于Convention over configuration的原则， 请求不需要任何配置。 如下图所示，请求的route字符串：chat.chatHandler.send， 它可以将请求分发到chat服务器上chatHandler文件定义的send方法。
  
@@ -130,7 +130,7 @@ Pomelo的框架里还实现了request的filter机制，广播/组播机制，详
 架构中各服务器之间的通讯主要是通过底层RPC框架来完成的，该RPC框架主要解决了进程间消息的路由和RPC底层通讯协议的选择两个问题。
 服务器间的RPC调用也实现了零配置。实例如下图所示：
  
-![rpc调用](http://pomelo.netease.com/resource/rpcInterface.png)
+![rpc调用](http://pomelo.netease.com/resource/documentImage/rpcInterface.png)
 
 上图的remote目录里定义了一个RPC接口： chatRemote.js，它的接口定义如下：
 ```
