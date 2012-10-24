@@ -86,6 +86,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 ![welcome page](http://pomelo.netease.com/resource/welcome.png)
 
+点击Test Code按钮如果有hello,pomelo弹出则证明客户端与服务端的通信成功。
 
 ## 开始聊天逻辑代码编写
 聊天室的逻辑包括以下几个部分：
