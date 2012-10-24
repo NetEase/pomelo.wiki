@@ -28,8 +28,8 @@
 ### online demo
 * [lord of pomelo](http://pomelo.netease.com/lordofpomelo)
 
-### official homepage
-* [official homepage](http://pomelo.netease.com)
+### official home
+* [official home](http://pomelo.netease.com)
 
 ***
 ## [Home in chinese] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)
