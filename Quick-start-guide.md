@@ -94,8 +94,30 @@ reasons as follows:
  
 Please avoid the way with command `pomelo kill` in production environment for it killing process without any remedies. 
 
-## Install adminConsole
+## AdminConsole
 
+AdminConsole is a power tool which can monitor the project and get valuable infomation. You can do many things with
+adminConsole.
+
+* Monitor server status, logs, online users and scene data etc.
+* Get related infomation with script flexibily.
+* Trace and analyze memory stack, cpu consumption 
+
+### Install adminConsole
+
+>git clone https://github.com/NetEase/pomelo-admin-web.git
+>cd pomelo-admin-web
+>node app
+
+Open the console by visiting website of 'http://localhost:3005' with browser which supports websocket. If any port conflicts,
+please fix configuration in 'config/admin.json'.
+
+## Project in production environment
+
+If multi-server, not only all the server should support 'ssh agent forward' but also the project directory structure of each
+server is exactly the same, in production environment ,
+
+Some references about 'ssh agent forward':
 
 
 
