@@ -1,8 +1,8 @@
 # Command Line Document   
-  Pomelo includes various shell-like commands that help developers to build applications more convenient and more efficient. These commands support most of the normal program operations like creating project, starting application, debugging application, stopping application, killing application, etc. 
+  Pomelo includes various shell-like commands that help developers to build applications more convenient and more efficient. These commands support most of the normal application operations such as creating project, starting application, debugging application, stopping application, killing application, etc. 
 
 ## Command Installation
-Use npm(node package manage tool) install pomelo and command line tool globally。
+Use npm(node package manage tool) install pomelo and command line tool globally.
 
 `$:npm install pomelo -g`
 
