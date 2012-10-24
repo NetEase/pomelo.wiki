@@ -73,6 +73,7 @@ websocket support.
 
 Query server status with command `pomelo list`, and the result is shown as follows:
 
+![test](http://pomelo.netease.com/resource/documentImage/pomeloList.png)
 
 The result shows six kinds of state:
 
@@ -118,6 +119,5 @@ If multi-server, not only all the server should support 'ssh agent forward' but 
 server is exactly the same, in production environment ,
 
 Some references about 'ssh agent forward':
-
 
 
