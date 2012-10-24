@@ -5,7 +5,7 @@
 * [pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南)
 * [tutorial](https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)
 * [lord of pomelo安装指南](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo安装指南)
-* [lord of pomelo开发简介](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo-%E7%AE%80%E4%BB%8B)
+* [lord of pomelo介绍](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo-%E7%AE%80%E4%BB%8B)
 * [FAQ] (https://github.com/NetEase/pomelo/wiki/%E4%B8%AD%E6%96%87FAQ)
 
 ### 参考文档
