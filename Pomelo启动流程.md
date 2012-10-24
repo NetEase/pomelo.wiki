@@ -15,4 +15,4 @@ app.set('dirname', __dirname);
 app.defaultConfiguration();
 app.start();
 ``` 
-从上面的代码可以看出，开发者首先需要在项目中引入Pomelo框架，然后创建application，接着完成一些基本的应用配置，最后应用就可以启动了。当app.js运行起来后，pomelo会根据游戏的配置启动不同的服务器及相关组件。
+从上面的代码可以看出，开发者首先需要在项目中引入pomelo框架，然后创建application，接着完成一些基本的应用配置，最后应用就可以启动了。当app.js运行起来后，pomelo会根据游戏的配置启动不同的服务器及相关组件。
