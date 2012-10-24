@@ -16,10 +16,10 @@ app.set('dirname', __dirname);
 app.defaultConfiguration();
 app.start();
 ``` 
-从上面的代码可以看出，开发者首先需要在项目中引入pomelo框架，然后创建application，接着完成一些基本的应用配置，最后应用就可以启动了。当app.js运行起来后，pomelo会根据游戏的配置启动不同的服务器及相关组件。
+从上面的代码可以看出，用户首先需要在项目中引入pomelo，然后创建application，接着完成一些基本的应用配置，最后应用就可以启动了。当app.js运行起来后，pomelo会根据游戏的配置启动不同的服务器及相关组件。
 
 ### 服务器及组件启动
-在启动应用后，应用首先会加载pomelo中的components，包括：handler, logger, master, monitor, proxy, remote, server, sync。component是连接服务器和相关组件的桥梁，不同的服务器会选择性加载不同的组件；另外开发者可以根据应用的需求，对不同服务器进行配置从而加载不同的组件。对于master服务器，只需要加载master组件，在该组件中会启动master组件，接着在master服务器则会启动其它所有的服务器。
+在启动应用后，首先会加载组件，组件主要包括：handler, filter, master, monitor, proxy, remote, server, sync, connection。组件是连接pomelo和pomelo相关依赖库的桥梁，不同的服务器会选择性加载不同的组件；用户可以根据应用的需求，对不同服务器进行配置从而加载不同的组件，另外用户可以自己开发组件。
 * master： master组件主要负责启动master服务器。
 * monitor： monitor组件主要负责监控各个服务器，同时所有服务器节点会定期向master服务器发送心跳包和当期服务器的基本信息主要包括cpu和内存使用情况。
 * logger： logger组件主要负责启动服务器中日志记录服务。
@@ -31,3 +31,5 @@ app.start();
 * connection: connection组件主要负责启动用户连接信息的统计服务。
 
 组件同时是具有生命周期的，其生命周期可以包括before start, start, after start, stop等。在组件中可以定义这些方法，应用服务器会在不同的运行阶段执行组件不同生命周期的方法。
+
+在master组件中会启动master服务器，所以当master组件加载后master服务器已经完成启动；当master服务器启动后，它会根据用户的配置启动其它所有的服务器，其它服务器的启动过程和master服务器一样，从app.js进入，然后加载对应的组件，最后完成启动。
