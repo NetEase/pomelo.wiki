@@ -47,14 +47,13 @@ web-server是用express框架搭建的web服务器，以文件app.js作为入口
 
 ## 启动项目
 
-在不同的环境下运行，项目的启动方式稍有不同：
+启动项目必须分别启动game-server(游戏服务器)和web-server(web服务器)。
 
-启动项目必须分别启动web-server(web服务器)和game-server(游戏服务器) 。
+>pomelo start [development | production] [--daemon]
 
 >cd web-server && node app
 
-
->pomelo start production [--daemon]
+在不同的环境下运行，项目的启动方式稍有不同：
 
 项目默认是前台运行，若想后台运行项目，请选择参数"--daemon"。
 
