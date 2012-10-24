@@ -231,7 +231,7 @@ handler.kick = function(uid,cb){
             { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 }
         ],
        "connector":[
-            { "id":"connector-server-2", "host":"127.0.0.1", "port":3052 }
+            { "id":"connector-server-3", "host":"127.0.0.1", "port":3052 }
         ],
        "chat":[
             { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
