@@ -23,13 +23,11 @@
 
 ### Presentations and slides
 
-* [hujs 2012 (slides)](http://www.slideshare.net/3rdEden/socketio-8284496)
+* [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
 
 ### online demo
 * [lord of pomelo](http://pomelo.netease.com/lordofpomelo)
 
-### official home
-* [official home](http://pomelo.netease.com)
 
 ***
 ## [Home in chinese] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)
