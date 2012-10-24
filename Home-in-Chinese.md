@@ -7,10 +7,11 @@
 * [FAQ] (https://github.com/NetEase/pomelo/wiki/%E4%B8%AD%E6%96%87FAQ)
 
 
-### Demo文档
+### Demo指引
 * [demo截图](http://pomelo.netease.com/demo.html)
 * [lord of pomelo安装指南](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo安装指南)
 * [lord of pomelo介绍](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo-%E7%AE%80%E4%BB%8B)
+* [online demo] (http://pomelo.netease.com/lordofpomelo)
 
 ### 参考文档
 * [api文档](http://pomelo.netease.com/api.html)
@@ -29,8 +30,4 @@
 ### 演示
 
 * [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
-
-### 在线demo
-
-* [lord of pomelo] (http://pomelo.netease.com/lordofpomelo)
 
