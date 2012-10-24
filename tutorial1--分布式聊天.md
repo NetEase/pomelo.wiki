@@ -169,7 +169,7 @@ pomelo.on('message', function() {
 session断开时，通过rpc调用将用户从channel中移除。
 
 ```javascript
-app.rpc.chat.chatRemote.kick(session, session.uid, null);
+app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), opts, null);
 ```
 
 跟用户进入房间一样，在chatRemote中加入对应的kick方法就能够实现用户退出房间的功能。
