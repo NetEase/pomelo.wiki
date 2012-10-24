@@ -34,5 +34,6 @@ work, all code about game logic and components should be fill here.
 ### config
 
 Generally, a project needs a lot of configurations and you can finish them by JSON file here. In the game 
-project, 
+project, some configurations have be created such as log, master-server and other servers at initialization.
+Also, you can add database, map and numerical tabular etc.
 
