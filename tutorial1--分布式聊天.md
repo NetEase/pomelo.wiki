@@ -60,17 +60,15 @@ web-server目录： 游戏用到的web服务器（包括登录逻辑）、客户
 
  安装npm包
 
-`$:cd game-server && npm install –d`
-
-`$:cd web-server && npm install –d`
+`$:sh npm-install.sh`
 
 启动游戏服务器：
 
-`$:cd game-server && pomelo start`
+`$:pomelo start`
 
 启动web服务器：
 
-`$:cd web-server && pomelo start`
+`$:cd web-server && node app.js`
 
 测试是否运行成功， 在浏览器中输入 http://localhost:3001
 如果运行成功，将出现如下页面：
