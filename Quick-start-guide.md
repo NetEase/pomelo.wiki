@@ -20,7 +20,7 @@ At last, the dependencies should be installed by command "sh npm-install.sh"
 
 A new project is made up of many folders as follows:
 
-![directory structure](http://pomelo.netease.com/resource/helloWorldFolder.png)
+![directory structure](http://pomelo.netease.com/resource/documentImage/helloWorldFolder.png)
 
 The directory structure corresponds to the game logic, and you can fill code in related directory. 
 
@@ -68,5 +68,4 @@ Runing in daemon, the module 'forever' should be installed by command `npm insta
 
 After project started, you can visit website of 'http://localhost:3001' or 'http://127.0.0.1:3001' by browser with
 websocket support.
-
 
