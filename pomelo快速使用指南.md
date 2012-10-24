@@ -30,7 +30,7 @@ pomelo是基于node.js的高性能游戏服务器框架，通过一些简单的�
 
 新建立的项目结构如下图所示：
 
-![新建项目目录结构](http://pomelo.netease.com/resource/helloWorldFolder.png)
+![新建项目目录结构](http://pomelo.netease.com/resource/documentImage/helloWorldFolder.png)
 
 该目录结构很清楚的表达的游戏项目的逻辑，分别在各个目录下填写相关代码，即可快速开发游戏。下面对各个目录进行简要分析：
 
@@ -64,7 +64,7 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 ## 服务器状态查看
 使用"pomelo list"命令查看各服务器状态，如下图所示:
 
-![test](http://pomelo.netease.com/resource/pomeloList.png)
+![test](http://pomelo.netease.com/resource/documentImage/pomeloList.png)
 
 服务器状态可以查看6种状态信息：
 * serverId：服务器的serverId，同config配置表中的id。
