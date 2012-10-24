@@ -25,6 +25,11 @@
 
 * [hujs 2012 (slides)](http://www.slideshare.net/3rdEden/socketio-8284496)
 
+### online demo
+* [lord of pomelo](http://pomelo.netease.com/lordofpomelo)
+
+### official homepage
+* [official homepage](http://pomelo.netease.com)
 
 ***
 ## [Home in chinese] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)
