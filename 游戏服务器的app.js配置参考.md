@@ -153,11 +153,11 @@ routeUtil.chat = function(session, msg, app, callback) {
 当一个客户端请求到达服务器后，经过filter链和handler处理，最后生成响应返回给客户端。handler是业务逻辑实现的地方，filter则是准备工作和清理工作实现的地方，方便代码模块化和复用。pomelo本身提供了一些filter，另外用户可以根据应用的需要自定义filter。filter的配置如下：
 * serialFilter： 主要负责保证所有从客户端到服务端的请求能够按顺序地发送。
 ```javascript
-app.filter(pomelo.serialFilter);
+app.filter(pomelo.filters.serial());
 ```
 * timeFilter： 主要负责统计请求的相应时间。
 ```javascript
-app.filter(pomelo.timeFilter);
+app.filter(pomelo.filters.time());
 ```
 
 
