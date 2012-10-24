@@ -5,3 +5,14 @@ Pomelo是为了实现一个多进程，单线程的符合大型游戏开发的�
 ## 启动流程概述
 
 该框架启动的模型如下图：
+
+在使用pomelo进行游戏开发时，game-server目录中的app.js是整个游戏服务器的入口，pomelo的启动也是从app.js的运行进入。
+```javascript
+var pomelo = require('pomelo');
+var app = pomelo.createApp();
+app.set('name', 'nameofproject');
+app.set('dirname', __dirname);
+app.defaultConfiguration();
+app.start();
+``` 
+对于开发者而言，首先需要在项目中引入Pomelo框架，然后创建application，接着完成一些基本的应用配置，最后就可以启动应用。
