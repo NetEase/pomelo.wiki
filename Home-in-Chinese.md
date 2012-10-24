@@ -4,6 +4,7 @@
 * [架构概览](https://github.com/NetEase/pomelo/wiki/pomelo%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)
 * [快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南)
 * [tutorial](https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)
+* [pomelo启动流程]
 * [FAQ] (https://github.com/NetEase/pomelo/wiki/%E4%B8%AD%E6%96%87FAQ)
 
 

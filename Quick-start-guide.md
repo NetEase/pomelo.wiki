@@ -53,7 +53,12 @@ Web server made of express receives requests from players.
 ### Start project
 
 Both game-server and web-server should be started, and game-server can be started by command 
-`pomelo start [development | production] [--daemon]` while web-server is `cd web-server && node app`
+
+`pomelo start [development | production] [--daemon]` 
+
+while web-server is
+
+ `cd web-server && node app`
 
 Runing in different environment, the project needs different start arguments. If the runing environment is development,
 argument is development,  while production environment is production. By default the project runs in the foreground, 
