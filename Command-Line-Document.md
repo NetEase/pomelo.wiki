@@ -32,7 +32,9 @@ Create a new project under the path you give. If the path is not provided, the d
 
 Users can launch the application in two modes, if not appointed, the default option is development. Users can add '--daemon' to run application in background; application run in front side by default。And users can add different start parameters in file servers.json.For example：
 
-`“connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, "args":"--debug=[port], --trace, --prof, --gc"}]`
+```json
+{"connector":[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, "args":"--debug=[port], --trace"}]}
+```
 
 The supported parameters can refer to the command line parameters of node.js and v8.The command must be used in root directory of the application.
 
