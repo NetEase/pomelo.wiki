@@ -53,7 +53,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 代码结构图如下：
 
- 
+ ![chat directory](http://pomelo.netease.com/resource/chatDir.png)
 
 说明：
 
@@ -84,11 +84,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 测试是否运行成功， 在浏览器中输入 http://localhost:3001
 如果运行成功，将出现如下页面：
 
-`
-pomelo图标
-
-welcome to pomelo!
-`
+![welcome page](http://pomelo.netease.com/resource/welcome.png)
 
 
 ## 开始聊天逻辑代码编写
@@ -229,6 +225,8 @@ handler.kick = function(uid,cb){
 
 现在的运行架构：
 
+![single chat](http://pomelo.netease.com/resource/single_chat.png)
+
 扩展成更多服务器，只要修改配置文件servers.json。
 
 ### 配置router
@@ -261,6 +259,8 @@ exp.connector = function(session, msg, app, cb) {
 
 
 扩展后的运行架构：
+
+![multi chat](http://pomelo.netease.com/resource/multi_chat.png)
 
 # tutorial源码获取
 通过以下命令可获得tutorial源代码：
