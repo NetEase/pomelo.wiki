@@ -246,7 +246,7 @@ handler.kick = function(uid,cb){
 }
 ```
 
-这样我们就轻松地由之前的单台connector、chat服务器扩展成多台connector、chat服务器的架构。由于客户端通过websocket可以连接多个connector服务器，为了平衡不同connector服务器的负载需要增加一个gate服务器，gate服务器主要负责为用户分配connector服务器，在这里我们简单地根据用户名进行hash处理从而选择用户登录的connector服务器。
+这样我们就轻松地由之前的单台connector、chat服务器扩展成多台connector、chat服务器的架构。扩展后前端存在多个connector服务器，为了平衡不同connector服务器的负载，我们增加了一个gate服务器。gate服务器主要负责为用户分配connector服务器，在这里我们直接根据用户名进行hash处理从而选择用户登录的connector服务器。
 
 
 扩展后的运行架构如下图：
