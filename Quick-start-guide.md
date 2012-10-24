@@ -73,6 +73,7 @@ websocket support.
 
 Query server status with command `pomelo list`, and the result is shown as follows:
 
+![test](http://pomelo.netease.com/resource/documentImage/pomeloList.png)
 
 The result shows six kinds of state:
 
@@ -95,7 +96,6 @@ reasons as follows:
 Please avoid the way with command `pomelo kill` in production environment for it killing process without any remedies. 
 
 ## Install adminConsole
-
 
 
 
