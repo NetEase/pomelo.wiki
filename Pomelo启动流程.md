@@ -20,3 +20,13 @@ app.start();
 
 ### 服务器及组件启动
 在启动应用后，应用首先会加载pomelo中的components，包括：handler, logger, master, monitor, proxy, remote, server, sync。Component是连接服务器和相关组件的桥梁，不同的服务器会选择性加载不同的组件；另外开发者可以根据应用的需求，对不同服务器进行配置从而加载不同的组件。对于master服务器，只需要加载master组件，在该组件中会启动master组件，接着在master服务器则会启动其它所有的服务器。
+* master： master组件主要负责启动master服务器。
+* monitor： monitor组件主要负责监控各个服务器，同时所有服务器节点会定期向master服务器发送心跳包和当期服务器的基本信息主要包括cpu和内存使用情况。
+* logger： logger组件主要负责启动服务器中日志记录服务。
+* proxy：  proxy组件主要负责生成服务器rpc客户端，由于系统中存在多个服务器进程，不同服务器进程之间相互通信需要通过rpc调用（master服务器除外）。
+* handler：handler组件主要负责加载前端服务器中的handler目录下的文件。
+* remote： remote组件主要负责加载后端服务器的服务并生成服务器rpc服务端。
+* server：server组件主要负责启动前端服务器。
+* sync： sync组件主要负责启动数据同步模块并对外提供数据同步功能。
+* connection: connection组件主要负责启动用户连接信息的统计服务。
+组件同时是具有生命周期的，其生命周期可以包括before start, start, after start, stop等。在组件中可以定义这些方法，应用服务器会在不同的运行阶段执行组件不同生命周期的方法。
