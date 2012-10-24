@@ -32,4 +32,4 @@ app.start();
 
 组件同时是具有生命周期的，其生命周期可以包括before start, start, after start, stop等。在组件中可以定义这些方法，应用服务器会在不同的运行阶段执行组件不同生命周期的方法。
 
-在master组件中会启动master服务器，所以当master组件加载后master服务器已经完成启动；当master服务器启动后，它会根据用户的配置启动其它所有的服务器。其它服务器的启动过程和master服务器一样，从app.js进入，然后加载对应的组件，最后完成启动。
+在master组件中会启动master服务器，所以当master组件加载后master服务器已经完成启动。当master服务器启动后，它首先会启动系统的adminConsole，然后根据用户的配置启动其它所有的服务器。其它服务器的启动过程和master服务器一样，从app.js进入，然后加载对应的组件，最后完成启动。
