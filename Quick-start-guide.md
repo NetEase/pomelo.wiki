@@ -26,26 +26,42 @@ The directory structure corresponds to the game logic, and you can fill code in 
 
 More infomation about this directory:
 
-### game-server
+#### game-server
 
 Game-server made of pomelo contains all of the game logic and components. In practical
 work, all code about game logic and components should be fill here. 
 
-### config
+#### config
 
 Generally, a project needs a lot of configurations and you can finish them by JSON file here. In the game 
 project, some configurations have be created such as log, master-server and other servers at initialization.
 Also, you can add database, map and numerical tabular etc.
 
-### logs
+#### logs
 
 Logs which are essential for the project contains a number of infomation, you can get the project status by them.  
 
-### shared
+#### shared
 
 Both some configurations and code resources  can be shared between front end and back end if you choose javascript 
 to run client.
 
-### web-server
+#### web-server
 
 Web server made of express receives player's requests. 
+
+### Start project
+
+Both game-server and web-server should be started, and game-server can be started by command 
+`pomelo start [development | production] [--daemon]` while web-server is `cd web-server && node app`
+
+Runing in different environment, the project needs different start arguments. If the runing environment is development,
+argument is development,  while production environment is production. By default the project runs in the foreground, 
+and the argument '--daemon' can let project run in the background.
+
+Runing in daemon, the module 'forever' should be installed by command `npm install forever -g`
+
+After project started, you can visit website of 'http://localhost:3001' or 'http://127.0.0.1:3001' by browser with
+websocket support.
+
+
