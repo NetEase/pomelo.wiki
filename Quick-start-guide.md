@@ -120,4 +120,7 @@ server is exactly the same, in production environment ,
 
 Some references about 'ssh agent forward':
 
-
+* [Getting Started with SSH](http://kimmo.suominen.com/docs/ssh/)
+* [What is an SSH Agent](http://en.wikipedia.org/wiki/Ssh-agent)
+* [How SSH Agent Forwarding Works](http://unixwiz.net/techtips/ssh-agent-forwarding.html)
+* [What are deploy keys?](https://help.github.com/articles/managing-deploy-keys)
