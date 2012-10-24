@@ -53,6 +53,7 @@ Web server made of express receives player's requests.
 ### Start project
 
 Both game-server and web-server should be started, and game-server can be started by command 
+
 `pomelo start [development | production] [--daemon]` 
 
 while web-server is
