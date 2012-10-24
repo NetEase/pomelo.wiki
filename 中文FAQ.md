@@ -7,7 +7,7 @@
 * pomelo服务器支持哪些操作系统？
 > 支持Linux和Mac操作系, Windows系统还没有完整测试过。
 * 非javascript的客户端， 是否可以使用pomelo？
-> pomelo是基于socket.io开发的， 目前socket.io几乎支持所有语言的客户端开发包，支持任何实现了websocket协议的客户端。可参考[socket.io的wiki](https://github.com/LearnBoost/socket.io/wiki) 
+> pomelo是基于socket.io开发的， 目前socket.io几乎支持所有语言的客户端开发包。可参考[socket.io的wiki](https://github.com/LearnBoost/socket.io/wiki) 
 
 * 使用pomelo start命令与使用game-server/node app.js启动game server有什么区别？
 > 使用pomelo start时， 系统会在文件中记住每个已经启动进程的pid， 这样可以方便地使用pomelo stop命令将所有相关进程关掉。使用node app.js有可能在特定情况下出现后台进程没杀干净的情况，这时重新启应用会出现端口冲突。一般建议用pomelo start。
