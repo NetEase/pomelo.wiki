@@ -28,7 +28,7 @@ More infomation about this directory:
 
 ### game-server
 
-The directory of game-server made of pomelo contains all of the game logic and components. In practical
+Game-server made of pomelo contains all of the game logic and components. In practical
 work, all code about game logic and components should be fill here. 
 
 ### config
@@ -37,3 +37,15 @@ Generally, a project needs a lot of configurations and you can finish them by JS
 project, some configurations have be created such as log, master-server and other servers at initialization.
 Also, you can add database, map and numerical tabular etc.
 
+### logs
+
+Logs which are essential for the project contains a number of infomation, you can get the project status by them.  
+
+### shared
+
+Both some configurations and code resources  can be shared between front end and back end if you choose javascript 
+to run client.
+
+### web-server
+
+Web server made of express receives player's requests. 
