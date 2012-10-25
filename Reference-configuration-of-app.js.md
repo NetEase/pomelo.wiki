@@ -119,3 +119,11 @@ The components of pomelo are as follows: master, monitor, filter, proxy, handler
 * server: server component is primarily responsible for the start of the front-end server.
 * sync: sync component is primarilyresponsible for the start data synchronization module and provide  external data synchronization service.
 * connection: connection component is primarily responsible for starting the service of user connection statistical data.
+
+Most of components will be loaded by default.Components loading can use the load method, for example:
+
+```javascript
+app.load(pomelo.proxy, [options]);  //[options] optional
+```
+
+Users can have custom components depending on the application needs, custom components design can refer to the Custom Component Development Reference.
