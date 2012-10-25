@@ -167,6 +167,7 @@ app.filter(pomelo.filters.time());
 * timeOut: 主要负责监控请求响应时间，如果超时就给出警告。
 ```javascript
 app.filter(pomelo.filters.timeout());
+```
 
 ## Complete Reference Sample
 ```javascript
