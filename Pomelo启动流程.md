@@ -32,9 +32,9 @@ master服务器首先会加载master组件，在master组件中会启动master�
 
 * master： master组件主要负责启动master服务器。
 * monitor： monitor组件主要负责监控各个服务器，同时所有服务器节点会定期向master服务器发送心跳包和当期服务器的基本信息主要包括cpu和内存使用情况。
-* logger： logger组件主要负责启动服务器中日志记录服务。
 * proxy：  proxy组件主要负责生成服务器rpc客户端，由于系统中存在多个服务器进程，不同服务器进程之间相互通信需要通过rpc调用（master服务器除外）。
 * handler：handler组件主要负责加载前端服务器中的handler目录下的文件。
+* filter: filter组件主要负责加载服务器请求的filter服务，包括rpc调用前的filter及rpc调用后的filter。
 * remote： remote组件主要负责加载后端服务器的服务并生成服务器rpc服务端。
 * server：server组件主要负责启动前端服务器。
 * sync： sync组件主要负责启动数据同步模块并对外提供数据同步功能。
