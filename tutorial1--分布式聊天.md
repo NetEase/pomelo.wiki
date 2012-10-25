@@ -16,7 +16,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 它的应用架构如下图所示：
 
-![uberchat](http://pomelo.netease.com/resource/uberchat.png)
+![uberchat](http://pomelo.netease.com/resource/documentImage/uberchat.png)
  
 
 服务端由单个node.js进程组成的chat server来接收websocket请求。
@@ -53,7 +53,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 代码结构图如下：
 
- ![chat directory](http://pomelo.netease.com/resource/chatDir.png)
+ ![chat directory](http://pomelo.netease.com/resource/documentImage/chatDir.png)
 
 说明：
 
@@ -87,7 +87,7 @@ web服务器中包含pomelo客户端，当web服务器启动后，客户端自�
 
 在浏览器中输入 http://localhost:3001，如果web服务器运行成功，将出现如下页面：
 
-![welcome page](http://pomelo.netease.com/resource/welcome.png)
+![welcome page](http://pomelo.netease.com/resource/documentImage/welcome.png)
 
 点击Test Code按钮如果有hello,pomelo弹出则证明客户端与服务端的通信成功。
 
@@ -221,7 +221,7 @@ handler.kick = function(uid,cb){
 
 现在的运行架构如下图：
 
-![single chat](http://pomelo.netease.com/resource/single_chat.png)
+![single chat](http://pomelo.netease.com/resource/documentImage/single_chat.png)
 
 扩展成更多服务器，只要修改配置文件servers.json。
 ```json
@@ -254,7 +254,7 @@ handler.kick = function(uid,cb){
 
 扩展后的运行架构如下图：
 
-![multi chat](http://pomelo.netease.com/resource/multi_chat.png)
+![multi chat](http://pomelo.netease.com/resource/documentImage/multi_chat.png)
 
 ### 配置router
 当扩展成多台服务器后,需要为不同类型的服务器添加不同的路由配置。这里主要是chat服务器的路由配置，为了减少应用复杂度，我们根据房间名进行hash处理，详细的配置说明可以参考[app.js配置说明](https://github.com/NetEase/pomelo/wiki/%E6%B8%B8%E6%88%8F%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84app.js%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83)。具体代码如下：
