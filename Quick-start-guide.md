@@ -80,7 +80,7 @@ The result shows six kinds of state:
 
 * serverId: the id of server which is same with configuration
 * serverType: the type of server which is same with configuration
-* pid: the pid of process corresponds to server 
+* pid: the pid of process corresponding to server 
 * cpuAvg: the cpu utilization rate of server
 * memAvg: the memory utilization rate of server
 * time: the start time of this project
@@ -102,13 +102,15 @@ AdminConsole is a power tool which can monitor the project and get valuable info
 adminConsole.
 
 * Monitor server status, logs, online users and scene data etc.
-* Get related infomation with script flexibily.
+* Get related infomation by script flexibily.
 * Trace and analyze memory stack, cpu consumption 
 
 ### Install adminConsole
 
->git clone https://github.com/NetEase/pomelo-admin-web.git
+>git clone https://github.com/NetEase/pomelo-admin-web.github
+
 >cd pomelo-admin-web
+
 >node app
 
 Open the console by visiting website of 'http://localhost:3005' with browser which supports websocket. If any port conflicts,
@@ -117,7 +119,7 @@ please fix configuration in 'config/admin.json'.
 ## Project in production environment
 
 If multi-server, not only all the server should support 'ssh agent forward' but also the project directory structure of each
-server is exactly the same, in production environment ,
+server is exactly the same in production environment ,
 
 Some references about 'ssh agent forward':
 
