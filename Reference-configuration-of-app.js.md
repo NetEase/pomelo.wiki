@@ -50,7 +50,7 @@ var host = app.mysql.host; //返回 127.0.0.1
 app.loadService('scheduleService');
 ```
 
-## Rules of app.configure
+## Rules of Configuration
 
 The server configuration is mainly done by the configure () method, a complete app.configure configuration parameters are as follows:
 ```javascript
