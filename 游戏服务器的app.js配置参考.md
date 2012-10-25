@@ -108,7 +108,7 @@ app.configure('development|production', 'area', function(){
 
 # 加载component
 component是pomelo的组件，它是具有生命周期的应用组件，通常在系统初始化时载入。
-系统自带的component如下：master、monitor、logger、proxy、handler、remote、server、sync和connection，其主要功能如下：
+系统自带的component如下：master、monitor、filter、proxy、handler、remote、server、sync和connection，其主要功能如下：
 * master： master组件主要负责启动master服务器。
 * monitor： monitor组件主要负责启动各个服务器的monitor服务，该服务负责收集服务器的信息并定期向master进行消息推送，保持master与各个服务器的心跳连接。
 * proxy：  proxy组件主要负责生成服务器rpc客户端，由于系统中存在多个服务器进程，不同服务器进程之间相互通信需要通过rpc调用（master服务器除外）。
