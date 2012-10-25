@@ -85,9 +85,9 @@ The result shows six kinds of state:
 * memAvg: the memory utilization rate of server
 * time: the start time of this project
 
-### Close project
+### Shutdown project
 
-Both command `pomelo stop` and `pomelo kill` can close the project. The command `pomelo stop` is recommended for some
+Both command `pomelo stop` and `pomelo kill` can shutdown the project. The command `pomelo stop` is recommended for some
 reasons as follows:
 
 * front-end server disconnect to keep players from coming in 
