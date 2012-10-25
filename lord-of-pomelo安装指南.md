@@ -1,4 +1,3 @@
-
 # lord of pomelo介绍
 
 Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在线角色扮演游戏)的游戏demo，具有角色、怪物、装备、战斗、聊天、技能、升级系统、任务系统等较为完整的游戏功能。
