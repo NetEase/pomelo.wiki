@@ -13,7 +13,7 @@ app.defaultConfiguration();
 
 app.start();
 
-# Variables and States Setting
+## Variables and States Setting
 
 Application variables can be accessed through the set and get methods, for example, to access the server object, and the specific code as follows:
 ```javascript
