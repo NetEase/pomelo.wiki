@@ -12,6 +12,7 @@ app.set('dirname', __dirname);
 app.defaultConfiguration();
 
 app.start();
+```
 
 ## Variables and States Setting
 
