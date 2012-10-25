@@ -1,4 +1,5 @@
-Pomelo is a high-performance framework for node.js. Through some simple command, it can help you for avoid boring rehanding and underlying logic.
+Pomelo is a high-performance framework for node.js. It can help you for
+avoid boring rehanding and underlying logic with some simple commands.
 
 ## Installation
 
