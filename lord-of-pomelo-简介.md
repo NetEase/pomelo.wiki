@@ -30,14 +30,24 @@ App.js是lord of pomelo启动的入口，其任务主要包括三部分：读取
 ### 组件的配置和加载
 Lord of Pomelo中使用了基于脚本的统计，这些组件通过运行自定义的脚本信息，收集服务器运行数据并生成报告。
 
+![monitor](http://pomelo.netease.com/resource/documentImage/lordofpomelo/monitor.png)
+
 Lord of Pomelo启动时还会加载areas的配置文件，用来建立场景和服务器之间的映射。
+
+![area map](http://pomelo.netease.com/resource/documentImage/lordofpomelo/areaMap.png)
 
 为了能在多个场景服务器中正确的路由，LOP中加载了自定义的路由组件，使用上一步加载的场景服务于服务器之间的映射信息来取保玩家可以路由到其所在的场景服务器上。
 
+![route](http://pomelo.netease.com/resource/documentImage/lordofpomelo/route.png)
+
 除了服务器的通用配置以外，app中还负责不同服务的初始化工作，如全局服务器的初始化和场景的初始化，以及寻路服务器的初始化，这些初始化会区分不同的服务器，根据服务器的类型进行不同的初始化过程。
 
+![area init](http://pomelo.netease.com/resource/documentImage/lordofpomelo/areaInit.png)
+
 寻路服务和mysql的初始化。
- 
+
+![path mysql](http://pomelo.netease.com/resource/documentImage/lordofpomelo/path_mysql.png) 
+
 ### 服务器的启动
 
 Lord of Pomelo中的启动也采用了Pomelo框架中的启动方式，即将master作为一个默认组件，在app.js调用app.setart()方法后加载，在其中启动master服务。
