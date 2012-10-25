@@ -155,3 +155,52 @@ The callback function returns the id of the server, and here uses the dispatcher
 ## Filter Configuration
 
 When a client requests to reach the server, after filter chain and handler processing, and finally generate a response back to the client. The handler is the business logic implemented, the filter is ready to work and clean-up work to achieve facilitate code modularization and reuse. pomelo itself provides some filter, another user can customize the filter according to the application needs.
+
+* serial： 主要负责保证所有从客户端到服务端的请求能够按顺序地发送。
+```javascript
+app.filter(pomelo.filters.serial());
+```
+* time： 主要负责统计请求的相应时间。
+```javascript
+app.filter(pomelo.filters.time());
+```
+* timeOut: 主要负责监控请求响应时间，如果超时就给出警告。
+```javascript
+app.filter(pomelo.filters.timeout());
+
+## Complete Reference Sample
+```javascript
+var pomelo = require('pomelo');
+var routeUtil = require('./app/util/routeUtil');
+/**
+ * Init app for client.
+ */
+var app = pomelo.createApp();
+app.set('name', 'chatofpomelo');
+app.set('dirname', __dirname);
+app.defaultConfiguration();
+
+
+// app configure
+app.configure('production|development', function() {
+	// route configures
+	app.route('chat', routeUtil.chat);
+	app.route('connector', routeUtil.connector);
+        
+        // remote configures
+	app.set('remoteConfig', {
+		cacheMsg: true, 
+		interval: 30
+	});
+
+        // filter configures
+	app.filter(pomelo.filters.timeout());	
+       
+       // mysql configures
+        app.loadConfig('mysql', app.get('dirname') + '/config/mysql.json');
+});
+
+// start app
+app.start();
+
+```
