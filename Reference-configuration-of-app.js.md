@@ -105,3 +105,7 @@ app.configure('development|production', 'area', function(){
      initArea();
 });
 ```
+
+# Load Components
+Each component has a life cycle, and it is usually loaded during the initialization of application.
+The components of pomelo are as follows: master, monitor, filter, proxy, handler, remote, server, sync and connection, and their main function are as follows:
