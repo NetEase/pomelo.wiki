@@ -1,4 +1,4 @@
-In pomelo there are two app.js, one is in the game-server directory and the other is in web-server directory.They are corresponding to the game server and the web server, and they are each server's entry. The following app.js configuration reference is just for game server.
+In pomelo there are two app.js, one is in the game-server directory and the other is in web-server directory.They are corresponding to the game server and the web server, and each of them is server's entry. The following app.js configuration reference is just for game server.
 
 ## Entrance of Application Setting
 
