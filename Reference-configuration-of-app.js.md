@@ -109,3 +109,13 @@ app.configure('development|production', 'area', function(){
 # Load Components
 Each component has a life cycle, and it is usually loaded during the initialization of application.
 The components of pomelo are as follows: master, monitor, filter, proxy, handler, remote, server, sync and connection, and their main function are as follows:
+
+* master: master component is primarily responsible for starting the master server.
+* monitor: monitor component is primarily responsible for starting each server monitor service, the service is responsible for collecting information of servers and regularly pushing the message to the master, maintaining the master server heartbeat connection.
+* proxy: proxy component is primarily responsible for generating server rpc client, multiple server processes exist in the system, between different server processes to communicate with each other through rpc call except (master server).
+* handler: handler component is primarily mainly responsible for loading the file the handler directory of front-end server.
+* filter: filter component is primarily responsible for loading the filter for requests service, including the filter after the calling of rpc and pre-filter before the calling of rpc.
+* remote: remote component is primarily  responsible for loading the back-end servers, and generates rpc server.
+* server: server component is primarily responsible for the start of the front-end server.
+* sync: sync component is primarilyresponsible for the start data synchronization module and provide  external data synchronization service.
+* connection: connection component is primarily responsible for starting the service of user connection statistical data.
