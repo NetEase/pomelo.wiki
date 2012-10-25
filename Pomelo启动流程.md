@@ -7,7 +7,7 @@ Pomelo是为了实现一个多进程，单线程的符合大型游戏开发的�
 该框架启动的模型如下图：
 
 ### 启动入口
-在使用pomelo进行游戏开发时，game-server目录中的app.js是整个游戏服务器的入口，pomelo的启动也是从app.js的运行进入。app.js创建项目并启动的代码如下：
+在使用pomelo进行游戏开发时，game-server目录中的app.js是整个游戏服务器的入口，pomelo的启动也是从app.js的运行进入。app.js创建项目并启动服务器的代码如下：
 ```javascript
 var pomelo = require('pomelo');
 var app = pomelo.createApp();
