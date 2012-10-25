@@ -49,3 +49,59 @@ app.loadConfig('mysql.json');
 var host = app.mysql.host; //返回 127.0.0.1
 app.loadService('scheduleService');
 ```
+
+## Rules of app.configure
+
+The server configuration is mainly done by the configure () method, a complete app.configure configuration parameters are as follows:
+```javascript
+app.configure([env], [serverType], [function]);
+```
+
+The first two parameters are optional, the following parameter description:
+* env: Runtime environment, can be set to development, production or development | production.
+* serverType: Server type, if set this parameter only do initialization on this type of server, otherwise all servers perform initialization function.
+* function: The specific initialization operation, the internal can contain any js method.
+
+Some configuration examples are as follows:
+
+### Example One
+```javascript
+app.configure(function(){
+});
+```
+
+This configuration will bring all servers under all modes (development / production) into effect.
+
+### Example Two
+```javascript
+app.configure('development', function(){
+});
+```
+
+This configuration will only bring all servers under a fixed mode into effect.
+
+### Example Three
+```javascript
+app.configure('development', 'chat', function(){
+});
+```
+
+This configuration will only bring chat servers under development mode into effect.
+
+### Initial Content Examples
+Users can make different configurations for different servers according to various demands of the application, for example to configure the startup file of mysql in the global
+```javascript
+app.configure('development|production', function(){
+     app.set('mysql', app.get('dirname')+'/config/mysql.json');
+});
+```
+Furthermore you can make configurations on a specific server, such as:
+
+```javascript
+var initArea = function(){
+   //area init
+};
+app.configure('development|production', 'area', function(){
+     initArea();
+});
+```
