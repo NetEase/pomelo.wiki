@@ -135,3 +135,19 @@ The router is mainly responsible for maintaining the routing information, route 
 ```javascript
 app.route('chat', routeUtil.chat);
 ```
+
+Users can define the routing rules for different servers, for example:
+
+```javascript
+routeUtil.chat = function(session, msg, app, callback) {
+    var chatServers = app.getServersByType('chat'); 
+    if (!chatServers) {
+     	callback(new Error('can not find chat servers.'));
+		return;
+    }
+    var server = dispatcher.dispatch(session.rid, chatServers);
+    callback(null, server.id);
+};
+```
+
+The callback function returns the id of the server, and here uses the dispatcher on session.rid which just uses the hash processing to do server selection.
