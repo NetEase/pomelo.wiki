@@ -156,15 +156,15 @@ The callback function returns the id of the server, and here uses the dispatcher
 
 When a client requests to reach the server, after filter chain and handler processing, and finally generate a response back to the client. The handler is the business logic implemented, the filter is ready to work and clean-up work to achieve facilitate code modularization and reuse. pomelo itself provides some filter, another user can customize the filter according to the application needs.
 
-* serial： 主要负责保证所有从客户端到服务端的请求能够按顺序地发送。
+* serial： mainly responsible for ensuring that all requests from the client to the server will be sent in order.
 ```javascript
 app.filter(pomelo.filters.serial());
 ```
-* time： 主要负责统计请求的相应时间。
+* time： mainly responsible for statistical request response time.
 ```javascript
 app.filter(pomelo.filters.time());
 ```
-* timeOut: 主要负责监控请求响应时间，如果超时就给出警告。
+* timeOut: mainly responsible for monitoring request response time, if overtime gives warning.
 ```javascript
 app.filter(pomelo.filters.timeout());
 ```
