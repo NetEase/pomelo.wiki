@@ -131,3 +131,7 @@ Users can have custom components depending on the application needs, custom comp
 ## Router Configuration
 
 The router is mainly responsible for maintaining the routing information, route calculation, route result cache, switch routing strategies and update routing information according to the application demands. The user can customize different routing rules for different servers, and these can be configured in app.js. Such as chat server configuration routing rules:
+
+```javascript
+app.route('chat', routeUtil.chat);
+```
