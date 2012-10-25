@@ -106,7 +106,7 @@ app.configure('development|production', 'area', function(){
 });
 ```
 
-# Load Components
+## Load Components
 Each component has a life cycle, and it is usually loaded during the initialization of application.
 The components of pomelo are as follows: master, monitor, filter, proxy, handler, remote, server, sync and connection, and their main function are as follows:
 
@@ -127,3 +127,7 @@ app.load(pomelo.proxy, [options]);  //[options] optional
 ```
 
 Users can have custom components depending on the application needs, custom components design can refer to the Custom Component Development Reference.
+
+## Router Configuration
+
+The router is mainly responsible for maintaining the routing information, route calculation, route result cache, switch routing strategies and update routing information according to the application demands. The user can customize different routing rules for different servers, and these can be configured in app.js. Such as chat server configuration routing rules:
