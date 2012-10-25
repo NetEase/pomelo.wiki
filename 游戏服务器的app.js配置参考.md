@@ -191,7 +191,7 @@ app.configure('production|development', function() {
 	});
 
         // filter configures
-	app.filter(pomelo.timeoutFilter());	
+	app.filter(pomelo.filters.timeout());	
        
        // mysql configures
         app.loadConfig('mysql', app.get('dirname') + '/config/mysql.json');
