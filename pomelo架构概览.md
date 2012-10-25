@@ -41,7 +41,8 @@ pomelo的组成如下图所示：
 
  ![pomelo框架](http://pomelo.netease.com/resource/documentImage/pomeloFramework.png)
 
-除了框架之外，pomelo还包括了一些类库和工具集。 库里面的ai、aoi、data-sync等模块都是开发MMO游戏必备的库， 工具集里的机器人、管理控制台、命令行工具等也都各有重要的作用。
+除了框架之外，pomelo还包括了一些类库和工具集。 库里面的ai、aoi、data-sync等模块都是开发游戏必备的库， 工具集里的机器人、管理控制台、命令行工具等也都各有重要的作用。
+这些组件都以松耦合的npm module的形式存在， 使整个框架很容易扩展，我们在后面讨论架构扩展性时将讨论这一块。
 但pomelo最核心的还是framework本身， 它是一个高实时多进程的应用框架， 它不仅能支撑起游戏的运行架构，也可以支撑对扩展性、实时性要求很高的应用（如分布式的聊天应用）。
 
 ### pomelo的架构设计目标
@@ -99,9 +100,7 @@ pomelo的组成如下图所示：
     {
     "connector": [
       {"id": "connector-server-1", "host": "127.0.0.1", "port": 3150, "wsPort":3010},
-      {"id": "connector-server-2", "host": "127.0.0.1", "port": 3151, "wsPort":3011},
-      {"id": "connector-server-3", "host": "127.0.0.1", "port": 3152, "wsPort":3012},
-      {"id": "connector-server-4", "host": "127.0.0.1", "port": 3153, "wsPort":3013}
+      {"id": "connector-server-2", "host": "127.0.0.1", "port": 3151, "wsPort":3011}
     ],
     "area": [
       {"id": "area-server-1", "host": "127.0.0.1", "port": 3250, "area": 1},
@@ -124,7 +123,7 @@ pomelo的组成如下图所示：
 
 请求的api与web应用的ajax请求很象，基于Convention over configuration的原则， 请求不需要任何配置。 如下图所示，请求的route字符串：chat.chatHandler.send， 它可以将请求分发到chat服务器上chatHandler文件定义的send方法。
  
-Pomelo的框架里还实现了request的filter机制，广播/组播机制，详细介绍见[pomelo框架参考](#)。
+Pomelo的框架里还实现了request的filter机制，广播/组播机制，详细介绍见[pomelo框架参考](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework)。
 
 ###  服务器间RPC调用的抽象介绍
 架构中各服务器之间的通讯主要是通过底层RPC框架来完成的，该RPC框架主要解决了进程间消息的路由和RPC底层通讯协议的选择两个问题。
