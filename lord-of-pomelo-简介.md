@@ -13,6 +13,7 @@ Lord of pomelo（简称LOP）是一个基于pomelo框架开发的分布式MMO RP
 ![pomelo architechture](http://pomelo.netease.com/resource/documentImage/lordofpomelo/lordofpomelo-all-arch.png)
 
 如上图所示，LOP包括两种类型的服务器：game-server和web-server。web-server是基于http的web服务器，玩家在登录时访问的就是web-server，在其中还包括玩家注册逻辑和OAuth验证功能。在玩家完成注册和验证之后，就会进入game-server中，来支持实际的游戏体验。Game-server是LOP的核心服务器集群，包括一组前端的websocket服务器，以及后端的游戏逻辑服务器集群，game-server的架构如下图：
+
 ![game-server](http://pomelo.netease.com/resource/documentImage/lordofpomelo/game-server.png)
 
 上图中的Client可以是任何支持websocket的客户端，LOP中自带的客户端是通过html5实现的，不但可以运行在PC的浏览器上，而且可以运行在支持html5的终端中（如iphone，ios高配android手机），并且在不同平台之间实时互动。
