@@ -151,3 +151,7 @@ routeUtil.chat = function(session, msg, app, callback) {
 ```
 
 The callback function returns the id of the server, and here uses the dispatcher on session.rid which just uses the hash processing to do server selection.
+
+## Filter Configuration
+
+When a client requests to reach the server, after filter chain and handler processing, and finally generate a response back to the client. The handler is the business logic implemented, the filter is ready to work and clean-up work to achieve facilitate code modularization and reuse. pomelo itself provides some filter, another user can customize the filter according to the application needs.
