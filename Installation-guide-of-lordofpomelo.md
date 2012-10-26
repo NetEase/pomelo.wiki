@@ -10,7 +10,7 @@ players concurrent access in one scene and shorten the response time to 200 mill
 * operating system: Linux or Mac os
 * database: mysql
 
-# Installation
+## Installation
 
 ### Download source
 
