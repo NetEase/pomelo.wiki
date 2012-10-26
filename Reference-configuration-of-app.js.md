@@ -36,7 +36,6 @@ Users can load configuration files and services through loadConfig and loadServi
 
 
 ```json
-//mysql.json
 {
   "development":
     {
@@ -110,18 +109,18 @@ app.configure('development|production', 'area', function(){
 ```
 
 ## Load Components
-Each component has a life cycle, and it is usually loaded during the initialization of application.
-The components of pomelo are as follows: master, monitor, filter, proxy, handler, remote, server, sync and connection, and their main function are as follows:
+Each component has a life cycle, and they are usually loaded during the initialization of application.
+Pomelo components are: master, monitor, filter, proxy, handler, remote, server, sync and connection, and their main function are as follows:
 
-* master: master component is primarily responsible for starting the master server.
-* monitor: monitor component is primarily responsible for starting each server monitor service, the service is responsible for collecting information of servers and regularly pushing the message to the master, maintaining the master server heartbeat connection.
-* proxy: proxy component is primarily responsible for generating server rpc client, multiple server processes exist in the system, between different server processes to communicate with each other through rpc call(master server exclude).
-* handler: handler component is primarily mainly responsible for loading the file the handler directory of front-end server.
-* filter: filter component is primarily responsible for loading the filter for requests service, including the filter after the calling of rpc and pre-filter before the calling of rpc.
-* remote: remote component is primarily  responsible for loading the back-end servers, and generates rpc server.
-* server: server component is primarily responsible for the start of the front-end server.
-* sync: sync component is primarilyresponsible for the start data synchronization module and provide  external data synchronization service.
-* connection: connection component is primarily responsible for starting the service of user connection statistical data.
+* master: primarily responsible for starting the master server.
+* monitor: primarily responsible for starting each server's monitor service, the service is in charge of collecting information of servers and regularly pushing messages to the master, maintaining the master server's heartbeat connection.
+* proxy: primarily responsible for generating server rpc client, multiple server processes exist in the system, between different server processes to communicate with each other through rpc call(master server exclude).
+* handler: primarily mainly responsible for loading handlers in front-end server.
+* filter: primarily responsible for loading filters for requests service, including filters before and after the calling of rpc.
+* remote: primarily responsible for loading the back-end servers, and generates rpc server.
+* server: primarily responsible for starting the front-end server.
+* sync: primarily responsible for starting data synchronization service and provide external data synchronization service.
+* connection: primarily responsible for starting the service of user connection statistical data.
 
 Most of components will be loaded by default.Components loading can use the load method, for example:
 
