@@ -1,4 +1,4 @@
-# Introduction to lordofpomelo
+## Introduction to lordofpomelo
 
 Lordofpomelo is a massively multiplayer online role-playing game for pomelo framework and composed of 
 character, mob, equipment, battle, chat, skill, upgrade and task system etc.
@@ -7,7 +7,7 @@ It is completed less than two months and has about 6000 lines codes in server an
 Base on pomelo framework on server side and colorbox framework on client side, lordofpomelo supports 1000 
 players concurrent access in one scene and shorten the response time to 200 millisecond.
 
-# Runing environment
+## Runing environment
 
 * operating system: Linux or Mac os
 * database: mysql
@@ -22,7 +22,7 @@ players concurrent access in one scene and shorten the response time to 200 mill
 
 `cd lordofpomelo && sh npm-install.sh`
 
-# Create database
+## Create database
 
 location of sql file: './game-server/config/schema/Pomelo.sql'
 
