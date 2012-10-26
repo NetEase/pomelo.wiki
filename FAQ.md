@@ -1,17 +1,17 @@
 * Is there any performance issues with nodejs relative to traditional languages of c++ etc ?
 
-Nodejs built on chrome's javascript runtime is fairly fast, and the io advantages cannot be matched by 
+> Nodejs built on chrome's javascript runtime is fairly fast, and the io advantages cannot be matched by 
 any traditional language. We can solve the compute-intensive problem with a well-designed architecture.
 In actual game development, nodejs get better performance than the traditional languages.
 
 * Do I have to develop in nodejs on server side because of using pomelo framework?
 
-At present, pomelo does not achieve multi-language support. But the language which can compile to js 
+> At present, pomelo does not achieve multi-language support. But the language which can compile to js 
 like coffeescript is ok.  
 
 * What operating system do pomelo framework support?
 
-Linux and Mac os. It has not been thoroughly tested in wondows.
+> Linux and Mac os. It has not been thoroughly tested in wondows.
 
 * Do pomelo framework work well in project wthout javascript on client side?
 
