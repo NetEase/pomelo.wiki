@@ -15,5 +15,6 @@ Its application architecture diagram is as below:
 
 ![uberchat](http://pomelo.netease.com/resource/documentImage/uberchat.png)
 
+The server which only contains a single node.js process receives requests from websocket.
 
 
