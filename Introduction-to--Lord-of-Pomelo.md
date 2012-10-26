@@ -2,7 +2,7 @@
 Lord of pomelo (LOP) is a distributed MMO RPG game Demo based on pomelo framework.
 
 ## About Lord of Pomelo
-Lord of Pomelo covers the mainstream MMORPG core content: three game scenes, eight role types, various types of game tasks, and a variety of props and weapons, as well as a variety of monsters and boss. Players can shuttle multiple virtual scene, complete a variety of tasks, enhance the level and interact with other players.
+Lord of Pomelo covers core content of the mainstream MMORPGs: it has three game scenes, eight different role types, various game tasks, and a variety of items and weapons, as well as a variety of monsters and boss. Players can shuttle multiple virtual scene, complete various of tasks, enhance the level and interact with other players.
 
 In order to investigate the ability of the pomelo server response, LOP with a real-time battle mode, most of the player's behavior behavior, including attack, use skills, the seizure of the props and the use of real time. After multiple rounds of optimization to achieve the load capacity of the single scene 800, the same time can guarantee a good response time, specific optimization of the process and results see (Link).
 
