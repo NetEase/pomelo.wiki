@@ -1,8 +1,8 @@
-In pomelo there are two app.js, one is in the game-server directory and the other is in web-server directory.They are corresponding to the game server and the web server, and each of them is server's entry. The following app.js configuration reference is just for game server.
+A pomelo project exists two app.js files, one is in game-server directory and the other is in web-server directory.They correspond to the game server and the web server respectively, and each of them is their server's entry. The following app.js configuration reference is only for the game server.
 
 ## Entrance of Application Setting
 
-The app.js is the entrance of pomelo project.When using the pomelo command line to create a new project, a default app.js file will be generated according to the basic information of the project. Its main content is as follows:
+The app.js is the entrance of pomelo project.When using the pomelo command line to create a new project, a default app.js file will be generated according to the basic project information. The main content is as follows:
 ```javascript
 var pomelo = require('pomelo');
 var app = pomelo.createApp();
@@ -13,6 +13,8 @@ app.defaultConfiguration();
 
 app.start();
 ```
+First it creates an application using pomelo; then it should make some basic configurations for the application, including setting application name, setting application directory. After that it makes default configuration of pomelo. These configurations are necessary conditions to create a project, and finally you can start the application.
+
 
 ## Variables and States Setting
 
