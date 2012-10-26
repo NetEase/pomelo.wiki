@@ -28,6 +28,7 @@ Application states information can be activated and inactivated by the enable an
 ```javascript
 app.enable('filter');
 app.enabled('filter'); //return true
+
 app.disable('filter');
 app.disabled('filter'); //return true
 ```
