@@ -35,4 +35,6 @@ Such scale-up architecture has following advantages:
 
 * Load separation: The architecture totally separates the connection code from the business logic code, and this is really necessary especially in broadcast-intensive application like game and chat.Intensive broadcast and network communication consume large amount of resource, however, the business logic processing  ability will not be influenced by broadcasting because of the separated architecture.
 
-* Simple switch: 
+* Simple switch: Users can switch channels or rooms that do not need to reconnect websocket because of this separated architecture.
+
+* Good scalability: We can launch more connector processes to deal with the increase of users, and use hash algorithm to map channels to different servers.
