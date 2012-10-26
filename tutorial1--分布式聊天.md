@@ -34,7 +34,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 基于pomelo的聊天室运行架构。
 我们要搭建的pomelo聊天室具有如下的运行架构：
 
- 
+ ![multi chat](http://pomelo.netease.com/resource/documentImage/multi_chat.png)
 
 在这个架构里， 前端服务器也就是connector专门负责承载连接， 后端的聊天服务器则是处理具体逻辑的地方。
 这样扩展的运行架构具有如下优势：
