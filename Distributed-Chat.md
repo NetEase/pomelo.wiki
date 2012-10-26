@@ -29,4 +29,10 @@ The distributed chat application architecture which we want to build is as follo
 
  ![multi chat](http://pomelo.netease.com/resource/documentImage/multi_chat.png)
 
-In this structure, the front-end servers named connector is responsible for holding connections, the chat server is in charge of processing logic business.
+In this architecture, the front-end servers named connector is responsible for holding connections, the chat server is in charge of processing business logic.
+
+Such scale-up architecture has following advantages:
+
+* Load separation: The architecture totally separates the connection code from the business logic code, and this is really necessary especially in broadcast-intensive application like game and chat.Intensive broadcast and network communication consume large amount of resource, however, the business logic processing  ability will not be influenced by broadcasting because of the separated architecture.
+
+* Simple switch: 
