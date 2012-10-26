@@ -17,4 +17,16 @@ Its application architecture diagram is as below:
 
 The server which only contains a single node.js process receives requests from websocket.
 
+It has following disadvantages:
 
+1. Poor scalability: only support single process node.js, can not distribute according to room/channel, and can not separate broadcast pressure from logic business processing either.
+
+2. Code redundancy: make simple encapsulation of socket.io, and only the server side contains 430 lines of code.
+
+Using pomelo to write this framework can be completely overcome these shortcomings.
+
+The distributed chat application architecture which we want to build is as follow:
+
+ ![multi chat](http://pomelo.netease.com/resource/documentImage/multi_chat.png)
+
+In this structure, the front-end servers named connector is responsible for holding connections, the chat server is in charge of processing logic business.
