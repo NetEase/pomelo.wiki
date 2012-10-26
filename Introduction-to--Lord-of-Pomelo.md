@@ -6,7 +6,7 @@ Lord of Pomelo covers core content of the mainstream MMORPGs: it has three game 
 
 In order to investigate the ability of the pomelo server response, LOP with a real-time battle mode, most of the player's behavior behavior, including attack, use skills, the seizure of the props and the use of real time. After multiple rounds of optimization to achieve the load capacity of the single scene 800, the same time can guarantee a good response time, specific optimization of the process and results see (Link).
 
-The entire game using a the pomelo framework standard development mode, the cluster server management, concurrent access can support 800 single scene, and by the LOP in parallel extension support, by adding a new server to improve overall response capability .
+LOP follow the pomelo framework standard development mode, the cluster server management, concurrent access can support 800 single scene, and by the LOP in parallel extension support, by adding a new server to improve overall response capability .
 
 ## Lord of Pomelo overall architecture
 
