@@ -128,17 +128,17 @@ Most of components will be loaded by default.Components loading can use the load
 app.load(pomelo.proxy, [options]);  //[options] optional
 ```
 
-Users can have custom components depending on the application needs, custom components design can refer to the Custom Component Development Reference.
+Users can have custom components depending on the application demands, custom components design can refer to the Custom Component Development Reference.
 
 ## Router Configuration
 
-The router is mainly responsible for maintaining the routing information, route calculation, route result cache, switch routing strategies and update routing information according to the application demands. The user can customize different routing rules for different servers, and these can be configured in app.js. Such as chat server configuration routing rules:
+The router is mainly responsible for maintaining the routing information, routing calculation, routing result cache, switch routing strategies and update routing information according to the application demands. Users can customize different routing rules for different servers, and these can be configured in app.js. For example:
 
 ```javascript
 app.route('chat', routeUtil.chat);
 ```
 
-Users can define the routing rules for different servers, for example:
+Users can define routing rules for different servers, for example:
 
 ```javascript
 routeUtil.chat = function(session, msg, app, callback) {
