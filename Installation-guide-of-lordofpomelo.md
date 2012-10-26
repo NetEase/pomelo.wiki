@@ -22,7 +22,7 @@ players concurrent access in one scene and shorten the response time to 200 mill
 
 ## Create database
 
-location of sql file: './game-server/config/schema/Pomelo.sql'
+Please create database with file './game-server/config/schema/Pomelo.sql'.
 
 * Install mysql database
 * Login database: `mysql -uUsername -pPassword`
@@ -32,7 +32,7 @@ location of sql file: './game-server/config/schema/Pomelo.sql'
 
 ### Modify database configuration
 
-The database configuration locate in './game-server/config/mysql.json' which you can modify the parameters.
+The database configuration locates in './game-server/config/mysql.json' which you can modify the parameters.
 ```json
 
     {
@@ -70,7 +70,7 @@ websocket support. By the way, chrome is recommended.
 
 ## Solution for some problems
 
-1. port conflicts
+* port conflicts
 
 Modify configuration which locates in './game-server/config/server.json':
 
@@ -124,7 +124,7 @@ IMAGE_URL: "http://192.168.147.207:81"
 
 BASE_URL is the access of http and you can get static resources by IMAGE_URL.
 
-## Details fo configurations
+## Details for configurations
 
 * ./game-server/config/master.json
 
