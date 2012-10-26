@@ -154,17 +154,17 @@ The callback function returns the id of the server, and here uses the dispatcher
 
 ## Filter Configuration
 
-When a client requests to reach the server, after filter chain and handler processing, and finally generate a response back to the client. The handler is the business logic implemented, the filter is ready to work and clean-up work to achieve facilitate code modularization and reuse. pomelo itself provides some filter, another user can customize the filter according to the application needs.
+When a client request reaches the server, it will be processed by filter chain and handlers, and finally generate a response back to the client. The handler is the business logic implemented, the filter is ready to work and clean-up work to achieve facilitate code modularization and reuse. Pomelo itself provides some filters, users can customize the filter according to the application needs.
 
 * serial： mainly responsible for ensuring that all requests from the client to the server will be sent in order.
 ```javascript
 app.filter(pomelo.filters.serial());
 ```
-* time： mainly responsible for statistical request response time.
+* time： mainly responsible for recording requests response time.
 ```javascript
 app.filter(pomelo.filters.time());
 ```
-* timeOut: mainly responsible for monitoring request response time, if overtime gives warning.
+* timeout: mainly responsible for monitoring requests response time, if the timeout happens it gives a warning.
 ```javascript
 app.filter(pomelo.filters.timeout());
 ```
