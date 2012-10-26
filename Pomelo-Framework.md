@@ -19,7 +19,7 @@ Pomelo框架提供了一套灵活，快捷的服务器类型系统。通过Pomel
 其实无论frontend也好，backend也好，从上层来看都是一个服务的容器。开发者可以根据容器的职责特性来选择将代码填充到不同的容器中。例如：可以把处理连接的代码放到frontend容器中以获得提供连接服务的服务器类型，而把场景、聊天等代码放到backend容器中获得提供场景服务和聊天服务的服务器类型，如下图所示。也就是说，frontend和backend对外提供什么服务，完全由开发者填充的代码决定。这样，开发者只需要把精力集中在两件事情上：游戏服务器全局的节点分配，以及每个节点上填充的业务代码即可。配置完成后，由Pomelo框架负责将各个服务节点启动并管理起来。
 
 <center>
-![container](http://pomelo.netease.com/resource/pomelo-framework/container.png)
+![container](http://pomelo.netease.com/resource/documentImage/container.png)
 </center>
  
 #请求/响应流程
@@ -30,14 +30,14 @@ Pomelo框架提供了一套灵活，快捷的服务器类型系统。通过Pomel
 Request消息，包含上行和下行两个消息，服务器处理后会返回响应，Pomelo框架会仔细维护好请求和响应之间的对应关系；而notify则是单向的，是客户端通知服务器端的消息，服务器处理后无需向客户端返回响应。请求到达服务器后，先会到达客户端所连接的frontend服务器，后者会根据请求的类型和状态信息将请求分发给负责处理该请求的服务器，整个流程如下图所示：
 
 <center>
-![request and response](http://pomelo.netease.com/resource/pomelo-framework/request-and-response.png) 
+![request and response](http://pomelo.netease.com/resource/documentImage/request-and-response.png) 
 </center>
 
 ##请求处理流程
 当请求路由到目标服务节点后，将进入请求的处理流程。在Pomelo中，请求的处理逻辑主要由游戏开发者完成。请求的处理代码根据职责划分为两大部分：handler和filter。与游戏业务逻辑相关的代码放在handler中完成；而业务逻辑之外的工作，则可以放在filter中。Filter可以看成是请求流程的扩展点。单个服务器上，请求的处理流程如下图所示：
  
 <center>
-![request flow](http://pomelo.netease.com/resource/pomelo-framework/request-flow.png)
+![request flow](http://pomelo.netease.com/resource/documentImage/request-flow.png)
 </center>
 
 Filter分为before和after两类，每类filter都可以注册多个，并按注册的顺序出现在请求的处理流程上。
@@ -108,7 +108,7 @@ Pomelo中提供两类channel：具名channel和匿名channel。
 两种channel对上层的表现形式不一样，但底层的推送机制是相似的。Channel的推送过程分为两步：第一步从channel所在的服务器进程将消息推送到玩家客户端所连接的frontend进程；第二步则是通过frontend进程将消息推送到玩家客户端。第一步的推送的实现主要依赖于底层的RPC框架（下一节中介绍）。推送前，会根据玩家所在的frontend服务器id进行分组，一条消息只会往同一个frontend服务器推送一次，不会造成广播消息泛滥的问题。
 
 <center>
-![channel](http://pomelo.netease.com/resource/pomelo-framework/channel.png)
+![channel](http://pomelo.netease.com/resource/documentImage/channel.png)
 </center>
 
 #RPC框架
@@ -129,7 +129,7 @@ Pomelo的RPC框架中，引入了多层抽象来解决上述的两个问题。
 在RPC客户端，层次结构如下图所示：
 
 <center>
-![rpc client](http://pomelo.netease.com/resource/pomelo-framework/rpc-client.png)
+![rpc client](http://pomelo.netease.com/resource/documentImage/rpc-client.png)
 </center>
  
 在最底层，使用mail box的抽象隐藏了底层通讯协议的细节。一个mail box对应一个远程服务器的连接。Mail box对上提供了统一的接口，如：连接，发送，关闭等。Mail box内部则可以提供不同的实现，包括底层的传输协议，消息缓冲队列，传输数据的包装等。开发者可以根据实际需要，实现不同的mail box，来满足不同的底层协议的需求。
@@ -163,7 +163,7 @@ Pomelo框架同时也提供了直接调用RPC的入口，如果上层代码明�
 在RPC服务提供端，层次结构相对简单一些，如下图所示：
 
 <center>
-![rpc server](http://pomelo.netease.com/resource/pomelo-framework/rpc-server.png)
+![rpc server](http://pomelo.netease.com/resource/documentImage/rpc-server.png)
 </center>
  
 最底下的是acceptor层，主要负责网络监听，消息接收和解析。Acceptor层与mail box层相对应，可以看成是网络协议栈上同一层上的两端，即从mail box层传入的消息与acceptor层上传出的消息应该是同样的内容。所以这两端的实例必须一致，使用同样的底层传输协议，对传输的数据使用同样格式进行封装。在客户端替换了mail box的实现，则在服务提供端也必须替换成对应的acceptor实现。
