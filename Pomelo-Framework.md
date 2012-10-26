@@ -11,7 +11,7 @@ Pomelo框架提供了一套灵活，快捷的服务器类型系统。通过Pomel
 在Pomelo框架中，根据服务器的职责不同，服务器主要分为frontend和backend两大类型。二者的关系如下图所示：
 
 <center>
-![server type](http://pomelo.netease.com/resource/pomelo-framework/server-type.png)
+![server type](http://pomelo.netease.com/resource/documentImage/server-type.png)
 </center>
  
 其中，Frontend负责承载客户端的连接，与客户端之间的所有请求和响应包都会经过frontend。同时，frontend也负责维护客户端session并把请求路由给后端的backend服务器。Backend则负责接收frontend分发过来的请求，实现具体的游戏逻辑，并把消息回推给frontend，再最终发送给客户端。在这两类服务器的基础上，可以派生出各种需要的服务器类型，继而生成各种类型的服务器节点。
