@@ -92,13 +92,13 @@ app.configure('development', 'chat', function(){
 This configuration only brings chat servers under development mode into effect.
 
 ### Initial Content Examples
-Users can make different configurations for different servers according to various demands of the application, for example to configure the startup file of mysql in the global
+Users can make different configurations for different servers according to various demands of the application. For example, to configure the startup file of mysql in the global:
 ```javascript
 app.configure('development|production', function(){
      app.set('mysql', app.get('dirname')+'/config/mysql.json');
 });
 ```
-Furthermore you can make configurations on a specific server, such as:
+Furthermore, you can make configuration on a specific server:
 
 ```javascript
 var initArea = function(){
