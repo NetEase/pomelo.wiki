@@ -7,3 +7,13 @@ Pomelo is really a game framework, but it is essentially a high real-time, scala
 Because of the complexity of the game in scene management, client Animation, they are not suitable entry level application for the pomelo. Chat application is usually the first application which developers contact with node.js, and therefore more suitable for the tutorial.
 
 Generally the entry application of node.js is based on socket.io development of ordinary chat rooms. Because it is based on single-process node.js development, it hit a discount in scalability. For example, if you want to improve it to a multi-channels chat room like irc, the increase number of channels will inevitably lead the single-process node.js overloaded.
+
+## From a single process to multi-process, From socket.io to pomelo
+A native chat room application based socket.io, take [uberchat] (http://github.com/joshmarshall/uberchat ) for example.
+
+Its application architecture diagram is as below:
+
+![uberchat](http://pomelo.netease.com/resource/documentImage/uberchat.png)
+
+
+
