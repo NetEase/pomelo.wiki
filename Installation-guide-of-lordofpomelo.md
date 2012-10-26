@@ -1,5 +1,3 @@
-## Introduction to lordofpomelo
-
 Lordofpomelo is a massively multiplayer online role-playing game for pomelo framework and composed of 
 character, mob, equipment, battle, chat, skill, upgrade and task system etc.
 
