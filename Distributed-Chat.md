@@ -1,4 +1,4 @@
-## why chat?
+## Why chat?
 Pomelo is a game framework, why the tutorial starts from chat?
 
 Pomelo is really a game framework, but it is essentially a high real-time, scalable, multi-process application framework. In addition to the special part of the game library in the library section, the rest of the frame can be completely used for the development of real-time web application. And compared with some node.js high real-time application framework such as derby, socketstream, meteor etc, it has a better scalability.
