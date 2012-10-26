@@ -118,7 +118,7 @@ please fix configuration in 'config/admin.json'.
 
 ## Project in production environment
 
-If multi-server, not only all the server should support 'ssh agent forward' but also the project directory structure of each
+If multi-server, not only all the servers should support 'ssh agent forward' but also the project directory structure of each
 server is exactly the same in production environment ,
 
 Some references about 'ssh agent forward':
