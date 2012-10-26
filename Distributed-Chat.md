@@ -8,7 +8,7 @@ Because of the complexity of the game in scene management, client Animation, the
 
 Generally the entry application of node.js is based on socket.io development of ordinary chat rooms. Because it is based on single-process node.js development, it hit a discount in scalability. For example, if you want to improve it to a multi-channels chat room like irc, the increase number of channels will inevitably lead the single-process node.js overloaded.
 
-## From a single process to multi-process, From socket.io to pomelo
+## From a single process To multi-process, From socket.io To pomelo
 A native chat room application based socket.io, take [uberchat] (http://github.com/joshmarshall/uberchat ) for example.
 
 Its application architecture diagram is as below:
