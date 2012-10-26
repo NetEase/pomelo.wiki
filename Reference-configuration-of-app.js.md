@@ -25,9 +25,9 @@ Application states information can be activated and inactivated by the enable an
 
 ```javascript
 app.enable('filter');
-app.enabled('filter'); //返回true
+app.enabled('filter'); //return true
 app.disable('filter');
-app.disabled('filter'); //返回true
+app.disabled('filter'); //return true
 ```
 
 Users can load configuration files and services through loadConfig and loadService methods, after loading the file parameters will be mounted directly to the application object. For example to load mysql.json file, the specific code as follows:
@@ -46,7 +46,7 @@ Users can load configuration files and services through loadConfig and loadServi
 
 ```javascript
 app.loadConfig('mysql.json');
-var host = app.mysql.host; //返回 127.0.0.1
+var host = app.mysql.host; //return 127.0.0.1
 app.loadService('scheduleService');
 ```
 
