@@ -13,17 +13,17 @@ app.defaultConfiguration();
 
 app.start();
 ```
-First it creates an application using pomelo; then it should make some basic configurations for the application, including setting application name, setting application directory. After that it makes default configuration of pomelo. These configurations are necessary conditions to create a project, and finally you can start the application.
+First it creates an application using pomelo; then it should make some basic configurations for the application, including setting application name and directory. After that it makes default configuration of pomelo. These configurations are necessary conditions to create a project, and finally you can start the application.
 
 
 ## Variables and States Setting
 
-Application variables can be accessed through the set and get methods, for example, to access the server object, and the specific code as follows:
+Application variables can be accessed through the set and get methods. For example, to access the server object, the specific code is as follows:
 ```javascript
 app.set('server',server);
 var server = app.get('server');
 ```
-Application states information can be activated and inactivated by the enable and disable methods, for example, you want to activate or inactivate application's schedulerService state.Also, the user can use enabled and disabled methods to judge whether the state exists, if exists returns true, otherwise returns false. Specific code as follows:
+Application states information can be activated and inactivated by the enable and disable methods. Furthermore, users can call enabled and disabled methods to check states' existence, if exists returns true, otherwise returns false. For example, you want to activate or inactivate application's filter state and check its states' existence, specific code is as follows:
 
 ```javascript
 app.enable('filter');
