@@ -13,10 +13,10 @@
 > 使用pomelo start时， 系统会在文件中记住每个已经启动进程的pid， 这样可以方便地使用pomelo stop命令将所有相关进程关掉。使用node app.js有可能在特定情况下出现后台进程没杀干净的情况，这时重新启应用会出现端口冲突。一般建议用pomelo start。
 
 * 后台进程在跑，没有kill干净，导致端口冲突，怎么处理?
-> 本地调试可参考game-server/bin/shutdown.sh命令简单粗暴地将所有后台所有node进程kill掉。 production环境必须用pomelo start, pomelo stop来完成。 
+> 本地调试可参考./game-server/bin/shutdown.sh命令简单粗暴地将所有后台所有node进程kill掉。 production环境必须用pomelo start, pomelo stop来完成。 
 
 * 如何在某个进程的命令行添加参数， 如调试端口等？
-> 修改配置文件config/server.json，为目标服务器添加args参数，例如为connector服务器添加参数如下：
+> 修改配置文件./game-server/config/server.json，为目标服务器添加args参数，例如为connector服务器添加参数如下：
 `“connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
 "args":"--debug=[port], --trace, --prof, --gc"}]`
 * 开发环境的启动与产品环境下的启动有什么不同?
