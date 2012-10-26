@@ -13,7 +13,7 @@ app.defaultConfiguration();
 
 app.start();
 ```
-First it creates an application using pomelo; then it should make some basic configurations for the application, including setting application name and directory. After that it makes default configuration of pomelo. These configurations are necessary conditions to create a project, and finally you can start the application.
+Firstly, it creates an application using pomelo; then it should make some basic configurations for the application, including setting application name and directory. After that it makes default configuration of pomelo. These configurations are necessary conditions to create a project, and finally you can start the application.
 
 
 ## Variables and States Setting
@@ -23,7 +23,7 @@ Application variables can be accessed through the set and get methods. For examp
 app.set('server',server);
 var server = app.get('server');
 ```
-Application states information can be activated and inactivated by the enable and disable methods. Furthermore, users can call enabled and disabled methods to check states' existence, if exists returns true, otherwise returns false. For example, you want to activate or inactivate application's filter state and check its states' existence, specific code is as follows:
+Application states information can be activated and inactivated by the enable and disable methods. Furthermore, users can call enabled and disabled methods to check states' existence, if exists returns true, otherwise returns false. For example, you want to activate or inactivate application's filter state and check its states' existence, and the specific code is as follows:
 
 ```javascript
 app.enable('filter');
@@ -32,10 +32,11 @@ app.disable('filter');
 app.disabled('filter'); //return true
 ```
 
-Users can load configuration files and services through loadConfig and loadService methods, after loading the file parameters will be mounted directly to the application object. For example to load mysql.json file, the specific code as follows:
+Users can load configuration files and services through loadConfig and loadService methods, after loading the parameters will be mounted directly to the application object. For example, loading mysql.json file, the specific code is as follows:
 
 
 ```json
+//mysql.json
 {
   "development":
     {
@@ -54,15 +55,15 @@ app.loadService('scheduleService');
 
 ## Rules of Configuration
 
-The server configuration is mainly done by the configure () method, a complete app.configure configuration parameters are as follows:
+The server's configuration is mainly done by the app.configure method, the parameters of the method are as follows:
 ```javascript
 app.configure([env], [serverType], [function]);
 ```
 
-The first two parameters are optional, the following parameter description:
-* env: Runtime environment, can be set to development, production or development | production.
-* serverType: Server type, if set this parameter only do initialization on this type of server, otherwise all servers perform initialization function.
-* function: The specific initialization operation, the internal can contain any js method.
+The first two parameters are optional, the parameters' descriptions are as follows:
+* env: runtime environment, can be set as development, production or development | production.
+* serverType: server type, if set this parameter only this type of server do initialization function, otherwise all servers perform initialization function.
+* function: the specific initialization operation, it can be any js method.
 
 Some configuration examples are as follows:
 
@@ -72,7 +73,7 @@ app.configure(function(){
 });
 ```
 
-This configuration will bring all servers under all modes (development / production) into effect.
+This configuration brings all servers under all modes (development / production) into effect.
 
 ### Example Two
 ```javascript
@@ -80,7 +81,7 @@ app.configure('development', function(){
 });
 ```
 
-This configuration will only bring all servers under a fixed mode into effect.
+This configuration only brings all servers under a fixed mode into effect.
 
 ### Example Three
 ```javascript
@@ -88,7 +89,7 @@ app.configure('development', 'chat', function(){
 });
 ```
 
-This configuration will only bring chat servers under development mode into effect.
+This configuration only brings chat servers under development mode into effect.
 
 ### Initial Content Examples
 Users can make different configurations for different servers according to various demands of the application, for example to configure the startup file of mysql in the global
