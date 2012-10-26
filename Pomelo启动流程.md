@@ -2,6 +2,8 @@
 
 该框架启动的模型如下图：
 
+![start_model](http://pomelo.netease.com/resource/documentImage/start_model.png)
+
 ### 启动入口
 在使用pomelo进行游戏开发时，game-server目录中的app.js是整个游戏服务器的入口，pomelo的启动也是从app.js的运行进入。app.js创建项目并启动服务器的代码如下：
 ```javascript
@@ -41,6 +43,8 @@ master服务器首先会加载master组件，在master组件中会启动master�
 * connection: connection组件主要负责启动用户连接信息的统计服务。
 
 组件加载情况具体如下图所示：
+
+![components_load](http://pomelo.netease.com/resource/documentImage/components_load.png)
 
 ## AdminConsole
 在master服务器启动时，系统会启动adminConsole。adminConsole是pomelo的监控模块，可以通过web端的方式来对游戏服务器集群的运行状态，性能，日志等进行实时的监控adminConsole主要分为三种角色，包括master,monitor和client。
