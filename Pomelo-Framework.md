@@ -173,4 +173,4 @@ Pomelo框架同时也提供了直接调用RPC的入口，如果上层代码明�
 最上层的是远程服务层，即提供远程服务业务逻辑的地方，由Pomelo框架自动加载remote代码来完成。
 
 # 总结
-以上内容详细阐述了pomelo框架服务器类型划分、请求/响应流程、Channel广播机制和RPC框架四个核心部分的设计细想和方案，他们很好的解决了服务器的抽象与扩展、请求响应和服务器间通讯等问题，保证了框架的可扩展、灵活易用性及高性能等特性。在此基础上，游戏开发者就可以避免枯燥乏味的底层逻辑和重复劳动，专注于游戏业务逻辑的开发，按照pomelo框架提供的[api文档](http://pomelo.netease.com/api.html)，结合[pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南)，[架构概览](https://github.com/NetEase/pomelo/wiki/pomelo%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)等上手文档，便可以轻松的进行游戏开发工作。
+以上内容详细阐述了pomelo框架服务器类型划分、请求/响应流程、Channel广播机制和RPC框架四个核心部分的设计细想和方案，他们很好的解决了服务器的抽象与扩展、请求响应和服务器间通讯等问题，保证了框架的可扩展、灵活易用性及高性能等特性。在此基础上，游戏开发者就可以避免枯燥乏味的底层逻辑和重复劳动，专注于游戏业务逻辑的开发，按照pomelo框架提供的[api文档](http://pomelo.netease.com/api.html)，结合[pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南)，[架构概览](https://github.com/NetEase/pomelo/wiki/pomelo%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)等文档，便可以轻松的进行游戏开发工作。
