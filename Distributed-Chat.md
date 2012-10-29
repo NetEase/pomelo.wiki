@@ -97,3 +97,48 @@ The logic of chat includes the following sections:
 *   Broadcasting: all clients in the same chat room receive and show messages.
 
 *   Leaving: this section needs to do some clean-up work, including cleaning up the session and channel information.
+
+### Entering
+
+Achieved function effect is as shown below:
+User enters user name, name of chat room, user joins the chat room.
+
+#### Client
+
+Clients need to send a request to the server, the first request must give to the connector process, because the server needs to register the session information for the first time(page code layout in this tutorial omitted).
+
+```javascript
+pomelo.request('connector.entryHandler.enter', function(){
+}); 
+```
+
+The above request string 'connector.entryHandler.enter' representing the name of server type, the file name of the service and the corresponding method name respectively.
+
+#### Server
+
+The connector receiving messages doesn't need any configuration, only create a new file named entryHandler.js under the connector/handler directory. We just need to implement the enter method, and the server will automatically perform the corresponding handler, the specific code is as follows:
+
+```javascript
+handler.enter = function(request, session, next) {
+	session.userLogined(uid);
+	session.on('closing', onUserLeave);
+};
+```
+
+#### Server add user into channel
+
+Using the rpc method to add the logged in user into the channel.
+
+```javascript
+app.rpc.chat.chatRemote.add(session, uid, opts, function(data){});
+```
+
+app is the object of pomelo, app.rpc represents the remote rpc call between the front and the end servers, the last three parameters correspond to the server name, the file name and the name of the method respectively. In order to finish this rpc call, you only need to create a new file named chatRemote.js in chat/remote directory, and implement the add method.
+
+```javascript
+handler.add = function(uid, opts, cb){
+    var channel = channelService.getLocalChannelSync(opts); 
+    if(!!channel)
+        channel.add(uid, null, cb);
+};
+```
