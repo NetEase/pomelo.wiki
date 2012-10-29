@@ -248,3 +248,35 @@ If we want to scale up, we just need to modify servers.json.
    }
 }
 ```
+
+This way we easily change the single connector, chat server into multiple connector, chat server architecture. After scale up, there are more than one connector server in front, in order to balance the load of different connector servers, we add a gate server. The gate server is mainly responsible for allocate user in different connector servers, in this application we use the user name's hash value to select connector server.
+
+The architecture diagram after scale up is as follow:
+
+![multi chat](http://pomelo.netease.com/resource/documentImage/multi_chat.png)
+
+### Configure router
+When extended to multiple servers, we need to add different routing configurations for different types of servers.The code below is the chat server routing configuration, in order to reduce application's complexity, we just do hash processing on room name, the detailed description of the configuration can refer to [app.js配置说明](https://github.com/NetEase/pomelo/wiki/%E6%B8%B8%E6%88%8F%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84app.js%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83)。Specific code is as follow：
+
+```javascript
+//routeUtil.js
+exp.chat = function(session, msg, app, cb) {
+    var chatServers = app.getServersByType('chat'); 
+    if (!chatServers) {
+     	cb(new Error('can not find chat servers.'));
+		return;
+    }
+    var res = dispatcher.dispatch(session.rid, chatServers);
+    cb(null, res.id);
+};
+```
+```javascript
+//app.js
+app.configure('production|development', function() {
+       app.route('chat', routeUtil.chat);
+});
+```
+
+# Source Code
+The tutorial source code can be obtained by using the following command:
+> git clone https://github.com/NetEase/pomelo-chat.git
