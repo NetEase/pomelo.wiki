@@ -38,3 +38,29 @@ Such scale-up architecture has following advantages:
 * Simple switch: Users can switch channels or rooms that do not need to reconnect websocket because of this separated architecture.
 
 * Good scalability: We can launch more connector processes to deal with the increase of users, and use hash algorithm to map channels to different servers.
+
+Below, we will start to build this application with pomelo, and we will find that it only needs less than 100 lines of code to build such a complex architecture.
+
+## Initialization of Code Structure
+Application of the code structure can be initialized by using the following command:
+
+`$:pomelo init chatofpomelo`
+
+The code structure is shown below:
+
+![chat directory](http://pomelo.netease.com/resource/documentImage/chatDir.png)
+
+Description:
+
+* game-server: all the game business logic code is in this directory.The file app.js is the entrance of the server, and all the game logic and functions start from here.
+
+* web-server: web server which used by game server(including login logic), the client js, css and static resources.
+
+* config: Generally, a project needs a lot of configurations and you can finish them by JSON files here. In game project, some configurations have be created such as log, master-server and other servers at initialization. Also, you can add database, map and numerical tabular configuration etc.
+
+* logs: Logs are essential for the project and contain a number of infomations which you can get the project runing state from.
+
+* shared: Both some configurations and code resources can be shared between front end and back end if you choose javascript to run client.
+
+
+
