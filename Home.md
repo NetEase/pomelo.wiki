@@ -28,7 +28,5 @@
 
 * [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
 
-
-***
+<br/>
 ## [Home in chinese] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)
-***
