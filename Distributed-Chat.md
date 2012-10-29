@@ -85,3 +85,15 @@ Enter http://localhost:3001, if the web server is running successfully, the foll
 ![welcome page](http://pomelo.netease.com/resource/documentImage/welcome.png)
 
 Click the Test Code button, the pop of 'hello, pomelo' prove the success of the client and server communication.
+
+## The start of Chat Logic Coding
+
+The logic of chat includes the following sections:
+
+*   Entering: this part of the logic is responsible for registering user information to session, and add user into the channel of chat room.
+
+*   Chatting: this section includes sending requests from the client, and receiving requests by the server.
+
+*   Broadcasting: all clients in the same chat room receive and show messages.
+
+*   Leaving: this section needs to do some clean-up work, including cleaning up the session and channel information.
