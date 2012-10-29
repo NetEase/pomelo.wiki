@@ -75,3 +75,13 @@ start game server
 start web server
 
 `$:cd web-server && node app.js`
+
+The web server contains the pomelo client, when the web server is started, the client is automatically loaded into the browser. Clients send requests to the game server via websocket, the server can push messages to the client after connected by pomelo.
+
+test
+
+Enter http://localhost:3001, if the web server is running successfully, the following page will appear in the browser:
+
+![welcome page](http://pomelo.netease.com/resource/documentImage/welcome.png)
+
+Click the Test Code button, the pop of 'hello, pomelo' prove the success of the client and server communication.
