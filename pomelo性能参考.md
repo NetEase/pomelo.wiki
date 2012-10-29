@@ -30,7 +30,7 @@ CCU：游戏在线用户总数（包括现实和自动机器人）
 ###测试环境及方法
 测试服务器运行在千兆网卡环境，客户端运行在9台debian 6的虚拟机上。游戏服务器的硬件环境如下表格所示
 
-
+![test evniorment](http://pomelo.netease.com/resource/perform/env.png) 
 
 尽管上面的服务器配置还好，但是我们没有在所有的核上进行测试，只使用了6个进程（4个CONNECT,1个场景，1个MASTER)来运行服务。CONNECT的服务器数据可以减少一半。因此也可以在4核的机器上完全运行。
 
@@ -54,9 +54,11 @@ CCU：游戏在线用户总数（包括现实和自动机器人）
 完全正常模拟游戏的逻辑，包括登录，移动，打怪及抢宝等功能，这些操作发生时，每个用户的操作信息都需要发生给其他在线用户，属于广播的类型。
 每个在线的用户会每隔2秒发起一次清求，请求的数据大部分在30～240 byte 大小之间。
 
+![boardcast result](http://pomelo.netease.com/resource/perform/boardcast.png) 
 
 服务器运行一段时间后的占用资源如下：
 
+![boardcast resource percent](http://pomelo.netease.com/resource/perform/bdtop.png) 
 
 ##稳定性
 
@@ -64,26 +66,27 @@ CCU：游戏在线用户总数（包括现实和自动机器人）
 
 ###系统CPU运行情况
 
+![boardcast resource percent](http://pomelo.netease.com/resource/perform/scpu.png) 
 
 ###单个CPU的运行数据
 
-
+![single cpu percent](http://pomelo.netease.com/resource/perform/sscpu.png) 
 
 
 ###系统内存运行结果
 
 
+![smemoryresource percent](http://pomelo.netease.com/resource/perform/smemory.png) 
 
 
 ###系统负载运行结果
 
-
+![load percent](http://pomelo.netease.com/resource/perform/sload.png) 
 
 ###网络IO运行结果
 
-
+![io percent](http://pomelo.netease.com/resource/perform/sio.png) 
 
 ##总结
 
 尽管随着游戏的功能需求会与我们的测试用例不同，但是抽象后的业务逻辑基本上差不多，本游戏引擎从上面的测试结果完全可以满足大部门的游戏应用。当然，游戏的逻辑操作的性能会影响到整体的性能，从上面引擎的测试数据可以看出，引擎底层的性能表现稳定。用户只需要重点关注本业务的相关性能问题。
-
