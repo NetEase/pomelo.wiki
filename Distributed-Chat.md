@@ -62,5 +62,16 @@ Description:
 
 * shared: Both some configurations and code resources can be shared between front end and back end if you choose javascript to run client.
 
+Initialization && Test:
 
+install npm package
 
+`$:sh npm-install.sh`
+
+start game server
+
+`$:pomelo start`
+
+start web server
+
+`$:cd web-server && node app.js`
