@@ -126,9 +126,10 @@ web-server的启动方式：
 ```json
 
 BASE_URL: "http://127.0.0.1:3015",
-IMAGE_URL: "http://192.168.147.207:81"
+IMAGE_URL: "http://192.168.147.207:81",
+GATE_PORT:3014
 ```
-BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址。
+BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址，GATE_PORT是前段gate的端口号。
 
 # 配置文件汇总说明
 * ./game-server/config/master.json
