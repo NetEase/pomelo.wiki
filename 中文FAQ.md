@@ -10,7 +10,7 @@
 > pomelo是基于socket.io开发的， 目前socket.io几乎支持所有语言的客户端开发包。可参考[socket.io的wiki](https://github.com/LearnBoost/socket.io/wiki) 
 
 * 使用pomelo start命令与使用game-server/node app.js启动game server有什么区别？
-> 使用pomelo start时， 系统会在文件中记住每个已经启动进程的pid， 这样可以方便地使用pomelo stop命令将所有相关进程关掉。使用node app.js有可能在特定情况下出现后台进程没杀干净的情况，这时重新启应用会出现端口冲突。一般建议用pomelo start。
+> 使用pomelo start时， 系统会在文件中记住相关启动选项，如当前的启动模式是production还是development，是否daemon模式等等。使用node app.js则没有记录这些信息， 这有可能导致pomelo stop时出现问题。一般建议用pomelo start。
 
 * 后台进程在跑，没有kill干净，导致端口冲突，怎么处理?
 > 本地调试可使用pomelo kill命令， 也可使用shutdown.sh命令简单粗暴地将所有后台所有node进程kill掉。 production环境必须用pomelo stop来完成，否则可能丢数据。 shutdown.sh的内容：
