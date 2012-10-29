@@ -30,7 +30,7 @@ CCU：游戏在线用户总数（包括现实和自动机器人）
 ###测试环境及方法
 测试服务器运行在千兆网卡环境，客户端运行在9台debian 6的虚拟机上。游戏服务器的硬件环境如下表格所示
 
-![test evniorment](http://pomelo.netease.com/resource/perform/env.png) 
+![test evniorment](http://pomelo.netease.com/resource/documentImage/perform/env.png) 
 
 尽管上面的服务器配置还好，但是我们没有在所有的核上进行测试，只使用了6个进程（4个CONNECT,1个场景，1个MASTER)来运行服务。CONNECT的服务器数据可以减少一半。因此也可以在4核的机器上完全运行。
 
@@ -44,7 +44,7 @@ CCU：游戏在线用户总数（包括现实和自动机器人）
 主要测试服务器的输入与输出网络阻塞性能，客户端与服务端通过Hello-World的模式进行，类似游戏场景的私人聊天或者互不影响的用户操作行为。
 
 
-这个测试场景比较简单，服务器没有过多的逻辑处理，基本上属于抛球的方式来运行。网络的速度按发送数据的80K运行，基本可以达到6000在线并发用户。
+这个测试场景比较简单，服务器没有过多的逻辑处理，基本上属于抛球的方式来运行。网络的速度按发送数据的每个包8K大小运行，基本可以达到15000在线并发用户。
 即
         15000*80=～100MB/s 
 
@@ -54,11 +54,11 @@ CCU：游戏在线用户总数（包括现实和自动机器人）
 完全正常模拟游戏的逻辑，包括登录，移动，打怪及抢宝等功能，这些操作发生时，每个用户的操作信息都需要发生给其他在线用户，属于广播的类型。
 每个在线的用户会每隔2秒发起一次清求，请求的数据大部分在30～240 byte 大小之间。
 
-![boardcast result](http://pomelo.netease.com/resource/perform/boardcast.png) 
+![boardcast result](http://pomelo.netease.com/resource/documentImage/perform/boardcast.png) 
 
 服务器运行一段时间后的占用资源如下：
 
-![boardcast resource percent](http://pomelo.netease.com/resource/perform/bdtop.png) 
+![boardcast resource percent](http://pomelo.netease.com/resource/documentImage/perform/bdtop.png) 
 
 ##稳定性
 
@@ -66,26 +66,26 @@ CCU：游戏在线用户总数（包括现实和自动机器人）
 
 ###系统CPU运行情况
 
-![boardcast resource percent](http://pomelo.netease.com/resource/perform/scpu.png) 
+![boardcast resource percent](http://pomelo.netease.com/resource/documentImage/perform/scpu.png) 
 
 ###单个CPU的运行数据
 
-![single cpu percent](http://pomelo.netease.com/resource/perform/sscpu.png) 
+![single cpu percent](http://pomelo.netease.com/resource/documentImage/perform/sscpu.png) 
 
 
 ###系统内存运行结果
 
 
-![smemoryresource percent](http://pomelo.netease.com/resource/perform/smemory.png) 
+![smemoryresource percent](http://pomelo.netease.com/resource/documentImage/perform/smemory.png) 
 
 
 ###系统负载运行结果
 
-![load percent](http://pomelo.netease.com/resource/perform/sload.png) 
+![load percent](http://pomelo.netease.com/resource/documentImage/perform/sload.png) 
 
 ###网络IO运行结果
 
-![io percent](http://pomelo.netease.com/resource/perform/sio.png) 
+![io percent](http://pomelo.netease.com/resource/documentImage/perform/sio.png) 
 
 ##总结
 
