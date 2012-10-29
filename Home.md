@@ -1,4 +1,5 @@
- 
+<br/>
+***[中文文档] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)***
 
 ### User guide
 
@@ -27,6 +28,3 @@
 ### Presentations and slides
 
 * [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
-
-<br/>
-## [Home in chinese] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)
