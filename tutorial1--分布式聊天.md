@@ -66,7 +66,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 * shared: 存放前后端、game-server与web-server共用代码。
 
-测试初始化：
+初始化&&测试：
 
 安装npm包
 
