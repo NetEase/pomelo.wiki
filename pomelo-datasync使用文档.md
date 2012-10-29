@@ -7,7 +7,7 @@ pomelo sync 模块是把根据用户配置定时的同步数据到持久层，�
 
 类似与IBATIS的配置，但是ORM完全由用户配置控制，具有很大的灵活性，因此，可以应用于自己的不同数据层中，如其他的MONGODB等。
 ## 安装
-npm install data-sync
+npm install pomelo-sync
 
 ## 使用方法
 ``` javascript
