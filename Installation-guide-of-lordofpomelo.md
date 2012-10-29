@@ -147,7 +147,7 @@ The configuration information for static resources in client and http accessing.
 
 ## Supplementary for login
 
-Not only you can create a new account, but also use account of github, google, facebook, twitter and Sina Weibo after authorized
+Not only you can create a new account, but also use account of github, google, facebook, twitter and sina weibo after authorized
 to access to lordofpomelo. Of course, you should get the authority and modify the configuration parameters locating in './web-server/config/oauth.json'.
 
 
