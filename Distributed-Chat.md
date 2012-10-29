@@ -142,3 +142,109 @@ handler.add = function(uid, opts, cb){
         channel.add(uid, null, cb);
 };
 ```
+
+In the add method, firstly get the channel from channelService provided by pomelo, then add the user into the channel. This completes a full rpc call, in pomelo it is that easy to finish complex rpc call.
+
+#### User initiate chatting and server receive message
+
+client code:
+
+```javascript
+pomelo.request('chat.chatHandler.send');
+```
+
+server code:
+
+```javascript
+handler.send = function(request, session, next) {
+};
+```
+
+#### Server broadcast message and client receive
+
+In server side, add the code into the send method:
+
+```javascript
+var channel = channelService.getChannel();
+channel.pushMessage();
+```
+
+In client side, all users in the same channel receive and show messages.
+
+```javascript
+pomelo.on('message', function() {
+};
+```
+
+### Leaving
+
+When user's session is disconnected, remove the user from the channel.
+
+```javascript
+app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), opts, null);
+```
+
+Like entering into the chat room, add the kick method in chatRemote can achieve the functionality of user exits chat room.
+
+```javascript
+handler.kick = function(uid,cb){
+    var opts = {name:'pomelo'},channel;
+    channel = channelService.getLocalChannelSync(opts);
+    if (!!channel) {
+        channel.leave(uid,null,cb);
+    }
+};
+```
+
+## Start
+### Configure servers.json
+the specific configuration is as follows：
+```json
+{
+  "development":{
+       "connector":[
+            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
+        ],
+       "chat":[
+            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
+        ]
+   }
+}
+```
+The number of servers that developers can determine based on the number of users, which only need to add a line of code including server id, server type, host and port number in corresponding position in the configuration file.
+
+### Run
+`$:pomelo start`
+
+##  scale up
+Next we can see the scale up in the pomelo is so easy.
+
+The architecture diagram now is below:
+
+![single chat](http://pomelo.netease.com/resource/documentImage/single_chat.png)
+
+If we want to scale up, we just need to modify servers.json.
+```json
+{
+  "development":{
+       "connector":[
+            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
+        ],
+       "connector":[
+            { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 }
+        ],
+       "connector":[
+            { "id":"connector-server-3", "host":"127.0.0.1", "port":3052 }
+        ],
+       "chat":[
+            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
+        ],
+        "chat":[
+            { "id":"chat-server-2", "host":"127.0.0.1", "port":6051 }
+        ],
+        "chat":[
+            { "id":"chat-server-3", "host":"127.0.0.1", "port":6052 }
+        ]
+   }
+}
+```
