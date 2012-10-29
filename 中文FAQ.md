@@ -15,7 +15,8 @@
 * 后台进程在跑，没有kill干净，导致端口冲突，怎么处理?
 > 本地调试可使用pomelo kill命令， 也可使用shutdown.sh命令简单粗暴地将所有后台所有node进程kill掉。 production环境必须用pomelo stop来完成，否则可能丢数据。 shutdown.sh的内容：
 ```
-kill -9 `ps -ef|grep node | awk '{print $2}'
+kill -9 `ps -ef|grep node | awk '{print $2}'`
+
 ```
 
 
