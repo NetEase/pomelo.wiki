@@ -116,7 +116,7 @@ pomelo.request('connector.entryHandler.enter', function(){
 以上请求字符串’connector.entryHandler.enter’分别代表了服务器类型、服务端相应的文件名及对应的方法名。
 
 #### 服务端
-connector接收消息无需任何配置，只要在connector/handler/ 下新建文件entryHandler.js。我们可以看到无需任何配置， 并实现enter方法，服务端自动会执行对应的handler，以下是handler的代码：
+connector接收消息无需任何配置，只要在connector/handler/ 下新建文件entryHandler.js。我们只需实现enter方法，服务端自动会执行对应的handler，以下是handler的代码：
 
 ```javascript
 handler.enter = function(request, session, next) {
