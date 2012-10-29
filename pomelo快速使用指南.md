@@ -64,7 +64,9 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 ## 服务器状态查看
 使用"pomelo list"命令查看各服务器状态，如下图所示:
 
+<center>
 ![test](http://pomelo.netease.com/resource/documentImage/pomeloList.png)
+</center>
 
 服务器状态可以查看6种状态信息：
 * serverId：服务器的serverId，同config配置表中的id。
