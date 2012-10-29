@@ -6,13 +6,13 @@ Lord of Pomelo covers core content of the mainstream MMORPGs: it has three game 
 
 In order to investigate the ability of the pomelo server response, LOP with a real-time battle mode, most of the player's behavior behavior, including attack, use skills, the seizure of the props and the use of real time. After multiple rounds of optimization to achieve the load capacity of the single scene 800, the same time can guarantee a good response time, specific optimization of the process and results see (Link).
 
-LOP follow the pomelo framework standard development mode, the cluster server management, concurrent access can support 800 single scene, and by the LOP in parallel extension support, by adding a new server to improve overall response capability .
+LOP is developed under pomelo framework standard. by using cluster server management, it can support 800 concurrent access  in a single scene. And the capability can be increased by adding more scene servers.
 
-## Lord of Pomelo overall architecture
+## Overall Architecture
 
 ![Pomelo architechture] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/lordofpomelo-all-arch.png)
 
-As shown above, LOP, including two types of servers: game-server and web-server. web-server player login access is based on the http the web server, web-server, which also includes players the registered logical and OAuth authentication function. After players complete the registration and verification, will enter the game-server, the to support actual game experience. Game-server the LOP core server cluster, the websocket server includes a set of front-end and the back end of the game logic server cluster, game-server architecture as shown below:
+As shown above, LOP including two types of servers: game-server and web-server. web-server is a http web server,  used as the entry of the game. It also includes players the registered logical and OAuth authentication function. After players complete the registration and verification, will enter the game-server, the to support actual game experience. Game-server the LOP core server cluster, the websocket server includes a set of front-end and the back end of the game logic server cluster, game-server architecture as shown below:
 
 ![Game-server] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/game-server.png)
 
