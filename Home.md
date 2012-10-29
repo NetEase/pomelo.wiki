@@ -16,7 +16,7 @@
 
 ### Referenced document
 
-* [Api document](https://github.com/NetEase/pomelo/wiki/Api-document)
+* [Api document](https://pomelo.netease.com/api.html)
 * [Command line document](https://github.com/NetEase/pomelo/wiki/Command-line-document)
 * [Reference configuration of app.js](https://github.com/NetEase/pomelo/wiki/Reference-configuration-of-app.js)
 * [Framework reference of pomelo](https://github.com/NetEase/pomelo/wiki/Framework-reference-of-pomelo)
