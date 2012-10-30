@@ -12,7 +12,7 @@ LOP is developed under pomelo framework standard. by using cluster server manage
 
 <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/lordofpomelo-all-arch.png" alt="lord of pomelo all architecture" width="600px"></img>
 
-As shown above, LOP including two types of servers: game-server and web-server. web-server is a http web server, which used as the entry of the game demo. It also includes player register and OAuth authentication logic. After players complete the registration and verification, will enter the game-server, the to support actual game experience. Game-server the LOP core server cluster, the websocket server includes a set of front-end and the back end of the game logic server cluster, game-server architecture as shown below:
+As shown above, LOP including two types of servers: game-server and web-server. web-server is a http web server, which used as the entry of the game demo. It also includes player register and OAuth authentication logic. After player complete registration and verification, he(or she) will enter the game-server, which supports real game experience. Game-server is the hard core of LOP server cluster, it includes a websocket server cluster as front-end server and a game logic server cluster as backend server, game-server architecture is shown below:
 
 <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/game-server.png" alt="lord of pomelo game server" width="600px"></img>
 
