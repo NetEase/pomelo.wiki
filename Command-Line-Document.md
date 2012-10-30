@@ -59,4 +59,4 @@ List the current version of Pomelo.
 
 * `$:pomelo help`
 
-lists all the commands currently supported by Pomelo.
+List all the commands currently supported by Pomelo.
