@@ -16,27 +16,28 @@ As shown above, LOP including two types of servers: game-server and web-server. 
 
 <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/game-server.png" alt="lord of pomelo game server" width="600px"></img>
 
-The Client can figure above any support websocket client, the client comes in the LOP by html5, not only can run on a PC browser, and you can run the support html5 terminal (such as iphone ios high with android phone), and real-time interaction between different platforms.
+The Clients in the above picture can be any kind of client support support websocket。 The client in LOP is implement by html5, it can be run not only at PC browser, but also any html5 compatible terminal(such as iphone or high performance android device). Players in different platform can interaction with each others.
 
-As shown in the figure, the Game-server server can also be divided into two types: Fronted Server and Backend Server frontend server websocket server clusters, to news and direct communication websoket client to client communications, responsible for message forwarding, filtering, as well as to the rear end of the Clients broadcasting message function.
-Backend Server is mainly used to process the game logic, including a variety of different types of games server. Wherein the scenario server is a most important game server, and is primarily responsible for the maintenance of the game scene, the game data in real time to update and save has been updated regularly and maintenance functions of the game scene, these features through the plurality of modules has other The server to synergistic completed. Scene server also taken the form of scalable, each scene corresponding to the server of a confrontation scene, by the increase of the scene to disperse the pressure of a single server, to spread the load.
+The Game-server also can be divided into two different types: Frontend server and Backend Server. Frontend server is a websocket server cluster, it is used to communicate with websoket clients, response the client request and forwarding or filtering message.Frontend servers are also used to broadcasting messages to client.
+
+Backend Servers are mainly used to process the game logic, including various games server types. Wherein the area server is the most important server。 It is primarily responsible for the maintenance of the game scene: update the game data regularly and maintenance the game scene operation, these features need multiple modules cooperative work co complete. Scene server is also scalable, each scene corresponding to a single area server, by increasing the scenes in a game, you can balance the load to multiple servers.
 
 ## Lord of Pomelo start process
 
-Lord of Pomelo is in full compliance with Pomelo framework developed, the boot process uses Pomelo in startup mode, [pomelo start, please read before reading the following content]
+Lord of Pomelo is developed under Pomelo framework standard, the boot process adopt Pomelo's startup mode, [pomelo start, please read before reading the following content]
 
-App.js the entrance is lord of pomelo start its mandate mainly includes three parts: reading components, start the master server, start the other server.
+App.js is the entrance of LOP start process, it's duty mainly includes three different parts: loading components, start the master server, start other servers.
 
-### The configuration of components and loaded
-Lord of The Pomelo in a script-based statistics, these components by running custom scripts information collection servers running data and generate reports.
+###  Loading Components
+In LOP use script-based statistics method, by running custom scripts , the monitor module can collect servers' running data and information to generate reports.
 
 ![Monitor] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/monitor.png)
 
-, Lord of The Pomelo startup also loaded areas of the configuration file used to create the mapping between the scene and the server.
+Lord of The Pomelo startup also load area configuration to create the mapping between scenes and area servers.
 
 ![Area map] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/areaMap.png)
 
-In order to be able to correct routing in the server of the plurality of scenes, LOP loaded custom routing components, use Back loaded scene mapping information between the service server to bail players can be routed to it in the scene on the server.
+In order to be able to correct routing among the servers, LOP loaded custom routing components.It uses scene mapping to make sure players can be routed to correct area server.
 
 ![Route] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/route.png)
 
