@@ -9,9 +9,9 @@
 
 
 ### Demo指引
-* [lord of pomelo介绍](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo-%E7%AE%80%E4%BB%8B)
-* [lord of pomelo截图](http://pomelo.netease.com/demo.html)
-* [lord of pomelo安装指南](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo安装指南)
+* [lordofpomelo介绍](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo-%E7%AE%80%E4%BB%8B)
+* [lordofpomelo截图](http://pomelo.netease.com/demo.html)
+* [lordofpomelo安装指南](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo安装指南)
 * [online demo] (http://pomelo.netease.com/lordofpomelo)
 
 ### 参考文档
