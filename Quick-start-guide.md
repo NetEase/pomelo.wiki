@@ -7,11 +7,12 @@ Install pomelo by npm(node package manager):
 >npm install pomelo -g
 
 Also you can download the source by the commands 
-``js
+```js
 git clone https://github.com/NetEase/pomelo.git  
 cd pomelo  
-npm install -g
-``js
+npm install -g  
+```
+
 ## Usage
 
 ### Create new project
