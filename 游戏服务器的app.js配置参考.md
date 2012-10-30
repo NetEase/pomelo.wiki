@@ -130,6 +130,7 @@ app.load(pomelo.proxy, [options]);  //options参数可选
 # 配置router
 router主要负责路由信息的维护，路由计算，路由结果缓存等工作，并能根据需要切换路由策略，更新路由信息等。用户可以自定义不同服务器的不同路由规则，然后在app.js中进行配置即可。例如为chat服务器配置路由规则：
 ```javascript
+//routeUtil.js
 app.route('chat', routeUtil.chat);
 ```
 
