@@ -39,5 +39,5 @@ adminConsole 是 pomelo 框架中用于监控的模块，可以通过 web 端的
 >node app
 
 浏览器中访问： http://localhost:7001， 就可以打开管理控制台界面。  
-如果在此之前已经启动了 pomelo 项目，就可以在 adminConsole 上面进行监控了
+如果在此之前已经启动了 pomelo 项目，就可以在 adminConsole 上面进行监控了   
 如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.  
