@@ -41,19 +41,17 @@ In order to routing among the servers, LOP loaded custom routing components.It u
 
 ![Route] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/route.png)
 
-In addition to the server generic configuration, app is also responsible for the initialization of the different services, such as global server initialization and the initialization of the scene, as well as wayfinding server initialization, the initialization will distinguish between different server, depending on the type of server initialization process.
+In addition to the server generic configuration, app is also responsible for the initialization of the different services, such as global server initialization and the area server initialization, as well as path finding servers. The initialization process will distinguish between different servers, depending on the type of the server.
 
 ![Area init] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/areaInit.png)
 
-Wayfinding services and mysql initialization.
+Path finding services and mysql initialization.
 
 ![Path mysql] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/path_mysql.png)
 
 ### Server startup
 
-Lord of The Pomelo start with a start Pomelo framework, is about to master as a default component, the load after and app.js call app.setart () method, in which to start the master service.
-
-The Master component responsible for starting all other services. The startup process is divided into two phases: the first phase, master via ssh command to start all other server after the server starts, the monitor component connected to the listening port on the master, indicating that the server is booted. The second stage, after all the server is booted, mater will call all the server on afterStart interface, to start processing.
+The Master component responsible for starting all other services. The startup process is divided into two step: in step one, master will start all other server via ssh command. After a server is started, the monitor component will connect to master, indicating that the server is booted. At step two, after all the server is booted, mater will call all the server on afterStart interface, to do after start job.
 
 ## Lord of Pomelo analysis
 * [Lord of The Pomelo code structure] (https://github.com/NetEase/pomelo/wiki/Lord-of-Pomelo-%E4%BB%A3%E7%A0%81%E7%BB%84%E7%BB%87)
