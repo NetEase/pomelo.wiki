@@ -37,7 +37,7 @@ Lord of The Pomelo startup also load area configuration to create the mapping be
 
 ![Area map] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/areaMap.png)
 
-In order to be able to correct routing among the servers, LOP loaded custom routing components.It uses scene mapping to make sure players can be routed to correct area server.
+In order to routing among the servers, LOP loaded custom routing components.It uses scene mapping to make sure players can be routed to correct area server.
 
 ![Route] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/route.png)
 
