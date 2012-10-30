@@ -128,4 +128,5 @@ app.registerAdmin('helloPomelo',new helloPomelo());
 + 启动项目主程序以及 adminConsole web   
 打开支持websocket的浏览器，如 google chrome，输入 [http://0.0.0.0:7001/module/helloPomelo](http://0.0.0.0:7001/module/helloPomelo)  
 就可以看到从游戏服务器集群中获取到的数据  
+[![Image](http://oss.aliyuncs.com/pomelo/1.png)](http://oss.aliyuncs.com/pomelo/1.png)
 ![helloPomelo](http://oss.aliyuncs.com/pomelo/1.png)
