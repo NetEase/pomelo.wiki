@@ -7,7 +7,7 @@ adminConsole 是 pomelo 框架中用于监控的模块，可以通过 web 端的
 用于监控各个服务器上的系统信息，包括 loadavg,men,CPU(I/0),DISK(I/0)  
 
 + nodeInfo  
-用于监控各个服务器上的进程信息，包括 pid,cpu% 占用情况,mem% 内存占用情况，vsz，rss  
+用于监控各个服务器上的进程信息，包括 pid,cpu%,mem%，vsz，rss  
 
 + conRequest  
 用于监控由 connector 请求所产生的日志，包括玩家的登入，移动，切换场景等所花费的时间，并给出具体的路由(route)
@@ -19,7 +19,7 @@ adminConsole 是 pomelo 框架中用于监控的模块，可以通过 web 端的
 用于监控由 forward 请求所产生的日志
 
 + onlineUser  
-用于实时监控在线玩家的信息，包括玩家登入名，登入 ip，登入时间  
+用于实时监控在线玩家的信息，包括user login name，login ip，login time  
 
 + sceneInfo  
 用于实时监控玩家的场景信息，包括玩家所在的服务器，玩家所在的坐标等  
