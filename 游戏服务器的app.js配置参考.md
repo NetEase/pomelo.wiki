@@ -1,4 +1,4 @@
-在使用pomelo框架创建的项目中有两个app.js，它们分别在game-server目录和web-server目录下，分别对应游戏服务器与web服务器，并且它们都是各自服务器的入口。以下内容主要是针对game-server中的app.js的配置说明。
+在使用pomelo框架创建的项目中有两个app.js，它们分别在game-server目录和web-server目录下，分别对应游戏服务器与web服务器，并且它们都是运行各自服务器的入口。以下内容主要是针对game-server中的app.js的配置说明。
 
 # 应用入口设置
 app.js是运行pomelo项目的入口，在使用pomelo命令行创建一个新项目时，会根据项目的相关信息生成默认的app.js文件。其主要内容如下：
