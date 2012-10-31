@@ -23,7 +23,7 @@ app.set('server',server);
 var server = app.get('server');
 ```
 
-应用的状态信息可以通过enable和disable来打开和关闭；另外，用户可以通过enabled和disabled对相应的状态进行判断，如果该状态存在则返回true,反之返回false。例如要激活或者关闭应用的filter状态并查看其状态是否存在, 具体代码如下：
+应用的功能选项可以通过enable和disable来打开和关闭；另外，用户可以通过enabled和disabled对相应的状态进行判断，如果该状态存在则返回true,反之返回false。例如要打开或者关闭应用的filter并查看其状态是否存在, 具体代码如下：
 
 ```javascript
 app.enable('filter');
