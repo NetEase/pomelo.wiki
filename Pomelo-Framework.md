@@ -68,7 +68,8 @@ Before filter之后是handler，负责实现业务逻辑。Handler的接口声�
 Error handler是一个处理全局异常的地方，可以在error handler中对处理流程中发生的异常进行集中处理，如：统计错误信息，组织异常响应结果等。Error handler函数是可选的，如果需要可以通过
 ```javascript
 app.set('errorHandler', handleFunc);
-```来向Pomelo框架进行注册，函数声明如下：
+```
+来向Pomelo框架进行注册，函数声明如下：
 
 ```javascript
 	errorHandler = function(err, msg, resp, session, next)
@@ -184,9 +185,13 @@ app.set和app.get的语义与一般的set和get操作的语义一样，即往上
 
 ##组件
 ###组件的定义
-组件（component）是纳入服务器生命周期管理的服务单元。组件一般以服务为单位来划分，一个组件负责实现一类具体的服务，如：加载handler代码，开启websocket监听端口等。App作为服务器的主干代码，并不会参与具体的服务逻辑，更多的是充当上下文和驱动者的角色。服务器启动和关闭流程主要是通过app驱动各个组件启动和关闭的过程。大致流程如下图所示：
+组件（component）是纳入服务器生命周期管理的服务单元。组件一般以服务为单位来划分，一个组件负责实现一类具体的服务，如：加载handler代码，开启websocket监听端口等。App作为服务器的主干代码，并不会参与具体的服务逻辑，更多的是充当上下文和驱动者的角色。开发者可以定义自己的组件，加入到服务器的生命周期管理中，从而来对服务器的能力进行扩展。服务器启动和关闭流程主要就是通过app驱动各个组件启动和关闭的过程。大致流程如下图所示：
 
-组件可以根据需要，提供不同的生命周期接口，pomelo框架会在生命周期的各个阶段触发所有已注册相应的回调。组件的生命周期接口类型如下：
+<center>
+![rpc client](http://pomelo.netease.com/resource/documentImage/components.png)
+</center>
+
+组件可以根据需要，提供不同的生命周期接口，pomelo框架会在生命周期的各个阶段触发相应的回调。组件的生命周期接口类型如下：
 
 * start(cb) 服务器启动回调。在当前服务器启动过程中，会按注册顺序触发各组件的这个接口。组件启动完毕后，需要调用cb函数通知框架执行后续流程。
 * afterStart(cb) 服务器启动完毕回调。当pomelo管理下的所有服务器进程都启动完成后会触发这个接口。一些需要等待全局就绪的工作可以放到这里来完成。
@@ -195,8 +200,9 @@ app.set和app.get的语义与一般的set和get操作的语义一样，即往上
 ###组件的加载
 组件可以通过
 ```javascript
-	app.load([name], comp, [opts])
-```接口来完成。
+app.load([name], comp, [opts])
+```
+接口来完成。
 
 * name 是可选的组件名称。有名字的组件在加载之后可以通过app.components.name来获取。
 * comp 是组件对象货组件对象的工厂方法。如果comp是一个函数，则会调用这个函数，同时把app实例和opts当参数传递给这个函数，并把它的返回值做为组件对象。否则直接把comp作为组件对象。
