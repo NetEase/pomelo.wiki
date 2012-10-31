@@ -12,7 +12,7 @@ app.defaultConfiguration();
 
 app.start();
 ```
-Firstly, it creates an application using pomelo; then it should make some basic configurations for the application, including setting application name and directory. After that it makes default configuration of pomelo. These configurations are necessary conditions to create a project, and finally you can start the application.
+Firstly, it creates an application using pomelo; then it sets the application name. After that it makes default configuration of pomelo. These configurations are necessary conditions to create a project, and finally you can start the application.
 
 
 ## Variables and States Setting
