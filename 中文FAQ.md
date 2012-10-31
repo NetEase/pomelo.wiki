@@ -17,8 +17,10 @@
 
 * 如何在某个进程的命令行添加参数， 如调试端口等？
 > 修改配置文件./game-server/config/server.json，为目标服务器添加args参数，例如为connector服务器添加参数如下：
-`“connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
-"args":"--debug=[port], --trace, --prof, --gc"}]`
+```
+“connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
+"args":"--debug=[port], --trace, --prof, --gc"}]
+```
 * 开发环境的启动与产品环境下的启动有什么不同?
 > 开发环境使用development模式（默认模式）， 因此不需要加参数。而产品环境下启动一般使用production模式，而且进程一般使用daemon模式运行，需使用命令： pomelo start production --daemon， 注：daemon模式需要系统安装forever模块。
 * 产品环境扩展到多台服务器， 如何配置？
