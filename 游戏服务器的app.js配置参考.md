@@ -92,7 +92,7 @@ app.configure('development', 'chat', function(){
 在configure中用户可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局设置mysql参数：
 ```javascript
 app.configure('development|production', function(){
-     app.set('mysql', app.get('dirname')+'/config/mysql.json');
+     app.set('mysql', app.get('dirname') + '/config/mysql.json');
 });
 ```
 另外也可以选择在具体的服务器中进行应用的配置，例如：
@@ -177,27 +177,22 @@ app.set('name', 'chatofpomelo');
 app.set('dirname', __dirname);
 app.defaultConfiguration();
 
-
 // app configure
 app.configure('production|development', function() {
 	// route configures
 	app.route('chat', routeUtil.chat);
 	app.route('connector', routeUtil.connector);
-        
         // remote configures
 	app.set('remoteConfig', {
 		cacheMsg: true, 
 		interval: 30
 	});
-
         // filter configures
 	app.filter(pomelo.filters.timeout());	
-       
        // mysql configures
         app.loadConfig('mysql', app.get('dirname') + '/config/mysql.json');
 });
 
 // start app
 app.start();
-
 ```
