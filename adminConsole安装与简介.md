@@ -45,11 +45,11 @@ adminConsole 是 pomelo 框架中用于监控的模块，可以通过 web 端的
 ##scripts模块脚本编写注意事项  
 scripts模块使用了 node.js 中的 [vm](http://nodejs.org/api/vm.html) module 来执行脚本  
 内置提供了  
-app --- pomelo application 实例  
-os --- os 模块
-fs --- fs 模块
-process --- process 模块  
-util --- util 模块  
+app --- pomelo application 实例    
+os --- os 模块  
+fs --- fs 模块  
+process --- process 模块    
+util --- util 模块    
 来做为 vm 的 sandbox 上下文环境，即我们可以直接在脚本中调用这些  
 为了便于输出结果，在 adminConsole 中，把执行的结果统一赋值给了全局 result 变量  
 因此，在编写脚本的时候，要输出的结果要赋值给 result 变量（不要用 var 进行声明，它是全局的）  
