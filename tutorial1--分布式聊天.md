@@ -16,7 +16,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 它的应用架构如下图所示：
 
-![uberchat](http://pomelo.netease.com/resource/uberchat.png)
+![uberchat](http://pomelo.netease.com/resource/documentImage/uberchat.png)
  
 
 服务端由单个node.js进程组成的chat server来接收websocket请求。
@@ -31,20 +31,19 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 用pomelo来写这个框架可完全克服以上缺点。
 
-基于pomelo的聊天室运行架构。
 我们要搭建的pomelo聊天室具有如下的运行架构：
 
- 
+ ![multi chat](http://pomelo.netease.com/resource/documentImage/multi_chat.png)
 
 在这个架构里， 前端服务器也就是connector专门负责承载连接， 后端的聊天服务器则是处理具体逻辑的地方。
 这样扩展的运行架构具有如下优势：
-* 负载分离：这种架构将承载连接的逻辑与后端的业务处理逻辑完全分离，这样做是非常必要的。尤其是广播密集型应用（例如游戏和聊天）， 密集的广播与网络通讯会占掉大量的资源，经过分离后业务逻辑的处理能力就不再受广播的影响。
+* 负载分离：这种架构将承载连接的逻辑与后端的业务处理逻辑完全分离，这样做是非常必要的， 尤其是广播密集型应用（例如游戏和聊天）。密集的广播与网络通讯会占掉大量的资源，经过分离后业务逻辑的处理能力就不再受广播的影响。
 
 * 切换简便：因为有了前、后端两层的架构，用户可以任意切换频道或房间都不需要重连前端的websocket。
 
 * 扩展性好：用户数的扩展可以通过增加connector进程的数量来支撑。频道的扩展可以通过哈希分区等算法负载均衡到多台聊天服务器上。理论上这个架构可以实现频道和用户的无限扩展。
 
-下文我们将开始用pomelo搭建这个架构，我们将发现搭建如此复杂的架构竟然只需要区区50行代码。
+下文我们将开始用pomelo搭建这个架构，我们将发现搭建如此复杂的架构竟然不到100行代码。
 
 ## 初始化代码结构
 通过以下命令可初始化应用的代码结构：
@@ -53,7 +52,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 代码结构图如下：
 
- ![chat directory](http://pomelo.netease.com/resource/chatDir.png)
+ ![chat directory](http://pomelo.netease.com/resource/documentImage/chatDir.png)
 
 说明：
 
@@ -67,9 +66,9 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 * shared: 存放前后端、game-server与web-server共用代码。
 
-测试初始化：
+初始化&&测试：
 
- 安装npm包
+安装npm包
 
 `$:sh npm-install.sh`
 
@@ -81,11 +80,15 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 `$:cd web-server && node app.js`
 
-测试是否运行成功， 在浏览器中输入 http://localhost:3001
-如果运行成功，将出现如下页面：
+web服务器中包含pomelo客户端，当web服务器启动后，客户端自动加载到浏览器中。客户端通过websocket向游戏服务器发送请求，连接成功后服务端通过pomelo向客户端推送消息。
 
-![welcome page](http://pomelo.netease.com/resource/welcome.png)
+测试是否运行成功：
 
+在浏览器中输入 http://localhost:3001，如果web服务器运行成功，将出现如下页面：
+
+![welcome page](http://pomelo.netease.com/resource/documentImage/welcome.png)
+
+点击Test Code按钮如果有hello,pomelo弹出则证明客户端与服务端的通信成功。
 
 ## 开始聊天逻辑代码编写
 聊天室的逻辑包括以下几个部分：
@@ -113,7 +116,7 @@ pomelo.request('connector.entryHandler.enter', function(){
 以上请求字符串’connector.entryHandler.enter’分别代表了服务器类型、服务端相应的文件名及对应的方法名。
 
 #### 服务端
-connector接收消息无需任何配置，只要在connector/handler/ 下新建文件entryHandler.js。我们可以看到无需任何配置， 并实现enter方法，服务端自动会执行对应的handler，以下是handler的代码：
+connector接收消息无需任何配置，只要在connector/handler/ 下新建文件entryHandler.js。我们只需实现enter方法，服务端自动会执行对应的handler，以下是handler的代码：
 
 ```javascript
 handler.enter = function(request, session, next) {
@@ -203,15 +206,7 @@ handler.kick = function(uid,cb){
        "chat":[
             { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
         ]
-   },
-  "production":{
-       "connector":[
-            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
-        ],
-       "chat":[
-            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
-        ]   
-    }
+   }
 }
 ```
 服务器的数量开发者可以根据用户的数量来确定，如果需要增加某个类型的服务器只需要在配置文件中相应的位置增加一行配置指定id、host及端口号即可。
@@ -225,13 +220,45 @@ handler.kick = function(uid,cb){
 
 现在的运行架构如下图：
 
-![single chat](http://pomelo.netease.com/resource/single_chat.png)
+![single chat](http://pomelo.netease.com/resource/documentImage/single_chat.png)
 
 扩展成更多服务器，只要修改配置文件servers.json。
+```json
+{
+  "development":{
+       "connector":[
+            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
+        ],
+       "connector":[
+            { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 }
+        ],
+       "connector":[
+            { "id":"connector-server-3", "host":"127.0.0.1", "port":3052 }
+        ],
+       "chat":[
+            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
+        ],
+        "chat":[
+            { "id":"chat-server-2", "host":"127.0.0.1", "port":6051 }
+        ],
+        "chat":[
+            { "id":"chat-server-3", "host":"127.0.0.1", "port":6052 }
+        ]
+   }
+}
+```
+
+这样我们就轻松地由之前的单台connector、chat服务器扩展成多台connector、chat服务器的架构。扩展后前端存在多个connector服务器，为了平衡不同connector服务器的负载，我们增加了一个gate服务器。gate服务器主要负责为用户分配connector服务器，在这里我们直接根据用户名进行hash处理从而选择用户登录的connector服务器。
+
+
+扩展后的运行架构如下图：
+
+![multi chat](http://pomelo.netease.com/resource/documentImage/multi_chat.png)
 
 ### 配置router
-当扩展成多台服务器后,需要为不同类型的服务器添加不同的路由配置。这里主要是connector服务器和chat服务器的路由配置，为了减少应用复杂度，我们根据房间名和用户id进行hash处理，详细的配置说明可以参考app.js配置说明。具体代码如下：
+当扩展成多台服务器后,需要为不同类型的服务器添加不同的路由配置。这里主要是chat服务器的路由配置，为了减少应用复杂度，我们根据房间名进行hash处理，详细的配置说明可以参考[app.js配置说明](https://github.com/NetEase/pomelo/wiki/%E6%B8%B8%E6%88%8F%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84app.js%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83)。具体代码如下：
 ```javascript
+//routeUtil.js
 exp.chat = function(session, msg, app, cb) {
     var chatServers = app.getServersByType('chat'); 
     if (!chatServers) {
@@ -241,26 +268,13 @@ exp.chat = function(session, msg, app, cb) {
     var res = dispatcher.dispatch(session.rid, chatServers);
     cb(null, res.id);
 };
-
-exp.connector = function(session, msg, app, cb) {
-	if(!session) {
-		cb(new Error('fail to route to connector server for session is empty'));
-		return;
-	}
-	if(!session.frontendId) {
-		cb(new Error('fail to find frontend id in session'));
-		return;
-	}
-	cb(null, session.frontendId);
-};
 ```
-
-
-
-
-扩展后的运行架构如下图：
-
-![multi chat](http://pomelo.netease.com/resource/multi_chat.png)
+```javascript
+//app.js
+app.configure('production|development', function() {
+       app.route('chat', routeUtil.chat);
+});
+```
 
 # tutorial源码获取
 通过以下命令可获得tutorial源代码：

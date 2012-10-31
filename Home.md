@@ -1,19 +1,23 @@
- 
+<br/>
+***[中文文档] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)***
 
 ### User guide
 
 * [Introduction to pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to-pomelo)
-* [Architecture over view of pomelo](https://github.com/NetEase/pomelo/wiki/Architecture-overview-of-pomelo)
-* [Quick start guide of pomelo](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)
+* [Architecture overview](https://github.com/NetEase/pomelo/wiki/Architecture-overview-of-pomelo)
+* [Quick start guide](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)
 * [Tutorial](https://github.com/NetEase/pomelo/wiki/Tutorial)
-* [Installation guide of lordofpomelo](https://github.com/NetEase/pomelo/wiki/Installation-guide-of-lordofpomelo)
-* [Development introduction to lordofpomelo](https://github.com/NetEase/pomelo/wiki/Development-introduction-to-lordofpomelo)
 * [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
+### Demo guide
+* [Snapshot of lordofpomelo](http://pomelo.netease.com/demo.html)
+* [Installation guide of lordofpomelo](https://github.com/NetEase/pomelo/wiki/Installation-guide-of-lordofpomelo)
+* [Introuction to Lord of Pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
+* [Online demo](http://pomelo.netease.com/lordofpomelo)
 
 ### Referenced document
 
-* [Api document](https://github.com/NetEase/pomelo/wiki/Api-document)
+* [Api document](http://pomelo.netease.com/api.html)
 * [Command line document](https://github.com/NetEase/pomelo/wiki/Command-line-document)
 * [Reference configuration of app.js](https://github.com/NetEase/pomelo/wiki/Reference-configuration-of-app.js)
 * [Framework reference of pomelo](https://github.com/NetEase/pomelo/wiki/Framework-reference-of-pomelo)
@@ -23,9 +27,4 @@
 
 ### Presentations and slides
 
-* [hujs 2012 (slides)](http://www.slideshare.net/3rdEden/socketio-8284496)
-
-
-***
-## [Home in chinese] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)
-***
+* [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)

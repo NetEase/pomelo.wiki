@@ -67,7 +67,6 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 必须分别启动game-server和web-server。
 game-server的启动方式：
 
-* `cd game-server && node app`
 * `pomelo start` (pomelo的安装方法参考[pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南))
 
 web-server的启动方式：
@@ -127,9 +126,10 @@ web-server的启动方式：
 ```json
 
 BASE_URL: "http://127.0.0.1:3015",
-IMAGE_URL: "http://192.168.147.207:81"
+IMAGE_URL: "http://192.168.147.207:81",
+GATE_PORT:3014
 ```
-BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址。
+BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址，GATE_PORT是前段gate的端口号。
 
 # 配置文件汇总说明
 * ./game-server/config/master.json

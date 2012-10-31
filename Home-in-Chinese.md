@@ -1,18 +1,24 @@
 ### 上手文档
 
 * [pomelo介绍](https://github.com/NetEase/pomelo/wiki/pomelo%E4%BB%8B%E7%BB%8D)
-* [pomelo架构概览](https://github.com/NetEase/pomelo/wiki/pomelo%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)
-* [pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南)
+* [架构概览](https://github.com/NetEase/pomelo/wiki/pomelo%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)
+* [快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo快速使用指南)
 * [tutorial](https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)
+* [pomelo启动流程](https://github.com/NetEase/pomelo/wiki/pomelo启动流程)
+* [FAQ] (https://github.com/NetEase/pomelo/wiki/%E4%B8%AD%E6%96%87FAQ)
+
+
+### Demo指引
+* [lord of pomelo截图](http://pomelo.netease.com/demo.html)
 * [lord of pomelo安装指南](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo安装指南)
 * [lord of pomelo介绍](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo-%E7%AE%80%E4%BB%8B)
-* [FAQ] (https://github.com/NetEase/pomelo/wiki/%E4%B8%AD%E6%96%87FAQ)
+* [online demo] (http://pomelo.netease.com/lordofpomelo)
 
 ### 参考文档
 * [api文档](http://pomelo.netease.com/api.html)
 * [命令行文档](https://github.com/NetEase/pomelo/wiki/命令行文档)
 * [游戏服务器的app.js配置参考](https://github.com/NetEase/pomelo/wiki/游戏服务器的app.js配置参考)
-* [pomelo框架参考](https://github.com/NetEase/pomelo/wiki/pomelo-framework)
+* [pomelo框架参考](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework)
 * [pomelo库参考](https://github.com/NetEase/pomelo/wiki/库参考)
 * [pomelo工具参考](https://github.com/NetEase/pomelo/wiki/工具参考)
 * [pomelo性能参考](https://github.com/NetEase/pomelo/wiki/pomelo%E6%80%A7%E8%83%BD%E5%8F%82%E8%80%83)
@@ -25,11 +31,3 @@
 ### 演示
 
 * [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
-
-### 在线demo
-
-* [lord of pomelo] (http://pomelo.netease.com/lordofpomelo)
-
-### 官方首页
-
-* [pomelo官网](http://pomelo.netease.com)

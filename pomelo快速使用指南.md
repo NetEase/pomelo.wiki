@@ -1,5 +1,5 @@
 # 简介
-pomelo是基于node.js的高性能游戏服务器框架，通过一些简单的命令，就可以实现强大的功能，帮助你避免游戏开发中枯燥的重复劳动和底层逻辑。
+pomelo是基于node.js的高性能、高扩展的游戏服务器框架，通过一些简单的命令，就可以实现强大的功能，帮助你避免游戏开发中枯燥的重复劳动和底层逻辑。目前pomelo还不能完善地支持windows系统，建议在Linux或者mac下使用。
 
 # 安装
 使用npm(node包管理工具)全局安装pomelo: 
@@ -30,37 +30,31 @@ pomelo是基于node.js的高性能游戏服务器框架，通过一些简单的�
 
 新建立的项目结构如下图所示：
 
-![新建项目目录结构](http://pomelo.netease.com/resource/helloWorldFolder.png)
+![新建项目目录结构](http://pomelo.netease.com/resource/documentImage/helloWorldFolder.png)
 
-该目录结构很清楚的表达的游戏项目的逻辑，分别在各个目录下填写相关代码，即可快速开发游戏。下面对各个目录进行简要分析：
+该目录结构很清楚的展示了游戏项目的架构，分别在各个目录下填写相关代码，即可快速开发游戏。下面对各个目录进行简要分析：
 
 ### game-server
 game-server是用pomelo框架搭建的游戏服务器，以文件app.js作为入口，运行游戏的所有逻辑和功能。在接下来的开发中，所有游戏逻辑、功能等代码都在该目录下进行。
 #### config
-config包括了游戏服务器的所有配置信息。配置信息以JSON文件的格式进行定义，包含有日志、master服务器和其他服务器的配置信息。该目录还可以进行扩展，对数据库配置信息、地图信息和数值表等信息进行定义。
+config包括了游戏服务器的所有配置信息。配置信息以JSON文件的格式进行定义，包含有日志、master等服务器的配置信息。该目录还可以进行扩展，对数据库配置信息、地图信息和数值表等信息进行定义。
 ### logs
-日志是项目中不可或缺的，可以对项目的运行情况有很好的备份，以便不时之需。logs存放了游戏服务器所有的日志信息。
+日志是项目中不可或缺的，可以对项目的运行情况有很好的备份，也是系统运维的参考数据之一。logs存放了游戏服务器所有的日志信息。
 ### shared
 shared存放一些前后端、game-server与web-server共用代码。
 ### web-server
-web-server是用express框架搭建的web服务器，以文件app.js作为入口。
+web-server是用express框架搭建的web服务器，以文件app.js作为入口，当然开发者可以选择Nginx等其他web服务器。
 
 ## 启动项目
 
-在不同的环境下运行，项目的启动方式稍有不同：
-#### development环境
-
 启动项目必须分别启动game-server(游戏服务器)和web-server(web服务器)。
 
->cd game-server && node app
+启动game-server服务器：>pomelo start [development | production] [--daemon]
 
->cd web-server && node app
+启动web-server服务器：>cd web-server && node app
 
-#### production环境
-
->pomelo start production [--daemon]
-
-项目默认是前台运行，若想后台运行项目，请选择参数"--daemon"。
+在不同的环境下运行，项目的启动方式稍有不同,如果是开发环境则选择development参数或者不选，如果是产品环境
+则必须选择production参数，并且各服务器支持ssh agent forward。项目默认是前台运行，若想后台运行项目，请选择参数"--daemon"。
 
 daemon模式运行项目需安装forever模块，安装命令：`npm install forever -g`
 
@@ -70,7 +64,9 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 ## 服务器状态查看
 使用"pomelo list"命令查看各服务器状态，如下图所示:
 
-![test](http://pomelo.netease.com/resource/pomeloList.png)
+<center>
+![test](http://pomelo.netease.com/resource/documentImage/pomeloList.png)
+</center>
 
 服务器状态可以查看6种状态信息：
 * serverId：服务器的serverId，同config配置表中的id。
@@ -107,7 +103,7 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 
 >node app
 
-浏览器中访问： http://localhost:3005， 就可以打开管理控制台界面。
+浏览器中访问： http://localhost:7001， 就可以打开管理控制台界面。
 如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.
 # production环境背景知识
 production环境下，如果游戏服务器各进程运行在多服务器上，则各服务器需支持ssh agent forward， 并且项目在所有服务器里的目录是一致的。

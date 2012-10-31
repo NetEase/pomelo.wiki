@@ -1,20 +1,20 @@
 ##关于
 
-data sync 模块是把根据用户配置定时的同步数据到持久层，如MYSQL，REDIS，文件等。
+pomelo sync 模块是把根据用户配置定时的同步数据到持久层，如MYSQL，REDIS，文件等。
 
 ##目的
-由于在游戏应用场景中，需要大量的数据更新与同步，如用户的位置，血量，装备值等，如果频繁的操作数据层，会产生很大的IO操作开销，采用定时批量的方式处理变动的数据是避免压力过大的方法之一，DATA SYNC就是为了满足这样的需求而开发的。
+由于在游戏应用场景中，需要大量的数据更新与同步，如用户的位置，血量，装备值等，如果频繁的操作数据层，会产生很大的IO操作开销，采用定时批量的方式处理变动的数据是避免压力过大的方法之一，Pomelo Sync就是为了满足这样的需求而开发的。
 
 类似与IBATIS的配置，但是ORM完全由用户配置控制，具有很大的灵活性，因此，可以应用于自己的不同数据层中，如其他的MONGODB等。
 ## 安装
-npm install data-sync
+npm install pomelo-sync
 
 ## 使用方法
 ``` javascript
 
-var DBsync = require('dbsync');
+var DBsync = require('pomelo-sync');
 
-var opt = opts || {};
+var opts = opts || {};
 
 var updateUser = function(dbclient,val) {
     console.log('mock save %j',val);
@@ -26,11 +26,11 @@ var id = 10001;
 var optKey = 'updateUser';
 //配置 映射的路径方法
 var path = {optKey:updateUer}; //key function mapping 
-opt.write = path;
-opt.client = dbclient;
-opt.interval = opts.interval || 60 * 1000;
+opts.write = path;
+opts.client = dbclient;
+opts.interval = opts.interval || 60 * 1000;
 
-var sync = new DBsync(options) ;
+var sync = new DBsync(opts) ;
 sync.exec(optKey,id,{name:'hello'});
 
 ​

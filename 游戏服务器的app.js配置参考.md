@@ -23,7 +23,7 @@ app.set('server',server);
 var server = app.get('server');
 ```
 
-应用的状态信息可以通过enable和disable来激活和关闭，例如要激活或者关闭应用的schedulerService状态，同时，用户可以通过enabled和disabled对相应的状态进行判断，如果该状态存在则返回true,反之返回false。具体代码如下：
+应用的状态信息可以通过enable和disable来激活和关闭；另外，用户可以通过enabled和disabled对相应的状态进行判断，如果该状态存在则返回true,反之返回false。例如要激活或者关闭应用的filter状态并查看其状态是否存在, 具体代码如下：
 
 ```javascript
 app.enable('filter');
@@ -90,7 +90,7 @@ app.configure('development', 'chat', function(){
 这种配置则针对development模式下的chat服务器生效。
 
 ### 初始内容实例
-在configure中开发者可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局配置mysql的启动文件：
+在configure中用户可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局配置mysql的启动文件：
 ```javascript
 app.configure('development|production', function(){
      app.set('mysql', app.get('dirname')+'/config/mysql.json');
@@ -107,19 +107,19 @@ app.configure('development|production', 'area', function(){
 ```
 
 # 加载component
-component是pomelo的组件，它是具有生命周期的应用组件，通常在系统初始化时载入。
-系统自带的component如下：master、monitor、logger、proxy、handler、remote、server、sync和connection，其主要功能如下：
+component是pomelo的组件，它是具有生命周期的应用组件，通常在框架初始化时载入。
+pomelo自带的component如下：master、monitor、filter、proxy、handler、remote、server、sync和connection，其主要功能如下：
 * master： master组件主要负责启动master服务器。
-* monitor： monitor组件主要负责监控各个服务器，同时所有服务器节点会定期向master服务器发送心跳包和当期服务器的基本信息主要包括cpu和内存使用情况。
-* logger： logger组件主要负责启动服务器中日志记录服务。
+* monitor： monitor组件主要负责启动各个服务器的monitor服务，该服务负责收集服务器的信息并定期向master进行消息推送，保持master与各个服务器的心跳连接。
 * proxy：  proxy组件主要负责生成服务器rpc客户端，由于系统中存在多个服务器进程，不同服务器进程之间相互通信需要通过rpc调用（master服务器除外）。
 * handler：handler组件主要负责加载前端服务器中的handler目录下的文件。
+* filter: filter组件主要负责加载服务器请求的filter服务，包括rpc调用前的filter及rpc调用后的filter。
 * remote： remote组件主要负责加载后端服务器的服务并生成服务器rpc服务端。
 * server：server组件主要负责启动前端服务器。
 * sync： sync组件主要负责启动数据同步模块并对外提供数据同步功能。
 * connection: connection组件主要负责启动用户连接信息的统计服务。
 
-系统会默认加载大多数组件。组件的加载主要是使用load方法，例如：
+pomelo会默认加载大多数组件。组件的加载主要是使用load方法，例如：
 ```javascript
 app.load(pomelo.proxy, [options]);  //options参数可选
 ```
@@ -130,6 +130,7 @@ app.load(pomelo.proxy, [options]);  //options参数可选
 # 配置router
 router主要负责路由信息的维护，路由计算，路由结果缓存等工作，并能根据需要切换路由策略，更新路由信息等。用户可以自定义不同服务器的不同路由规则，然后在app.js中进行配置即可。例如为chat服务器配置路由规则：
 ```javascript
+//routeUtil.js
 app.route('chat', routeUtil.chat);
 ```
 
@@ -191,7 +192,7 @@ app.configure('production|development', function() {
 	});
 
         // filter configures
-	app.filter(pomelo.timeoutFilter());	
+	app.filter(pomelo.filters.timeout());	
        
        // mysql configures
         app.loadConfig('mysql', app.get('dirname') + '/config/mysql.json');
