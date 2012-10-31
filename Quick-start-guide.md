@@ -19,8 +19,8 @@ npm install -g
 
 
 Both the command "pomelo init ./helloWorld" and "mkdir helloWorld && cd helloWorld && pomelo init ." 
-can created a new project. The first one will automatically mkdir helloWorld directory and init it.
-At last, the dependencies should be installed by command "sh npm-install.sh" 
+can creat a new project. The first one will automatically create a  helloWorld directory and init it.
+At last, the dependencies should be installed by command "sh npm-install.sh" (linux) or npm install -d (windows) 
  
 
 A new project is made up of many folders as follows:

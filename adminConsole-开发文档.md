@@ -1,5 +1,4 @@
 # adminConsole开发文档  
-##  整体流程  
 ### adminConsole 有三种角色，分别是 master,monitor,client  
 + master : 运行在master进程中，监听端口等待monitor和client的连接。主要负责维护所有已注册的连接，消息路由和处理，以及缓存服务器集群状态信息。  
 
@@ -8,11 +7,11 @@
 + client : 运行在admin console的web页面。启动后连接并注册到master。主要负责响应用户操作和呈现master返回结果。  
 
 ### 三者之间通讯的消息分为两类：需要响应的消息request和不需要响应的消息notify。 
-+  request：如巫师指令。  
++  request：如单点请求某一具体服务器上面的信息。  
 +  notify：如收集服务器状态信息的消息。  
 
 <pre>
-   消息格式定义：
+   request消息格式定义：
    {
 		id: 消息id，标志请求和响应的对应关系。Notify不需要这个字段；
 		moduleId: 消息的路由字段，指明处理该消息由哪个模块处理；
@@ -20,7 +19,15 @@
    }
 </pre>  
 
-## 类结构定义  
+<pre>
+   notify消息格式定义：
+   {
+		moduleId: 消息的路由字段，指明处理该消息由哪个模块处理；
+		body: 消息内容，处理消息所需的key/value数据
+   }
+</pre>  
+
+## 类说明  
 + consoleService  
 是整个监控模块的总入口，master和monitor上都需要创建。各个进程向consoleService注册各自的module。ConsoleService根据当前服务器类型，创建底层的agent实例，并负责agent的启动和关闭。consoleService同时也充当了map的角色，缓存收集到的状态信息。  
 + masterAgent  
@@ -48,15 +55,13 @@ Module.moduleId = 'helloPomelo';
 
 module.exports = Module;
 
-var pro = Module.prototype;
-
-pro.monitorHandler = function(agent, msg) {
+Module.prototype.monitorHandler = function(agent, msg) {
 	var word = agent.id + ' hello pomelo';
         //把 monitor 监控的数据 notify 给 master 
 	agent.notify(Module.moduleId, {serverId: agent.id, body: word});
 };
 
-pro.masterHandler = function(agent, msg) {
+Module.prototype.masterHandler = function(agent, msg) {
         //如果没有消息，则notify 所有的 monitor 拉取数据
 	if(!msg) {
 		agent.notifyAll(Module.moduleId);
@@ -72,7 +77,7 @@ pro.masterHandler = function(agent, msg) {
 	data[msg.serverId] = msg;
 };
 
-pro.clientHandler = function(agent, msg, cb) {
+Module.prototype.clientHandler = function(agent, msg, cb) {
 	//客户端请求，直接返回 master 中cache的数据
         cb(null, agent.get(Module.moduleId) || {});
 };
@@ -121,6 +126,6 @@ app.registerAdmin('helloPomelo',new helloPomelo());
 </html>
 ```  
 + 启动项目主程序以及 adminConsole web   
-打开浏览器，输入 [http://0.0.0.0:7001/module/helloPomelo](http://0.0.0.0:7001/module/helloPomelo)  
+打开支持websocket的浏览器，如 google chrome，输入 [http://0.0.0.0:7001/module/helloPomelo](http://0.0.0.0:7001/module/helloPomelo)  
 就可以看到从游戏服务器集群中获取到的数据  
-![helloPomelo](http://oss.aliyuncs.com/pomelo/1.png)
+[![Image](http://oss.aliyuncs.com/pomelo/1.png)](http://oss.aliyuncs.com/pomelo/1.png)
