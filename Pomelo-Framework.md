@@ -188,7 +188,7 @@ app.set和app.get的语义与一般的set和get操作的语义一样，即往上
 组件（component）是纳入服务器生命周期管理的服务单元。组件一般以服务为单位来划分，一个组件负责实现一类具体的服务，如：加载handler代码，开启websocket监听端口等。App作为服务器的主干代码，并不会参与具体的服务逻辑，更多的是充当上下文和驱动者的角色。开发者可以定义自己的组件，加入到服务器的生命周期管理中，从而来对服务器的能力进行扩展。服务器启动和关闭流程主要就是通过app驱动各个组件启动和关闭的过程。大致流程如下图所示：
 
 <center>
-![rpc client](http://pomelo.netease.com/resource/documentImage/components.png)
+![components](http://pomelo.netease.com/resource/documentImage/components.png)
 </center>
 
 组件可以根据需要，提供不同的生命周期接口，pomelo框架会在生命周期的各个阶段触发相应的回调。组件的生命周期接口类型如下：
