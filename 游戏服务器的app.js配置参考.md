@@ -7,7 +7,6 @@ var pomelo = require('pomelo');
 var app = pomelo.createApp();
 
 app.set('name', 'nameofproject');
-app.set('dirname', __dirname);
 app.defaultConfiguration();
 
 app.start();
