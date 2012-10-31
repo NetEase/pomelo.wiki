@@ -171,7 +171,6 @@ var routeUtil = require('./app/util/routeUtil');
  */
 var app = pomelo.createApp();
 app.set('name', 'chatofpomelo');
-app.set('dirname', __dirname);
 app.defaultConfiguration();
 
 // app configure
