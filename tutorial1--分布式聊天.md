@@ -105,6 +105,8 @@ web服务器中包含pomelo客户端，当web服务器启动后，客户端自�
 实现的功能效果如下图：
 用户输入用户名、聊天室名，加入聊天室
 
+![login](http://pomelo.netease.com/resource/documentImage/login.png)
+
 #### 客户端
 客户端需要发请求给服务端， 第一次请求要给connector进程，因为首次进入时需要把session信息注册上去（此tutorial中页面相关代码、布局等略去）。
 
