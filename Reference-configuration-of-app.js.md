@@ -8,7 +8,6 @@ var pomelo = require('pomelo');
 var app = pomelo.createApp();
 
 app.set('name', 'nameofproject');
-app.set('dirname', __dirname);
 app.defaultConfiguration();
 
 app.start();
@@ -33,7 +32,7 @@ app.disable('filter');
 app.disabled('filter'); //return true
 ```
 
-Users can load configuration files and services through loadConfig and loadService methods, after loading the parameters will be mounted directly to the application object. For example, loading mysql.json file, the specific code is as follows:
+Users can load configuration files through the loadConfig method, after loading the parameters will be mounted directly to the application object. For example, loading mysql.json file, the specific code is as follows:
 
 
 ```json
@@ -50,7 +49,6 @@ Users can load configuration files and services through loadConfig and loadServi
 ```javascript
 app.loadConfig('mysql.json');
 var host = app.mysql.host; //return 127.0.0.1
-app.loadService('scheduleService');
 ```
 
 ## Rules of Configuration
@@ -123,13 +121,11 @@ Pomelo components are: master, monitor, filter, proxy, handler, remote, server, 
 * sync: primarily responsible for starting data synchronization service and provide external data synchronization service.
 * connection: primarily responsible for starting the service of user connection statistical data.
 
-Most of components will be loaded by default.Components loading can use the load method, for example:
+Most of components will be loaded by default, and users can have custom components depending on the application demands. Components loading can use the load method, for example:
 
 ```javascript
 app.load(pomelo.proxy, [options]);  //[options] optional
 ```
-
-Users can have custom components depending on the application demands, custom components design can refer to the Custom Component Development Reference.
 
 ## Router Configuration
 
@@ -172,7 +168,7 @@ app.filter(pomelo.filters.time());
 app.filter(pomelo.filters.timeout());
 ```
 
-## A Complete Reference Sample
+## Complete Reference Sample
 ```javascript
 var pomelo = require('pomelo');
 var routeUtil = require('./app/util/routeUtil');
@@ -181,7 +177,6 @@ var routeUtil = require('./app/util/routeUtil');
  */
 var app = pomelo.createApp();
 app.set('name', 'chatofpomelo');
-app.set('dirname', __dirname);
 app.defaultConfiguration();
 
 
