@@ -1,7 +1,7 @@
-在pomelo中有两个app.js，它们分别在game-server目录和web-server目录下，分别对应游戏服务器与web服务器，并且它们都是各自服务器的入口。以下内容主要是针对game-server中的app.js的配置说明。
+在使用pomelo框架创建的项目中有两个app.js，它们分别在game-server目录和web-server目录下，分别对应游戏服务器与web服务器，并且它们都是各自服务器的入口。以下内容主要是针对game-server中的app.js的配置说明。
 
 # 应用入口设置
-app.js是pomelo项目的入口，在使用pomelo命令行创建一个新项目时，会根据项目的相关信息生成默认的app.js文件。其主要内容如下：
+app.js是运行pomelo项目的入口，在使用pomelo命令行创建一个新项目时，会根据项目的相关信息生成默认的app.js文件。其主要内容如下：
 ```javascript
 var pomelo = require('pomelo');
 var app = pomelo.createApp();
@@ -23,7 +23,7 @@ app.set('server',server);
 var server = app.get('server');
 ```
 
-应用的状态信息可以通过enable和disable来激活和关闭；另外，用户可以通过enabled和disabled对相应的状态进行判断，如果该状态存在则返回true,反之返回false。例如要激活或者关闭应用的filter状态并查看其状态是否存在, 具体代码如下：
+应用的状态信息可以通过enable和disable来打开和关闭；另外，用户可以通过enabled和disabled对相应的状态进行判断，如果该状态存在则返回true,反之返回false。例如要激活或者关闭应用的filter状态并查看其状态是否存在, 具体代码如下：
 
 ```javascript
 app.enable('filter');
@@ -32,7 +32,7 @@ app.disable('filter');
 app.disabled('filter'); //返回true
 ```
 
-用户可以通过loadConfig和loadService加载配置文件和服务，加载后文件中的参数将直接挂载到application对象上。例如需要加载mysql.json文件，具体代码如下：
+用户可以通过loadConfig加载配置文件，加载后文件中的参数将直接挂载到application对象上。例如需要加载mysql.json文件，具体代码如下：
 
 ```json
 {
@@ -48,7 +48,6 @@ app.disabled('filter'); //返回true
 ```javascript
 app.loadConfig('mysql.json');
 var host = app.mysql.host; //返回 127.0.0.1
-app.loadService('scheduleService');
 ```
 
 
@@ -59,7 +58,7 @@ app.configure([env], [serverType], [function]);
 ```
 前两个参数是可选的， 以下是参数说明：
 * env: 运行环境， 可设成development, production或development|production
-* serverType: 服务器类型，设置了这个参数只会对当前类型服务器做初始化，不设置则对所有服务器执行初始化function 
+* serverType: 服务器类型，设置了这个参数只会对当前参数类型服务器做初始化，不设置则对所有服务器执行初始化function 
 * function: 具体的初始化操作， 内部可以写任何js方法
 
 以下是一些配置实例：
@@ -90,7 +89,7 @@ app.configure('development', 'chat', function(){
 这种配置则针对development模式下的chat服务器生效。
 
 ### 初始内容实例
-在configure中用户可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局配置mysql的启动文件：
+在configure中用户可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局设置mysql参数：
 ```javascript
 app.configure('development|production', function(){
      app.set('mysql', app.get('dirname')+'/config/mysql.json');
@@ -124,7 +123,7 @@ pomelo会默认加载大多数组件。组件的加载主要是使用load方法�
 app.load(pomelo.proxy, [options]);  //options参数可选
 ```
 
-用户可根据应用需求自定义组件，自定义组件的开始可参考[自定义组件开发参考](https://github.com/NetEase/pomelo/wiki/游戏服务器的app.js配置参考)
+用户可根据应用需求自定义组件，自定义组件的开发可参考[自定义组件开发参考](https://github.com/NetEase/pomelo/wiki/游戏服务器的app.js配置参考)
 
 
 # 配置router
@@ -147,16 +146,16 @@ routeUtil.chat = function(session, msg, app, callback) {
     callback(null, server.id);
 };
 ```
-在回调函数中返回服务器的id即可，这里使用dispatcher对session.rid进行hash处理进行服务器选择。
+在回调函数中返回服务器的id即可，这里使用dispatcher对session.rid进行hash处理从而完成服务器选择。
 
 
 # 配置filter
-当一个客户端请求到达服务器后，经过filter链和handler处理，最后生成响应返回给客户端。handler是业务逻辑实现的地方，filter则是准备工作和清理工作实现的地方，方便代码模块化和复用。pomelo本身提供了一些filter，另外用户可以根据应用的需要自定义filter。filter的配置如下：
-* serial： 主要负责保证所有从客户端到服务端的请求能够按顺序地发送。
+当一个客户端请求到达服务器后，经过filter链和handler处理，最后生成响应返回给客户端。handler是业务逻辑实现的地方，filter则是执行业务前进行预处理的地方。为了开发者方便，系统提供了默认的一些filter，例如：serialFilter,timeFilter，timeOutFilter，另外用户可以根据应用的需要自定义filter。filter默认提供的配置类型如下：
+* serial： 主要负责保证所有从客户端到服务端的请求能够按顺序地处理。
 ```javascript
 app.filter(pomelo.filters.serial());
 ```
-* time： 主要负责统计请求的相应时间。
+* time： 主要负责记录请求的相应时间。
 ```javascript
 app.filter(pomelo.filters.time());
 ```
@@ -166,7 +165,7 @@ app.filter(pomelo.filters.timeout());
 ```
 
 
-# 一个完整样例参考
+# 完整样例参考
 ```javascript
 var pomelo = require('pomelo');
 var routeUtil = require('./app/util/routeUtil');
