@@ -48,9 +48,9 @@ List all servers' information after the application started. The command must be
 
 Close all servers and stop the application gracefully. Unlike the kill command, it will first close the connection between clients and the server, and then terminal all servers. The command must be used in root directory of the application.
 
->pomelo kill
+>pomelo kill [--force]
 
-Close the application forcefully. It may lead to bad influences like data loss, so we do not recommend using this command. The command must be used in root directory of the application.
+Close the application forcefully.If happens that there left application processes after killing when you develop in local, you can use the command `pomelo kill --force` to kill all application processes. It may lead to bad influences like data loss, so we do not recommend using this command in production mode. The command must be used in root directory of the application.
 
 
 >pomelo version
