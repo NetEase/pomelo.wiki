@@ -41,3 +41,20 @@ adminConsole 是 pomelo 框架中用于监控的模块，可以通过 web 端的
 浏览器中访问： http://localhost:7001， 就可以打开管理控制台界面。  
 如果在此之前已经启动了 pomelo 项目，就可以在 adminConsole 上面进行监控了   
 如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.  
+
+##scripts模块脚本编写注意事项  
+scripts模块使用了 node.js 中的 [vm](http://nodejs.org/api/vm.html) module 来执行脚本  
+内置提供了  
+app --- pomelo application 实例  
+os --- os 模块
+fs --- fs 模块
+process --- process 模块  
+util --- util 模块  
+来做为 vm 的 sandbox 上下文环境，即我们可以直接在脚本中调用这些  
+为了便于输出结果，在 adminConsole 中，把执行的结果统一赋值给了全局 result 变量  
+因此，在编写脚本的时候，要输出的结果要赋值给 result 变量（不要用 var 进行声明，它是全局的）  
+比如，可以编写一个脚本来获取服务器的cpu数量信息  
+```js
+var cpus = os.cpus();
+result = util.inspect(cpus,true,null);
+```  
