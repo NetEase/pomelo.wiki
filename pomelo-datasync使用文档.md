@@ -15,7 +15,7 @@ npm install pomelo-sync
 var DBsync = require('pomelo-sync');
 
 var opts = opts || {};
-
+//用户需要实现的方法
 var updateUser = function(dbclient,val) {
     console.log('mock save %j',val);
 }
@@ -41,10 +41,10 @@ sync.exec(optKey,id,{name:'hello'});
 ###sync.exec(key,id,val,cb)
 添加异步定时执行的操作
 ####Arguments
-+ key - 方法映射的关键词，使用时需要唯一。
-+ id -  对象主键。
-+ val -  同步对象。
-+ cb - 异步回调。
++ key -  方法映射的关键词，使用时需要唯一。
++ id  -  实体对象主键。
++ val -  需要同步对象。
++ cb  -  同步完成后的异步回调，可以为空。
 
 
 ###sync.flush(key,id,val,cb)
@@ -59,7 +59,7 @@ sync.exec(optKey,id,{name:'hello'});
 
 
 ##注意
-系统默认的同步间隔时间为 1000 * 60 * 3,
+系统默认的同步间隔时间为 1000 * 60 * 3,需要修改的在opts.interval传入即可。
 使用外部的持久化时需要设置对应的CLIENT对象，在调用方法时会按第一个参数传给调用方法。具体的对象在第二个参数位置上。
 本模块需要采用持久层的内置来实现对事务的支持。 
 
