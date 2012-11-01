@@ -46,7 +46,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 下文我们将开始用pomelo搭建这个架构，我们将发现搭建如此复杂的架构竟然不到100行代码。
 
 ## 初始化代码结构
-在开始之前，首先确保在你的机器上已经安装了pomelo,具体安装步骤可参考：[pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
+在开始之前，首先确保在你的机器上已经安装了pomelo，具体安装步骤可参考：[pomelo快速使用指南](https://github.com/NetEase/pomelo/wiki/pomelo%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 
 通过以下命令可初始化应用的代码结构：
 
