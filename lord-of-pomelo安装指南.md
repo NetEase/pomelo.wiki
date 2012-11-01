@@ -8,6 +8,7 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 
 * 操作系统：Linux 或Mac os
 * 数据库：mysql
+* node
 
 # 安装lord of pomelo
 
@@ -126,10 +127,11 @@ web-server的启动方式：
 ```json
 
 BASE_URL: "http://127.0.0.1:3015",
-IMAGE_URL: "http://192.168.147.207:81",
+IMAGE_URL: "http://pomelo.netease.com/art/",
+GATE_HOST: window.location.hostname,
 GATE_PORT:3014
 ```
-BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址，GATE_PORT是前段gate的端口号。
+该文件是web服务器的常用配置信息，BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址，GATE_HOST是浏览器输入的地址，GATE_PORT是前段gate的端口号。
 
 # 配置文件汇总说明
 * ./game-server/config/master.json
@@ -139,7 +141,7 @@ master服务器的配置信息，包括development和production环境下的服�
 master服务器负责启动、关闭其他各服务器，并监控所有服务器的状态信息。
 * ./game-server/config/servers.json
 
-area、connector、status等服务器的配置信息，包括包括development和production环境下的服务器地址、端口号等。由于connector是前端服务器，用于接收并转发玩家的请求，所以会有websocket port。
+area、connector等服务器的配置信息，包括包括development和production环境下的服务器地址、端口号等。由于connector是前端服务器，用于接收并转发玩家的请求，所以会有websocket port。
 
 * ./game-server/config/mysql.json
 
