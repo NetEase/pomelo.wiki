@@ -1,6 +1,6 @@
 ## 启动流程概述
 
-该框架启动的模型如下图：
+pomelo启动的模型如下图：
 
 ![start_model](http://pomelo.netease.com/resource/documentImage/start_model.png)
 
