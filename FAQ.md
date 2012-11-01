@@ -34,8 +34,10 @@ backgroud. In production environment, the command `pomelo start` and `pomelo sto
 > Modify configuration './game-server/config/server.json' and add parameters to target server. For instance, add 
 parameters to connector server:
 
-`“connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
-"args":"--debug=[port], --trace, --prof, --gc"}]`
+```js
+“connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
+"args":"--debug=[port], --trace, --prof, --gc"}]
+```
 
 * What is the start difference between development and production environment?
 
