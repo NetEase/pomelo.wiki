@@ -45,9 +45,3 @@ master服务器首先会加载master组件，在master组件中会启动master�
 
 ![components_load](http://pomelo.netease.com/resource/documentImage/components_load.png)
 
-## AdminConsole启动
-在master服务器启动时，系统会启动adminConsole。adminConsole是pomelo的监控模块，可以通过web端的方式来对游戏服务器集群的运行状态，性能，日志等进行实时的监控adminConsole主要包括三种角色，包括master,monitor和client。
-
-* master：运行在master进程中，监听端口等待monitor和client的连接。主要负责维护所有已注册的连接，消息路由和处理，以及缓存服务器集群状态信息。
-* monitor：运行在各个需要监控的服务器进程中（包括master）。启动后连接并注册到master，主要负责收集被监控的进程信息，向master汇报。
-* client：运行在admin console的web页面。启动后连接并注册到master。主要负责响应用户操作和呈现master返回结果。
