@@ -29,7 +29,7 @@ master服务器首先会加载master组件，在master组件中会启动master�
 在app.js中调用app.start()方法后，application对象首先会通过loadDefaultComponents方法加载默认的组件。
 
 ## 组件加载
-在加载组件时，系统会根据application对象中服务器的信息，针对不同的服务器加载不同的信息，例如，对于master服务器，系统只会加载master组件和monitor组件，对于其它服务器默认加载proxy、filter、handler和server组件，特定的服务器还需要加载特定的组件，例如前端服务器会加载connection组件，针对后端服务器会加载remote组件。具体组件的说明如下：
+在加载组件时，系统会根据application对象中服务器的信息，针对不同的服务器加载不同的组件，例如，对于master服务器，系统只会加载master组件和monitor组件，对于其它服务器默认加载proxy、filter、handler和server组件，特定的服务器还需要加载特定的组件，例如前端服务器会加载connection组件，针对后端服务器会加载remote组件。具体组件的说明如下：
 
 * master： master组件主要负责启动master服务器。
 * monitor： monitor组件主要负责启动各个服务器的monitor服务，该服务负责收集服务器的信息并定期向master进行消息推送，保持master与各个服务器的心跳连接。
