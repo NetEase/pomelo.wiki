@@ -7,6 +7,7 @@
 * [Architecture overview](https://github.com/NetEase/pomelo/wiki/Architecture-overview-of-pomelo)
 * [Quick start guide](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)
 * [Tutorial](https://github.com/NetEase/pomelo/wiki/Tutorial)
+* [Pomelo startup procedure](https://github.com/NetEase/pomelo/wiki/Pomelo-startup-procedure)
 * [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
 ### Demo guide
