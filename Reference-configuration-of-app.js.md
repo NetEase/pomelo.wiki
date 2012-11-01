@@ -1,4 +1,4 @@
-A pomelo project exists two app.js files, one is in game-server directory and the other is in web-server directory.They correspond to the game server and the web server respectively, and each of them is their server's entry. The following app.js configuration reference is only for the game server.
+A project created by pomelo exists two app.js files, one is in game-server directory and the other is in web-server directory.They correspond to the game server and the web server respectively, and each of them is  the start entry of their own server. The following app.js configuration reference is only for the game server.
 
 ## Entrance of Application Setting
 
@@ -12,17 +12,17 @@ app.defaultConfiguration();
 
 app.start();
 ```
-Firstly, it creates an application using pomelo; then it sets the application name. After that it makes default configuration of pomelo. These configurations are necessary conditions to create a project, and finally you can start the application.
+Firstly, it creates an application using pomelo; then it sets the application name. After that it makes default configuration of pomelo. These configurations are necessary conditions to create a pomelo project, and finally you can start the application.
 
 
 ## Variables and States Setting
 
-Application variables can be accessed through the set and get methods. For example, to access the server object, the specific code is as follows:
+Application variables can be accessed through set and get methods. For example, to access the server object, the specific code is as follows:
 ```javascript
 app.set('server',server);
 var server = app.get('server');
 ```
-Application states information can be activated and inactivated by the enable and disable methods. Furthermore, users can call enabled and disabled methods to check states' existence, if exists returns true, otherwise returns false. For example, you want to activate or inactivate application's filter state and check its states' existence, and the specific code is as follows:
+Application state information can be opened and closed by enable and disable methods. Furthermore, users can call enabled and disabled methods to check states' existence, if exists returns true, otherwise returns false. For example, you want to open or close application's filter state and check its states' existence, and the specific code is as follows:
 
 ```javascript
 app.enable('filter');
@@ -163,7 +163,7 @@ app.filter(pomelo.filters.serial());
 ```javascript
 app.filter(pomelo.filters.time());
 ```
-* timeout: mainly responsible for monitoring requests response time, if the timeout happens it gives a warning.
+* timeout: mainly responsible for monitoring requests response time, if timeout happens it gives a warning.
 ```javascript
 app.filter(pomelo.filters.timeout());
 ```
