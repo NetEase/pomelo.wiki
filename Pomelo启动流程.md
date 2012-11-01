@@ -24,11 +24,11 @@ master服务器首先会加载master组件，在master组件中会启动master�
 
 ## 启动流程详述
 
-## Application
+## 应用创建及启动
 所有服务器的启动都是从运行app.js开始。每一个服务器的启动都首先创建一个全局唯一的application对象，该对象中挂载了所在服务器的所有信息，包括服务器物理信息、服务器逻辑信息、以及pomelo的组件信息等。同时，该对象还提供应用管理和配置等基本方法。
 在app.js中调用app.start()方法后，application对象首先会通过loadDefaultComponents方法加载默认的组件。
 
-## Component
+## 组件加载
 在加载组件时，系统会根据application对象中服务器的信息，针对不同的服务器加载不同的信息，例如，对于master服务器，系统只会加载master组件和monitor组件，对于其它服务器默认加载proxy、filter、handler和server组件，特定的服务器还需要加载特定的组件，例如前端服务器会加载connection组件，针对后端服务器会加载remote组件。具体组件的说明如下：
 
 * master： master组件主要负责启动master服务器。
@@ -45,7 +45,7 @@ master服务器首先会加载master组件，在master组件中会启动master�
 
 ![components_load](http://pomelo.netease.com/resource/documentImage/components_load.png)
 
-## AdminConsole
+## AdminConsole启动
 在master服务器启动时，系统会启动adminConsole。adminConsole是pomelo的监控模块，可以通过web端的方式来对游戏服务器集群的运行状态，性能，日志等进行实时的监控adminConsole主要包括三种角色，包括master,monitor和client。
 
 * master：运行在master进程中，监听端口等待monitor和client的连接。主要负责维护所有已注册的连接，消息路由和处理，以及缓存服务器集群状态信息。
