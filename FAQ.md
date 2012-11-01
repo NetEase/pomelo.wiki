@@ -1,7 +1,7 @@
-* Is there any performance issues with nodejs relative to traditional languages of c++ etc ?
+* Is there any performance issues with nodejs relative to traditional languages like c++ etc ?
 
-> Nodejs built on chrome's javascript runtime is fairly fast, and the io advantages cannot be matched by 
-any traditional language. We can solve the compute-intensive problem with a well-designed architecture.
+> Nodejs built on chrome's v8 javascript engine is fairly fast, and the io advantages cannot be matched by 
+any traditional language. Despite of weak in dealing with compute-intensive problems, We can solve these with a well-designed architecture.
 In actual game development, nodejs get better performance than the traditional languages.
 
 * Do I have to develop in nodejs on server side because of using pomelo framework?
@@ -13,18 +13,18 @@ like coffeescript is ok.
 
 > Linux and Mac os. It has not been thoroughly tested in wondows.
 
-* Do pomelo framework work well in project wthout javascript on client side?
+* Does pomelo framework work well in project wthout javascript on client side?
 
-> Yes, it do. Almost all client languages are supported by pomelo for it built on socket.io. Reference is 
+> Yes, it does. Almost all client languages are supported by pomelo for it built on socket.io. Reference is 
 made to [wiki of socket.io](https://github.com/LearnBoost/socket.io/wiki) 
 
 * Is there any difference between `pomelo start` and `cd game-server && node app` to start game server?
 
 > Generally, `pomelo start` is recommended because it records the started server' pid and `pomelo stop` will work 
-well to shutdown all the servers. if `cd game-ser && node app`, there may be port conflicts when restart new project
+well to shutdown all the servers. if `cd game-server && node app`, there may be port conflicts when restart a new project
 for not killing all the servers.
 
-* How do I deal with the port conflicts caused by project running in the backgroud?
+* How do I deal with the port conflicts caused by project already running in the backgroud?
 
 > In development environment, the file 'game-server/bin/shutdown.sh' can help you to kill all node servers in the
 backgroud. In production environment, the command `pomelo start` and `pomelo stop` will work well. 
