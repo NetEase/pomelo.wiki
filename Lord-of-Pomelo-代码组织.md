@@ -4,7 +4,7 @@ Lordofpomelo 的代码主要包括两部分，后端服务器代码game-server�
 
 作为一个分布式的游戏服务器，lordofpomelo会同时运行在多台服务器上，但是会统一使用一套代码，不同的服务器会根据配置加载各自的目录代码。下图是lordofpomelo的代码结构：
 
-![lordofpomelo_arch](http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/lordofpomelo_arch.png)
+![lordofpomelo_arch](http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/LOP_arch.png)
 
 ## game-server服务端代码分析
 
