@@ -6,9 +6,10 @@ Lord of pomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在�
 
 # 运行环境
 
-* 操作系统：Linux 或Mac os
-* 数据库：mysql
-* node[nodejs](http://nodejs.org/)
+* [nodejs](http://nodejs.org/)
+
+* Linux 或Mac 操作系统
+* mysql 数据库
 
 # 安装lord of pomelo
 
