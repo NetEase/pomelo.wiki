@@ -42,3 +42,6 @@ app.start();
 组件加载情况具体如下图所示：
 
 ![components_load](http://pomelo.netease.com/resource/documentImage/components_load.png)
+
+## 服务器启动
+master服务器首先会加载master组件，在master组件中会启动master服务器。当master服务器启动后，它首先会加载系统的adminConsole模块，然后根据用户servers.json文件的配置和master服务器传入的参数启动其它服务器 。其它服务器的启动过程和master服务器一样，从app.js进入，然后加载对应的组件，最后完成启动。
