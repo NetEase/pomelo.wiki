@@ -5,7 +5,7 @@ pomelo启动的模型如下图：
 ![start_model](http://pomelo.netease.com/resource/documentImage/start_model.png)
 
 ### 启动入口
-在使用pomelo进行游戏开发时，game-server目录中的app.js是整个游戏服务器的启动运行入口。使用pomelo创建项目与默认配置并启动服务器的代码如下：
+在使用pomelo进行游戏开发时，工程目录下的app.js是整个游戏服务器的启动运行入口。app.js中创建项目，进行默认配置并启动服务器的代码如下：
 ```javascript
 var pomelo = require('pomelo');
 var app = pomelo.createApp();
@@ -13,14 +13,12 @@ app.set('name', 'nameofproject');
 app.defaultConfiguration();
 app.start();
 ``` 
-从上面的代码可以看出，用户首先需要在项目中引入pomelo，然后创建application，接着完成一些基本的应用配置，最后应用就可以启动了。当app.js运行起来后，pomelo会根据游戏的配置启动不同的相关组件及服务器。
+从上面的代码可以看出，用户首先需要在项目中引入pomelo，然后创建application的实例app，接着完成一些基本的应用配置，最后应用就可以启动了。当app.js运行起来后，pomelo会根据游戏的配置启动不同的相关组件及服务器。
 
-### 服务器及组件启动
-在启动应用后，首先会加载组件，组件主要包括：handler, filter, master, monitor, proxy, remote, server, sync, connection。组件是连接pomelo和pomelo相关依赖库的桥梁，不同的服务器会选择性加载不同的组件；用户可以根据应用的需求，对不同服务器进行配置从而加载不同的组件，另外用户可以自己开发组件。
+### 服务器与组件
+服务器启动流程的主要工作就是逐一启动通过app.load注册的组件。组件是连接pomelo框架和当前服务器所依赖的服务之间的桥梁。不同的服务器可以选择性加载不同的组件。Pomelo提供了一些系统默认的组件，主要包括：handler, filter, master, monitor, proxy, remote, server, sync, connection。开发者也可以根据需要，开发自己的组件，并加载到服务器进程中。
 
-组件同时是具有生命周期的，其生命周期可以包括before start, start, after start, stop等。在组件中可以实现这些方法，应用服务器会在不同的运行阶段执行组件不同生命周期的方法。
-
-master服务器首先会加载master组件，在master组件中会启动master服务器。当master服务器启动后，它首先会加载adminConsole模块，然后根据用户配置的servers.json文件和之前master启动接收到的参数启动其它服务器。其它服务器的启动过程和master服务器一样，从app.js进入，然后加载对应的组件，最后完成启动。
+组件同时是具有生命周期的，其生命周期可以包括start, after start, stop等。在组件中可以实现这些方法，应用服务器会在不同的运行阶段执行组件不同生命周期的方法。
 
 ## 启动流程详述
 
@@ -29,7 +27,7 @@ master服务器首先会加载master组件，在master组件中会启动master�
 在app.js中调用app.start()方法后，application对象首先会通过loadDefaultComponents方法加载默认的组件。
 
 ## 组件加载
-在加载组件时，系统会根据application对象中服务器的信息，针对不同的服务器加载不同的组件，例如，对于master服务器，系统只会加载master组件和monitor组件，对于其它服务器默认加载proxy、filter、handler和server组件，特定的服务器还需要加载特定的组件，例如前端服务器会加载connection组件，针对后端服务器会加载remote组件。具体组件的说明如下：
+在加载组件时，系统会根据application对象中服务器的信息，针对不同的服务器加载不同的组件，从而使得不同服务器进程对外提供不同个服务。对于master服务器，主要加载的组件是master组件。Master组件主要负责根据根据servers.json文件中的配置信息和启动参数去启动其他服务器。对于其它服务器默认加载proxy、filter、handler和server组件，特定的服务器还需要加载特定的组件，例如前端服务器会加载统计客户端连接数量的connection组件。具体组件的说明如下：
 
 * master： master组件主要负责启动master服务器。
 * monitor： monitor组件主要负责启动各个服务器的monitor服务，该服务负责收集服务器的信息并定期向master进行消息推送，保持master与各个服务器的心跳连接。
@@ -44,4 +42,3 @@ master服务器首先会加载master组件，在master组件中会启动master�
 组件加载情况具体如下图所示：
 
 ![components_load](http://pomelo.netease.com/resource/documentImage/components_load.png)
-
