@@ -181,7 +181,7 @@ pomelo.on('message', function() {
 When user's session is disconnected, remove the user from the channel.
 
 ```javascript
-app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), opts, null);
+app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), name, null);
 ```
 
 Like entering into the chat room, add the kick method in chatRemote can achieve the functionality of user exits chat room.
