@@ -44,7 +44,7 @@ Below, we will start to build this application with pomelo, and we will find tha
 ## Initialization of Code Structure
 Application of the code structure can be initialized by using the following command:
 
-`$:pomelo init chatofpomelo`
+>pomelo init chatofpomelo
 
 The code structure is shown below:
 
@@ -66,21 +66,19 @@ Initialization && Test:
 
 install npm package
 
-`$:sh npm-install.sh`
+>sh npm-install.sh
 
 start game server
 
-`$:pomelo start`
+>pomelo start
 
 start web server
 
-`$:cd web-server && node app.js`
+>cd web-server && node app.js
 
 The web server contains the pomelo client, when the web server is started, the client is automatically loaded into the browser. Clients send requests to the game server via websocket, the server can push messages to the client after connected by pomelo.
 
-test
-
-Enter http://localhost:3001, if the web server is running successfully, the following page will appear in the browser:
+Enter http://localhost:3001, if the web server is running successfully, the following page will appear in  browser:
 
 ![welcome page](http://pomelo.netease.com/resource/documentImage/welcome.png)
 
@@ -102,6 +100,8 @@ The logic of chat includes the following sections:
 
 Achieved function effect is as shown below:
 User enters user name, name of chat room, user joins the chat room.
+
+![login](http://pomelo.netease.com/resource/documentImage/login.png)
 
 #### Client
 
@@ -130,16 +130,16 @@ handler.enter = function(request, session, next) {
 Using the rpc method to add the logged in user into the channel.
 
 ```javascript
-app.rpc.chat.chatRemote.add(session, uid, opts, function(data){});
+app.rpc.chat.chatRemote.add(session, uid, app.get('serverId'), function(data){});
 ```
 
 app is the object of pomelo, app.rpc represents the remote rpc call between the front and the end servers, the last three parameters correspond to the server name, the file name and the name of the method respectively. In order to finish this rpc call, you only need to create a new file named chatRemote.js in chat/remote directory, and implement the add method.
 
 ```javascript
-handler.add = function(uid, opts, cb){
-    var channel = channelService.getLocalChannelSync(opts); 
+handler.add = function(uid, sid, cb){
+    var channel = channelService.getChannel('pomelo', true); 
     if(!!channel)
-        channel.add(uid, null, cb);
+        channel.add(uid, sid);
 };
 ```
 
@@ -165,7 +165,7 @@ handler.send = function(request, session, next) {
 In server side, add the code into the send method:
 
 ```javascript
-var channel = channelService.getChannel();
+var channel = channelService.getChannel('pomelo', false);
 channel.pushMessage();
 ```
 
@@ -187,11 +187,10 @@ app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), opts, nu
 Like entering into the chat room, add the kick method in chatRemote can achieve the functionality of user exits chat room.
 
 ```javascript
-handler.kick = function(uid,cb){
-    var opts = {name:'pomelo'},channel;
-    channel = channelService.getLocalChannelSync(opts);
+handler.kick = function(uid, sid, name){
+    var channel = channelService.getChannel(name, false);
     if (!!channel) {
-        channel.leave(uid,null,cb);
+        channel.leave(uid,sid);
     }
 };
 ```
@@ -214,7 +213,7 @@ the specific configuration is as follows：
 The number of servers that developers can determine based on the number of users, which only need to add a line of code including server id, server type, host and port number in corresponding position in the configuration file.
 
 ### Run
-`$:pomelo start`
+>pomelo start
 
 ##  scale up
 Next we can see the scale up in the pomelo is so easy.
@@ -279,4 +278,4 @@ app.configure('production|development', function() {
 
 # Source Code
 The tutorial source code can be obtained by using the following command:
-> git clone https://github.com/NetEase/pomelo-chat.git
+>git clone https://github.com/NetEase/pomelo-chat.git
