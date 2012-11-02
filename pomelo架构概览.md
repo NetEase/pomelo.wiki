@@ -39,15 +39,16 @@ pomelo正是这样一个框架，它使我们用最少的代码， 最清晰的�
 
 ## pomelo的框架介绍
 
-pomelo的组成如下图所示：
+pomelo framework的组成架构如图所示：
 
 <center>
- ![pomelo框架](http://pomelo.netease.com/resource/documentImage/pomeloFramework.png)
+ ![pomelo框架](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
 </center>
 
-除了框架之外，pomelo还包括了一些类库和工具集。 库里面的ai、aoi、data-sync等模块都是开发游戏必备的库， 工具集里的机器人、管理控制台、命令行工具等也都各有重要的作用。
-这些组件都以松耦合的npm module的形式存在， 使整个框架很容易扩展，我们在后面讨论架构扩展性时将讨论这一块。
-但pomelo最核心的还是framework本身， 它是一个高实时多进程的应用框架， 它不仅能支撑起游戏的运行架构，也可以支撑对扩展性、实时性要求很高的应用（如分布式的聊天应用）。
+* server management, pomelo是个真正多进程、分布式的游戏服务器。因此各游戏server(进程)的管理是pomelo很重要的部分，框架通过抽象使服务器的管理非常容易。
+* network, 请求、响应、广播、RPC、session管理等构成了整个游戏框架的脉络，所有游戏流程都构建在这个脉络上。
+* application, 应用的定义、component管理，上下文配置， 这些使pomelo framework的对外接口很简单， 并且具有松耦合、可插拔架构。
+
 
 ### pomelo的架构设计目标
 * 服务器（进程）的抽象与扩展
