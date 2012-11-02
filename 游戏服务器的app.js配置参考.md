@@ -77,7 +77,7 @@ app.configure('development', function(){
 });
 ```
 
-这种配置则只针对固定某个模式下所有服务器生效。
+这种配置则只针对development模式下所有服务器生效。
 
 ### 实例三
 ```javascript

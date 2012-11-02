@@ -120,7 +120,7 @@ The connector receiving messages doesn't need any configuration, only create a n
 
 ```javascript
 handler.enter = function(request, session, next) {
-	session.userLogined(uid);
+	session.bind(uid);
 	session.on('closing', onUserLeave);
 };
 ```

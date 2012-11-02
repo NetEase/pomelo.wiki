@@ -123,7 +123,7 @@ connector接收消息无需任何配置，只要在connector/handler/ 下新建�
 
 ```javascript
 handler.enter = function(request, session, next) {
-	session.userLogined(uid);
+	session.bind(uid);
 	session.on('closing', onUserLeave);
 };
 ```
