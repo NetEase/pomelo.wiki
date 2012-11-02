@@ -133,16 +133,16 @@ handler.enter = function(request, session, next) {
 通过调用rpc方法，将登录的用户加入到channel中。
 
 ```javascript
-app.rpc.chat.chatRemote.add(session, uid, opts, function(data){});
+app.rpc.chat.chatRemote.add(session, uid, app.get('serverId'), function(data){});
 ```
 
 其中app是pomelo的对象，app.rpc表明了是前后台服务器的Remote rpc调用，后面的参数分别代表服务器的名称、对应的文件名称及方法名。为了实现这个rpc调用，则只需要在对应的chat/remote/中新建文件chatRemote.js，并实现add方法。
 
 ```javascript
-handler.add = function(uid, opts, cb){
-    var channel = channelService.getLocalChannelSync(opts); 
+handler.add = function(uid, sid, cb){
+    var channel = channelService.getChannel('pomelo', true); 
     if(!!channel)
-        channel.add(uid, null, cb);
+        channel.add(uid, sid);
 };
 ```
 
@@ -167,7 +167,7 @@ handler.send = function(request, session, next) {
 服务端，在上述的send方法中加入广播代码：
 
 ```javascript
-var channel = channelService.getChannel();
+var channel = channelService.getChannel('pomelo', false);
 channel.pushMessage();
 ```
 
@@ -182,17 +182,16 @@ pomelo.on('message', function() {
 session断开时，通过rpc调用将用户从channel中移除。
 
 ```javascript
-app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), opts, null);
+app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), name, null);
 ```
 
 跟用户进入房间一样，在chatRemote中加入对应的kick方法就能够实现用户退出房间的功能。
 
 ```javascript
-handler.kick = function(uid,cb){
-    var opts = {name:'pomelo'},channel;
-    channel = channelService.getLocalChannelSync(opts);
+handler.kick = function(uid, sid, name){
+    var channel = channelService.getChannel(name, false);
     if (!!channel) {
-        channel.leave(uid,null,cb);
+        channel.leave(uid,sid);
     }
 };
 ```
