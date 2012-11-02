@@ -11,7 +11,7 @@ pomelo sync模块内部结构如下：
 
 ![boardcast result](http://pomelo.netease.com/resource/documentImage/pomelo-sync.png) 
 
-Logic Interface：提供侵入式的数据更新调用接口，包括常规的add、update、delete（带回调），和立即执行持久化的接口<br/>
+Logic Interface：提供侵入式的数据更新调用接口，包括常规的add、update、delete和立即执行持久化的接口<br/>
 
 Invoke Interface：提供持久化的实际调用执行：<br/>
 Queue：提供本周期内需要持久化的对象，可支持多节点转发的数据<br/>
