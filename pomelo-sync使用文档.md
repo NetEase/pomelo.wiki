@@ -11,16 +11,16 @@ pomelo sync模块内部结构如下：
 
 ![boardcast result](http://pomelo.netease.com/resource/documentImage/pomelo-sync.png) 
 
-Logic Interface：提供侵入式的数据更新调用接口，包括常规的add、update、delete（带回调），和立即执行持久化的接口
+Logic Interface：提供侵入式的数据更新调用接口，包括常规的add、update、delete（带回调），和立即执行持久化的接口<br/>
 
-Invoke Interface提供持久化的实际调用执行：
-Queue：提供本周期内需要持久化的对象，可支持多节点转发的数据
-Timer：提供定时静态配置、动态修改
-Mapping：提供在持久化时同步方法的映射
+Invoke Interface：提供持久化的实际调用执行：<br/>
+Queue：提供本周期内需要持久化的对象，可支持多节点转发的数据<br/>
+Timer：提供定时静态配置、动态修改<br/>
+Mapping：提供在持久化时同步方法的映射<br/>
 
-Store Interface封装了各存储引擎的持久化接口以
-Log：提供对数据变动时的AOF日志记录
-Mysql,Redis,File：根据用户传入的对象执行用户自定义的同步方法。
+Store Interface：封装了各存储引擎的持久化接口以<br/>
+Log：提供对数据变动时的AOF日志记录<br/>
+Mysql,Redis,File：根据用户传入的对象执行用户自定义的同步方法。<br/>
 
 
 ## 安装
