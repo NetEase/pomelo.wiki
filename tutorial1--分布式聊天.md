@@ -2,7 +2,7 @@
 ## 为什么是聊天？
 Pomelo是一款游戏服务器框架， 为什么tutorial会从聊天开始?
 
-pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进程的应用框架。除了在library部分有一部分游戏专用的库，其余部分框架完全可用于开发高实时web应用。而且与现在有的node.js高实时应用框架如derby、socketstream、meteor等比起来有更好的可伸缩性。
+Pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进程的应用框架。除了在library部分有一部分游戏专用的库，其余部分框架完全可用于开发高实时web应用。而且与现在有的node.js高实时应用框架如derby、socketstream、meteor等比起来有更好的可伸缩性。
 
 由于游戏在场景管理、客户端动画等方面有一定的复杂性，并不适合作为pomelo的入门应用。聊天应用通常是node.js入门接触的第一个应用，因此更适合做tutorial。
 
@@ -49,7 +49,7 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 通过以下命令可初始化应用的代码结构：
 
-`$:pomelo init chatofpomelo`
+>pomelo init chatofpomelo
 
 代码结构图如下：
 
@@ -71,15 +71,15 @@ pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 安装npm包
 
-`$:sh npm-install.sh`
+>sh npm-install.sh
 
 启动游戏服务器：
 
-`$:pomelo start`
+>pomelo start
 
 启动web服务器：
 
-`$:cd web-server && node app.js`
+>cd web-server && node app.js
 
 web服务器中包含pomelo客户端，当web服务器启动后，客户端自动加载到浏览器中。客户端通过websocket向游戏服务器发送请求，连接成功后服务端通过pomelo向客户端推送消息。
 
@@ -216,7 +216,7 @@ handler.kick = function(uid,cb){
 
 
 ### 运行
-`$:pomelo start`
+>pomelo start
 
 ##  scale up
 这里我们可以看到在pomelo中扩展服务器的数量是如此的easy。
@@ -281,4 +281,4 @@ app.configure('production|development', function() {
 
 # tutorial源码获取
 通过以下命令可获得tutorial源代码：
-> git clone https://github.com/NetEase/pomelo-chat.git
+>git clone https://github.com/NetEase/pomelo-chat.git
