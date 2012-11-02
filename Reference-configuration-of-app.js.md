@@ -179,7 +179,6 @@ var app = pomelo.createApp();
 app.set('name', 'chatofpomelo');
 app.defaultConfiguration();
 
-
 // app configure
 app.configure('production|development', function() {
 	// route configures
