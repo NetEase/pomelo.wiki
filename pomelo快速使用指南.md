@@ -101,6 +101,8 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 
 >cd pomelo-admin-web
 
+>npm install -d
+
 >node app
 
 浏览器中访问： http://localhost:7001， 就可以打开管理控制台界面。
