@@ -126,12 +126,11 @@ web-server的启动方式：
 或者修改文件./web-server/public/js/config/config.js，内容如下：
 ```json
 
-BASE_URL: "http://127.0.0.1:3015",
 IMAGE_URL: "http://pomelo.netease.com/art/",
 GATE_HOST: window.location.hostname,
-GATE_PORT:3014
+GATE_PORT: 3014
 ```
-该文件是web服务器的常用配置信息，BASE_URL指最初的http访问地址，IMAGE_URL是图片等静态资源的地址，GATE_HOST是浏览器输入的地址，GATE_PORT是前段gate的端口号。
+该文件是web服务器的常用配置信息，IMAGE_URL是图片等静态资源的地址，GATE_HOST是gate服务器接受websocket的入口，所有的websocket请求须先经过gate服务器获取connector服务器的id,然后后connector建立连接。GATE_PORT是前段gate的端口号。
 
 # 配置文件汇总说明
 * ./game-server/config/master.json
