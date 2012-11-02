@@ -16,7 +16,7 @@ app.start();
 从上面的代码可以看出，用户首先需要在项目中引入pomelo，然后创建application的实例app，接着完成一些基本的应用配置，最后应用就可以启动了。当app.js运行起来后，pomelo会根据游戏的配置启动不同的相关组件及服务器。
 
 ### 服务器与组件
-服务器启动流程的主要工作就是逐一启动通过app.load注册的组件。组件是连接pomelo框架和当前服务器所依赖的服务之间的桥梁。不同的服务器可以选择性加载不同的组件。Pomelo提供了一些系统默认的组件，主要包括：handler, filter, master, monitor, proxy, remote, server, sync, connection。开发者也可以根据需要，开发自己的组件，并加载到服务器进程中。
+服务器启动流程的主要工作就是逐一启动app.load注册的组件。组件是连接pomelo框架和当前服务器所依赖的服务之间的桥梁。不同的服务器可以选择加载不同的组件。Pomelo提供了一些系统默认的组件，主要包括：handler, filter, master, monitor, proxy, remote, server, sync, connection。开发者也可以根据需要，开发自己的组件，并加载到服务器进程中。
 
 组件同时是具有生命周期的，其生命周期可以包括start, after start, stop等。在组件中可以实现这些方法，应用服务器会在不同的运行阶段执行组件不同生命周期的方法。
 
@@ -44,4 +44,4 @@ app.start();
 ![components_load](http://pomelo.netease.com/resource/documentImage/components_load.png)
 
 ## 服务器启动
-master服务器首先会加载master组件，在master组件中会启动master服务器。当master服务器启动后，它首先会加载系统的adminConsole模块，然后根据用户servers.json文件的配置和master服务器传入的参数启动其它服务器 。其它服务器的启动过程和master服务器一样，从app.js进入，然后加载对应的组件，最后完成启动。
+Master服务器首先会加载master组件，在master组件中会启动master服务器。当master服务器启动后，它首先会加载系统的adminConsole模块，然后根据用户servers.json文件的配置和master服务器传入的参数启动其它服务器 。其它服务器的启动过程和master服务器一样，从app.js进入，然后加载对应的组件，最后完成启动。
