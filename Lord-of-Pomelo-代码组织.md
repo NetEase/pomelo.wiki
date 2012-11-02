@@ -1,10 +1,10 @@
 #LOP代码组织
 
-![LOP_arch](http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/LOP_arch.png)
-
-Lord of pomelo 的代码主要包括两部分，后端服务器代码game-server和前端代码web-server。game-server是游戏服务端，包括所有的游戏逻辑代码和游戏服务器代码。Web-server是游戏客户端，包括登录界面和用户注册代码，以及一个用html5编写的游戏客户端。除了这两部分之外，还有一个公用的shared目录，用来存放前后端共用的代码和配置。
+Lordofpomelo 的代码主要包括两部分，后端服务器代码game-server和前端代码web-server。game-server是游戏服务端，包括所有的游戏逻辑代码和游戏服务器代码。Web-server是游戏客户端，包括登录界面和用户注册代码，以及一个用html5编写的游戏客户端。除了这两部分之外，还有一个公用的shared目录，用来存放前后端共用的代码和配置。
 
 作为一个分布式的游戏服务器，Lord of Pomelo会同时运行在多台服务器上，但是在代码上并不会进行分离，不同的服务器运行的代码是相同的，是通过启动命令和服务器配置文件来控制启动的服务器类型和配置。对于不同的服务器，会暴露不同的rpc接口来供外部调用。下图是Lord of Pomelo的代码结构：
+
+![LOP_arch](http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/LOP_arch.png)
 
 ## game-server服务端代码分析
 
