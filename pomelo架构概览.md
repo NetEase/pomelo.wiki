@@ -65,6 +65,10 @@ pomelo framework的组成架构如图所示：
 
 尽管框架尽量避免跨进程调用，但进程间的通讯是不可避免的， 因此需要一个方便好用的RPC框架来支撑。
 
+＊ 松耦合、可插拔的应用架构。
+
+应用的扩展性很重要， pomelo framework支持以component的形式插入任何第三方组件, 也支持加入自定义的路由规则， 自定义的filter等。
+
 下面分别对这三个目标进行详细的分析：
 
 ### 服务器（进程）的抽象与扩展介绍
@@ -154,5 +158,18 @@ app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
 这个调用会根据特定的路由规则转发到特定的服务器。（如场景服务的请求会根据玩家在哪个场景直接转发到对应的server）。
 RPC框架目前在底层采用socket.io作为通讯协议，但协议对上层是透明的，以后可以替换成任意的协议。
 
+### pomelo支持可插拔的component扩展架构
+component在[pomelo框架参考](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework)将有更深入的讨论。
+以下是component的生命周期图：
+<center>
+![components](http://pomelo.netease.com/resource/documentImage/components.png)
+</center>
+
+用户只要定义component相关的接口： start, afterStart, stop, 就可以加载自定义的组件：
+
+```javascript
+app.load([name], comp, [opts])
+```
+
 ## 总结
-上面的三个基本框架，很好的解决了服务器的抽象与扩展，客户端的请求、响应与广播，服务器之间的通讯等关键问题，成为pomelo框架开发可扩展性应用的三大基石。在此基础上，配合pomelo提供的游戏开发库和相关工具集，开发游戏服务器将变得非常方便。 后面的[tutorial](https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)将带我们进入开发游戏应用的实际案例。
+上面的应用框架构成了pomelo framework的基础。在此基础上，配合pomelo提供的游戏开发库和相关工具集，开发游戏服务器将变得非常方便。 后面的[tutorial](https://github.com/NetEase/pomelo/wiki/pomelo%E4%B8%AD%E6%96%87tutorial)将带我们进入开发游戏应用的实际案例。
