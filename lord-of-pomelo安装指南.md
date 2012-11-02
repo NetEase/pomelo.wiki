@@ -138,7 +138,7 @@ GATE_PORT: 3014
 
 master服务器的配置信息，包括development和production环境下的服务器地址、端口号等。
 
-master服务器负责启动、关闭其他各服务器，并监控所有服务器的状态信息。
+master服务器负责启动、关闭各服务器，并监控所有服务器的状态信息。
 * ./game-server/config/servers.json
 
 area、connector等服务器的配置信息，包括包括development和production环境下的服务器地址、端口号等。由于connector是前端服务器，用于接收并转发玩家的请求，所以会有websocket port。
