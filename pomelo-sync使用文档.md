@@ -155,4 +155,4 @@ var stop = function(cb) {
 
 
 ##其他
-更详细的示例，请参考库的源代码与游戏DEMO或[开发人员参考]。
+更详细的示例，请参考库的源代码(https://github.com/NetEase/pomelo-sync)与游戏DEMO(https://github.com/NetEase/lordofpomelo)。
