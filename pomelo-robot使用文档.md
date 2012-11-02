@@ -14,14 +14,14 @@ pomelo-robot 模块通过沙箱的方式执行用户自定义的Javascript脚本
 
 ![boardcast result](http://pomelo.netease.com/resource/documentImage/Robot.png) 
 
-Master负责启动各Agent客户端，同时在界面展示报告统计中心与数据来源等相关配置。
+Master负责启动各Agent客户端，同时在界面展示报告统计中心与数据来源等相关配置。<br/>
 Agent负责启动游戏客户端的连接及运行自定义脚本同时向Master汇报运行数据。
 
 
 ##使用示例
-新建NODEJS测试工程,工程目录结构如下图所示：
-![boardcast result](http://pomelo.netease.com/resource/documentImage/Robot-demo.png) 
-安装依赖库
+新建NODEJS测试工程,工程目录结构如下图所示：<br/>
+![boardcast result](http://pomelo.netease.com/resource/documentImage/Robot-demo.png) <br/>
+安装依赖库<br/>
 npm install pomelo-robot
 ###app.json配置
 app.json分为二种运行环境本地开发或线上测试，文件内容如下：
@@ -43,12 +43,12 @@ app.json分为二种运行环境本地开发或线上测试，文件内容如下
   }
 }
 ```
-master：主服务器的IP，客户端通信端口，WEB界面端口。
-apps：应用服务器即游戏服务器的对外提供的接口，支持多台服务器配置，客户端会均衡的连接各服务器。
-mysql：配置测试用的数据来源。
-clients：测试客户端，线上运行时采用ssh运行时，此模式需要各机器配置同样环境无密码的ssh登录。
+master：主服务器的IP，客户端通信端口，WEB界面端口。<br/>
+apps：应用服务器即游戏服务器的对外提供的接口，支持多台服务器配置，客户端会均衡的连接各服务器。<br/>
+mysql：配置测试用的数据来源。<br/>
+clients：测试客户端，线上运行时采用ssh运行时，此模式需要各机器配置同样环境无密码的ssh登录。<br/>
 ###实现自定义脚本配置
-库本身对用户提供Iuser对象和robot对象，Iuser示例中主要包括用户名和密码，robot采用event的模式支持如pomele client类型的request和on方法。
+库本身对用户提供Iuser对象和robot对象，Iuser示例中主要包括用户名和密码，robot采用event的模式支持如pomele client类型的request和on方法。<br/>
 实现自定义脚本LORD.JS。
 ``` javascript
 var login = function(){
@@ -65,30 +65,26 @@ var loginRes = function(data){
 login();
 
 ```
-上面代码运行在沙箱引擎中，首先登录游戏服务器，成功后会回调loginRes函数，用户可以继续后续的相关操作，这里不再给出具体代码。
+上面代码运行在沙箱引擎中，首先登录游戏服务器，成功后会回调loginRes函数，用户可以继续后续的相关操作，这里不再给出具体代码。<br/>
 ###配置启动文件main.js
-示例启动文件main.js因为本身简单，直接负责了根据参数判断启动master服务或agent服务。
-master服务负责启动agent服务并传入相关的启动参数，包括（agent名称，运行的机器人数量）
+示例启动文件main.js因为本身简单，直接负责了根据参数判断启动master服务或agent服务。<br/>
+master服务负责启动agent服务并传入相关的启动参数，包括（agent名称，运行的机器人数量）<br/>
 整体代码如下：
 ``` javascript
 var Robot = require('pomelo-robot').Robot;
 //服务相关配置
 var config = require('./app/config/config');
 var robot = new Robot(config);
-
-if (robot.server==='master') {
-    //启动master 服务
+if (robot.server==='master') {     //启动master 服务
     robot.runMaster(__filename);
 } else {
-    //启动Agent 服务
-    var args = process.argv;
     //示例中第5个参数为mysql数据源分页参数
     var i = 5;
-    var limit = args[i++];
-    var offset= args[i++];
+    var limit = process.argv[i++];
+    var offset= process.argv[i++];
     //载入用户自定义的脚本。
     var script = require('fs').readFileSync(process.cwd() + '/app/config/lord.js', 'utf8');
-    queryHero(client,limit,offset,function(error,users){
+    queryHero(client,limit,offset,function(error,users){     //启动Agent 服务
 	robot.runAgent(users,script)
     });
 }
@@ -124,21 +120,21 @@ queryHero = function(client,limit,offset,cb){
 
 ``` 
 ###运行测试
-运行如下命令：
+运行如下命令：<br/>
 node main.js
-默认启动开发环境，如需要启动线上测试环境，在线上master机器上执行node main.js prod即可。
-打开浏览器访问如下地址
+默认启动开发环境，如需要启动线上测试环境，在线上master机器上执行node main.js prod即可。<br/>
+打开浏览器访问如下地址<br/>
 http://masterIp:8889
 
-点击准备按钮，可以看到连接上来的客户端，当所有的客户端准备好了，点击运行即可。
-管理界面会定时得到后台数据与展示出来。
-运行界面如下图所示：
+点击准备按钮，可以看到连接上来的客户端，当所有的客户端准备好了，点击运行即可。<br/>
+管理界面会定时得到后台数据与展示出来。<br/>
+运行界面如下图所示：<br/>
 
 ![boardcast result](http://pomelo.netease.com/resource/documentImage/perform/boardcast.png) 
 
 ###注意
-当分布时使用时，各客户端配置的机器的目录是统一的，并且主节点能通过SSH无密码访问到各节点。
-另外，开发人员也可以自行登录到各客户端通过参数根据主服务器生成的命令手工启动。
+当分布时使用时，各客户端配置的机器的目录是统一的，并且主节点能通过SSH无密码访问到各节点。<br/>
+另外，开发人员也可以自行登录到各客户端通过参数根据主服务器生成的命令手工启动。<br/>
 
 ###其他
 详细的使用及完全的源代码请参考[工程](https://github.com/NetEase/pomelo-robot) 
