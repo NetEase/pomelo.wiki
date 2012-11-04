@@ -4,6 +4,10 @@ lordofpomelo 采用分布式的设计，服务端是由一个服务器集群组�
 
 ![backend server](http://pomelo.netease.com/resource/documentImage/lordofpomelo/backend.png)
 
+###Gate服务器
+
+Gate服务器的主要作用是为用户提供一个统一的websocket入口，并负责用户验证和connector的分配。与connector服务器不同，lordofpomelo中只有一台gate服务器，gate服务器会向所有客户端暴露一个固定的websocket接口，当用户登录时，会首先连接gate服务器，完成验证，并获得由gate服务器分配的对应connetor服务器的信息。之后，用户会断开与gate服务器的连接，通过获取的信息连接对应的connector服务器，获取对应的服务。
+
 ###场景服务器
 
 在网络游戏中，处于性能和负载的考量，大的游戏世界总是会被分成多个区域，这些不同区域就是场景。在lordofpomelo中，一张游戏地图就是一个游戏场景，与一台独立的场景服务器对应。场景是构成lordofpomelo游戏世界的基本单位，不能进行分割和简单的并行扩展。场景服务器则负责维护场景中所有实体，并运行游戏逻辑。
