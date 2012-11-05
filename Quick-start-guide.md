@@ -1,4 +1,5 @@
-Pomelo is a high-performance framework for node.js. It can help you avoid boring rehanding and underlying logic with some simple commands.
+Pomelo is a high-performance and distributed framework for node.js. It can help you avoid boring rehanding and underlying logic with some simple commands. Please run pomelo under linux or mac os for it runing under windows 
+with not tested.
 
 ## Installation
 
@@ -6,12 +7,11 @@ Install pomelo by npm(node package manager):
 
 >npm install pomelo -g
 
-Also you can install with source from git through the commands 
-```js
-git clone https://github.com/NetEase/pomelo.git  
-cd pomelo  
-npm install -g  
-```
+Also you can install with source from git through the commands
+ 
+`git clone https://github.com/NetEase/pomelo.git  `
+`cd pomelo  `
+`npm install -g`
 
 ## Usage
 
