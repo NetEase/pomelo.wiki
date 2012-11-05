@@ -2,7 +2,7 @@
 
 Lordofpomelo 采用分布式的设计，服务端是由一个服务器集群组成的，包括：多台场景服务器，一台或多台寻路服务器，聊天服务器，全局服务器，长连接服务器等。
 
-![backend server](http://pomelo.netease.com/resource/documentImage/lordofpomelo/backend.png)
+![backend server](http://pomelo.netease.com/resource/documentImage/lordofpomelo/servers.png)
 
 ###Connecter服务器
 
