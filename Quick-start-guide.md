@@ -55,7 +55,7 @@ to run client.
 
 #### web-server
 
-Web server made of express receives requests from players. 
+Web server made of express receives requests from players. Beside express, you can choose other web server like nginx.
 
 ### Start project
 
@@ -117,9 +117,11 @@ adminConsole.
 
 >cd pomelo-admin-web
 
+>npm install -d
+
 >node app
 
-Open the console by visiting website of 'http://localhost:3005' with browser which supports websocket. If any port conflicts,
+Open the console by visiting website of 'http://localhost:7001' with browser which supports websocket. If any port conflicts,
 please fix configuration in 'config/admin.json'.
 
 ## Project in production environment
