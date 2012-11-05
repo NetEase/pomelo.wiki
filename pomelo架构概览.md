@@ -159,6 +159,7 @@ app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
 RPC框架目前在底层采用socket.io作为通讯协议，但协议对上层是透明的，以后可以替换成任意的协议。
 
 ### pomelo支持可插拔的component扩展架构
+component是pomelo自定义组件，开发者可自加载自定义的component。
 component在[pomelo框架参考](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework)将有更深入的讨论。
 以下是component的生命周期图：
 <center>
