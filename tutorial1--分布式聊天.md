@@ -112,7 +112,7 @@ web服务器中包含pomelo客户端，当web服务器启动后，客户端自�
 客户端需要发请求给服务端， 第一次请求要给connector进程，因为首次进入时需要把session信息注册上去（此tutorial中页面相关代码、布局等略去）。
 
 ```javascript
-pomelo.request('connector.entryHandler.enter', {username: username, rid: rid} function(){
+pomelo.request('connector.entryHandler.enter', {username: username}, function(){
 }); 
 ```
 
