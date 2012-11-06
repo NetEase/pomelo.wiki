@@ -36,9 +36,9 @@ CCU：游戏在线用户总数（包括现实和自动机器人）<br/>
 <th class="confluenceTh"> 网络 </th>
 </tr>
 <tr>
-<td class="confluenceTd"> <font color="#ffff00">Linux version 3.2.0-3-amd64 (Debian 3.2.23-1) (debian-kernel@lists.debian.org)&nbsp;</font> </td>
-<td class="confluenceTd"> <font color="#ffffff">CPU核心:</font><font color="#ffffff">24</font><br class="atl-forced-newline"> </td>
-<td class="confluenceTd"> <font color="#ffffff">48394 MB</font><br class="atl-forced-newline"> </td>
+<td class="confluenceTd"> Linux version 3.2.0-3-amd64 (Debian 3.2.23-1) (debian-kernel@lists.debian.org)&nbsp;</td>
+<td class="confluenceTd"> CPU核心:24<br class="atl-forced-newline"> </td>
+<td class="confluenceTd"> 48394 MB<br class="atl-forced-newline"> </td>
 <td class="confluenceTd"> Broadcom NetXtreme II BCM5709 1000Base-SX (C0) PCI Express <br class="atl-forced-newline"> </td>
 </tr>
 </tbody></table>
