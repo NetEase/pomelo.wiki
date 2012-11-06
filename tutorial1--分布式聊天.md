@@ -153,13 +153,15 @@ remote.add = function(uid, sid, cb){
 客户端代码：
 
 ```javascript
-pomelo.request('chat.chatHandler.send', {rid: rid, content: msg, from: username, target: target}, function(){});
+pomelo.request('chat.chatHandler.send', {content: msg, from: username, target: target}, function(){});
 ```
 
 服务端代码：
 
 ```javascript
 handler.send = function(msg, session, next) {
+   var param = {route: 'onChat', msg: msg.content, from: msg.from, target: msg.target};
+   // send messages
 };
 ```
 
@@ -168,13 +170,15 @@ handler.send = function(msg, session, next) {
 
 ```javascript
 var channel = channelService.getChannel('pomelo', false);
-channel.pushMessage();
+channel.pushMessage(param);
 ```
 
 客户端，所有频道的内的用户收到消息并显示：
 
 ```javascript
-pomelo.on('message', function() {
+pomelo.on('onChat', function() {
+   addMessage(data.from, data.target, data.msg);
+   $("#chatHistory").show();
 };
 ```
 
@@ -182,7 +186,7 @@ pomelo.on('message', function() {
 session断开时，通过rpc调用将用户从channel中移除。
 
 ```javascript
-app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), name, null);
+app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), 'pomelo', null);
 ```
 
 跟用户进入房间一样，在chatRemote中加入对应的kick方法就能够实现用户退出房间的功能。
