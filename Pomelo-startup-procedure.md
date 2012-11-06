@@ -40,7 +40,8 @@ When loading components, different servers load different components according t
 * handler: loading handlers in front-end server.
 * filter: loading filters for requests service, including filters before and after the calling of rpc.
 * remote: loading the back-end servers, and generates rpc server.
-* server: starting the front-end server.
+* server: starting service of user requests handling in all servers.
+* connector: starting session service in front-end servers and receiving user requests.
 * sync: starting data synchronization service and provide external data synchronization service.
 * connection: starting the service of user connection statistical data.
 
