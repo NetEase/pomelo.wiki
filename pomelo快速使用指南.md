@@ -53,8 +53,8 @@ Web-server是用express框架搭建的web服务器，以文件app.js作为入口
 
 启动web-server服务器：>cd web-server && node app
 
-在不同的环境下运行，项目的启动方式稍有不同,如果是开发环境则选择development参数或者不选，如果是产品环境
-则必须选择production参数，并且各服务器支持ssh agent forward。项目默认是前台运行，若想后台运行项目，请选择参数"--daemon"。
+在不同的环境下运行，项目的启动方式稍有不同,如果是开发环境则选择development参数（默认值，可不填），如果是产品环境
+则必须选择production参数（跨多服务器需要支持ssh agent forward）。项目默认是前台运行，若想后台运行项目，请选择参数"--daemon"。
 
 daemon模式运行项目需安装forever模块，安装命令：`npm install forever -g`
 
@@ -87,8 +87,8 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 
 推荐使用该方式，安全性高。
 
-### pomelo kill
-该方式直接kill掉项目进程，比较粗暴，安全性低，开发环境下可以使用，产品环境慎用。 
+### pomelo kill [--force]
+该方式直接kill掉项目进程，比较粗暴，安全性低，开发环境下可以使用，产品环境慎用。如果还有残留进程杀不干净可使用--force参数。 
 
 # 管理控制台(adminConsole)
 管理控制台是方便用户对项目的运行状态进行监控获取感兴趣的信息，配合pomelo项目使用。该控制台web的形式提供了以下功能：
