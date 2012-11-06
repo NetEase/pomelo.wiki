@@ -150,13 +150,15 @@ In the add method, firstly get the channel from channelService provided by pomel
 client code:
 
 ```javascript
-pomelo.request('chat.chatHandler.send');
+pomelo.request('chat.chatHandler.send', {content: msg, from: username, target: target}, function(){});
 ```
 
 server code:
 
 ```javascript
 handler.send = function(request, session, next) {
+ var param = {route: 'onChat', msg: msg.content, from: msg.from, target: msg.target};
+ // send messages
 };
 ```
 
@@ -166,13 +168,15 @@ In server side, add the code into the send method:
 
 ```javascript
 var channel = channelService.getChannel('pomelo', false);
-channel.pushMessage();
+channel.pushMessage(param);
 ```
 
 In client side, all users in the same channel receive and show messages.
 
 ```javascript
-pomelo.on('message', function() {
+pomelo.on('onChat', function() {
+   addMessage(data.from, data.target, data.msg);
+   $("#chatHistory").show();
 };
 ```
 
