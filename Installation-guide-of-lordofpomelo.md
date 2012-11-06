@@ -119,7 +119,9 @@ IMAGE_URL: "http://pomelo.netease.com/art/",
 GATE_HOST: window.location.hostname,
 GATE_PORT: 3014
 ```
-
+This is the most common configuration for web server. You can get static resources like images by IMAGE_URL.
+GATE_HOST is the access of websocket request which gets the connectorId from gate server and connects to connector
+server. GATE_PORT is the port of gate server.
 BASE_URL is the access of http and you can get static resources by IMAGE_URL.
 
 ## Details for configurations
@@ -147,7 +149,6 @@ The configuration information for static resources in client and http accessing.
 
 Not only you can create a new account, but also use account of github, google, facebook, twitter and sina weibo after authorized
 to access to lordofpomelo. Of course, you should get the authority and modify the configuration parameters locating in './web-server/config/oauth.json'.
-
 
 
 
