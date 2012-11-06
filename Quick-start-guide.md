@@ -46,7 +46,7 @@ Also, you can add database, map and numerical tabular configuration etc.
 
 #### logs
 
-Logs are essential for the project and contain a number of informations which you can get the project runing state from.  
+Logs are essential for the project and contain a number of informations which you can get the project running state from.  
 
 #### shared
 
