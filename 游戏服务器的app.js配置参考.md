@@ -91,7 +91,7 @@ app.configure('development', 'chat', function(){
 在configure中用户可以根据应用的不同需求在不同的服务器中进行相关配置，例如在全局设置mysql参数：
 ```javascript
 app.configure('development|production', function(){
-     app.set('mysql', app.get('dirname') + '/config/mysql.json');
+     app.loadConfig('mysql', app.getBase() + '/config/mysql.json');
 });
 ```
 另外也可以选择在具体的服务器中进行应用的配置，例如：
