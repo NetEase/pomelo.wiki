@@ -82,7 +82,7 @@ Enter http://localhost:3001, if the web server is running successfully, the foll
 
 ![welcome page](http://pomelo.netease.com/resource/documentImage/welcome.png)
 
-Click the Test Code button, the pop of 'hello, pomelo' prove the success of the client and server communication.
+Click the Test Game Server button, the pop of 'game server is ok.' prove the success of the client and server communication.
 
 ## The start of Chat Logic Coding
 
