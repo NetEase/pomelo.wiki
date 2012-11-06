@@ -61,7 +61,6 @@ The database configuration locates in './game-server/config/mysql.json' which yo
 Both game-server and web-server should be started, and game-server can be started by command 
 
 `pomelo start` ([Installation guide of lordofpomelo](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)) 
-
 while web-server is `cd web-server && node app`
 
 At last, please visit website of 'http://localhost:3001' or 'http://127.0.0.1:3001' by browser with
