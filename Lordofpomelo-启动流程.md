@@ -7,23 +7,60 @@ Lordofpomelo 中使用了多个外部组件，这些组件在服务器启动时�
 
 Lordofpomelo中使用了基于脚本的统计，这些组件通过运行自定义的脚本信息，收集服务器运行数据并生成报告，更加具体的功能，见：
 
-![monitor](http://pomelo.netease.com/resource/documentImage/lordofpomelo/monitor.png)
+``` javascript
+	var sceneInfo = require('./app/modules/sceneInfo');
+	var onlineUser = require('./app/modules/onlineUser');
+	if(typeof app.registerAdmin === 'function'){
+		app.registerAdmin('sceneInfo', new sceneInfo());
+		app.registerAdmin('onlineUser',new onlineUser(app));
+	}
+```
 
 Lordofpomelo启动时还会加载areas的配置文件，用来建立场景和服务器之间的映射。
 
-![area map](http://pomelo.netease.com/resource/documentImage/lordofpomelo/areaMap.png)
+``` javascript
+	if (app.serverType !== 'master') {
+		var areas = app.get('servers').area;
+		var areaIdMap = {};
+		for(var id in areas){
+			areaIdMap[areas[id].area] = areas[id].id;
+		}
+		app.set('areaIdMap', areaIdMap);
+	}
+```
 
-为了能在多个场景服务器中正确的路由，lordofpomelo中加载了自定义的路由组件，通过使用场景与服务器之间的映射信息，可以确保玩家的请求被分发到对应场景服务器上。关于路由组件的更多功能，见：
+为了能在多个场景服务器中正确的路由，lordofpomelo中加载了自定义的路由组件，通过使用场景与服务器之间的映射信息，可以确保玩家的请求被分发到对应场景服务器上。关于路由组件的更多功能，见[链接]。
 
-![route](http://pomelo.netease.com/resource/documentImage/lordofpomelo/route.png)
+``` javascript
+	app.route('area', routeUtil.area);
+	app.route('connector', routeUtil.connector);
+```
 
 除了服务器的通用配置以外，app.js中还负责不同服务的初始化工作，如全局服务器的初始化、场景的初始化，以及寻路服务器的初始化，这些初始化会根据服务器的类型进行不同的初始化过程。
 
-![area init](http://pomelo.netease.com/resource/documentImage/lordofpomelo/areaInit.png)
+``` javascript
+app.configure('production|development', 'area', function(){
+	var areaId = app.get('curServer').area;
+	if(!areaId || areaId < 0) {
+		throw new Error('load area config failed');
+	}
+	world.init(dataApi.area.all());
+	area.init(dataApi.area.findById(areaId));
+});
+```
 
 寻路服务和mysql的初始化。
 
-![path mysql](http://pomelo.netease.com/resource/documentImage/lordofpomelo/path_mysql.png) 
+``` javascript
+app.configure('production|development', 'path', function(){
+	pathRemote.init();
+});
+
+app.configure('production|development', 'area|auth|connector|master', function() {
+	var dbclient = require('./app/dao/mysql/mysql').init(app);
+	app.load(pomelo.sync, {path:__dirname + '/app/dao/mapping', dbclient: dbclient});
+});
+```
 
 ### 服务器的启动
 
