@@ -60,9 +60,9 @@ The following figure is the content of web-server:
 * /js: All the js files used in the game client.
 * /index.html: Lordofpomelo's entrance.
 
-![Client & html] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/game_client.png)
-
 The following figure is the game logic code in the client:
+
+![Client & html] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/game_client.png)
 
 * /config: Client-side configuration.
 * /handler: The handle in client side, designed to handle server-side messages.
@@ -70,4 +70,4 @@ The following figure is the game logic code in the client:
 * /model: The logic code of the game client.
 * /ui: Ui code in client.
 * /utils: The tools used by the client.
-* /app.js: the client initialization entry, responsible for initializing the game client.
+* /app.js: The client initialization entry, responsible for initializing the game client.
