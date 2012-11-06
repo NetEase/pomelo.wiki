@@ -136,10 +136,10 @@ handler.enter = function(request, session, next) {
 app.rpc.chat.chatRemote.add(session, uid, app.get('serverId'), function(data){});
 ```
 
-其中app是pomelo的对象，app.rpc表明了是前后台服务器的Remote rpc调用，后面的参数分别代表服务器的名称、对应的文件名称及方法名。为了实现这个rpc调用，则只需要在对应的chat/remote/中新建文件chatRemote.js，并实现add方法。
+其中app是pomelo的应用对象，app.rpc表明了是前后台服务器的Remote rpc调用，后面的参数分别代表服务器的名称、对应的文件名称及方法名。为了实现这个rpc调用，则只需要在对应的chat/remote/中新建文件chatRemote.js，并实现add方法。
 
 ```javascript
-handler.add = function(uid, sid, cb){
+remote.add = function(uid, sid, cb){
     var channel = channelService.getChannel('pomelo', true); 
     if(!!channel)
         channel.add(uid, sid);
