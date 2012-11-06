@@ -89,7 +89,7 @@ web服务器中包含pomelo客户端，当web服务器启动后，客户端自�
 
 ![welcome page](http://pomelo.netease.com/resource/documentImage/welcome.png)
 
-点击Test Code按钮如果有hello,pomelo弹出则证明客户端与服务端的通信成功。
+点击'Test game server'按钮如果显示'game server is ok',pomelo弹出则证明客户端与服务端的通信成功。
 
 ## 开始聊天逻辑代码编写
 聊天室的逻辑包括以下几个部分：
