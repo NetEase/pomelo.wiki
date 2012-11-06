@@ -166,7 +166,7 @@ component在[pomelo框架参考](https://github.com/NetEase/pomelo/wiki/Pomelo-F
 ![components](http://pomelo.netease.com/resource/documentImage/components.png)
 </center>
 
-用户只要定义component相关的接口： start, afterStart, stop, 就可以加载自定义的组件：
+用户只要实现component相关的接口： start, afterStart, stop, 就可以加载自定义的组件：
 
 ```javascript
 app.load([name], comp, [opts])
