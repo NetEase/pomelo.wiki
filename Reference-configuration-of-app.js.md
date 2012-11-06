@@ -111,15 +111,15 @@ app.configure('development|production', 'area', function(){
 Each component has a life cycle, and they are usually loaded during the initialization of application.
 Pomelo components include: master, monitor, filter, proxy, handler, remote, server, sync and connection, and their main functions are as follows:
 
-* master: primarily responsible for starting the master server.
-* monitor: primarily responsible for starting each server's monitor service, the service is in charge of collecting information of servers and regularly pushing messages to the master, maintaining the master server's heartbeat connection between the master and other servers.
-* proxy: primarily responsible for generating server rpc client, multiple server processes exist in the system, between different servers processes to communicate with each other through rpc call(master server exclude).
-* handler: primarily mainly responsible for loading handlers in front-end server.
-* filter: primarily responsible for loading filters for requests service, including filters before and after the calling of rpc.
-* remote: primarily responsible for loading the back-end servers, and generates rpc server.
-* server: primarily responsible for starting the front-end servers.
-* sync: primarily responsible for starting data synchronization service and provide external data synchronization service.
-* connection: primarily responsible for starting the service of user connection statistical data.
+* master: starting the master server.
+* monitor: starting each server's monitor service, the service is in charge of collecting information of servers and regularly pushing messages to the master, maintaining the master server's heartbeat connection.
+* proxy: generating server rpc client, multiple server processes exist in the system, between different server processes to communicate with each other through rpc call(master server exclude).
+* handler: loading handlers in front-end server.
+* filter: loading filters for requests service, including filters before and after the calling of rpc.
+* remote: loading the back-end servers, and generates rpc server.
+* server: starting the front-end server.
+* sync: starting data synchronization service and provide external data synchronization service.
+* connection: starting the service of user connection statistical data.
 
 Most of components will be loaded by default, and users can have custom components depending on the application demands. Components loading can use the load method, for example:
 
