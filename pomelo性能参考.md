@@ -28,8 +28,20 @@ CCU：游戏在线用户总数（包括现实和自动机器人）<br/>
 ###测试环境及方法
 测试服务器运行在千兆网卡环境，客户端运行在9台debian 6的虚拟机上。游戏服务器的硬件环境如下表格所示
 
-|| 操作系统 || CPU || 内存 || 网络 ||
-| {color:#ffff00}Linux version 3.2.0-3-amd64 (Debian 3.2.23-1) (debian-kernel@lists.debian.org)&nbsp;{color} | {color:#ffffff}CPU核心:{color}{color:#ffffff}24{color}\\ | {color:#ffffff}48394 MB{color}\\ | Broadcom NetXtreme II BCM5709 1000Base-SX (C0) PCI Express\\ |
+<table class="confluenceTable"><tbody>
+<tr>
+<th class="confluenceTh"> 操作系统 </th>
+<th class="confluenceTh"> CPU </th>
+<th class="confluenceTh"> 内存 </th>
+<th class="confluenceTh"> 网络 </th>
+</tr>
+<tr>
+<td class="confluenceTd"> <font color="#ffff00">Linux version 3.2.0-3-amd64 (Debian 3.2.23-1) (debian-kernel@lists.debian.org)&nbsp;</font> </td>
+<td class="confluenceTd"> <font color="#ffffff">CPU核心:</font><font color="#ffffff">24</font><br class="atl-forced-newline"> </td>
+<td class="confluenceTd"> <font color="#ffffff">48394 MB</font><br class="atl-forced-newline"> </td>
+<td class="confluenceTd"> Broadcom NetXtreme II BCM5709 1000Base-SX (C0) PCI Express <br class="atl-forced-newline"> </td>
+</tr>
+</tbody></table>
 
 尽管上面的服务器配置还好，但是我们没有在所有的核上进行测试，只使用了6个进程（4个CONNECTOR,1个AREA，1个MASTER)来运行服务。CONNECTOR的服务器数据可以减少一半。因此也可以在4核的机器上完全运行。
 
