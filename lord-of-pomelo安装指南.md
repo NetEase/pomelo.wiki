@@ -2,7 +2,7 @@
 
 Lordofpomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在线角色扮演游戏)的游戏demo，具有角色、怪物、装备、战斗、聊天、技能、升级系统、任务系统等较为完整的游戏功能。
 
-该游戏服务端采用pomelo框架，前端应用了基于html5的客户端框架colorbox，在不到2个月的时间内实现快速开发，服务端和客户端各约6000行的代码，支持单场景1000人以上的并发访问，响应时间控制在200ms左右。
+该游戏服务端采用pomelo框架，前端应用了基于html5的客户端框架colorbox，在不到2个月的时间内实现快速开发，服务端和客户端各约6000行的代码，支持单场景800人以上的并发访问，响应时间控制在100ms左右。
 
 # 运行环境
 
@@ -132,6 +132,8 @@ GATE_HOST: window.location.hostname,
 GATE_PORT: 3014
 ```
 该文件是web服务器的常用配置信息，IMAGE_URL是图片等静态资源的地址，GATE_HOST是gate服务器接受websocket的入口，所有的websocket请求须先经过gate服务器获取connector服务器的id,然后和connector建立连接。GATE_PORT是前端gate的端口号。
+
+如果是上次启动的进程没杀干净的情况， 可使用 pomelo kill --force。
 
 # 配置文件汇总说明
 * ./game-server/config/master.json
