@@ -60,9 +60,9 @@ Lordofpomelo的页面端代码主要分为两个部分，基于html5开发的ui�
 * /js ：所有客户端的js文件
 * /Index.html ：是lordofpomelo的入口文件
 
-![client & html](http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/game_client.png)
-
 下图是游戏js代码组织：
+
+![client & html](http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/game_client.png)
 
 * /config ：客户端的配置信息
 * /handler ：客户端的handler，专门用来处理服务端请求
