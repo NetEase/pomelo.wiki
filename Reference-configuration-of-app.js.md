@@ -32,7 +32,7 @@ app.disable('filter');
 app.disabled('filter'); //return true
 ```
 
-Users can load configuration files through the loadConfig method, after loading the parameters will be attached directly to the application object. For example, loading mysql.json file, the specific code is as follows:
+Users can load configuration files through the loadConfig method, after loading the parameters will be attached directly to the app object. For example, loading mysql.json file, the specific code is as follows:
 
 
 ```json
