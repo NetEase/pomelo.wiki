@@ -122,7 +122,6 @@ GATE_PORT: 3014
 This is the most common configuration for web server. You can get static resources like images by IMAGE_URL.
 GATE_HOST is the access of websocket request which gets the connectorId from gate server and connects to connector
 server. GATE_PORT is the port of gate server.
-BASE_URL is the access of http and you can get static resources by IMAGE_URL.
 
 ## Details for configurations
 
