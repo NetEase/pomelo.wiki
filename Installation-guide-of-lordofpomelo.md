@@ -115,8 +115,9 @@ This file regulates the servers configuration information, such as serverType, s
 Also you can modify configuration of '/web-server/public/js/config/config.js':
 
 ```json
-BASE_URL: "http://127.0.0.1:3015",
-IMAGE_URL: "http://192.168.147.207:81"
+IMAGE_URL: "http://pomelo.netease.com/art/",
+GATE_HOST: window.location.hostname,
+GATE_PORT: 3014
 ```
 
 BASE_URL is the access of http and you can get static resources by IMAGE_URL.
@@ -146,7 +147,6 @@ The configuration information for static resources in client and http accessing.
 
 Not only you can create a new account, but also use account of github, google, facebook, twitter and sina weibo after authorized
 to access to lordofpomelo. Of course, you should get the authority and modify the configuration parameters locating in './web-server/config/oauth.json'.
-
 
 
 
