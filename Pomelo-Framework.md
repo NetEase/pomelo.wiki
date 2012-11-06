@@ -7,7 +7,7 @@ Pomelo框架旨在帮助游戏开发者快速建立游戏底层模型，让其�
 
 从功能职责上来看，pomelo框架结构如下图所示：
 <center>
-![server arch]( http://pomelo.netease.com/resource/documentImage/server-arch.png)
+![server arch](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
 </center>
 
 * server manager 部分主要负责服务器类型管理，各个进程的创建，管理和监控等。
