@@ -112,7 +112,7 @@ web服务器中包含pomelo客户端，当web服务器启动后，客户端自�
 客户端需要发请求给服务端， 第一次请求要给connector进程，因为首次进入时需要把session信息注册上去（此tutorial中页面相关代码、布局等略去）。
 
 ```javascript
-pomelo.request('connector.entryHandler.enter', function(){
+pomelo.request('connector.entryHandler.enter', {username: username, rid: rid} function(){
 }); 
 ```
 
@@ -122,7 +122,7 @@ pomelo.request('connector.entryHandler.enter', function(){
 connector接收消息无需任何配置，只要在connector/handler/ 下新建文件entryHandler.js。我们只需实现enter方法，服务端自动会执行对应的handler，以下是handler的代码：
 
 ```javascript
-handler.enter = function(request, session, next) {
+handler.enter = function(msg, session, next) {
 	session.bind(uid);
 	session.on('closing', onUserLeave);
 };
@@ -153,13 +153,13 @@ remote.add = function(uid, sid, cb){
 客户端代码：
 
 ```javascript
-pomelo.request('chat.chatHandler.send');
+pomelo.request('chat.chatHandler.send', {rid: rid, content: msg, from: username, target: target}, function(){});
 ```
 
 服务端代码：
 
 ```javascript
-handler.send = function(request, session, next) {
+handler.send = function(msg, session, next) {
 };
 ```
 
