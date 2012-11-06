@@ -1,14 +1,15 @@
 Lordofpomelo is a massively multiplayer online role-playing game for pomelo framework and composed of 
 character, mob, equipment, battle, chat, skill, upgrade and task system etc.
 
-It is completed less than two months and has about 6000 lines codes in server and client side respectively.
+It is completed in less than two months and has about 6000 lines codes in server and client side respectively.
 Base on pomelo framework on server side and colorbox framework on client side, lordofpomelo supports 1000 
 players concurrent access in one scene and shorten the response time to 200 millisecond.
 
 ## Runing environment
 
-* operating system: Linux or Mac os
-* database: mysql
+* [nodejs](http://nodejs.org/)
+* Linux or Mac os
+* mysql
 
 ## Installation
 
@@ -149,7 +150,6 @@ The configuration information for static resources in client and http accessing.
 
 Not only you can create a new account, but also use account of github, google, facebook, twitter and sina weibo after authorized
 to access to lordofpomelo. Of course, you should get the authority and modify the configuration parameters locating in './web-server/config/oauth.json'.
-
 
 
 
