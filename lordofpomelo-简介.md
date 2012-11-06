@@ -22,6 +22,6 @@ Lordofpomelo采用了基于分区场景管理，一张地图表示一个游戏�
 Backend server则主要用来处理游戏逻辑，包括多种不同类型的游戏逻辑服务器。其中，场景服务器是最重要的游戏服务器，主要负责游戏场景管理，游戏数据的更新和保存，客户端请求的处理，以及怪物和NPC的行为的驱动等，这些功能是通过与其他服务器的协同工作来实现的。同时，场景服务器也采取了可扩展的形式，每个场景对应一个对立的场景服务器，可以通过增加游戏场景的来分散单个服务器压力，提高整体负载。
 
 ##Lordofpomelo 分析
-* [Lordofpomelo 启动流程](https://github.com/NetEase/pomelo/wiki/Lord-of-Pomelo-%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B)
+* [Lordofpomelo 启动流程](https://github.com/NetEase/pomelo/wiki/Lordofpomelo-%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B)
 * [Lordofpomelo 代码结构](https://github.com/NetEase/pomelo/wiki/Lord-of-Pomelo-%E4%BB%A3%E7%A0%81%E7%BB%84%E7%BB%87)
-* [Lordofpomelo服务器介绍](https://github.com/NetEase/pomelo/wiki/Lord-of-Pomelo-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D)
+* [Lordofpomelo服务器介绍](https://github.com/NetEase/pomelo/wiki/Lordofpomelo-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D)
