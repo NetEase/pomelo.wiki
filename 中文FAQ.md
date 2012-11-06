@@ -24,7 +24,7 @@
 * 开发环境的启动与产品环境下的启动有什么不同?
 > 开发环境使用development模式（默认模式）， 因此不需要加参数。而产品环境下启动一般使用production模式，而且进程一般使用daemon模式运行，需使用命令： pomelo start production --daemon， 注：daemon模式需要系统安装forever模块。
 * 产品环境扩展到多台服务器， 如何配置？
-> 如果只是简单的并行扩展，只需要在./game-server/config/server.json中对应服务器类型中加入一行新的server配置就可以了。如果是业务逻辑的拆分，则需要根据具体业务逻辑而定。 另外， 多服务器的启动需要ssh agent forward支持， 参考快速使用指南的参考文档。
+> 如果只是简单的并行扩展，只需要在./game-server/config/server.json中对应服务器类型中加入一行新的server配置就可以了。如果是业务逻辑的拆分，则需要根据具体业务逻辑而定。 
 
 * 本地demo(lord of pomelo)登陆不进去
 > 可能出现的情况如下：
