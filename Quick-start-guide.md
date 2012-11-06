@@ -95,7 +95,7 @@ The result shows server state as follows:
 Both command `pomelo stop` and `pomelo kill` can shutdown the project. The command `pomelo stop` is recommended for some
 reasons as follows:
 
-* front-end server disconnect to keep players from coming in 
+* front-end servers disconnect to keep players from coming in 
 * Guarantee game logic with closing all of the servers by certain order
 * Ensure data integrity with writing plays' information to the database in time 
  
