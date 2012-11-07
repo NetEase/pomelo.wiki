@@ -35,7 +35,7 @@ parameters to connector server:
 "args":"--debug=[port], --trace, --prof, --gc"}]
 ```
 
-* What is the start difference between development and production environment?
+* What is the difference between development and production environment?
 
 > By default, the project runs in development environment. If running in production environment,
 the project needs start parameter 'production'. And the parameter '--daemon' can make the project run in background, which requires the module 'forever' be installed
