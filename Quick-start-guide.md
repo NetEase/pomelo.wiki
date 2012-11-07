@@ -46,7 +46,7 @@ Both some configurations and codes can be shared between client and server if yo
 
 #### web-server
 
-Web server contains web page and game client logic, which is based on express . It is quite suitable for web based game client, if you choose other clients(unity 3d for example), you can totally ignore this folder.
+Web server contains web page and game client logic, which is based on express . It is quite suitable for web based game client, if you choose other client(unity 3d for example), you can totally ignore this folder.
 
 ### Start project
 
