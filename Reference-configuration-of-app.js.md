@@ -113,7 +113,7 @@ Pomelo components include: master, monitor, filter, proxy, handler, remote, serv
 
 * master: starting the master server.
 * monitor: starting each server's monitor service, the service is in charge of collecting information of servers and regularly pushing messages to the master, maintaining the master server's heartbeat connection.
-* proxy: generating server rpc client. Because there exists multiple server processes in the system, different server processes need to communicate with each other through rpc call(master server exclude).
+* proxy: generating server RPC client, which is essential for server processes comuniation(except master server).
 * handler: loading handlers in front-end servers.
 * filter: loading filters for requests service, including filters before and after the calling of rpc.
 * remote: loading the back-end servers, and generates rpc server.
