@@ -135,7 +135,7 @@ The master server is responsible for starting and closing other servers, and als
 
 * ./game-server/config/servers.json
 
-The configuration information for area, connector and status server in all environments. The connector configuration has websocket port parameter because it needs to communicate with clients through websocket.
+The configuration information for area, connector and status server in all environments. The connector server has websocket port parameter because it needs to communicate with clients through websocket.
 
 * ./game-server/config/mysql.json
 
