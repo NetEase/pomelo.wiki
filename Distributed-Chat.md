@@ -108,7 +108,7 @@ User enters user name, name of chat room, user joins the chat room.
 Clients need to send a request to the server, the first request must give to the connector process, because the server needs to register the session information for the first time(page code layout in this tutorial omitted).
 
 ```javascript
-pomelo.request('connector.entryHandler.enter', function(){
+pomelo.request('connector.entryHandler.enter', {username: username}, function(){
 }); 
 ```
 
@@ -185,7 +185,7 @@ pomelo.on('onChat', function() {
 When user's session is disconnected, remove the user from the channel.
 
 ```javascript
-app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), name, null);
+app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), 'pomelo', null);
 ```
 
 Like entering into the chat room, add the kick method in chatRemote can achieve the functionality of user exits chat room.
