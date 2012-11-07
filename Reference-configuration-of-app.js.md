@@ -22,7 +22,7 @@ Application variables can be accessed through set and get methods. For example, 
 app.set('server',server);
 var server = app.get('server');
 ```
-Application state information can be opened and closed by enable and disable methods. Furthermore, users can call enabled and disabled methods to check enabled or disabled. For example, you want to open or close application's filter and check its state, and the specific code is as follows:
+Application state information can be opened and closed by enable and disable methods. Furthermore, developers can call enabled and disabled methods to check enabled or disabled. For example, you want to open or close application's filter and check its state, and the specific code is as follows:
 
 ```javascript
 app.enable('filter');
@@ -122,7 +122,7 @@ Pomelo components include: master, monitor, filter, proxy, handler, remote, serv
 * sync: starting data synchronization service.
 * connection: starting the service of user connection statistical data.
 
-Most of components will be loaded by default, and developers can have custom components depending on the application demands. Components loading can use the load method, for example:
+Most of components will be loaded by default, and developers can have custom components depending on the application requirements. Components loading can use the load method, for example:
 
 ```javascript
 app.load(pomelo.proxy, [options]);  //[options] optional
