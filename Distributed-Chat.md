@@ -1,12 +1,12 @@
 ## Why chat?
-Pomelo is a game framework, why the tutorial starts from chat?
+Pomelo is a game server framework, why does the tutorial starts from chat?
 
-Pomelo is really a game framework, but it is essentially a high real-time, scalable, multi-process application framework. In addition to the special part of the game library in the library section, the rest of the frame can be completely used for the development of real-time web application. And compared with some node.js high real-time application framework such as derby, socketstream, meteor etc, it has a better scalability.
+Pomelo is really a game server framework, but it is essentially a high real-time, scalable, multi-process application framework. In addition to some special parts of the game library in the library section, the rest of the framework can be used for development of real-time web application. And compared with some node.js real-time application frameworks such as derby, socketstream, meteor etc, it is more scalable.
 
 
 Because of the complexity of the game in scene management, client animation, they are not suitable entry level application for the pomelo. Chat application is usually the first application which developers contact with node.js, and therefore more suitable for the tutorial.
 
-Generally the entry application of node.js is based on socket.io development of ordinary chat rooms. Because it is based on single-process node.js development, it hit a discount in scalability. For example, if you want to improve it to a multi-channels chat room like irc, the increase number of channels will inevitably lead the single-process node.js overloaded.
+Generally the beginner chat application of node.js is based on socket.io. Because it is based on single-process node.js, it hit a discount in scalability. For example, if you want to improve it to a multi-channels chat room like irc, the increased number of channels will inevitably lead the single-process node.js overloaded.
 
 ## From a single process To multi-process, From socket.io To pomelo
 A native chat room application based socket.io, take [uberchat] (http://github.com/joshmarshall/uberchat ) for example.
@@ -15,13 +15,13 @@ Its application architecture diagram is as below:
 
 ![uberchat](http://pomelo.netease.com/resource/documentImage/uberchat.png)
 
-The server which only contains a single node.js process receives requests from websocket.
+The server which only contains a single node.js process handle all requests from websocket.
 
 It has following disadvantages:
 
-1. Poor scalability: only support single process node.js, can not distribute according to room/channel, and can not separate broadcast pressure from logic business processing either.
+1. Poor scalability: it only supports single process node.js, can not be distributed according to room/channel, and can not separate broadcast pressure from logic business processing either.
 
-2. Code redundancy: make simple encapsulation of socket.io, and only the server side contains 430 lines of code.
+2. Code redundancy: it just makes simple encapsulation of socket.io, and only the server side contains 430 lines of code.
 
 Using pomelo to write this framework can be completely overcome these shortcomings.
 
@@ -33,13 +33,13 @@ In this architecture, the front-end servers named connector is responsible for h
 
 Such scale-up architecture has following advantages:
 
-* Load separation: The architecture totally separates the connection code from the business logic code, and this is really necessary especially in broadcast-intensive application like game and chat.Intensive broadcast and network communication consume large amount of resource, however, the business logic processing  ability will not be influenced by broadcasting because of the separated architecture.
+* Load separation: The architecture totally separates the connection code from the business logic code, and this is really necessary especially in broadcast-intensive application like game.Network communication can consume large amount of resource, however, the business logic processing  ability will not be influenced by broadcasting because of the separated architecture.
 
-* Simple switch: Users can switch channels or rooms that do not need to reconnect websocket because of this separated architecture.
+* Simplify channel switch: Users can switch channels or rooms without reconnecting websocket because of this separated architecture.
 
-* Good scalability: We can launch more connector processes to deal with the increase of users, and use hash algorithm to map channels to different servers.
+* Scale better: We can launch more connector processes to deal with the increase of users, and use hash algorithm to map channels to different servers.
 
-Below, we will start to build this application with pomelo, and we will find that it only needs less than 100 lines of code to build such a complex architecture.
+We will start to build this application with pomelo, and you will be amazed to find that it only takes less than 100 lines of code to build such a complex architecture.
 
 ## Initialization of Code Structure
 Application of the code structure can be initialized by using the following command:
@@ -56,11 +56,11 @@ Description:
 
 * web-server: web server which used by game server(including login logic), the client js, css and static resources.
 
-* config: Generally, a project needs a lot of configurations and you can finish them by JSON files here. In game project, some configurations have be created such as log, master-server and other servers at initialization. Also, you can add database, map and numerical tabular configuration etc.
+* config: Generally, a project needs a lot of configurations and you can use JSON files here. In game project, some configurations have been created such as log, master-server and other servers at initialization. Also, you can add database, map and numerical tabular configuration etc.
 
-* logs: Logs are essential for the project and contain a number of infomations which you can get the project runing state from.
+* logs: Logs are essential for the project and contain a lot of information which you can get the project runing state from.
 
-* shared: Both some configurations and code resources can be shared between front end and back end if you choose javascript to run client.
+* shared: Both some configurations and code resources can be shared between front end and back end if you choose javascript as client language.
 
 Initialization && Test:
 
@@ -76,15 +76,15 @@ start web server
 
 >cd web-server && node app.js
 
-The web server contains the pomelo client, when the web server is started, the client is automatically loaded into the browser. Clients send requests to the game server via websocket, the server can push messages to the client after connected by pomelo.
+The web server contains the pomelo client code, when the web server is started, the client is automatically loaded into the browser. Clients send requests to the game server via websocket, the server can push messages to the client after connected by pomelo.
 
-Enter http://localhost:3001, if the web server is running successfully, the following page will appear in  browser:
+Visit http://localhost:3001, if the web server is running successfully, the following page will appear in  browser:
 
 ![welcome page](http://pomelo.netease.com/resource/documentImage/welcome.png)
 
-Click the Test Game Server button, the pop of 'game server is ok.' prove the success of the client and server communication.
+Click the Test Game Server button, the pop of 'game server is ok.' verify the success of the client and server communication.
 
-## The start of Chat Logic Coding
+## Let's start Chat Logic Coding
 
 The logic of chat includes the following sections:
 
@@ -92,20 +92,20 @@ The logic of chat includes the following sections:
 
 *   Chatting: this section includes sending requests from the client, and receiving requests by the server.
 
-*   Broadcasting: all clients in the same chat room receive and show messages.
+*   Broadcasting: all clients in the same chat room will receive messages and show messages in browser.
 
 *   Leaving: this section needs to do some clean-up work, including cleaning up the session and channel information.
 
 ### Entering
 
-Achieved function effect is as shown below:
+Entering page is as shown below:
 User enters user name, name of chat room, user joins the chat room.
 
 ![login](http://pomelo.netease.com/resource/documentImage/login.png)
 
 #### Client
 
-Clients need to send a request to the server, the first request must give to the connector process, because the server needs to register the session information for the first time(page code layout in this tutorial omitted).
+Clients need to send a request to the server, the first request must route to the connector process, because the server needs to register the session information for the first time(page code layout in this tutorial omitted).
 
 ```javascript
 pomelo.request('connector.entryHandler.enter', {username: username}, function(){
@@ -116,7 +116,7 @@ The above request string 'connector.entryHandler.enter' representing the name of
 
 #### Server
 
-The connector receiving messages doesn't need any configuration, only create a new file named entryHandler.js under the connector/handler directory. We just need to implement the enter method, and the server will automatically perform the corresponding handler, the specific code is as follows:
+The connector can receive messages without any configuration, all you have to do is creating a new file named entryHandler.js under the connector/handler directory. We need to implement the enter method, and the server will automatically invoke the corresponding handler, the specific code is as follows:
 
 ```javascript
 handler.enter = function(request, session, next) {
@@ -133,7 +133,7 @@ Using the rpc method to add the logged in user into the channel.
 app.rpc.chat.chatRemote.add(session, uid, app.get('serverId'), function(data){});
 ```
 
-app is the object of pomelo, app.rpc represents the remote rpc call between the front and the end servers, the last three parameters correspond to the server name, the file name and the name of the method respectively. In order to finish this rpc call, you only need to create a new file named chatRemote.js in chat/remote directory, and implement the add method.
+app is the application object of pomelo, app.rpc represents the remote rpc call between the front and the end servers, the last three parameters correspond to the server name, the file name and the name of the method respectively. In order to finish this rpc call, you only need to create a new file named chatRemote.js in chat/remote directory, and implement the add method.
 
 ```javascript
 handler.add = function(uid, sid, cb){
@@ -220,7 +220,7 @@ The number of servers that developers can determine based on the number of users
 >pomelo start
 
 ##  scale up
-Next we can see the scale up in the pomelo is so easy.
+Next we can see the scale up in pomelo is so easy.
 
 The architecture diagram now is below:
 
@@ -252,7 +252,7 @@ If we want to scale up, we just need to modify servers.json.
 }
 ```
 
-This way we easily change the single connector, chat server into multiple connector, chat server architecture. After scale up, there are more than one connector server in front, in order to balance the load of different connector servers, we add a gate server. The gate server is mainly responsible for allocate user in different connector servers, in this application we use the user name's hash value to select connector server.
+This way we easily change the single connector, chat server into multiple connector, chat server architecture. After scale up, there are more than one connector server in front, in order to balance the load of different connector servers, we add a gate server. The gate server is mainly responsible for allocate users in different connector servers, in this application we use the user name's hash value to select connector server.
 
 The architecture diagram after scale up is as follow:
 
