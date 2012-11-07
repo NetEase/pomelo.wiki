@@ -58,9 +58,12 @@ The database configuration file is ‘/game-server/config/mysql.json', and you c
 
 ### Run game
 
-Both game-server and web-server should be started, and game-server can be started by command 
+Both game-server and web-server should be started, and game-server can be started by  the following command 
 
-`pomelo start` ([Installation guide of lordofpomelo](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)) while web-server is `cd web-server && node app`
+`pomelo start [development | production] [--daemon]` 
+
+while web-server is started like this:
+ `cd web-server && node app`
 
 At last, please visit website of 'http://localhost:3001' or 'http://127.0.0.1:3001' by browser with
 websocket support. By the way, chrome is recommended.
@@ -147,7 +150,6 @@ This is the most common configuration composed of IMAGE_URL, GATE_HOST and GATE_
 
 Not only can you create a new account, but also use account of github, google, facebook, twitter and sina weibo after authorized
 to access to lordofpomelo. Of course, you should get the authority and modify the configuration parameters locating in './web-server/config/oauth.json'.
-
 
 
 
