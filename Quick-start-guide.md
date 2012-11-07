@@ -6,7 +6,7 @@ Install pomelo globally using npm(node package manager):
 
 >npm install pomelo -g
 
-You can also download the source code with following command:
+You can also download the source with following command:
  
 `git clone https://github.com/NetEase/pomelo.git `
 
