@@ -1,90 +1,79 @@
-Pomelo is a high-performance and distributed framework for node.js. It can help you avoid boring repeat manual labour and underlying logic with some simple commands. Please run pomelo under linux or mac os for it runing under windows 
-with not tested.
+Pomelo is a high-performance and distributed game server framework for node.js. Some commands can help you simplify the development process. All these commands are thoroughly tested on linux and mac os, but not on windows yet.
 
 ## Installation
 
-Install pomelo by npm(node package manager):
+Install pomelo globally using npm(node package manager):
 
 >npm install pomelo -g
 
-Also you can install with source from git through the commands
+You can also download the source code with following command:
  
 `git clone https://github.com/NetEase/pomelo.git `
 
-`cd pomelo `
-
-`npm install -g`
-
 ## Usage
 
-### Create new project
+### Create a new project
 
 
 Both the command "pomelo init ./helloWorld" and "mkdir helloWorld && cd helloWorld && pomelo init ." 
 can create a new project. The first one will automatically create directory and init it.
-At last, the dependencies should be installed by command "sh npm-install.sh" (linux) or npm install -d (windows) 
+Then, you can install dependencies with the following command: 'sh npm-install.sh'.
  
 
-A new project is made up of many folders as follows:
+A new project is made up of the following folders :
 
 ![directory structure](http://pomelo.netease.com/resource/documentImage/helloWorldFolder.png)
 
-The directory structure corresponds to the game logic, and you can fill code in related directory. 
+The directory structure clearly classify the game logic, all you should do is filling code in related directory.
 
-More information about this directory:
+The following are details of the directory:
 
 #### game-server
 
-Game-server made of pomelo contains all of the game logic and components. In practical
-work, all codes about game logic and components should be fill here. 
+Game-server is the folder contains all of the game logic and components. All the game server logics live here. 
 
 ##### config
 
-Generally, a project needs a lot of configurations and you can finish them by JSON files here. In game 
-project, some configurations have been created such as log, master-server and other servers at initialization.
-Also, you can add database, map and numerical tabular configuration etc.
+Generally, a project needs some configuration files, which we use in JSON format.  The game server project contains configuration including master, servers, databases, logs etc.
 
 #### logs
 
-Logs are essential for the project and contain a number of informations which you can get the project running state from.  
+Logs are essential for the project and contain some information which you can get the project running state from.  
 
 #### shared
 
-Both some configurations and code resources  can be shared between client and server if you choose javascript to run client.
+Both some configurations and codes can be shared between client and server if you choose javascript as client.
 
 #### web-server
 
-Web server made of express receives requests from players. Beside express, you can choose other web server like nginx.
+Web server contains web page and game client logic, which is based on express . It is quite suitable for web based game client, if you choose other clients(unity 3d for example), you can totally ignore this folder.
 
 ### Start project
 
-Both game-server and web-server should be started, and game-server can be started by command 
+Both game-server and web-server should be started, and game-server can be started by  the following command 
 
 `pomelo start [development | production] [--daemon]` 
 
-while web-server is
-
+while web-server is started like this:
  `cd web-server && node app`
 
-Running in different environment, the project needs different start arguments. If the running environment is development,
-argument is development,  while production environment is production. By default the project runs in the foreground, 
-and the argument '--daemon' can let project run in the background.
+Running in different environment, the project needs different start arguments. If the running environment is development, the argument should be development, otherwise it should be production. By default the project runs in foreground model, and the argument '--daemon' can let project run in background model.
 
-Running in daemon, the module 'forever' should be installed by command `npm install forever -g`
+If you use –daemon argument, the module 'forever' should be installed by command `npm install forever -g`
 
 After project started, you can visit website of 'http://localhost:3001' or 'http://127.0.0.1:3001' by browser with
 websocket support.
 
 ### Query server status
 
-Query server status with command `pomelo list`, and the result is shown as follows:
+You can query server status with command `pomelo list`, and the example of result is shown as follows:
 
 ![test](http://pomelo.netease.com/resource/documentImage/pomeloList.png)
 
-The result shows server state as follows:
+The followings are detail definition of each fields:
 
-* serverId: the id of server which is same with configuration
-* serverType: the type of server which is same with configuration
+* serverId: the id of server which is the same as configuration
+* serverType: the type of server which is the same as configuration
 * pid: the pid of process corresponding to server 
 * cpuAvg: the CPU utilization rate of server
 * memAvg: the memory utilization rate of server
@@ -103,11 +92,10 @@ Please avoid the way with command `pomelo kill` in production environment for it
 
 ## AdminConsole
 
-AdminConsole is a power tool which can monitor the project and get valuable information. You can do many things with
-adminConsole.
+AdminConsole is a powerful tool which can monitor the project and get valuable information. You can do the following things with adminConsole.
 
 * Monitor server status, logs, online users and scene data etc.
-* Get related information by script flexibly.
+* Get related information with scripts flexibly.
 * Trace and analyze memory stack, CPU consumption 
 
 ### Install adminConsole
@@ -120,15 +108,14 @@ adminConsole.
 
 >node app
 
-Open the console by visiting website of 'http://localhost:7001' with browser which supports websocket. If any port conflicts,
-please fix configuration in 'config/admin.json'.
+Open the console by visiting website of 'http://localhost:7001' with browser which supports websocket. If any port conflicts, please fix configuration in 'config/admin.json'.
 
 ## Project in production environment
 
-If multi-server, not only all the servers should support 'ssh agent forward' but also the project directory structure of each
-server is exactly the same in production,
+If multi-server environment, not only all the servers should support "ssh agent forward" but also the project directory structure of each
+server should be exactly the same.
 
-Some references about 'ssh agent forward':
+Here are some references about 'ssh agent forward':
 
 * [Getting Started with SSH](http://kimmo.suominen.com/docs/ssh/)
 * [What is an SSH Agent](http://en.wikipedia.org/wiki/Ssh-agent)
