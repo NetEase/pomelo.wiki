@@ -11,7 +11,7 @@
 * [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
 ### Demo guide
-* [Introuction to lordofpomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
+* [Introduction to lordofpomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
 * [Snapshot of lordofpomelo](http://pomelo.netease.com/demo.html)
 * [Installation guide of lordofpomelo](https://github.com/NetEase/pomelo/wiki/Installation-guide-of-lordofpomelo)
 * [Online demo](http://pomelo.netease.com/lordofpomelo)
