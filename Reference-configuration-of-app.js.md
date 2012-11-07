@@ -113,13 +113,13 @@ Pomelo components include: master, monitor, filter, proxy, handler, remote, serv
 
 * master: starting the master server.
 * monitor: starting each server's monitor service, the service is in charge of collecting information of servers and regularly pushing messages to the master, maintaining the master server's heartbeat connection.
-* proxy: generating server rpc client, multiple server processes exist in the system, between different server processes to communicate with each other through rpc call(master server exclude).
+* proxy: generating server rpc client. Because there exists multiple server processes in the system, different server processes need to communicate with each other through rpc call(master server exclude).
 * handler: loading handlers in front-end server.
 * filter: loading filters for requests service, including filters before and after the calling of rpc.
 * remote: loading the back-end servers, and generates rpc server.
 * server: starting service of user requests handling in all servers.
 * connector: starting session service in front-end servers and receiving user requests.
-* sync: starting data synchronization service and provide external data synchronization service.
+* sync: starting data synchronization service.
 * connection: starting the service of user connection statistical data.
 
 Most of components will be loaded by default, and users can have custom components depending on the application demands. Components loading can use the load method, for example:
@@ -136,7 +136,7 @@ The router is mainly responsible for maintaining the routing information, routin
 app.route('chat', routeUtil.chat);
 ```
 
-Users can define routing rules for different servers, for example:
+Developers can also customize routing rules for different servers, for example:
 
 ```javascript
 routeUtil.chat = function(session, msg, app, callback) {
@@ -154,7 +154,7 @@ The callback function returns the id of the server, and here uses the dispatcher
 
 ## Filter Configuration
 
-When a client request reaches the server, it is processed by filter chain and handlers, and finally generates a response back to the client. The handler implements the business logic, and the filter works for  preparation and rehabilitation to facilitate code modularization and reuse. Pomelo itself provides some filters, and users can customize filters according to the application demands.
+When a client request reaches the server, it is processed by filter chain and handlers, and finally generates a response back to the client. The handler implements the business logic, and the filter works for  preparation and rehabilitation to facilitate code modularization and reuse. Pomelo itself provides some filters, and developers can customize filters according to the application requirements.
 
 * serial： mainly responsible for ensuring that all requests from the client to the server will be sent in order.
 ```javascript
