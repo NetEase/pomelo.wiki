@@ -2,7 +2,7 @@
 
 > Node.js is built on chrome's v8 javascript engine which is fairly fast. The io advantage of node.js is amazing, which is better than any traditional language. The only disadvantage is dealing with compute-intensive problems, which we can solve with a well-designed architecture. In our actual game development, node.js performs better than the traditional languages.
 
-* Do I have to develop using node.js on server the side because of using pomelo framework?
+* Do I have to develop using node.js on the server side because of using pomelo framework?
 
 > At present, pomelo does not support multi-language extension. But the language which can be compiled to js 
 like coffeescript is ok.  
