@@ -1,8 +1,8 @@
-Lordofpomelo is a massively multiplayer online role-playing game for pomelo framework and composed of 
-character, mob, equipment, battle, chat, skill, upgrade and task system etc.
+Lordofpomelo is a massively multiplayer online role-playing game based on pomelo framework and composed of 
+character, equipment, skill, upgrade, task system etc.
 
 It is completed in less than two months and has about 6000 lines codes in server and client side respectively.
-Base on pomelo framework on server side and colorbox framework on client side, lordofpomelo supports 1000 
+Base on pomelo framework on server side and colorbox framework on client side, lordofpomelo supports about 1000 
 players concurrent access in one scene and shorten the response time to 200 millisecond.
 
 ## Runing environment
@@ -23,7 +23,7 @@ players concurrent access in one scene and shorten the response time to 200 mill
 
 ## Create database
 
-Please create database with file './game-server/config/schema/Pomelo.sql'.
+Create database with file './game-server/config/schema/Pomelo.sql'.
 
 * Install mysql database
 * Login database: `mysql -uUsername -pPassword`
@@ -33,7 +33,7 @@ Please create database with file './game-server/config/schema/Pomelo.sql'.
 
 ### Modify database configuration
 
-The database configuration locates in './game-server/config/mysql.json' which you can modify the parameters.
+The database configuration file is ‘/game-server/config/mysql.json', and you can modify corresponding parameters according to your own configuration.
 ```json
 
     {
@@ -69,7 +69,7 @@ websocket support. By the way, chrome is recommended.
 
 * port conflicts
 
-Modify configuration which locates in './game-server/config/server.json':
+Modify configuration in './game-server/config/server.json':
 
 ```json
 {
@@ -127,13 +127,12 @@ server. GATE_PORT is the port of gate server.
 
 * ./game-server/config/master.json
 
-The master server configuration information about serverId, host and port etc in both development and production environment.
-The master which aim is not only to  start and shutdown, but also monitor other servers is very important to project.
+This file is about master server configuration, including serverId, host etc both in development and production.
+The master server is responsible for starting and closing other servers, and also in charge of monitoring state information of them.
 
 * ./game-server/config/servers.json
 
-The configuration information for area, connector and status server in all environments. The connector configuration needs
-websocket port parameter because of front server.  
+The configuration information for area, connector and status server in all environments. The connector configuration has websocket port parameter because it needs to communicate with clients through websocket.
 
 * ./game-server/config/mysql.json
 
@@ -142,13 +141,12 @@ in development environment.
 
 * ./web-server/public/js/config/config.js
 
-The configuration information for static resources in client and http accessing.
+This is the most common configuration composed of IMAGE_URL, GATE_HOST and GATE_PORT for web server.
 
 ## Supplementary for login
 
-Not only you can create a new account, but also use account of github, google, facebook, twitter and sina weibo after authorized
+Not only can you create a new account, but also use account of github, google, facebook, twitter and sina weibo after authorized
 to access to lordofpomelo. Of course, you should get the authority and modify the configuration parameters locating in './web-server/config/oauth.json'.
-
 
 
 
