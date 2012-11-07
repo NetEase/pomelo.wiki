@@ -20,9 +20,9 @@ Firstly, it creates an application using pomelo; then it sets the application na
 
 ### Servers and components startup
 
-After starting the application, it firstly loads components, including handler, filter, master, monitor, proxy, remote, server, sync, connection. Component is the bridge between Pomelo and dependencies of Pomelo, different servers load different components; Users can load different components based on demands of the application, furthermore, users can develop their own components.
+After starting the application, it firstly loads components, including handler, filter, master, monitor, proxy, remote, server, sync, connection. Component is the bridge between Pomelo and dependencies of Pomelo, different servers load different components; developer can load different components based on requirements of the application, furthermore, developers can customize their own components.
 
-Component also has its lifetime, including before start, start, after start, stop etc. Users can implement these methods in component and server launch corresponding methods at different life time of component.
+Component also has its lifetime, including before start, start, after start, stop etc. Developers can implement these methods in component and server launch corresponding methods at different life time of component.
 
 Master server will first load master component, and master server is started by the master component. When the master component is started, it loads the adminConsole module. Then it starts all other servers according to user configuration file servers.json and parameters received by the master server. All servers start from app.js, load corresponding components, and launch at last.
 
@@ -36,7 +36,7 @@ When loading components, different servers load different components according t
 
 * master: starting the master server.
 * monitor: starting each server's monitor service, the service is in charge of collecting information of servers and regularly pushing messages to the master, maintaining the master server's heartbeat connection.
-* proxy: generating server rpc client, multiple server processes exist in the system, between different server processes to communicate with each other through rpc call(master server exclude).
+* proxy: generating server rpc client. Because there exists multiple server processes in the system, different server processes need to communicate with each other through rpc call(master server exclude).
 * handler: loading handlers in front-end server.
 * filter: loading filters for requests service, including filters before and after the calling of rpc.
 * remote: loading the back-end servers, and generates rpc server.
@@ -48,6 +48,5 @@ When loading components, different servers load different components according t
 Components loading diagram is as follow：
 
 ![components_load](http://pomelo.netease.com/resource/documentImage/components_load.png)
-
 
 
