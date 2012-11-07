@@ -59,7 +59,7 @@ while web-server is started like this:
 
 Running in different environment, the project needs different start arguments. If the running environment is development, the argument should be development, otherwise it should be production. By default the project runs in foreground model, and the argument '--daemon' can let project run in background model.
 
-If you use –daemon argument, the module 'forever' should be installed by command `npm install forever -g`
+If you use “–daemon” argument, the module 'forever' should be installed by command `npm install forever -g`
 
 After project started, you can visit website of 'http://localhost:3001' or 'http://127.0.0.1:3001' by browser with
 websocket support.
