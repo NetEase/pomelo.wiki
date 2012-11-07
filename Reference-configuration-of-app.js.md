@@ -2,7 +2,7 @@ A project created by pomelo exists two app.js files, one is in game-server direc
 
 ## Entrance of Application Setting
 
-The app.js is the entrance of pomelo project.When using the pomelo command line to create a new project, a default app.js file will be generated according to the basic project information. The main content is as follows:
+The app.js is the entrance of pomelo project. When using the pomelo command line to create a new project, a default app.js file will be generated according to the basic project information. The main content is as follows:
 ```javascript
 var pomelo = require('pomelo');
 var app = pomelo.createApp();
@@ -22,7 +22,7 @@ Application variables can be accessed through set and get methods. For example, 
 app.set('server',server);
 var server = app.get('server');
 ```
-Application state information can be opened and closed by enable and disable methods. Furthermore, users can call enabled and disabled methods to check states' existence, if exists returns true, otherwise returns false. For example, you want to open or close application's filter state and check its states' existence, and the specific code is as follows:
+Application state information can be opened and closed by enable and disable methods. Furthermore, users can call enabled and disabled methods to check enabled or disabled. For example, you want to open or close application's filter and check its state, and the specific code is as follows:
 
 ```javascript
 app.enable('filter');
@@ -32,7 +32,7 @@ app.disable('filter');
 app.disabled('filter'); //return true
 ```
 
-Users can load configuration files through the loadConfig method, after loading the parameters will be attached directly to the app object. For example, loading mysql.json file, the specific code is as follows:
+Developers can load configuration files through the loadConfig method, after loading the parameters will be attached directly to the app object. For example, loading mysql.json file, the specific code is as follows:
 
 
 ```json
@@ -90,7 +90,7 @@ app.configure('development', 'chat', function(){
 This configuration only brings chat servers under development mode into effect.
 
 ### Initial Content Examples
-Users can make different configurations for different servers according to various demands of the application. For example, to configure the startup file of mysql in the global:
+Developers can make different configurations for different servers according to various requirements of the application. For example, to configure the startup file of mysql in the global:
 ```javascript
 app.configure('development|production', function(){
      app.set('mysql', app.get('dirname')+'/config/mysql.json');
@@ -114,7 +114,7 @@ Pomelo components include: master, monitor, filter, proxy, handler, remote, serv
 * master: starting the master server.
 * monitor: starting each server's monitor service, the service is in charge of collecting information of servers and regularly pushing messages to the master, maintaining the master server's heartbeat connection.
 * proxy: generating server rpc client. Because there exists multiple server processes in the system, different server processes need to communicate with each other through rpc call(master server exclude).
-* handler: loading handlers in front-end server.
+* handler: loading handlers in front-end servers.
 * filter: loading filters for requests service, including filters before and after the calling of rpc.
 * remote: loading the back-end servers, and generates rpc server.
 * server: starting service of user requests handling in all servers.
@@ -122,7 +122,7 @@ Pomelo components include: master, monitor, filter, proxy, handler, remote, serv
 * sync: starting data synchronization service.
 * connection: starting the service of user connection statistical data.
 
-Most of components will be loaded by default, and users can have custom components depending on the application demands. Components loading can use the load method, for example:
+Most of components will be loaded by default, and developers can have custom components depending on the application demands. Components loading can use the load method, for example:
 
 ```javascript
 app.load(pomelo.proxy, [options]);  //[options] optional
@@ -130,7 +130,7 @@ app.load(pomelo.proxy, [options]);  //[options] optional
 
 ## Router Configuration
 
-The router is mainly responsible for maintaining the routing information, routing calculation, routing result cache, switch routing strategies and update routing information according to the application demands. Users can customize different routing rules for different servers, and these can be configured in app.js. For example:
+The router is mainly responsible for maintaining the routing information, routing calculation, routing result cache, switch routing strategies and update routing information according to the application requirements. Developers can customize different routing rules for different servers, and these can be configured in app.js. For example:
 
 ```javascript
 app.route('chat', routeUtil.chat);
@@ -156,15 +156,15 @@ The callback function returns the id of the server, and here uses the dispatcher
 
 When a client request reaches the server, it is processed by filter chain and handlers, and finally generates a response back to the client. The handler implements the business logic, and the filter works for  preparation and rehabilitation to facilitate code modularization and reuse. Pomelo itself provides some filters, and developers can customize filters according to the application requirements.
 
-* serial： mainly responsible for ensuring that all requests from the client to the server will be sent in order.
+* serial: ensuring that all requests from the client to the server will be sent in order.
 ```javascript
 app.filter(pomelo.filters.serial());
 ```
-* time： mainly responsible for recording requests response time.
+* time: recording requests response time.
 ```javascript
 app.filter(pomelo.filters.time());
 ```
-* timeout: mainly responsible for monitoring requests response time, if timeout happens it gives a warning.
+* timeout: monitoring requests response time, if timeout happens it gives a warning.
 ```javascript
 app.filter(pomelo.filters.timeout());
 ```
