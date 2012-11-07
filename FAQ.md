@@ -13,7 +13,7 @@ like coffeescript is ok.
 
 * Does pomelo framework work well in project wthout javascript on client side?
 
-> Yes, it does. Almost all client languages are supported by pomelo because it is built on socket.io,  which support clients of almost all languages. You can read reference in [wiki of socket.io](https://github.com/LearnBoost/socket.io/wiki) 
+> Yes, it does. Almost all client languages are supported by pomelo because it is built on socket.io,  which supports clients of almost all languages. You can read reference in [wiki of socket.io](https://github.com/LearnBoost/socket.io/wiki) 
 
 * Is there any difference between `pomelo start` and `cd game-server && node app` to start game server?
 
