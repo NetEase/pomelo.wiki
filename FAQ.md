@@ -47,7 +47,7 @@ the project needs start parameter 'production'. And the parameter '--daemon' can
 * What can I do if I can not login to the game lordofpomelo in local deployment?
 
 > Please checkout your browser and make sure it supports websocket which can be tested in the website of http://websocketstest.com.
-If port conflicts, please modify the configuration file './game-server/config/server.json'.
+If any port conflicts, please modify the configuration file './game-server/config/server.json'.
 
 * How do I contribute to pomelo?
 
