@@ -112,7 +112,7 @@ Open the console by visiting website of 'http://localhost:7001' with browser whi
 
 ## Project in production environment
 
-If multi-server environment, not only all the servers should support "ssh agent forward"， but also the project directory structure of each
+If multi-server environment, not only all the servers should support "ssh agent forward", but also the project directory structure of each
 server should be exactly the same.
 
 Here are some references about 'ssh agent forward':
