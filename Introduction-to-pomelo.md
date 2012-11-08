@@ -25,15 +25,14 @@ The followings are the advantages:
 
 ### How to develop with pomelo?
 With the following references, we can quickly familiar the pomelo development process:
-* [the architecture overview of pomelo]
-* [quick guide]
-* [tutoiral]
-* [FAQ]
+* [the architecture overview of pomelo](https://github.com/NetEase/pomelo/wiki/Architecture-overview-of-pomelo)
+* [quick start guide](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)
+* [tutoiral](https://github.com/NetEase/pomelo/wiki/Tutorial)
+* [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
 You can also learn from our MMO demo:
-* [an introduction to demo --- lord of pomelo]
+* [an introduction to demo --- lord of pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
 
 The home of all references:
-* [Home of pomelo]
-
+* [Home of pomelo](https://github.com/NetEase/pomelo/wiki)
 
