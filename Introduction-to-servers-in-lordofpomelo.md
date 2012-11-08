@@ -2,7 +2,7 @@
 
 The server-side of lordofpomelo is a distributed server cluster, including serveral scenes servers, one or more pathfinding servers, chat server , gate server, global server, long connected servers, etc..
 
-![Backend server] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/backend.png)
+![backend server](http://pomelo.netease.com/resource/documentImage/lordofpomelo/servers.png)
 
 ### Connecter server
 
