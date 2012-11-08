@@ -55,6 +55,6 @@ In lordofpomelo, we use AOI based notification service. i.e: when the server sid
 
 
 #### AOI Service
-In a game, player's view is often far less than the size of the scene, the scene of most of the message, a simple scene broadcast is not necessary and can not afford. When news occurs, and how to determine the need to notify the object of the message is the AOI module.
+In a game, player's view is often far less than the size of the scene, and the most message they care are what happend in there views. Becase of this, broadcasting all kinds of messages to alll the players in a scene is not necessary and can be very inefficient. So it is the AOI serveice's job to decide which player to notified when something is happend.
 
-The lordofpomelo achieve AOI service is based on the lighthouse, the basic way the entire map is divided into large tower, each tower service maintains a list of objects, object point in this tower range. Then, at the basis of this data structure up to trigger various AOI event.
+The AOI service in lordofpomelo is based on tower algorithom, we divided the whole map is into differnt towers, each tower will maintains a list of objects which in the range of tower. When something happened, we only need to find out which tower we need to notify, and push message to relative object in these towers.
