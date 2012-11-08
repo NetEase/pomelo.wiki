@@ -113,7 +113,8 @@ pomelo自带的component如下：master、monitor、filter、proxy、handler、r
 * handler：handler组件主要负责加载前端服务器中的handler目录下的文件。
 * filter: filter组件主要负责加载服务器请求的filter服务，包括rpc调用前的filter及rpc调用后的filter。
 * remote： remote组件主要负责加载后端服务器的服务并生成服务器rpc服务端。
-* server：server组件主要负责启动前端服务器的websocket服务和所有服务器的handle服务。
+* server：server组件主要负责启动所有服务器的用户请求处理服务。
+* connector: connector组件主要负责启动前端服务器的session服务和接收用户请求。
 * sync： sync组件主要负责启动数据同步模块并对外提供数据同步功能。
 * connection: connection组件主要负责启动用户连接信息的统计服务。
 
