@@ -22,37 +22,7 @@ The Game-server also can be divided into two different types: Frontend server an
 
 Backend Servers are mainly used to process the game logic, including various games server types. Wherein the area server is the most important server。 It is primarily responsible for the maintenance of the game scene: update the game data regularly and maintenance the game scene operation, these features need multiple modules cooperative work co complete. Scene server is also scalable, each scene corresponding to a single area server, by increasing the scenes in a game, you can balance the load to multiple servers.
 
-## Lordofpomelo start process
-
-Lordofpomelo is develordofpomeloed under Pomelo framework standard, the boot process adopt Pomelo's startup mode, [pomelo start, please read before reading the following content]
-
-App.js is the entrance of lordofpomelo start process, it's duty mainly includes three different parts: loading components, start the master server, start other servers.
-
-###  Loading Components
-In lordofpomelo use script-based statistics method, by running custom scripts , the monitor module can collect servers' running data and information to generate reports.
-
-![Monitor] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/monitor.png)
-
-Lordofpomelo startup also load area configuration to create the mapping between scenes and area servers.
-
-![Area map] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/areaMap.png)
-
-In order to routing among the servers, lordofpomelo loaded custom routing components.It uses scene mapping to make sure players can be routed to correct area server.
-
-![Route] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/route.png)
-
-In addition to the server generic configuration, app is also responsible for the initialization of the different services, such as global server initialization and the area server initialization, as well as path finding servers. The initialization process will distinguish between different servers, depending on the type of the server.
-
-![Area init] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/areaInit.png)
-
-Path finding services and mysql initialization.
-
-![Path mysql] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/path_mysql.png)
-
-### Server startup
-
-The Master component responsible for starting all other services. The startup process is divided into two step: in step one, master will start all other server via ssh command. After a server is started, the monitor component will connect to master, indicating that the server is booted. At step two, after all the server is booted, mater will call all the server on afterStart interface, to do after start job.
-
 ## lordofpomelo analysis
-* [Lord of The Pomelo code structure] (https://github.com/NetEase/pomelo/wiki/Lord-of-Pomelo-%E4%BB%A3%E7%A0%81%E7%BB%84%E7%BB%87)
-* [Lord of The Pomelo server] (https://github.com/NetEase/pomelo/wiki/Lord-of-Pomelo-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D)
+* [Start process of lordofpomelo] (https://github.com/NetEase/pomelo/wiki/Start-process-for-lordofpomelo)
+* [Code structure for lordofpomelo] (https://github.com/NetEase/pomelo/wiki/Lordofpomelo-Code-architecture)
+* [Introduction to servers in lordofpomelo] (https://github.com/NetEase/pomelo/wiki/Introduction-to-servers-in-lordofpomelo)
