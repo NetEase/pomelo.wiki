@@ -29,7 +29,7 @@ A scalable game server runtime architecture must be multi-process, single proces
 * Master manages all these servers, including startup, monitor, close etc.
 
 ### The difference between game servers and web servers
-It looks like web servers and game servers are similiar, but actually it's not:
+It looks like web servers and game servers are similar, but actually it's not:
 * Long connection VS short connection. The game servers must connect with socket, which is critical for realtime network application. Long connection architecture makes it all different, since all the servers are tightly coupled.
 * Difference partition strategies. Game server is based on area based partition strategy, because it can minimize cross process invocation. But web servers can be partitioned based on any load balance strategies, which makes web app more scalable.
 * Stateful VS stateless. Because of the partition strategy, the game server is stateful, which limits game server's scalability.
@@ -44,7 +44,7 @@ The following is components of pomelo framework:
 
  ![pomelo framework](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
 
-* server management, it is expecially important in this multi-process, distributed architecture.
+* server management, it is especially important in this multi-process, distributed architecture.
 * network, request/response, broadcast, RPC, session, all these construct the game logic flow.
 * application, this is crucial for loosely coupled architecture, app DSL, component, context makes pomelo pluggable and easy to extend.
 
@@ -70,7 +70,7 @@ Pomelo divides servers in two types: frontend and backend, here it is:
 
 ![server abstractions](http://pomelo.netease.com/resource/documentImage/serverAbstraction.png)
 
-The responsibilty of frontend servers :
+The responsibility of frontend servers :
  * handle client connection
  * maintain session information
  * forward request to backend
@@ -135,7 +135,7 @@ chatRemote.kick = function(uid, player, cb) {
 }
 ```
 
-The rpc cient just invoke like this:
+The rpc client just invoke like this:
 ```
 app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
 });
