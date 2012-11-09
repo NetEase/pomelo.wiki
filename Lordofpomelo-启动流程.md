@@ -1,6 +1,6 @@
 Lordofpomelo的启动过程也采用了Pomelo中的启动模式，在阅读下面内容前，请先阅读[pomelo 的启动】
 
-App.js是lordofpomelo启动的入口，其任务主要包括三部分：加载组件，启动master服务器，启动其他服务器。
+App.js是lordofpomelo的入口，主要负责当前进程的配置，以及组件的加载和启动。Lordofpomelo的启动主要分为两步：启动master服务器，启动其他服务器。
 
 ### 组件的配置和加载
 Lordofpomelo 中使用了多个外部组件，这些组件在服务器启动时加载，提供各种服务：如数据统计，路由功能的替换，游戏场景的初始化等。
