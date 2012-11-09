@@ -2,7 +2,7 @@
 
 
 ### What is pomelo?
-Pomelo is a fast, scalable game server framework for [node.js](http://nodejs.org).
+Pomelo is a fast, scalable, distributed game server framework for [node.js](http://nodejs.org).
 It provides the basic development framework and a lot of related components, including libraries and tools. 
 Pomelo is also suitable for realtime web application, its distributed architecture makes pomelo scales better than other realtime web framework.
 
@@ -48,4 +48,3 @@ You can also learn from our MMO demo:
 
 The home of all references:
 * [Home of pomelo](https://github.com/NetEase/pomelo/wiki)
-
