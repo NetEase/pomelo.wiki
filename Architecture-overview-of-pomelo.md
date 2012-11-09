@@ -64,7 +64,7 @@ We need a request, response mechanism, or more specifically, a request/broadcast
 
 Servers need to talk to each other, although we try to avoid it.We need a rpc framework as simple as possible.
 
-### Introduction to server abstraction and extention
+### Introduction to server abstraction and extenstion
 #### Servers types
 Pomelo divides servers in two types: frontend and backend, here it is:
 
