@@ -9,7 +9,7 @@ In the definition of node.js, fast, scalable, realtime, network, all these featu
 
 Game server is a high density real time network application, the network io advantage makes node.js and game server a perfect match.
 But IO is not the only reason for us to choose node.js, here is all the reasons why we choose node.js:
-* Network IO and scalablity. Perfect match for game servers, which requires realtime, scalability, high density network IO.
+* Network IO and scalability. Perfect match for game servers, which requires realtime, scalability, high density network IO.
 * The node.js thread model. Single thread is quite suitable for game server, it helps us to handle all the troubles about concurrency, lock and other annoying questions. Multi-process, single thread is ideal for game server.
 * The language advantages. Javascript is powerful, popular and performance good. Further more, if you choose HTML 5 for client, you can reuse a lot of code logic between server and client.
 
@@ -39,7 +39,7 @@ It looks like web servers and game servers are similiar, but actually it's not:
 Not like web, there are not so much open source game frameworks, not event this architecture.
 Pomelo is a rescue, it let you write as little code as possible to support this complicated runtime architecture.
 
-## Introduction to pomleo framework
+## Introduction to pomelo framework
 The following is components of pomelo framework:
 
  ![pomelo framework](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
