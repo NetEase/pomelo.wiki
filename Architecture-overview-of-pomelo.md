@@ -1,15 +1,15 @@
 # The architecture overview of pomelo
 
-This article is about the design and techinal choice of pomelo. 
-Why we choose node.js, why we use this architecture, why we design that way. It is based on our experience of game development and a lot of studies on previous game server solutions.
+This article is about the design and technical choice of pomelo. 
+Why we choose node.js, why we use this architecture and why we design in this way. It is based on our experience of game development and a lot of studies on previous game server solutions.
 
 ## Why do we choose node.js?
 Node.js is astonishingly suitable for game server development.
 In the definition of node.js, fast, scalable, realtime, network, all these features are quite suitable for game server. 
 
-Game server is a high density real time network application,  the network io advantage makes node.js and game server a perfect match.
+Game server is a high density real time network application, the network io advantage makes node.js and game server a perfect match.
 But IO is not the only reason for us to choose node.js, here is all the reasons why we choose node.js:
-* Network IO and scalablity. Perfect match for game servers, which requires realtime, scalabiltiy, high density network IO.
+* Network IO and scalablity. Perfect match for game servers, which requires realtime, scalability, high density network IO.
 * The node.js thread model. Single thread is quite suitable for game server, it helps us to handle all the troubles about concurrency, lock and other annoying questions. Multi-process, single thread is ideal for game server.
 * The language advantages. Javascript is powerful, popular and performance good. Further more, if you choose HTML 5 for client, you can reuse a lot of code logic between server and client.
 
@@ -17,7 +17,7 @@ But IO is not the only reason for us to choose node.js, here is all the reasons 
 
 A scalable game server runtime architecture must be multi-process, single process does not scale, even node.js. [gritsgame](http://code.google.com/p/gritsgame) from google and [browserquest](https://github.com/mozilla/BrowserQuest) from mozilla all use node.js as game server, but only single process, which means their online users are limited.
 
-### A typical mutli-process MMO runtime is following:
+### A typical multi-process MMO runtime is following:
 
  ![runtime architecture of MMO](http://pomelo.netease.com/resource/mmoArchitecture.png)
 
@@ -26,16 +26,16 @@ A scalable game server runtime architecture must be multi-process, single proces
 * Connectors do not handle logic, it just forward the messages to backend server
 * The backend servers include area, chat, status and other type servers, they all handle logic. Most of the game related logics are handled in area servers.
 * The backend servers will send back the result to connector, connector then broadcast to related clients.
-* Master  manages all these servers, including startup, monitor, close etc.
+* Master manages all these servers, including startup, monitor, close etc.
 
 ### The difference between game servers and web servers
-It looks like web servers and game servers are simliar, but actually it's not:
+It looks like web servers and game servers are similiar, but actually it's not:
 * Long connection VS short connection. The game servers must connect with socket, which is critical for realtime network application. Long connection architecture makes it all different, since all the servers are tightly coupled.
 * Difference partition strategies. Game server is based on area based partition strategy, because it can minimize cross process invocation. But web servers can be partitioned based on any load balance strategies, which makes web app more scalable.
 * Stateful VS stateless. Because of the partition strategy, the game server is stateful, which limits game server's scalability.
-* Broadcast VS request/response. Not like web, Game servers need a lot of broadcasts, even a small action must be notified to related players. These broadcasts makes network communication a big burden.
+* Broadcast VS request/response. Not like web, Game servers need a lot of broadcasts, even a small action must be notified to related players. These broadcasts make network communication a big burden.
 
-### The runtime architecture is complicated, we need a framework to simplify it.
+### The runtime architecture of a game is so complicated that we need a framework to simplify it.
 Not like web, there are not so much open source game frameworks, not event this architecture.
 Pomelo is a rescue, it let you write as little code as possible to support this complicated runtime architecture.
 
@@ -44,7 +44,7 @@ The following is components of pomelo framework:
 
  ![pomelo framework](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
 
-* server managerment, it is expecially important in this multi-process, distributed architecture.
+* server management, it is expecially important in this multi-process, distributed architecture.
 * network, request/response, broadcast, RPC, session, all these construct the game logic flow.
 * application, this is crucial for loosely coupled architecture, app DSL, component, context makes pomelo pluggable and easy to extend.
 
@@ -58,49 +58,48 @@ Game apps, however, are different. All these servers work tightly together, and 
 
 * Request/response, broadcast abstraction
 
-We need a request, response mechanism, or more specificly, a request/broadcast mechanism. Since broadcast is the most usual action in game servers, and potentially a performance bottleneck.
+We need a request, response mechanism, or more specifically, a request/broadcast mechanism. Since broadcast is the most usual action in game servers, and potentially a performance bottleneck.
 
 * Servers rpc communication
 
 Servers need to talk to each other, although we try to avoid it.We need a rpc framework as simple as possible.
 
-### Introduction to servers abstraction and extention
+### Introduction to server abstraction and extention
 #### Servers types
-Pomelo divide servers in two types: frontend and backend, here it is:
+Pomelo divides servers in two types: frontend and backend, here it is:
 
 ![server abstractions](http://pomelo.netease.com/resource/documentImage/serverAbstraction.png)
 
-The frontend servers responsibilty:
+The responsibilty of frontend servers :
  * handle client connection
  * maintain session information
  * forward request to backend
  * broadcast messages to clients
 
-The backend servers responsibility:
+The responsibility of backend servers :
  * handle logic, including rpc and frontend logic
  * push result back to fronend
 
 #### The server duck type
 Duck type is commonly used in OOP of dynamic language.
-Servers, however can also use duck type idea. There is only two type of interfaces for a server:
+Servers, however can also use duck type idea. There are only two types of interfaces for a server:
  * handle client request, we call it handler
  * handle rpc call, we call it remote
 All we have to do is to define handler and remote, which can define what the server looks like.
 
 #### The implementation of server abstraction
-The simplest way is to correspond directory structure and server.  
+The simplest way is to corresponding directory structure with server.  
 
 Here is the example:
 ![directory structure](http://pomelo.netease.com/resource/documentImage/directory.png)
 
-We just name the server 'area', the behavior of the server is determined by the code in 'handler' and 'remote'.
+We just design a server called 'area', the behavior of the server is determined by the code in 'handler' and 'remote'.
 All we need to do is to fill the code in handler and remote.
 To make the server run, we need a small config file called servers.json. Here is the example file:
 
 ```json
 {
-  "development":
-    {
+  "development":{
     "connector": [
       {"id": "connector-server-1", "host": "127.0.0.1", "port": 3150, "wsPort":3010},
       {"id": "connector-server-2", "host": "127.0.0.1", "port": 3151, "wsPort":3011}
@@ -113,7 +112,7 @@ To make the server run, we need a small config file called servers.json. Here is
     "chat":[
       {"id":"chat-server-1","host":"127.0.0.1","port":3450}
     ]
-    }
+  }
 }
 ```
 
@@ -130,7 +129,7 @@ The rpc framework is really simple, it can automatically choose route strategy a
 
 ![rpc invocation](http://pomelo.netease.com/resource/documentImage/rpcInterface.png)
 
-The picture above defined a rpc interface in chatRemotejs, the definication is following:
+The picture above defined a rpc interface in chatRemotejs, the definition is following:
 ```
 chatRemote.kick = function(uid, player, cb) {
 }
@@ -151,13 +150,13 @@ Component is pluggable module in pomelo, developers can implement their own comp
 ![components](http://pomelo.netease.com/resource/documentImage/components.png)
 </center>
 
-All user have to do is implementing all these interfaces: start, afterStart, stop, and we can load it in app.js:
+All user have to do is implementing all these interfaces: start, afterStart, stop, and then we can load it in app.js:
 
 ```javascript
 app.load([name], comp, [opts])
 ```
 
 ## conclusion
-The above framework mechanisms construct the base of pomelo framework.  Above these, we can construct libraries and tools, or framework in another abstract level. The following [tutorial](https://github.com/NetEase/pomelo/wiki/pomelo中文tutorial) will help us use it in real cases. 
+The above framework mechanisms construct the base of pomelo framework.  Above these, we can construct libraries and tools, or framework in another abstract level. The following [tutorial](https://github.com/NetEase/pomelo/wiki/Tutorial) will help us use it in real cases. 
 
  

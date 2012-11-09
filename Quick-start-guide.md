@@ -1,4 +1,4 @@
-Pomelo is a high-performance and distributed game server framework for node.js. Some commands can help you simplify the development process. All these commands are thoroughly tested on linux and mac os, but not on windows yet.
+Pomelo is a fast, scalable, distributed game server framework for node.js. Some commands can help you simplify the development process. All these commands are thoroughly tested on linux and mac os, but not on windows yet.
 
 ## Installation
 
