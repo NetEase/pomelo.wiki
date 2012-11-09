@@ -19,7 +19,7 @@ A scalable game server runtime architecture must be multi-process, single proces
 
 ### A typical mutli-process MMO runtime is following:
 
- ![runtime architecture of MMO](http://pomelo.netease.com/resource/mmoArchitecture.png)
+ ![runtime architecture of MMO](http://pomelo.netease.com/resource/documentImage/mmoArchitecture.png)
 
 #### Memo of runtime architecture
 * Clients connect to the servers through websocket
