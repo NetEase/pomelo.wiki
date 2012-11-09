@@ -1,9 +1,11 @@
-Lordofpomelo is developed under Pomelo framework standard, the boot process adopt Pomelo's startup mode, [pomelo start, please read before reading the following content]
+Lordofpomelo is developed under Pomelo framework standard, the boot process adopt Pomelo's startup mode,  please read the reference before reading this wiki [pomelo start link].
 
-App.js is the entrance of lordofpomelo start process, it's duty mainly includes three different parts: loading components, start the master server, start other servers.
+App.js is the entrance of lordofpomelo start process, its duty mainly includes three different parts: loading components, running the master server, start other servers.
 
 ###  Loading Components
-In lordofpomelo use script-based statistics method, by running custom scripts , the monitor module can collect servers' running data and information to generate reports.
+In lordofpemelo, we use multiple components, these components loaded at start time, and provide extended functions, like: data statistics, routing, game initialization and so on.
+
+In lordofpomelo we use script-based statistics method, by running custom scripts, the monitor module can collect servers' running data and information to generate reports.
 
 ``` javascript
 	var sceneInfo = require('./app/modules/sceneInfo');
@@ -34,7 +36,7 @@ In order to routing among the servers, lordofpomelo loaded custom routing compon
 	app.route('connector', routeUtil.connector);
 ```
 
-In addition to the server generic configuration, app is also responsible for the initialization of the different services, such as global server initialization and the area server initialization, as well as path finding servers. The initialization process will distinguish between different servers, depending on the type of the server.
+In addition to the server generic configuration, app is also responsible for the initialization of the different services, such as global server initialization and the area server initialization, as well as path finding servers. The initialization process will be difference among different servers, depending on the type of the server.
 
 ``` javascript
 app.configure('production|development', 'area', function(){
@@ -62,4 +64,4 @@ app.configure('production|development', 'area|auth|connector|master', function()
 
 ### Server startup
 
-The Master component responsible for starting all other services. The startup process is divided into two step: in step one, master will start all other server via ssh command. After a server is started, the monitor component will connect to master, indicating that the server is booted. At step two, after all the server is booted, mater will call all the server on afterStart interface, to do after start job.
+The Master component responsible for starting all other servers. The startup process is divided into two steps. First, master will start all other server via ssh command. After a server was started, the monitor component will connect to master, indicating that the server is booted. Second, after all the servers are booted, mater will invoke the afterStart interface of all the servers, to do after start job.
