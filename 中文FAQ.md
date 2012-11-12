@@ -30,5 +30,8 @@
 > 可能出现的情况如下：
    浏览器不支持websocket,需要chrome等支持websocket的浏览器。可以使用网站 http://websocketstest.com/ 检测是否支持websocket; 端口被占用，修改./game-server/config/server.json。
 
+* pomelo list 无法显示当前运行的服务器信息？
+> 在linux需要安装sysstat。
+
 * How do I contribute to pomelo?
 > Welcome anyone contribute code to pomelo, we will put your name on the contributor list. You can follow us on github, and contribute code or modules to pomelo project.
