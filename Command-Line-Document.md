@@ -30,7 +30,7 @@ Create a new project under the path you give. If the path is not provided, the d
 
 >pomelo start [development|production] [--daemon]
 
-Users can launch the application in two modes, if not appointed, the default option is development. Users can add '--daemon' to run application in background; application runs in front side by default. And users can add different start parameters in file /nameofproject/game-server/config/servers.json. For example：
+Users can launch the application in two modes, if not appointed, the default option is development. Users can add '--daemon' to run application in background, and you can find logs in directory game-server/logs/forever; application runs in front side by default. And users can add different start parameters in file /nameofproject/game-server/config/servers.json. For example：
 
 ```json
 {"connector":[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, "args":"--debug=[port], --trace"}]}
