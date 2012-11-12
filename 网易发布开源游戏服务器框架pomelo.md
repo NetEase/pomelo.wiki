@@ -42,5 +42,5 @@ pomelo包括三部分:
 
 ## pomelo相关网站资源
 
-主页：  http://pomelo.netease.com
-github:  https://github.com/NetEase/pomelo/
+ * 主页：  http://pomelo.netease.com
+ * github:  https://github.com/NetEase/pomelo/
