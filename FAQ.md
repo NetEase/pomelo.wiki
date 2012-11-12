@@ -49,6 +49,10 @@ the project needs start parameter 'production'. And the parameter '--daemon' can
 > Please checkout your browser and make sure it supports websocket which can be tested in the website of http://websocketstest.com.
 If any port conflicts, please modify the configuration file './game-server/config/server.json'.
 
+* Why the command pomelo list does not work?
+
+> Please check if you have installed sysstat in your computer when your platform is linux. 
+
 * How do I contribute to pomelo?
 
 > Welcome anyone contribute code to pomelo, we will put your name on the contributor list. You can follow us on github, and contribute code or modules to pomelo project.
