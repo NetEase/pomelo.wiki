@@ -121,7 +121,7 @@ The connector can receive messages without any configuration, all you have to do
 ```javascript
 handler.enter = function(request, session, next) {
 	session.bind(uid);
-	session.on('closing', onUserLeave);
+	session.on('closed', onUserLeave.bind(null, this.app));
 };
 ```
 
@@ -269,7 +269,7 @@ exp.chat = function(session, msg, app, cb) {
      	cb(new Error('can not find chat servers.'));
 		return;
     }
-    var res = dispatcher.dispatch(session.rid, chatServers);
+    var res = dispatcher.dispatch(session.get('rid'), chatServers);
     cb(null, res.id);
 };
 ```
