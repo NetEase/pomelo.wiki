@@ -124,7 +124,7 @@ connector接收消息无需任何配置，只要在connector/handler/ 下新建�
 ```javascript
 handler.enter = function(msg, session, next) {
 	session.bind(uid);
-	session.on('closing', onUserLeave);
+	session.on('closed', onUserLeave.bind(null, this.app));
 };
 ```
 
@@ -271,7 +271,7 @@ exp.chat = function(session, msg, app, cb) {
      	cb(new Error('can not find chat servers.'));
 		return;
     }
-    var res = dispatcher.dispatch(session.rid, chatServers);
+    var res = dispatcher.dispatch(session.get('rid'), chatServers);
     cb(null, res.id);
 };
 ```
