@@ -242,7 +242,7 @@ handler.kick = function(uid, sid, name){
             { "id":"chat-server-2", "host":"127.0.0.1", "port":6051 },
             { "id":"chat-server-3", "host":"127.0.0.1", "port":6052 }
         ]
-   }
+   },
  "production":{
        "connector":[
             { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 },
