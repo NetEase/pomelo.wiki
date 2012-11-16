@@ -211,6 +211,14 @@ the specific configuration is as follows：
        "chat":[
             { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
         ]
+   },
+  "production":{
+       "connector":[
+            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
+        ],
+       "chat":[
+            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
+        ]
    }
 }
 ```
