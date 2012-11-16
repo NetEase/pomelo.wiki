@@ -233,21 +233,25 @@ handler.kick = function(uid, sid, name){
 {
   "development":{
        "connector":[
-            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
-        ],
-       "connector":[
-            { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 }
-        ],
-       "connector":[
+            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 },
+            { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 },
             { "id":"connector-server-3", "host":"127.0.0.1", "port":3052 }
         ],
        "chat":[
-            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
+            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }, 
+            { "id":"chat-server-2", "host":"127.0.0.1", "port":6051 },
+            { "id":"chat-server-3", "host":"127.0.0.1", "port":6052 }
+        ]
+   }
+ "production":{
+       "connector":[
+            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 },
+            { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 },
+            { "id":"connector-server-3", "host":"127.0.0.1", "port":3052 }
         ],
-        "chat":[
-            { "id":"chat-server-2", "host":"127.0.0.1", "port":6051 }
-        ],
-        "chat":[
+       "chat":[
+            { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }, 
+            { "id":"chat-server-2", "host":"127.0.0.1", "port":6051 },
             { "id":"chat-server-3", "host":"127.0.0.1", "port":6052 }
         ]
    }
