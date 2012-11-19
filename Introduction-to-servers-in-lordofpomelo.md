@@ -40,19 +40,19 @@ In lordofpomelo, each game scene corresponding to a separate area server, all th
 
 #### Entity management
 
-All entities in the game will be loaded into memory when enter the game scene, then all the modifications on these entities will be directly operate in memory, and usedata synchronization module to synchronize these changes to the database timingly. This design makes all the data manipulation in game scene into direct memory operations, improving overall performance by avoiding the solw IO operations.
+All entities in the game will be loaded into memory when enter the game scene, then all the modifications on these entities will be directly operate in memory, and use data synchronization module to synchronize the changes to the database. This design makes all the data manipulation in game scene into direct memory operations, improving overall performance by avoiding the slow IO operations.
 
 All the definitions of entities in lordofpomelo are in the entity folder of domain directory, using object-oriented design philosophy.All the objects in the scene are inherited from the entity object. The adding and removing operation of entities are implement by a unified interface of area, thereby reducing the cost of objects management.
 
 #### Message Service
 
 The message service in lordofpomelo can be divided into two different types: one-to-one RPC request-response, and one-to-many broadcast messages.
-Because the logic verification in lordofpomelo is running at service side, most of the client's requests need a response from server, these replies use request/response mode like web server.
+Because the verification logic is running at service side, most of the client's requests need a response from server, these replies use request/response mode like web server.
 
-In lordofpomelo, we use AOI based notification service. i.e: when the server side produce a broadcast message, we will use the aoi service to get a list of players need to notified, and then broadcast messge the list instead of all the players in the area, thereby greatly reducing the number of messages.
+In lordofpomelo, we use AOI based notification service. i.e: when the server side produce a broadcast message, we will use the AOI service to get a list of players need to notified, and then broadcast messge the list instead of all the players in the area, thereby greatly reducing the number of messages.
 
 
 #### AOI Service
-In a game, player's view is often far less than the size of the scene, and the most message they care are what happend in there views. Becase of this, broadcasting all kinds of messages to alll the players in a scene is not necessary and can be very inefficient. So it is the AOI serveice's job to decide which player to notified when something is happend.
+In a game, player's view is often far less than the size of the scene, and the message they care are what happened in their views. Becase of this, broadcasting all kinds of messages to alll the players in a scene is not necessary and would be very inefficient. So it is the AOI serveice's job to to notified relevant players.
 
-The AOI service in lordofpomelo is based on tower algorithom, we divided the whole map is into differnt towers, each tower will maintains a list of objects which in the range of tower. When something happened, we only need to find out which tower we need to notify, and push message to relative object in these towers.
+The AOI service in lordofpomelo is based on tower algorithm, we divided the whole map is into a lot of towers, and each tower would maintain a list of objects which in the range of tower. When something happened, we only need to find out which tower we need to notify, and push message to relative object in these towers.
