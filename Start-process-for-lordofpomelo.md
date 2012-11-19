@@ -1,6 +1,6 @@
-Lordofpomelo is developed under Pomelo framework standard, the boot process adopt Pomelo's startup mode,  please read the reference before reading this wiki [pomelo start link].
+Lordofpomelo is developed under Pomelo framework, the boot process use Pomelo's startup mode,  please read the reference before reading this wiki [pomelo start link].
 
-App.js is the entrance of lordofpomelo start process, its duty mainly includes three different parts: loading components, running the master server, start other servers.
+App.js is the entrance of lordofpomelo, it is resposible for the configuration of current thread. The start process of lordofpomelo mainly includes two different parts: start the master server, start other servers.
 
 ###  Loading Components
 In lordofpemelo, we use multiple components, these components loaded at start time, and provide extended functions, like: data statistics, routing, game initialization and so on.
@@ -8,12 +8,8 @@ In lordofpemelo, we use multiple components, these components loaded at start ti
 In lordofpomelo we use script-based statistics method, by running custom scripts, the monitor module can collect servers' running data and information to generate reports.
 
 ``` javascript
-	var sceneInfo = require('./app/modules/sceneInfo');
-	var onlineUser = require('./app/modules/onlineUser');
-	if(typeof app.registerAdmin === 'function'){
-		app.registerAdmin('sceneInfo', new sceneInfo());
-		app.registerAdmin('onlineUser',new onlineUser(app));
-	}
+	app.registerAdmin(require('./app/modules/sceneInfo'), {app:app});
+	app.registerAdmin(require('./app/modules/onlineUser'), {app:app});
 ```
 
 Lordofpomelo startup also load area configuration to create the mapping between scenes and area servers.
@@ -64,4 +60,4 @@ app.configure('production|development', 'area|auth|connector|master', function()
 
 ### Server startup
 
-The Master component responsible for starting all other servers. The startup process is divided into two steps. First, master will start all other server via ssh command. After a server was started, the monitor component will connect to master, indicating that the server is booted. Second, after all the servers are booted, mater will invoke the afterStart interface of all the servers, to do after start job.
+Master component is responsible for starting all other servers. The startup process is divided into two steps. First, master will start all other server via ssh. After a server was started, the monitor component will connect to master, indicating that the server is booted. Second, after all the servers are booted, master will call all the servers to invoke the afterStart interface, to do after start jobs.
