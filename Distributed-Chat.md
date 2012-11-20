@@ -294,4 +294,4 @@ app.configure('production|development', function() {
 
 # Source Code
 The tutorial source code can be obtained by using the following command:
->git clone https://github.com/NetEase/pomelo-chat.git
+>git clone https://github.com/NetEase/chatofpomelo.git
