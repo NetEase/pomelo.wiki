@@ -296,4 +296,4 @@ app.configure('production|development', function() {
 
 # tutorial源码获取
 通过以下命令可获得tutorial源代码：
->git clone https://github.com/NetEase/pomelo-chat.git
+>git clone https://github.com/NetEase/chatofpomelo.git
