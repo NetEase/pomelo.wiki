@@ -11,7 +11,7 @@ like coffeescript is ok.
 
 > Linux and Mac os. It has not been thoroughly tested in windows.
 
-* Does pomelo framework work well in project wthout javascript on client side?
+* Does pomelo framework work well in project without javascript on client side?
 
 > Yes, it does. Almost all client languages are supported by pomelo because it is built on socket.io,  which supports clients of almost all languages. You can read reference in [wiki of socket.io](https://github.com/LearnBoost/socket.io/wiki) 
 
