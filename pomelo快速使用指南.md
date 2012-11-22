@@ -2,7 +2,7 @@
 Pomelo是基于node.js的高性能、分布式游戏服务器框架，通过一些简单的命令，就可以实现强大的功能，帮助你避免游戏开发中枯燥的重复劳动和底层逻辑。目前pomelo还不能完善地支持windows系统，建议在Linux或者mac下使用。
 
 # 安装
-使用npm(node包管理工具)全局安装pomelo: 
+使用npm(node包管理工具)全局安装pomelo（如果是apt-get安装的node，需要单独安装g++，node的版本建议在0.8以上）: 
 >npm install pomelo -g
 
 可以通过命令`git clone https://github.com/NetEase/pomelo.git`下载源代码。
