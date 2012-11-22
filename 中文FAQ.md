@@ -33,5 +33,38 @@
 * pomelo list 无法显示当前运行的服务器信息？
 > 在linux需要安装sysstat。
 
+* pomelo 安装失败？
+> gyp ERR! build error 
+gyp ERR! stack Error: make failed with exit code: 2
+gyp ERR! stack at ChildProcess.onExit (/usr/lib/nodejs/npm/node_modules/node-gyp/lib/build.js:236:23)
+gyp ERR! stack at ChildProcess.EventEmitter.emit (events.js:99:17)
+gyp ERR! stack at Process._handle.onexit (child_process.js:678:10)
+gyp ERR! System Linux 3.5.0-17-generic
+gyp ERR! command "node" "/usr/lib/nodejs/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+gyp ERR! cwd /home/benqy/node_modules/v8-profiler
+gyp ERR! node -v v0.8.14
+gyp ERR! node-gyp -v v0.7.1
+gyp ERR! not ok 
+npm ERR! v8-profiler@3.6.2-1 install: node-gyp rebuild
+npm ERR! sh "-c" "node-gyp rebuild" failed with 1
+npm ERR! 
+npm ERR! Failed at the v8-profiler@3.6.2-1 install script.
+npm ERR! This is most likely a problem with the v8-profiler package,
+npm ERR! not with npm itself.
+npm ERR! Tell the author that this fails on your system:
+npm ERR! node-gyp rebuild
+npm ERR! You can get their info via:
+npm ERR! npm owner ls v8-profiler
+npm ERR! There is likely additional logging output above.
+
+npm ERR! System Linux 3.5.0-17-generic
+npm ERR! command "nodejs" "/usr/bin/npm" "install" "v8-profiler"
+npm ERR! cwd /home/benqy
+npm ERR! node -v v0.8.14
+npm ERR! npm -v 1.1.65
+npm ERR! code ELIFECYCLE
+
+导致该错误的原因可能是node不是源码安装，没有安装g++。
+
 * How do I contribute to pomelo?
 > Welcome anyone contribute code to pomelo, we will put your name on the contributor list. You can follow us on github, and contribute code or modules to pomelo project.
