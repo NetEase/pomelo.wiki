@@ -56,14 +56,12 @@ npm ERR! node-gyp rebuild
 npm ERR! You can get their info via:
 npm ERR! npm owner ls v8-profiler
 npm ERR! There is likely additional logging output above.
-
 npm ERR! System Linux 3.5.0-17-generic
 npm ERR! command "nodejs" "/usr/bin/npm" "install" "v8-profiler"
 npm ERR! cwd /home/benqy
 npm ERR! node -v v0.8.14
 npm ERR! npm -v 1.1.65
 npm ERR! code ELIFECYCLE
-
 导致该错误的原因可能是node不是源码安装，没有安装g++。
 
 * How do I contribute to pomelo?
