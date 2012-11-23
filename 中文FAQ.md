@@ -64,5 +64,9 @@ npm ERR! npm -v 1.1.65
 npm ERR! code ELIFECYCLE
 导致该错误的原因可能是node不是源码安装，没有安装g++。
 
+* Mac 安装pomelo失败？
+> gyp ERR! command "node" "/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+gyp ERR! cwd /usr/local/lib/node_modules/pomelo/node_modules/pomelo-admin/node_modules/v8-profiler 原因：Xcode中没有安装command line tools。
+
 * How do I contribute to pomelo?
 > Welcome anyone contribute code to pomelo, we will put your name on the contributor list. You can follow us on github, and contribute code or modules to pomelo project.
