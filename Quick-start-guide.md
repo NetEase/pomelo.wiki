@@ -100,7 +100,7 @@ AdminConsole is a powerful tool which can monitor the project and get valuable i
 
 ### Install adminConsole
 
->git clone https://github.com/NetEase/pomelo-admin-web.github
+>git clone https://github.com/NetEase/pomelo-admin-web.git
 
 >cd pomelo-admin-web
 
