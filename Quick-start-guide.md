@@ -108,8 +108,7 @@ AdminConsole is a powerful tool which can monitor the project and get valuable i
 
 >node app
 
-Open the console by visiting website of 'http://localhost:7001' with browser which supports websocket. If any port conflicts, please fix configuration in 'config/admin.json'.
-
+Open the console by visiting website of 'http://localhost:7001' with browser which supports websocket. If any port conflicts, please fix configuration in 'config/admin.json'.The system closes the admin console module in default, so you need to open it in game-server/app.js and add the code app.enable('systemMonitor'). You can refer to the source code of lordofpomelo in detail.
 ## Project in production environment
 
 If multi-server environment, not only all the servers should support "ssh agent forward", but also the project directory structure of each
