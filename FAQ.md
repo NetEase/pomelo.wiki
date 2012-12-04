@@ -32,7 +32,7 @@ parameters to connector server:
 
 ```js
 “connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
-"args":"--debug=[port], --trace, --prof, --gc"}]
+"args":"--debug=[port] --trace --prof --gc"}]
 ```
 
 * What is the difference between development and production environment?
