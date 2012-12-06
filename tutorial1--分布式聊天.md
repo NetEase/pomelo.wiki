@@ -75,7 +75,7 @@ Pomelo是游戏服务器框架，本质上也是高实时、可扩展、多进�
 
 启动游戏服务器：
 
->pomelo start
+>cd game-server && pomelo start
 
 启动web服务器：
 
