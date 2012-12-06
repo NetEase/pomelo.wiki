@@ -240,6 +240,9 @@ handler.kick = function(uid, sid, name){
 ```json
 {
   "development":{
+       "gate":[
+            { "id":"gate-server-1", "host":"127.0.0.1", "port":3014 }
+        ],
        "connector":[
             { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 },
             { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 },
@@ -252,6 +255,9 @@ handler.kick = function(uid, sid, name){
         ]
    },
  "production":{
+       "gate":[
+            { "id":"gate-server-1", "host":"127.0.0.1", "port":3014 }
+        ],
        "connector":[
             { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 },
             { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 },
