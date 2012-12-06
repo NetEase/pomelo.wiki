@@ -70,7 +70,7 @@ install npm package
 
 start game server
 
->pomelo start
+>cd game-server && pomelo start
 
 start web server
 
