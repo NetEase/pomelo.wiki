@@ -238,6 +238,9 @@ If we want to scale up, we just need to modify servers.json.
 ```json
 {
   "development":{
+       "gate":[
+            { "id":"gate-server-1", "host":"127.0.0.1", "port":3014 }
+        ],
        "connector":[
             { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 },
             { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 },
@@ -250,6 +253,9 @@ If we want to scale up, we just need to modify servers.json.
         ]
    },
  "production":{
+       "gate":[
+            { "id":"gate-server-1", "host":"127.0.0.1", "port":3014 }
+        ],
        "connector":[
             { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 },
             { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 },
