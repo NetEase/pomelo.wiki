@@ -5,4 +5,4 @@
 
 
 
-### tutorial2--捡宝
+### [tutorial2--捡宝](https://github.com/NetEase/pomelo/wiki/Tutorial-2----Treasures)
