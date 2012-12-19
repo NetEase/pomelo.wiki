@@ -5,4 +5,4 @@
 
 
 
-### tutorial2--Treasure
+### [tutorial2--Treasures](https://github.com/NetEase/pomelo/wiki/Treasure)
