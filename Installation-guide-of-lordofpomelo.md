@@ -137,7 +137,7 @@ The master server is responsible for starting and closing other servers, and als
 
 The configuration information for area, connector and status server in all environments. The connector server has websocket port parameter because it needs to communicate with clients through websocket.
 
-* ./game-server/config/mysql.json
+* ./shared/config/mysql.json
 
 The database configuration information. You should modify the configuration parameters after installing lordofpomelo 
 in development environment. 
