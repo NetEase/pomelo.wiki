@@ -62,7 +62,7 @@ Treasures 分为 web-Server 和 game-Server 两部分。
 * 1 个 `gate` 服务器，主要用于负载均衡，将来自客户端的连接分散到两个 `connector` 服务器上。
 * 1 个 `area` 服务器，主要用于驱动游戏场景，和游戏逻辑
 
-服务器直接的关系，如下图：
+服务器之间的关系，如下图：
 
 ![treasure-arch](http://pomelo.netease.com/resource/documentImage/treasure-arch.png)
 
