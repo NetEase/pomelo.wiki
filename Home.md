@@ -28,4 +28,7 @@
 
 ### Presentations and slides
 
-* [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
+* [hujs 2012 (slide)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
+* [velocity 2012 (slide)](http://pomelo.netease.com/resource/ppt/Building fast, scalable game server in node.pptx)
+* [nodeParty 2012 (pdf)](http://pomelo.netease.com/resource/ppt/Pomelo游戏框架性能实践.pdf)
+* [netease 2012 (slide)](http://pomelo.netease.com/resource/ppt/基于node.js的高可扩展游戏服务器框架.ppts)
