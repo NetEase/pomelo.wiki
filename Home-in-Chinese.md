@@ -27,6 +27,8 @@
 ### 相关文章
 
 * [node.js之网游服务器实践](http://www.infoq.com/cn/articles/nodeJs-online-game)
+* [nodeParty 2012 (pdf)](http://pomelo.netease.com/resource/ppt/Performance practice of pomelo.pdf)
+* [netease 2012 (slide)](http://pomelo.netease.com/resource/ppt/Scalable game framework based on node.pptx)
 
 ### 演示
 
