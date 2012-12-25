@@ -37,4 +37,4 @@
 * **IOS**
    * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
 * **Android & Java**
-   * [NetEase / pomelo-androidchat](https://github.com/NetEase/pomelo-androidchat)
+   * [NetEase / pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient)
