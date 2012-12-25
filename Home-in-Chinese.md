@@ -32,8 +32,8 @@
 
 * [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
 * [velocity 2012 (slide)](http://pomelo.netease.com/resource/ppt/Building fast, scalable game server in node.pptx)
-* [nodeParty 杭州网易站 2012 (pdf)](http://pomelo.netease.com/resource/ppt/Performance practice of pomelo.pdf)
-* [netease 内部分析 2012 (slide)](http://pomelo.netease.com/resource/ppt/Scalable game framework based on node.pptx)
+* [nodeParty 杭州站 2012 (pdf)](http://pomelo.netease.com/resource/ppt/Performance practice of pomelo.pdf)
+* [netease 2012 (slide)](http://pomelo.netease.com/resource/ppt/Scalable game framework based on node.pptx)
 
 
 ### 客户端
