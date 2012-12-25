@@ -32,3 +32,9 @@
 * [velocity 2012 (slide)](http://pomelo.netease.com/resource/ppt/Building fast, scalable game server in node.pptx)
 * [nodeParty 2012 (pdf)](http://pomelo.netease.com/resource/ppt/Performance practice of pomelo.pdf)
 * [netease 2012 (slide)](http://pomelo.netease.com/resource/ppt/Scalable game framework based on node.pptx)
+
+### In other languages
+* **IOS**
+   * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
+* **Android & Java**
+   * [NetEase / pomelo-androidchat](https://github.com/NetEase/pomelo-androidchat)
