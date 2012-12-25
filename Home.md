@@ -32,6 +32,8 @@
 * [velocity 2012 (slide)](http://pomelo.netease.com/resource/ppt/Building fast, scalable game server in node.pptx)
 
 ### Clients
+* **Javascript**
+   * [NetEase / pomelo-jsclient](https://github.com/NetEase/pomelo-jsclient)
 * **IOS**
    * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
 * **Android & Java**
