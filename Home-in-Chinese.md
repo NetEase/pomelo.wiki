@@ -37,6 +37,8 @@
 
 
 ### 客户端
+* **Javascript**
+   * [NetEase / pomelo-jsclient](https://github.com/NetEase/pomelo-jsclient)
 * **IOS**
    * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
 * **Android & Java**
