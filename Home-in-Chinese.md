@@ -26,10 +26,11 @@
 
 ### 相关文章
 
+* [沪JS 2012](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
 * [node.js之网游服务器实践](http://www.infoq.com/cn/articles/nodeJs-online-game)
 * [velocity 2012 (slide)](http://pomelo.netease.com/resource/ppt/Building fast, scalable game server in node.pptx)
-* [nodeParty 2012 (pdf)](http://pomelo.netease.com/resource/ppt/Performance practice of pomelo.pdf)
-* [netease 2012 (slide)](http://pomelo.netease.com/resource/ppt/Scalable game framework based on node.pptx)
+* [nodeParty 杭州网易站 2012 (pdf)](http://pomelo.netease.com/resource/ppt/Performance practice of pomelo.pdf)
+* [netease 内部分析 2012 (slide)](http://pomelo.netease.com/resource/ppt/Scalable game framework based on node.pptx)
 
 ### 演示
 
