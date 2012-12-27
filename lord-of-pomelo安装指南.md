@@ -8,7 +8,7 @@ Lordofpomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在线
 
 * [nodejs](http://nodejs.org/)
 
-* Linux 或Mac 操作系统
+* Window、Linux 或Mac 操作系统
 * mysql 数据库
 
 # 安装lord of pomelo
@@ -22,7 +22,7 @@ Lordofpomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在线
 `cd lordofpomelo`
 
 安装依赖包：
-`sh npm-install.sh`
+`sh npm-install.sh`(Windows: npm-install.bat)
 
 # 创建mysql数据库
 
