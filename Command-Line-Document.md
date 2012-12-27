@@ -12,7 +12,7 @@ Use npm(node package manage tool) install pomelo and command line tool in the gl
 
 * start: launches the application and servers and it allows appending various parameters like –debug, --trace, --profile, --daemon to start the application in different mode.
 
-* list: lists information of all servers that the application is running on, including server id, server type, pid, cpu, memory, and lanuch time.
+* list: lists information of all servers that the application is running on, including server id, server type, pid, heapUsed, and uptime.
 
 * stop: stops the application in all servers.
 
