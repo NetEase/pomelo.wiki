@@ -9,7 +9,7 @@ like coffeescript is ok.
 
 * What operating system do pomelo framework support?
 
-> Linux and Mac os. It has not been thoroughly tested in windows.
+> Linux, Windows and Mac os.
 
 * Does pomelo framework work well in project without javascript on client side?
 
