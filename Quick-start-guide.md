@@ -1,6 +1,9 @@
-Pomelo is a fast, scalable, distributed game server framework for node.js. Some commands can help you simplify the development process. All these commands are thoroughly tested on linux and mac os, but not on windows yet.
+Pomelo is a fast, scalable, distributed game server framework for node.js. Some commands can help you simplify the development process. All these commands are thoroughly tested on linux, mac and windows os.
 
 ## Installation
+If you are on windows, please make sure you have installed Node.js source code compiling tools. Nodejs is written by C++ and javascript, and it use [gyp](http://code.google.com/p/gyp/) which is written by python to manage the source code. On Windows platform, Node.js use gyp to generate the Visual Studio Solution file, and then is compiled as binary file by VC++ compiler. So you should satisfy the following two conditions to install pomelo on windows platform:
+* [Python](http://python.org/)(2.5<version<3.0).
+* VC++ compiler，included in[Visual Studio 2010](http://msdn.microsoft.com/en-us/vstudio/hh388567) or VC++ 2010 Express.
 
 Install pomelo globally using npm(node package manager):
 
@@ -74,10 +77,9 @@ The followings are detail definition of each fields:
 
 * serverId: the id of server which is the same as configuration
 * serverType: the type of server which is the same as configuration
-* pid: the pid of process corresponding to server 
-* cpuAvg: the CPU utilization rate of server
-* memAvg: the memory utilization rate of server
-* time: the start time of this server
+* pid: the pid of process corresponding to server
+* headUsed: the used heap size of server(Unit: Megabytes)
+* uptime: the duration since this server started(Unit: Minute)
 
 ### Shutdown project
 
