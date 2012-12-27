@@ -30,8 +30,8 @@ well to shutdown all the servers. if you use `cd game-server && node app`, there
 > Modify configuration file './game-server/config/server.json' and add parameters to target server. For instance, you can add 
 parameters to connector server:
 
-```js
-“connector”:[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
+```json
+ "connector":[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
 "args":"--debug=[port] --trace --prof --gc"}]
 ```
 
