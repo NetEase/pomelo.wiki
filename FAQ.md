@@ -31,8 +31,8 @@ well to shutdown all the servers. if you use `cd game-server && node app`, there
 parameters to connector server:
 
 ```json
- "connector":[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
-"args":"--debug=[port] --trace --prof --gc"}]
+ {"connector":[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
+"args":"--debug=[port] --trace --prof --gc"}]}
 ```
 
 * What is the difference between development and production environment?
