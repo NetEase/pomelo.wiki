@@ -5,7 +5,7 @@
 >现阶段pomelo还不支持跨语言扩展。但执行编译成js的语言都可以使用， 如coffeescript。
 
 * pomelo服务器支持哪些操作系统？
-> 支持Linux和Mac操作系统, Windows系统还没有完整测试过。
+> 支持Linux、Mac和Windows操作系统。
 * 非javascript的客户端， 是否可以使用pomelo？
 > pomelo是基于socket.io开发的， 目前socket.io几乎支持所有语言的客户端开发包。可参考[socket.io的wiki](https://github.com/LearnBoost/socket.io/wiki) 
 
@@ -29,9 +29,6 @@
 * 本地demo(lord of pomelo)登陆不进去
 > 可能出现的情况如下：
    浏览器不支持websocket,需要chrome等支持websocket的浏览器。可以使用网站 http://websocketstest.com/ 检测是否支持websocket; 端口被占用，修改./game-server/config/server.json。
-
-* pomelo list 无法显示当前运行的服务器信息？
-> 在linux需要安装sysstat。
 
 * pomelo 安装失败？
 > gyp ERR! build error 
