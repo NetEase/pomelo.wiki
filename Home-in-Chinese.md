@@ -27,10 +27,11 @@
 ### 相关文章
 
 * [node.js之网游服务器实践](http://www.infoq.com/cn/articles/nodeJs-online-game)
+* [深入浅出node.js游戏服务器开发1---基础架构与框架介绍](http://www.infoq.com/cn/articles/game-server-development-1)
 
 ### 演示
 
-* [hujs 2012 (slides)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
+* hujs 2012 [slides](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx),   [video](http://www.infoq.com/cn/presentations/Game-Server-node)
 * [velocity 2012 (slide)](http://pomelo.netease.com/resource/ppt/Building fast, scalable game server in node.pptx)
 * [nodeParty 杭州站 2012 (pdf)](http://pomelo.netease.com/resource/ppt/Performance practice of pomelo.pdf)
 * [netease 2012 (slide)](http://pomelo.netease.com/resource/ppt/Scalable game server framework on node.pptx)
