@@ -44,3 +44,5 @@
    * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
 * **Android & Java**
    * [NetEase / pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient)
+* **unity3d**
+   * [NetEase / pomelo-androidclient](https://github.com/NetEase/pomelo-unityclient)
