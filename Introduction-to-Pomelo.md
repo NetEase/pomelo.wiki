@@ -27,7 +27,7 @@ Pomelo includes the following parts:
 #### Easy
 * Simple API, request, response, broadcast etc.
 * Lightweight, high develop efficiency based on node.js
-* Almost zero config, convetion over configruation
+* Almost zero config, convention over configruation
 
 #### Powerful
 * A lot of libraries and tools
