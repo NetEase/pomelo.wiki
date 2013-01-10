@@ -276,7 +276,7 @@ In code, component is a simple class that implements some necessary lifecycle in
 
 ###Abstraction levels of Pomelo
 
-Based on the component system, app fact is the backbone of the process. It loads all the registed components and drives them throughout the lifecycles. But app would not be involved into the details of each components. All the jobs to customize a server process is just picking out the necessary components and composing them into the app. So the app is clear and flexible and the components is highly reusable. Further more, the component system summarizes all the serve types into a uniform process finally.
+Based on the component system, app fact is the backbone of the process. It loads all the registed components and drives them throughout the lifecycles. But app would not be involved into the details of each components. All the jobs to customize a server process is just picking out the necessary components and composing them into the app. So the app is clear and flexible and the components is highly reusable. Further more, the component system summarizes all the server types into a uniform process finally.
 
 <center>
 ![components](http://pomelo.netease.com/resource/documentImage/abstract-level.png)
