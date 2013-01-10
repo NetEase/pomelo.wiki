@@ -1,10 +1,10 @@
 Pomelo is a game server framework that help game developers to develp their game easily and quickly. The following is the main design ideas of pomelo framework.
 
-#Overview
+#[Overview](#Overview)
 
 In this section, we will show how Pomelo servers look like.
 
-There are all kinds of task in game server usually, such as managing client connections, managing status of the game world, execuate the game logic and so on. Each task may require different resources, for example: IO or CPU. And it is hard to do all the jobs in one process obviously. So it is a trend to break the whole game server into some small and simple server processes each of which just focus on a single service such as connection service, scene service or chat service. All these service processes cooperate with each other to form the whole large game world.
+There are all kinds of task in game server usually, such as managing client connections, managing status of the game world and execuate the game logic. Each task may require different resources, for example: IO or CPU. And it is hard to do all the jobs in one process obviously. So it is a trend to break the whole game server into some small and simple server processes each of which just focus on a single service such as connection service, scene service or chat service. All these service processes cooperate with each other to form the whole large game world.
 
 To develop a game server based on the model above from scratch, it would spend a lot of time and hard work to handle the miscellaneous jobs such as planning the server side resources, establishing and managing the network connections, sending and receiving the message between processes and so on. What is worse that all these jobs would be repeated when starting a new game. There should be a rescuer to cover up all these noicy and repeated jobs, such as BigWorld (well-known and powerful but also expensive and complicated). Now Pomelo provides another choice (open source, easy and quick) to achieve this goal.
 
@@ -139,7 +139,7 @@ Session is a object with key/value pairs to keep the player status, eg: current 
 
 Global session is generated and located in the frontend server which the client connects with directly. It is the global place to storage the player informations. It would clone a copy and forward to the backend server attached with the client message. Then the backend server would get a session copy which known as local session.
 
-Local session should be a read-only object and is a local read/write object at lease. The modification on local session would not influence the global one. Anyone who want to sync the local session with global session has to call the push methods of local session. More details reference the [api doc](http://pomelo.netease.com/api.html) LocalSessionService.
+Local session should be a read-only object and is a local read/write object at lease. The modification on local session would not influence the global one. Anyone who want to sync the local session with global session has to call the push methods of local session. More details reference the [API DOC](http://pomelo.netease.com/api.html) LocalSessionService.
 
 #Channel and broadcast
 
@@ -159,7 +159,7 @@ Named channel should be specified a name when it was created and it would return
 
 Anonymous channel is used by ```channelService.pushMessageByUids```, no name and no instance returned. Anonymous is suitable for the situation that the members of channel are changed frequently or temporary message, such as AOI message.
 
-More details of the usage of channel please reference the [API doc](http://pomelo.netease.com/api.html).
+More details of the usage of channel please reference the [API DOC](http://pomelo.netease.com/api.html).
 
 Both of the two channel are the same in native, though they are much different in appearance. First, channel would group by the frontend server they connect with. And then channel would push the message with player ids to each frontend server by group and the later push the message to each client finally.
 
@@ -248,7 +248,11 @@ Combination would be an appropriate approach. Pomelo introduces the component sy
 ##Component
 
 ###What is component
-In Pomelo, a component is a resusable service unit. A component instance provides some kind of service. For example, the handler component loads the handler codes and pass the client message to the requested handler. An component instance could be registered into a process context(known as app) and the latter would obtain the ability provided by the component instance. Component instances can cooperate with each other by app. For example, a connector component receives a client request and pass it to app and a handler component may fetch it from app later. The component system model is described as below:
+In Pomelo, a component is a resusable service unit. A component instance provides some kind of service. For example, the handler component loads the handler codes and pass the client message to the requested handler.
+
+An component instance could be registered into a process context(known as app) and the latter would obtain the ability provided by the component instance. Component instances can cooperate with each other by app. For example, a connector component receives a client request and pass it to app and a handler component may fetch it from app later.
+
+The component system model is described as below:
 
 <center>
 ![component-system](http://pomelo.netease.com/resource/documentImage/component-system.png)
@@ -294,6 +298,8 @@ app.load([name], comp, [opts])
 * `opts` - optional argument that would be pass as the second argument of component factory function.
 
 #Summary
-We break the whole game server into small services to clean up the architecture and improve the scalability of game server. And then we summarize all the service types into two kinds of server containers frontend and backend server to simplify the model. And we discuss how the message flows from client to server, from server to client and between the servers. At last, we introduce the component system to combine all the pieces above together to form a unified process. Overall Pomelo provides a scalable and flexible framework to support the game server develop and hide all the noisy and complicated jobs from game developers. Enjoy the game develop and Pomelo.
+We break the whole game server into small services to clean up the architecture and improve the scalability of game server. And then we summarize all the service types into two kinds of server containers frontend and backend server to simplify the model. And we discuss how the message flows from client to server, from server to client and between the servers. At last, we introduce the component system to combine all the pieces above together to form a unified process. Overall Pomelo provides a scalable and flexible framework to support the game server develop and hide all the noisy and complicated jobs from game developers.
 
-More information please refer to [API doc](http://pomelo.netease.com/api.html), [quick start](https://github.com/NetEase/pomelo/wiki/Quick-start-guide) and [architecture overview](https://github.com/NetEase/pomelo/wiki/Architecture-overview-of-pomelo)
+Enjoy the game develop and Pomelo!
+
+More information please refer to [API DOC](http://pomelo.netease.com/api.html), [quick start](https://github.com/NetEase/pomelo/wiki/Quick-start-guide) and [architecture overview](https://github.com/NetEase/pomelo/wiki/Architecture-overview-of-pomelo)
