@@ -12,6 +12,9 @@ Pomelo framework includes following functional modules:
 <center>
 ![server arch](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
 </center>
+<center>
+  Architecture of Pomelo
+</center>
 
 * Server manager module is reponsible to define the server types, create and monitor all the service processes.
 * Network module is the basic of communication between processes and provides RPC and channels to hide all the low level details.
@@ -47,7 +50,7 @@ In Pomelo, the messages from client fall into two categories of request and noti
 Request is a bidirectional message which means server would send back a response message when it receives a request message from client and Pomelo would fired the callback associated with the request. Client lauches a request is as below:
 
 ```javascript
-pomleo.request('connector.helloHandler.ask', {msg: 'What\'s your name?'}, function(resp) {
+pomleo.request('connector.helloHandler.ask', {msg: 'What is your name?'}, function(resp) {
   // We can get the name from response
 });
 ```
@@ -178,13 +181,10 @@ The RPC client layers achitecture as below:
 
 The RPC message in figure is a typed message that constains a description of the RPC request, including the RPC request type, arguments and so on. The session is a collection of status of the player who lauches the RPC request.
 
-Mail box layer. The mail box layer solves the problem of communication protocol. One mail box stands for a remote server and a mail box uses the remote server id as its own id so that it easy to find out the associated mail box instance by the remote server id. All the details of the communication between current server and the remote server are covered by the mail box instance, such as how to establish the connection and what protocol should be used and how to close the connection. It could implement different mail boxes to support different protocol and it is easy to switch the communication protocol since it just need to choose proper kind of mail box in mail box layer.
-
-Mail station layer. The mail station layer maintains all the mail box instances for current process. It would forward the RPC message from upper layer to the proper mail box instance by mail box id. Mail station receives a mail box factory function which decides which kind of mail box should be used for a remote server and return the associated mail box instance. It would ask the mail box factory for mail box instance on the first time of current server try to connect to a remote server. So developers could customize the communication mechanism by the mail box factory function.
-
-Route layer. The route layer is used to provide the routing rules. It recieves a route function and use it to caculate the destination process id with the RPC message and session pass by upper layer. And then the id would pass to the mail station mentioned above.
-
-Proxy layer. The proxy layer provides the local proxy instances which make the remote method call just like invoking a local method and hides all the details of RPC. The only different of the local proxy method from remote method is that it adds a session parameter which including the status of current player in the first parameter slot of the method. Following is a simple example.
+* Mail box layer - The mail box layer solves the problem of communication protocol. One mail box stands for a remote server and a mail box uses the remote server id as its own id so that it easy to find out the associated mail box instance by the remote server id. All the details of the communication between current server and the remote server are covered by the mail box instance, such as how to establish the connection and what protocol should be used and how to close the connection. It could implement different mail boxes to support different protocol and it is easy to switch the communication protocol since it just need to choose proper kind of mail box in mail box layer.
+* Mail station layer - The mail station layer maintains all the mail box instances for current process. It would forward the RPC message from upper layer to the proper mail box instance by mail box id. Mail station receives a mail box factory function which decides which kind of mail box should be used for a remote server and return the associated mail box instance. It would ask the mail box factory for mail box instance on the first time of current server try to connect to a remote server. So developers could customize the communication mechanism by the mail box factory function.
+* Route layer - The route layer is used to provide the routing rules. It recieves a route function and use it to caculate the destination process id with the RPC message and session pass by upper layer. And then the id would pass to the mail station mentioned above.
+* Proxy layer - The proxy layer provides the local proxy instances which make the remote method call just like invoking a local method and hides all the details of RPC. The only different of the local proxy method from remote method is that it adds a session parameter which including the status of current player in the first parameter slot of the method. Following is a simple example.
 
 Remote service:
 
@@ -212,11 +212,9 @@ The layers of RPC server as below:
 ![rpc server](http://pomelo.netease.com/resource/documentImage/rpc-server.png)
 </center>
 
-Acceptor layer. The acceptor layer exports the remote services by network. It would listen the port, receive and parse the RPC message by the specified protocol. It should be noted that the acceptor should cooperate with the mail box of remote peer, that means they should use the same protocol to make sure they can communicate with each other without problem. Acceptor is also customized by the acceptor factory function. And acceptor would pass the RPC message to the upper layers.
-
-Dispatch layer. The dispatch layer parses the RPC message, exports the message type and RPC arguments and then dispatches the RPC request to the destination remote service.
-
-Remote service layer. The remote service layer implements the service logics which is provided by the game developers and loaded by Pomelo framework automatically.
+* Acceptor layer - The acceptor layer exports the remote services by network. It would listen the port, receive and parse the RPC message by the specified protocol. It should be noted that the acceptor should cooperate with the mail box of remote peer, that means they should use the same protocol to make sure they can communicate with each other without problem. Acceptor is also customized by the acceptor factory function. And acceptor would pass the RPC message to the upper layers.
+* Dispatch layer - The dispatch layer parses the RPC message, exports the message type and RPC arguments and then dispatches the RPC request to the destination remote service.
+* Remote service layer - The remote service layer implements the service logics which is provided by the game developers and loaded by Pomelo framework automatically.
 
 #Extension of server
 
@@ -261,7 +259,7 @@ Register a commponent to app as below:
 app.load([name], comp, [opts])
 ```
 
-* name optional component name. Named component instance can be accessed by app.components.name after loaded.
+* `name` optional component name. Named component instance can be accessed by app.components.name after loaded.
 * comp component instance or component factory function. If comp is a function, app would take it as factory function and ask it for a component instance. Factory function takes two arguments app and opts(see below) and return a new component instance.
 * opts optional argument that would be pass as the second argument of component factory function.
 
