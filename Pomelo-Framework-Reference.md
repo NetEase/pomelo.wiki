@@ -1,6 +1,6 @@
 Pomelo is a game server framework that help game developers to develp their game easily and quickly. The following is the main design ideas of pomelo framework.
 
-#[Overview](#Overview)
+#Overview
 
 In this section, we will show how Pomelo servers look like.
 
