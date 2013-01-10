@@ -26,6 +26,9 @@ Pomelo provides a flexible server type system based on which could customize all
 <center>
 ![server type](http://pomelo.netease.com/resource/documentImage/server-type.png)
 </center>
+<center>
+  Server types in Pomelo
+</center>
 
 In one word, frontend server is responsible to communicate with clients and forward requests to the backend servers whie backend server is the place to implement the game logic.
 
@@ -33,6 +36,9 @@ In native, frontend and backend server are server containers. Base on the server
 
 <center>
 ![container](http://pomelo.netease.com/resource/documentImage/container.png)
+</center>
+<center>
+  Server containers
 </center>
 
 #Mechanism for client request
@@ -45,6 +51,9 @@ In Pomelo, the messages from client fall into two categories of request and noti
 
 <center>
 ![request and response](http://pomelo.netease.com/resource/documentImage/request-and-response.png)
+</center>
+<center>
+  Request and notify
 </center>
 
 Request is a bidirectional message which means server would send back a response message when it receives a request message from client and Pomelo would fired the callback associated with the request. Client lauches a request is as below:
@@ -67,6 +76,9 @@ Pomelo divides the process flow into to parts: handler and filters. The handler 
 
 <center>
 ![request flow](http://pomelo.netease.com/resource/documentImage/request-flow.png)
+</center>
+<center>
+  Process the client request
 </center>
 
 ###Before filter
@@ -154,6 +166,9 @@ Both of the two channel are the same in native, though they are much different i
 <center>
 ![channel](http://pomelo.netease.com/resource/documentImage/channel.png)
 </center>
+<center>
+  Broadcast by channel
+</center>
 
 #RPC framework
 
@@ -178,10 +193,13 @@ The RPC client layers achitecture as below:
 <center>
 ![rpc client](http://pomelo.netease.com/resource/documentImage/rpc-client.png)
 </center>
+<center>
+  Architecture of RPC client
+</center>
 
 The RPC message in figure is a typed message that constains a description of the RPC request, including the RPC request type, arguments and so on. The session is a collection of status of the player who lauches the RPC request.
 
-* Mail box layer - The mail box layer solves the problem of communication protocol. One mail box stands for a remote server and a mail box uses the remote server id as its own id so that it easy to find out the associated mail box instance by the remote server id. All the details of the communication between current server and the remote server are covered by the mail box instance, such as how to establish the connection and what protocol should be used and how to close the connection. It could implement different mail boxes to support different protocol and it is easy to switch the communication protocol since it just need to choose proper kind of mail box in mail box layer.
+* **Mail box layer** - The mail box layer solves the problem of communication protocol. One mail box stands for a remote server and a mail box uses the remote server id as its own id so that it easy to find out the associated mail box instance by the remote server id. All the details of the communication between current server and the remote server are covered by the mail box instance, such as how to establish the connection and what protocol should be used and how to close the connection. It could implement different mail boxes to support different protocol and it is easy to switch the communication protocol since it just need to choose proper kind of mail box in mail box layer.
 * Mail station layer - The mail station layer maintains all the mail box instances for current process. It would forward the RPC message from upper layer to the proper mail box instance by mail box id. Mail station receives a mail box factory function which decides which kind of mail box should be used for a remote server and return the associated mail box instance. It would ask the mail box factory for mail box instance on the first time of current server try to connect to a remote server. So developers could customize the communication mechanism by the mail box factory function.
 * Route layer - The route layer is used to provide the routing rules. It recieves a route function and use it to caculate the destination process id with the RPC message and session pass by upper layer. And then the id would pass to the mail station mentioned above.
 * Proxy layer - The proxy layer provides the local proxy instances which make the remote method call just like invoking a local method and hides all the details of RPC. The only different of the local proxy method from remote method is that it adds a session parameter which including the status of current player in the first parameter slot of the method. Following is a simple example.
@@ -211,6 +229,9 @@ The layers of RPC server as below:
 <center>
 ![rpc server](http://pomelo.netease.com/resource/documentImage/rpc-server.png)
 </center>
+<center>
+  Architecture of RPC server
+</center>
 
 * Acceptor layer - The acceptor layer exports the remote services by network. It would listen the port, receive and parse the RPC message by the specified protocol. It should be noted that the acceptor should cooperate with the mail box of remote peer, that means they should use the same protocol to make sure they can communicate with each other without problem. Acceptor is also customized by the acceptor factory function. And acceptor would pass the RPC message to the upper layers.
 * Dispatch layer - The dispatch layer parses the RPC message, exports the message type and RPC arguments and then dispatches the RPC request to the destination remote service.
@@ -232,11 +253,17 @@ In Pomelo, a component is a resusable service unit. A component instance provide
 <center>
 ![component-system](http://pomelo.netease.com/resource/documentImage/component-system.png)
 </center>
+<center>
+  Component system
+</center>
 
 In code, component is a simple class that implements some necessary lifecycle interfaces and app would fire the lifecycle callbacks for each component instance during each phase.
 
 <center>
 ![components](http://pomelo.netease.com/resource/documentImage/components.png)
+</center>
+<center>
+  Lifecycles of component
 </center>
 
 * start(cb) Server start lifecycle callback which would be invoke during the process starting stage. NOTICE: Each component has to invoke the ```cb``` function to continue the next steps. The component also could pass a error argument to ```cb``` to denote that current component fails to start which would let app to terminate the process.
@@ -250,6 +277,9 @@ Based on the component system, app fact is the backbone of the process. It loads
 <center>
 ![components](http://pomelo.netease.com/resource/documentImage/abstract-level.png)
 </center>
+<center>
+  Abstraction level of Pomelo
+</center>
 
 ###How to register a component
 
@@ -259,9 +289,9 @@ Register a commponent to app as below:
 app.load([name], comp, [opts])
 ```
 
-* `name` optional component name. Named component instance can be accessed by app.components.name after loaded.
-* comp component instance or component factory function. If comp is a function, app would take it as factory function and ask it for a component instance. Factory function takes two arguments app and opts(see below) and return a new component instance.
-* opts optional argument that would be pass as the second argument of component factory function.
+* `name` - optional component name. Named component instance can be accessed by app.components.name after loaded.
+* `comp` - component instance or component factory function. If comp is a function, app would take it as factory function and ask it for a component instance. Factory function takes two arguments app and opts(see below) and return a new component instance.
+* `opts` - optional argument that would be pass as the second argument of component factory function.
 
 #Summary
 We break the whole game server into small services to clean up the architecture and improve the scalability of game server. And then we summarize all the service types into two kinds of server containers frontend and backend server to simplify the model. And we discuss how the message flows from client to server, from server to client and between the servers. At last, we introduce the component system to combine all the pieces above together to form a unified process. Overall Pomelo provides a scalable and flexible framework to support the game server develop and hide all the noisy and complicated jobs from game developers. Enjoy the game develop and Pomelo.
