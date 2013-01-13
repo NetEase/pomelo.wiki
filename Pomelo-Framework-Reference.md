@@ -32,7 +32,9 @@ Pomelo provides a flexible server type system based on which could customize all
 
 In one word, frontend server is responsible to communicate with clients and forward requests to the backend servers whie backend server is the place to implement the game logic.
 
-In native, frontend and backend server are server containers. Base on the server container, developers could customize their own server types as they wish. Developer has the total rights to decide the server should provide which kind of service. For example, you would get a chat server if you deploy the chat service codes in the backend server. So the developers on Pomelo just need to figure out how many frontend server and how many backend server for the game server and deploy their codes on the server nodes. And Pomelo would start and take care all the server processes.
+In native, frontend and backend server are server containers. Base on the server container, developers could customize their own server types as they wish. Developer has the total rights to decide the server should provide which kind of service. For example, you would get a chat server if you deploy the chat service codes in the backend server and get a status server if deploy the status service codes in the backend server. 
+
+So the developers on Pomelo just need to figure out how many frontend servers and how many backend servers for the game server and deploy their codes on the server nodes. And Pomelo would start and take care all the server processes.
 
 <center>
 ![container](http://pomelo.netease.com/resource/documentImage/container.png)
