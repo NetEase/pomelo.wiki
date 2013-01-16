@@ -20,18 +20,20 @@ Pomelo includes the following parts:
 ### Features
 #### Fast, scalable
 
-* Distributed(multi-process) architecture
-* Flexible server extention
+* Distributed (multi-process) architecture
+* Flexible server extension
 * Full performance optimization and test
 
 #### Easy
-* Simple API, request, response, broadcast etc.
-* Lightweight, high develop efficiency based on node.js
-* Almost zero config, convention over configruation
+
+* Simple API: request, response, broadcast, etc.
+* Lightweight: high development efficiency based on node.js
+* Convention over configruation: almost zero config
 
 #### Powerful
-* A lot of libraries and tools
-* Good reference, full docs, and open source MMO RPG demo 
+
+* Many libraries and tools
+* Good reference materials: full docs, and [an open-source MMO RPG demo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
 
 ### Why should you use Pomelo?
 Fast, scalable, realtime game server development is not an easy job. A good container or framework can reduce the complexity.
