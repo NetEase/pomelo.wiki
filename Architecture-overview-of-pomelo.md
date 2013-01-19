@@ -85,6 +85,7 @@ Duck type is commonly used in OOP of dynamic language.
 Servers, however can also use duck type idea. There are only two types of interfaces for a server:
  * handle client request, we call it handler
  * handle rpc call, we call it remote
+
 All we have to do is to define handler and remote, which can define what the server looks like.
 
 #### The implementation of server abstraction
