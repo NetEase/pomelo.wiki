@@ -163,6 +163,8 @@ All we have to do is to define handler and remote, which can define what the ser
 * 핸들러에게 호출한 클라이언트 요청 처리
 * 리모트에게 호출한 rpc 콜 처리
 
+우리가 해야할 일은 서버가 무엇과 같이 보일지 정할 수 있는 핸들러와 리모트를 정의 하는 것입니다.
+
 #### The implementation of server abstraction
 The simplest way is to corresponding directory structure with server.  
 
@@ -198,7 +200,7 @@ To make the server run, we need a small config file called servers.json. Here is
 우리는 '핸들러'와 '리모트'의 코드에 의해 행동이 결정되는 '에어리어(area)'라는 서버를 단지 설계 합니다. 우리가 해야할 일은 핸들러와 리모트에 코드를 채우는 것입니다. 서버를 실행하려면 servers.json 파일명의 조금만 설정 파일이 필요합니다.
 예제 파일은 다음과 같습니다 :
 
-'''
+'''json
 {
   "development":{
     "connector": [
