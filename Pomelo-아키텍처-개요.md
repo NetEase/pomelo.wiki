@@ -172,7 +172,6 @@ We just design a server called 'area', the behavior of the server is determined 
 All we need to do is to fill the code in handler and remote.
 To make the server run, we need a small config file called servers.json. Here is the example file:
 
-```json
 {
   "development":{
     "connector": [
@@ -189,7 +188,6 @@ To make the server run, we need a small config file called servers.json. Here is
     ]
   }
 }
-```
 
 #### 서버 추상화의 구현
 가장 단순한 방법은 디렉토리 구조를 서버와 일치시키는 것 입니다.
