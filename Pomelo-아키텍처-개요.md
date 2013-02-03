@@ -28,13 +28,14 @@ Node.js는 게임 서버 개발에 놀라울 정도로 적합합니다. Node.js�
 
 A scalable game server runtime architecture must be multi-process, single process does not scale, even node.js. [gritsgame](http://code.google.com/p/gritsgame) from google and [browserquest](https://github.com/mozilla/BrowserQuest) from mozilla all use node.js as game server, but only single process, which means their online users are limited.
 
+### 게임 서러 런타임 아키텍처
+
+규모 가변적인 게임 서버 런타임 아키텍처는 반드시 멀티 프로세스여야 합니다. 싱글 프로세스는 가변적이지 않습니다. 구글의 gritsgame과 mozilla의 browerquest는 모두 Node.js를 게임 서버로 씁니다. 오직 싱글 프로세스라면 이것은 온라인 유저의 제한을 뜻합니다.
+
 ### A typical multi-process MMO runtime is following:
 
  ![runtime architecture of MMO](http://pomelo.netease.com/resource/documentImage/mmoArchitecture.png)
 
-### 게임 서러 런타임 아키텍처
-
-규모 가변적인 게임 서버 런타임 아키텍처는 반드시 멀티 프로세스여야 합니다. 싱글 프로세스는 가변적이지 않습니다. 구글의 gritsgame과 mozilla의 browerquest는 모두 Node.js를 게임 서버로 씁니다. 오직 싱글 프로세스라면 이것은 온라인 유저의 제한을 뜻합니다.
 
 #### Memo of runtime architecture
 * Clients connect to the servers through websocket
@@ -63,3 +64,130 @@ It looks like web servers and game servers are similar, but actually it's not:
 * 파티션 전략 차이. 크로스 프로세스 호출을 최소화 할 수 있기 때문에 게임 서버는 에어리어 파티션 전략을 기반으로 합니다. 그러나 웹 서버는 웹 응용 프로그램을 더욱 확장하는 로드 밸런싱 전략을 바탕으로 분할 될 수 있습니다.
 * 상태 유지 대 상태 비유지. 분할 전략으로, 게임 서버는 확장을 막도록 상태를 유지 합니다.
 * 전파 대 요청/응답. 웹과 달리, 게임 서버는 많은 전파를 필요로 하는데, ​​심지어 작은 액션도 관련 플레이어들에게 통지 되어야 해야합니다.
+
+### The runtime architecture of a game is so complicated that we need a framework to simplify it.
+Not like web, there are not so much open source game frameworks, not event this architecture.
+Pomelo is a rescue, it let you write as little code as possible to support this complicated runtime architecture.
+
+## Introduction to pomelo framework
+The following is components of pomelo framework:
+
+ ![pomelo framework](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
+
+* server management, it is especially important in this multi-process, distributed architecture.
+* network, request/response, broadcast, RPC, session, all these construct the game logic flow.
+* application, this is crucial for loosely coupled architecture, app DSL, component, context makes pomelo pluggable and easy to extend.
+
+### The design goal of pomelo
+
+* Servers abstraction and extension.
+
+In web app, servers are stateless, loosely coupled, so there is 
+no need for a framework to manager all these servers.
+Game apps, however, are different. All these servers work tightly together, and there are a lot of server types. We need to support all these server types and servers extension.
+
+* Request/response, broadcast abstraction
+
+We need a request, response mechanism, or more specifically, a request/broadcast mechanism. Since broadcast is the most usual action in game servers, and potentially a performance bottleneck.
+
+* Servers rpc communication
+
+Servers need to talk to each other, although we try to avoid it.We need a rpc framework as simple as possible.
+
+### Introduction to server abstraction and extenstion
+#### Servers types
+Pomelo divides servers in two types: frontend and backend, here it is:
+
+![server abstractions](http://pomelo.netease.com/resource/documentImage/serverAbstraction.png)
+
+The responsibility of frontend servers :
+ * handle client connection
+ * maintain session information
+ * forward request to backend
+ * broadcast messages to clients
+
+The responsibility of backend servers :
+ * handle logic, including rpc and frontend logic
+ * push result back to fronend
+
+#### The server duck type
+Duck type is commonly used in OOP of dynamic language.
+Servers, however can also use duck type idea. There are only two types of interfaces for a server:
+ * handle client request, we call it handler
+ * handle rpc call, we call it remote
+
+All we have to do is to define handler and remote, which can define what the server looks like.
+
+#### The implementation of server abstraction
+The simplest way is to corresponding directory structure with server.  
+
+Here is the example:
+![directory structure](http://pomelo.netease.com/resource/documentImage/directory.png)
+
+We just design a server called 'area', the behavior of the server is determined by the code in 'handler' and 'remote'.
+All we need to do is to fill the code in handler and remote.
+To make the server run, we need a small config file called servers.json. Here is the example file:
+
+```json
+{
+  "development":{
+    "connector": [
+      {"id": "connector-server-1", "host": "127.0.0.1", "port": 3150, "wsPort":3010},
+      {"id": "connector-server-2", "host": "127.0.0.1", "port": 3151, "wsPort":3011}
+    ],
+    "area": [
+      {"id": "area-server-1", "host": "127.0.0.1", "port": 3250, "area": 1},
+      {"id": "area-server-2", "host": "127.0.0.1", "port": 3251, "area": 2},
+      {"id": "area-server-3", "host": "127.0.0.1", "port": 3252, "area": 3}
+    ],
+    "chat":[
+      {"id":"chat-server-1","host":"127.0.0.1","port":3450}
+    ]
+  }
+}
+```
+
+### Client request, response, broadcast
+Although we use long connection, but the request/response api looks like web. Here is the example:
+
+![request example](http://pomelo.netease.com/resource/documentImage/request.png)
+
+The api looks like ajax request, although it's actually a long connection cross server request. Based on convention over configuration rules, there is no config.
+Pomelo also have filter, broadcast and other mechanisms, you make see the details in [pomelo framework reference](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework)
+
+### rpc abstraction
+The rpc framework is really simple, it can automatically choose route strategy and route to the target server with no configuration.Here is the picture:
+
+![rpc invocation](http://pomelo.netease.com/resource/documentImage/rpcInterface.png)
+
+The picture above defined a rpc interface in chatRemotejs, the definition is following:
+```
+chatRemote.kick = function(uid, player, cb) {
+}
+```
+
+The rpc client just invoke like this:
+```
+app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
+});
+```
+
+Notice the session parameter, it's crucial for router. The framework will help you send the message to certain server.
+
+
+### The pluggable component architecture
+Component is pluggable module in pomelo, developers can implement their own component, and just load it. The [framework reference of pomelo](https://github.com/NetEase/pomelo/wiki/Framework-reference-of-pomelo) will discuss it detail. Following are the life cycle of components:
+<center>
+![components](http://pomelo.netease.com/resource/documentImage/components.png)
+</center>
+
+All user have to do is implementing all these interfaces: start, afterStart, stop, and then we can load it in app.js:
+
+```javascript
+app.load([name], comp, [opts])
+```
+
+## conclusion
+The above framework mechanisms construct the base of pomelo framework.  Above these, we can construct libraries and tools, or framework in another abstract level. The following [tutorial](https://github.com/NetEase/pomelo/wiki/Tutorial) will help us use it in real cases. 
+
+ 
