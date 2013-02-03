@@ -198,7 +198,7 @@ To make the server run, we need a small config file called servers.json. Here is
 우리는 '핸들러'와 '리모트'의 코드에 의해 행동이 결정되는 '에어리어(area)'라는 서버를 단지 설계 합니다. 우리가 해야할 일은 핸들러와 리모트에 코드를 채우는 것입니다. 서버를 실행하려면 servers.json 파일명의 조금만 설정 파일이 필요합니다.
 예제 파일은 다음과 같습니다 :
 
-...
+'''
 {
   "development":{
     "connector": [
@@ -215,7 +215,7 @@ To make the server run, we need a small config file called servers.json. Here is
     ]
   }
 }
-...
+'''
 
 ### Client request, response, broadcast
 Although we use long connection, but the request/response api looks like web. Here is the example:
