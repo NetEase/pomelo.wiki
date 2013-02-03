@@ -69,14 +69,25 @@ It looks like web servers and game servers are similar, but actually it's not:
 Not like web, there are not so much open source game frameworks, not event this architecture.
 Pomelo is a rescue, it let you write as little code as possible to support this complicated runtime architecture.
 
+### 게임의 런타임 아키텍처는 매우 복잡해서 우리는 그것을 단순화하는 프레임워크를 필요로 합니다.
+웹과 달리, 오픈소스 게임프레임워크는 많지 않으며, 이러한 아키텍터도 아닙니다.
+포멜로는 구제이며, 아주 적은 코드로 복잡한 런타임 아키텍처를 지원하도록 합니다.
+
 ## Introduction to pomelo framework
 The following is components of pomelo framework:
+
+## 포멜로 프레임워크 소개
+다음은 포멜로 프레임워크의 구성 요소입니다
 
  ![pomelo framework](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
 
 * server management, it is especially important in this multi-process, distributed architecture.
 * network, request/response, broadcast, RPC, session, all these construct the game logic flow.
 * application, this is crucial for loosely coupled architecture, app DSL, component, context makes pomelo pluggable and easy to extend.
+
+* 서버 관리, 그것은 분산 아키텍처, 멀티 프로세스에 특히 중요합니다.
+* 네트워크, 요청/응답, 전파, RPC, 세션, 이러한 모든 것들은 게임 로직 흐름을 구성합니다.
+* 어플리케이션, 이것은 느슨한 결합 아키텍처에 매우 중요하고, app DSL, 컨포넌트, 콘텍스트는 포멜로가 플러그 가능하게 쉽게 확장하록 합니다.
 
 ### The design goal of pomelo
 
@@ -94,9 +105,27 @@ We need a request, response mechanism, or more specifically, a request/broadcast
 
 Servers need to talk to each other, although we try to avoid it.We need a rpc framework as simple as possible.
 
+### 포멜로의 디자인 목표
+
+* 서버 추상과 확장.
+
+웹 어플리케이션에서는 서버 상태가 유지되지 않고, 느슨하게 결합되기 때문에, 이러한 서버들은 관리할 프레임워크가 필요없습니다. 그러나 게임 어플리케이션은 다릅니다. 모든 서버는 밀접하게 작동하고, 다양한 서버 종류가 있습니다. 우리는 모든 서버 종류 및 서버 확장을 지원해야합니다. 이러한 서버 종류들과 서버 확장을 지원해야 할 필요가 있습니다.
+
+* 요청/응답, 전파 추상화
+
+우리는 요청, 응답 메커니즘, 또는 좀 더 특별한 요청/전파 메커니즘이 필요합니다. 전파는 게임 서버에서 일반적으로 쓰이고, 병목 현상 처리에 가능성이 있기 때문입니다.
+
+* 서버 RPC 통신
+
+우리가 피하려 해도, 서버는 서로 대화 할 수 있어야 합니다. 간단하게 가능한 rpc 프레임워크가 필요합니다. 
+
 ### Introduction to server abstraction and extenstion
 #### Servers types
 Pomelo divides servers in two types: frontend and backend, here it is:
+
+### 서버의 추상화와 확장성 소개
+#### 서버들의 종류
+포멜로는 두 종류의 서버로 나눕니다. 프론트엔드와 백엔드 이와같이:
 
 ![server abstractions](http://pomelo.netease.com/resource/documentImage/serverAbstraction.png)
 
@@ -110,6 +139,17 @@ The responsibility of backend servers :
  * handle logic, including rpc and frontend logic
  * push result back to fronend
 
+프런트 엔드 서버의 책임 :
+* 클라이언트 연결 처리
+* 세션 정보 유지
+* 백엔드에 요청을 전달
+* 클라이언트에게 메시지 전파
+
+백엔드 서버의 책임 :
+* rpc와 프론트엔드을 포함한 로직 처리
+* 결과를 프론트엔드로 다시 푸쉬하기
+
+
 #### The server duck type
 Duck type is commonly used in OOP of dynamic language.
 Servers, however can also use duck type idea. There are only two types of interfaces for a server:
@@ -118,11 +158,15 @@ Servers, however can also use duck type idea. There are only two types of interf
 
 All we have to do is to define handler and remote, which can define what the server looks like.
 
+#### 서버 덕 타입
+덕 타입은 동적 언어의 OOP에서 일반적으로 쓰입니다. 그렇지만 서버들도 덕타입 사상을 이용할 수 있습니다. 서버에 대한 두 종류의 인터페이스가 있습니다 :
+* 핸들러에게 호출한 클라이언트 요청 처리
+* 리모트에게 호출한 rpc 콜 처리
+
 #### The implementation of server abstraction
 The simplest way is to corresponding directory structure with server.  
 
 Here is the example:
-![directory structure](http://pomelo.netease.com/resource/documentImage/directory.png)
 
 We just design a server called 'area', the behavior of the server is determined by the code in 'handler' and 'remote'.
 All we need to do is to fill the code in handler and remote.
@@ -146,6 +190,14 @@ To make the server run, we need a small config file called servers.json. Here is
   }
 }
 ```
+
+#### 서버 추상화의 구현
+가장 단순한 방법은 디렉토리 구조를 서버와 일치시키는 것 입니다.
+
+여기 예제가 있습니다:
+![directory structure](http://pomelo.netease.com/resource/documentImage/directory.png)
+
+우리는 '핸들러'와 '리모트'의 코드에 의해 행동이 결정되는 '에어리어(area)'라는 서버를 단지 설계 합니다. 우리가 해야할 일은 핸들러와 리모트에 코드를 채우는 것입니다.
 
 ### Client request, response, broadcast
 Although we use long connection, but the request/response api looks like web. Here is the example:
