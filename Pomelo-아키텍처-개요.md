@@ -201,20 +201,14 @@ To make the server run, we need a small config file called servers.json. Here is
 
 우리는 '핸들러'와 '리모트'의 코드에 의해 행동이 결정되는 '에어리어(area)'라는 서버를 단지 설계 합니다. 우리가 해야할 일은 핸들러와 리모트에 코드를 채우는 것입니다. 서버를 실행하려면 servers.json 파일명의 조금만 설정 파일이 필요합니다.
 예제 파일은 다음과 같습니다 :
-
+```
 {
-
   "development":{
-
     "connector": [
-
       {"id": "connector-server-1", "host": "127.0.0.1", "port": 3150, "wsPort":3010},
       {"id": "connector-server-2", "host": "127.0.0.1", "port": 3151, "wsPort":3011}
-
     ],
-
     "area": [
-
       {"id": "area-server-1", "host": "127.0.0.1", "port": 3250, "area": 1},
       {"id": "area-server-2", "host": "127.0.0.1", "port": 3251, "area": 2},
       {"id": "area-server-3", "host": "127.0.0.1", "port": 3252, "area": 3}
@@ -224,28 +218,39 @@ To make the server run, we need a small config file called servers.json. Here is
     ]
   }
 }
-
+```
 
 ### Client request, response, broadcast
 Although we use long connection, but the request/response api looks like web. Here is the example:
+
+### 클라이언트 요청, 응답, 전파(broadcast)
+우리는 롱 커넥션을 사용하지만, 요청/응답 API는 웹과 같아 보입니다. 예제:
 
 ![request example](http://pomelo.netease.com/resource/documentImage/request.png)
 
 The api looks like ajax request, although it's actually a long connection cross server request. Based on convention over configuration rules, there is no config.
 Pomelo also have filter, broadcast and other mechanisms, you make see the details in [pomelo framework reference](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework)
 
+api는 ajax 요청처럼 보이는데, 실제로는 롱 커넥션 크로스 서버 요청입니다. 환경 설정보다는 관례를 따르고 있습니다.
+포멜로는 필터, 브로드캐스트, 그리고 다른 메커니즘을 가지고 있으며, 포멜로 프레임워크 레퍼런스에서 세부사항을 볼 수 있습니다.
+
 ### rpc abstraction
 The rpc framework is really simple, it can automatically choose route strategy and route to the target server with no configuration.Here is the picture:
+
+### RPC 추상화
+RPC 프레임워크는 정말 간단한데, 설정 없이도 자동으로 경로 전략(route strategy)과 타켓 서버의 경로를 선택할 수 있습니다. 여기 그림이 있습니다.
 
 ![rpc invocation](http://pomelo.netease.com/resource/documentImage/rpcInterface.png)
 
 The picture above defined a rpc interface in chatRemotejs, the definition is following:
+위 그림은 chatRemote.js의 rpc 인터페이스를 정의합니다.
 ```
 chatRemote.kick = function(uid, player, cb) {
 }
 ```
 
 The rpc client just invoke like this:
+RPC 클라이언트는 다음과 같이 호출하면 됨:
 ```
 app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
 });
@@ -253,14 +258,21 @@ app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
 
 Notice the session parameter, it's crucial for router. The framework will help you send the message to certain server.
 
+세션 파라메터를 공지하는 것은 라우터에게 중요합니다. 프레임워크는 특정 서버로 메시지를 보내는데 도움이 될 것입니다.
 
 ### The pluggable component architecture
 Component is pluggable module in pomelo, developers can implement their own component, and just load it. The [framework reference of pomelo](https://github.com/NetEase/pomelo/wiki/Framework-reference-of-pomelo) will discuss it detail. Following are the life cycle of components:
+
+### 플러그 컴포넌트 아키텍처
+포멜로에서 플러그처럼 사용 가능한 모듈은 컴포넌트 이며, 개발자는 자신의 컴포넌트를 가질 수 있고 로드 할 수도 있습니다. 포멜로 프레임워크 레퍼런스는 세부사항을 다룹니다. 컴포넌트의 라이프 사이클은 다음과 같습니다.
+
 <center>
 ![components](http://pomelo.netease.com/resource/documentImage/components.png)
 </center>
 
 All user have to do is implementing all these interfaces: start, afterStart, stop, and then we can load it in app.js:
+
+모든 사용자가 할일은 다음의 인터페이스를 구현하는 것입니다: start, afterStart, stop, 그 다음에는 app.js에 로드 할 수 있습니다. 
 
 ```javascript
 app.load([name], comp, [opts])
@@ -269,4 +281,5 @@ app.load([name], comp, [opts])
 ## conclusion
 The above framework mechanisms construct the base of pomelo framework.  Above these, we can construct libraries and tools, or framework in another abstract level. The following [tutorial](https://github.com/NetEase/pomelo/wiki/Tutorial) will help us use it in real cases. 
 
- 
+## 결론
+위의 프레임워크 메커니즘은 포멜로 프레임워크를 기반으로 구성합니다. 우리는 위와 같이 라이브러리와 툴로 또는 다른 추상 레벨의 프로임워크를 구성할 수 있습니다. 이어지는 학습은 실제 사례에서 사용하는 것을 돕습니다.
