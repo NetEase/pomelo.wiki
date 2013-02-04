@@ -174,6 +174,7 @@ We just design a server called 'area', the behavior of the server is determined 
 All we need to do is to fill the code in handler and remote.
 To make the server run, we need a small config file called servers.json. Here is the example file:
 
+```json
 {
   "development":{
     "connector": [
@@ -190,6 +191,7 @@ To make the server run, we need a small config file called servers.json. Here is
     ]
   }
 }
+```
 
 #### 서버 추상화의 구현
 가장 단순한 방법은 디렉토리 구조를 서버와 일치시키는 것 입니다.
@@ -200,14 +202,19 @@ To make the server run, we need a small config file called servers.json. Here is
 우리는 '핸들러'와 '리모트'의 코드에 의해 행동이 결정되는 '에어리어(area)'라는 서버를 단지 설계 합니다. 우리가 해야할 일은 핸들러와 리모트에 코드를 채우는 것입니다. 서버를 실행하려면 servers.json 파일명의 조금만 설정 파일이 필요합니다.
 예제 파일은 다음과 같습니다 :
 
-```json
 {
+
   "development":{
+
     "connector": [
+
       {"id": "connector-server-1", "host": "127.0.0.1", "port": 3150, "wsPort":3010},
       {"id": "connector-server-2", "host": "127.0.0.1", "port": 3151, "wsPort":3011}
+
     ],
+
     "area": [
+
       {"id": "area-server-1", "host": "127.0.0.1", "port": 3250, "area": 1},
       {"id": "area-server-2", "host": "127.0.0.1", "port": 3251, "area": 2},
       {"id": "area-server-3", "host": "127.0.0.1", "port": 3252, "area": 3}
