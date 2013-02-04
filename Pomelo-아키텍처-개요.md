@@ -224,7 +224,7 @@ To make the server run, we need a small config file called servers.json. Here is
     ]
   }
 }
-```
+
 
 ### Client request, response, broadcast
 Although we use long connection, but the request/response api looks like web. Here is the example:
