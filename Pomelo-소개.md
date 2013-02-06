@@ -95,13 +95,13 @@ With the following references, we can quickly familiar the Pomelo development pr
 You can also learn from our MMO demo:
 * [An introduction to demo --- Lord of Pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
 
+### 포멜로를 이용하여 개발하는 방법은?
+다음의 자료들을 통해 Pomelo 개발 프로세스에 빠르게 적응할 수 있습니다:
 
+* [Pomelo 아키텍쳐 개요](https://github.com/NetEase/pomelo/wiki/Architecture-overview-of-pomelo)
+* [Quick start 가이드](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)
+* [튜토리얼](https://github.com/NetEase/pomelo/wiki/Tutorial)
+* [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
-
-
-
-
-
-
-
-
+MMO 데모 또한 제공됩니다:
+* [데모 소개 --- Lord of Pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
