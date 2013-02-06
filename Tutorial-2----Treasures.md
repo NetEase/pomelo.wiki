@@ -12,7 +12,7 @@ npm install -g pomelo
 ```
 获取源码
 ```bash
-git clone git@github.com:NetEase/treasures.git
+git clone https://github.com/NetEase/treasures.git
 ```
 安装 `npm` 依赖包（先进入项目目录）
 ```bash
