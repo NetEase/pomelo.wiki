@@ -98,7 +98,7 @@ You can also learn from our MMO demo:
 ### 포멜로를 이용하여 개발하는 방법은?
 다음의 자료들을 통해 Pomelo 개발 프로세스에 빠르게 적응할 수 있습니다:
 
-* [Pomelo 아키텍쳐 개요](https://github.com/NetEase/pomelo/wiki/Architecture-overview-of-pomelo)
+* [Pomelo 아키텍쳐 개요](https://github.com/NetEase/pomelo/wiki/Pomelo-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EA%B0%9C%EC%9A%94)
 * [Quick start 가이드](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)
 * [튜토리얼](https://github.com/NetEase/pomelo/wiki/Tutorial)
 * [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
