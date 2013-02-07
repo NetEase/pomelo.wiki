@@ -1,29 +1,29 @@
 ## Why chat?
 Pomelo is a game server framework, why does the tutorial starts from chat?
 
+Pomelo is really a game server framework, but it is essentially a high real-time, scalable, multi-process application framework. In addition to some special parts of the game library in the library section, the rest of the framework can be used for development of real-time web application. And compared with some node.js real-time application frameworks such as derby, socketstream, meteor etc, it is more scalable.
+
+Because of the complexity of the game in scene management, client animation, they are not suitable entry level application for the pomelo. Chat application is usually the first application which developers contact with node.js, and therefore more suitable for the tutorial.
+
+Generally the beginner chat application of node.js is based on socket.io. Because it is based on single-process node.js, it hit a discount in scalability. For example, if you want to improve it to a multi-channels chat room like irc, the increased number of channels will inevitably lead the single-process node.js overloaded.
+
 ## 웬 채팅?
 포멜로는 게임 서버 프레임워크인데, 왜 튜토리얼을 채팅부터 시작 하나요?
-
-Pomelo is really a game server framework, but it is essentially a high real-time, scalable, multi-process application framework. In addition to some special parts of the game library in the library section, the rest of the framework can be used for development of real-time web application. And compared with some node.js real-time application frameworks such as derby, socketstream, meteor etc, it is more scalable.
 
 포멜로 실제 게임 서버 프레임워크이지만, 본질적으로 굉장한 리얼타임, 확장성, 멀티 프로세스 응용 프로그램 프레임워크입니다.
 라이브러리 섹션의 일부 특별한 게임 라이브러리뿐만 아니라, 프레임워크의 다른 부분들도 실시간 웹 어플리케이션의 개발을 위해 사용될 수 있습니다. 그리고 derby, socketstream, meteor등 일부 node.js의 실시간 애플리케이션 프레임워크에 비해 더 확장성이 있습니다.
 
-Because of the complexity of the game in scene management, client animation, they are not suitable entry level application for the pomelo. Chat application is usually the first application which developers contact with node.js, and therefore more suitable for the tutorial.
-
-게임에서 장면 관리(scene management), 클라이언트 애니메이션(client animation)의 복잡성 때문에, 포멜로의 입문 레벨 애플리케이션으로 적합하지 않습니다. 채팅 애플리케이션은 Node.js를 접하는 개발자들의 첫번째 애플리케이션으로 일반적이고, 튜토리얼로 더욱 적합합니다. 
-
-Generally the beginner chat application of node.js is based on socket.io. Because it is based on single-process node.js, it hit a discount in scalability. For example, if you want to improve it to a multi-channels chat room like irc, the increased number of channels will inevitably lead the single-process node.js overloaded.
+게임에서 장면 관리(scene management), 클라이언트 애니메이션(client animation)의 복잡성 때문에, 포멜로의 입문 레벨 애플리케이션으로 적합하지 않습니다. 채팅 애플리케이션은 Node.js를 접하는 개발자들의 첫번째 애플리케이션으로 일반적이고, 튜토리얼로 더욱 적합합니다.
 
 보통 Node.js의 시작 채팅 애플리케이션은 socket.io를 기반으로 합니다. Node.js는 싱글-프로세스 기반이기 때문에, 확장성의 이점이 날아가 버립니다. 예를들어, irc같은 멀티-채널 채팅 룸의 성능을 개선시키기 위해서, 채널의 수를 증가하면 싱클-프로세스의 Node.js는 오버로드가 필연적으로 생길 겁니다.
-
  
 ## From a single process To multi-process, From socket.io To pomelo
 A native chat room application based socket.io, take [uberchat] (http://github.com/joshmarshall/uberchat ) for example.
 
-## 싱글 프로세스에서 멀티 프로세스로, socket.io에서 pomlo로
-
 Its application architecture diagram is as below:
+
+## 싱글 프로세스에서 멀티 프로세스로, socket.io에서 pomlo로
+기존 채팅룸 애플리케이션은 socket.io를 기본으로 합니다. 예를 들어 uberchat 입니다.
 
 이 애플리케이션 아키텍처 다이어그램은 다음과 같습니다:
 
@@ -31,24 +31,25 @@ Its application architecture diagram is as below:
 
 The server which only contains a single node.js process handle all requests from websocket.
 
-오직 하나의 node.js 프로세스를 가지는 서버는 websocket에서 모든 요청을 처리 합니다.
-
 It has following disadvantages:
-이것은 다음과 같은 단점을 갖습니다. 
 
 1. Poor scalability: it only supports single process node.js, can not be distributed according to room/channel, and can not separate broadcast pressure from logic business processing either.
 
-1. 열악한 확장: 그것은 싱글 프로세스 Node.js만 서포트하며, 방/채널에 따라 분리 될 수 없으며, 비지니스 로직 처리에서 전파 presure를 떼어 놓을 수 없습니다.
-
 2. Code redundancy: it just makes simple encapsulation of socket.io, and only the server side contains 430 lines of code.
-
-2. 코드 중복: socket.io의 캡슐화를 간단하게 하고, 오직 서버 사이드는 430 라인을 포함합니다.
 
 Using pomelo to write this framework can be completely overcome these shortcomings.
 
-포멜로의 사용으로 이런 단점들을 확실히 극복 할 수 있습니다.
-
 The distributed chat application architecture which we want to build is as follow:
+
+오직 하나의 node.js 프로세스를 가지는 서버는 websocket에서 모든 요청을 처리 합니다.
+
+이것은 다음과 같은 단점을 갖습니다. 
+
+1. 열악한 확장: 그것은 싱글 프로세스 Node.js만 서포트하며, 방/채널에 따라 분리 될 수 없으며, 비지니스 로직 처리에서 전파 presure를 떼어 놓을 수 없습니다.
+
+2. 코드 중복: socket.io의 캡슐화를 간단하게 하고, 오직 서버 사이드는 430 라인을 포함합니다.
+
+포멜로의 사용으로 이런 단점들을 확실히 극복 할 수 있습니다.
 
 우리가 만들기 원하는 분산 채팅 애플리케이션은 다음과 같습니다.
 
@@ -56,28 +57,25 @@ The distributed chat application architecture which we want to build is as follo
 
 In this architecture, the front-end servers named connector is responsible for holding connections, the chat server is in charge of processing business logic.
 
-이 아키텍처에서, 커넥터(connector)라는 이름의 프런트 엔드 서버는 연결을 유지 할 책임이 있고, 채팅 서버는 비즈니스 로직 처리를 담당 합니다.
-
 Such scale-up architecture has following advantages:
-
-이러한 스케일-업 구조는 다음 장점이 있습니다:
 
 * Load separation: The architecture totally separates the connection code from the business logic code, and this is really necessary especially in broadcast-intensive application like game.Network communication can consume large amount of resource, however, the business logic processing  ability will not be influenced by broadcasting because of the separated architecture.
 
-* 로드 분리: 이키텍처는 연결 코드와 비즈니스 로직 코드를 완전히 분리하고 특히 게임 같은 전파-집약적인 애플리케이션에서는 정말 꼭 필요합니다. 네트워크 통신은 많은 양의 리소스를 소비할 수 있지만, 비즈니스 로직 처리 기능은 아키텍처의 분리로 인해 전파의 영향을 받지 않습니다. 
-
 * Simplify channel switch: Users can switch channels or rooms without reconnecting websocket because of this separated architecture.
-
-* 채널 스위치 단순화: 이 아키텍처로 인해 사용자는 wobsocket 재연결 없이도 채널 또는 방을 전환 할 수 있습니다.
 
 * Scale better: We can launch more connector processes to deal with the increase of users, and use hash algorithm to map channels to different servers.
 
+We will start to build this application with pomelo, and you will be amazed to find that it only takes less than 100 lines of code to build such a complex architecture.
+
+이 아키텍처에서, 커넥터(connector)라는 이름의 프런트 엔드 서버는 연결을 유지 할 책임이 있고, 채팅 서버는 비즈니스 로직 처리를 담당 합니다.
+
+이러한 스케일-업 구조는 다음 장점이 있습니다:
+
+* 로드 분리: 이키텍처는 연결 코드와 비즈니스 로직 코드를 완전히 분리하고 특히 게임 같은 전파-집약적인 애플리케이션에서는 정말 꼭 필요합니다. 네트워크 통신은 많은 양의 리소스를 소비할 수 있지만, 비즈니스 로직 처리 기능은 아키텍처의 분리로 인해 전파의 영향을 받지 않습니다. 
+
+* 채널 스위치 단순화: 이 아키텍처로 인해 사용자는 wobsocket 재연결 없이도 채널 또는 방을 전환 할 수 있습니다.
 
 * 확장 추가: 우리는 사용자의 증가를 처리하기 위해서 커넥터 프로세스를 좀 더 실행 할 수 있으며, 다른 서버와 채널을 매핑하기 위해 해쉬 알고리즘을 사용할 수 있습니다.
-
-Google은 사용자의 증가를 처리하기 위해 더 많은 커넥터 프로세스를 실행하고, 다른 서버에 채널을 매핑 할 해시 알고리즘을 사용할 수 있습니다.
-
-We will start to build this application with pomelo, and you will be amazed to find that it only takes less than 100 lines of code to build such a complex architecture.
 
 우리는 이 애플리케이션을 포멜로와 함께 만들기 시작 할 것이고, 당신은 이런 복잡한 아키텍처를 만드는데 코드가 100라인도 안된다는 것에 놀랄 것 입니다.
 
@@ -90,6 +88,7 @@ Application of the code structure can be initialized by using the following comm
 >pomelo init chatofpomelo
 
 The code structure is shown below:
+
 코드 구조는 다음과 같습니다 :
 
 ![chat directory](http://pomelo.netease.com/resource/documentImage/chatDir.png)
@@ -119,26 +118,36 @@ Description:
 * 공유: 클라이언트 언어로 자바스크립트를 선택하면, 일부 설정 및 코드 리소스 모두 프론트엔드와 백엔드 사이에서 공유 될 수 있습니다.
 
 Initialization && Test:
-초기화 && 테스트 :
 
 install npm package
-npm package 설치
 
 >sh npm-install.sh
 
 start game server
-game server 시작
 
 >cd game-server && pomelo start
 
 start web server
-web server 시작
 
 >cd web-server && node app.js
 
 The web server contains the pomelo client code, when the web server is started, the client is automatically loaded into the browser. Clients send requests to the game server via websocket, the server can push messages to the client after connected by pomelo.
 
 Visit http://localhost:3001, if the web server is running successfully, the following page will appear in  browser:
+
+초기화 && 테스트 :
+
+npm package 설치
+
+>sh npm-install.sh
+
+game server 시작
+
+>cd game-server && pomelo start
+
+web server 시작
+
+>cd web-server && node app.js
 
 web server가 시작될 때 web server는 포멜로 클라이언트 코드를 포함하고 클라이언트는 자동적으로 브라우저에 로드 됩니다.
 클라이언트는 websocket를 통해서 요청(request)를 game server에 보내고, 서버는 포멜로에 연결 후 클라이언트에 메시지를 푸쉬(push)할 수 있습ㄴ다.
@@ -150,6 +159,7 @@ web server 실행이 완료하면 http://localhost:3001에 접속하면, 다음 
 Click the Test Game Server button, the pop of 'game server is ok.' verify the success of the client and server communication.
 
 'Test Game Server' 버튼을 클릭해 'game server is ok.'이 팝업되고, 클라이언트와 서버 통신의 성공을 확인하세요.
+
 
 ## Let's start Chat Logic Coding
 
