@@ -7,7 +7,7 @@ Because of the complexity of the game in scene management, client animation, the
 
 Generally the beginner chat application of node.js is based on socket.io. Because it is based on single-process node.js, it hit a discount in scalability. For example, if you want to improve it to a multi-channels chat room like irc, the increased number of channels will inevitably lead the single-process node.js overloaded.
 
-## 웬 채팅?
+## 왜 채팅인가요?
 포멜로는 게임 서버 프레임워크인데, 왜 튜토리얼을 채팅부터 시작 하나요?
 
 포멜로 실제 게임 서버 프레임워크이지만, 본질적으로 굉장한 리얼타임, 확장성, 멀티 프로세스 응용 프로그램 프레임워크입니다.
@@ -47,7 +47,7 @@ The distributed chat application architecture which we want to build is as follo
 
 1. 열악한 확장: 그것은 싱글 프로세스 Node.js만 서포트하며, 방/채널에 따라 분리 될 수 없으며, 비지니스 로직 처리에서 전파 presure를 떼어 놓을 수 없습니다.
 
-2. 코드 중복: socket.io의 캡슐화를 간단하게 하고, 오직 서버 사이드는 430 라인을 포함합니다.
+2. 코드 중복: socket.io의 캡슐화는 간단하게 하고, 서버 사이드만 430 라인을 포함합니다.
 
 포멜로의 사용으로 이런 단점들을 확실히 극복 할 수 있습니다.
 
@@ -191,11 +191,20 @@ The logic of chat includes the following sections:
 Entering page is as shown below:
 User enters user name, name of chat room, user joins the chat room.
 
+### 입력
+
+입력 페이지는 아래와 같이 보여집니다:
+유저는 이름, 채팅룸 이름을 입력하고, 채팅룸에 조인 합니다. 
+
 ![login](http://pomelo.netease.com/resource/documentImage/login.png)
 
 #### Client
 
 Clients need to send a request to the server, the first request must route to the connector process, because the server needs to register the session information for the first time(page code layout in this tutorial omitted).
+
+#### 클라이언트 (Client)
+
+클라이언트는 요청을 서버로 보내야 하고, 처음 요청은 커넥터에 프로세스를 보내야 하는데, 서버는 최초에 세션 정보를 저장해야 하기 때문입니다(이번 튜토리얼에서 페이지 코드 레이아웃은 생략합니다).
 
 ```javascript
 pomelo.request('connector.entryHandler.enter', {username: username}, function(){
@@ -204,9 +213,15 @@ pomelo.request('connector.entryHandler.enter', {username: username}, function(){
 
 The above request string 'connector.entryHandler.enter' representing the name of server type, the file name of the service and the corresponding method name respectively.
 
+위의 요청 문자열 'connector.entryHandler.enter'은 서버 타입명, 서비스 파일명, 각 메서스명에 상응되는 것을 나타냅니다. 
+
 #### Server
 
 The connector can receive messages without any configuration, all you have to do is creating a new file named entryHandler.js under the connector/handler directory. We need to implement the enter method, and the server will automatically invoke the corresponding handler, the specific code is as follows:
+
+#### 서버 (Server)
+
+커넥터는 어떤 설정 없이도 메세지를 받을 수 있는데, 할 일은 커넥터/핸들러 디렉토리 아래에 entryHandler.js 파일을 만드는 것입니다. enter 메소드를 구현해야 하며, 서버는 자동으로 해당 핸들러를 작동시킬 것입니다. 세부 코드는 아래와 같습니다: 
 
 ```javascript
 handler.enter = function(request, session, next) {
@@ -219,11 +234,17 @@ handler.enter = function(request, session, next) {
 
 Using the rpc method to add the logged in user into the channel.
 
+#### 서버는 유저를 채널에 추가합니다.
+
+로그한 유저를 채널에 추가하기 위해 rpc 메소드를 사용합니다. 
+
 ```javascript
 app.rpc.chat.chatRemote.add(session, uid, app.get('serverId'), function(data){});
 ```
 
 app is the application object of pomelo, app.rpc represents the remote rpc call between the front and the end servers, the last three parameters correspond to the server name, the file name and the name of the method respectively. In order to finish this rpc call, you only need to create a new file named chatRemote.js in chat/remote directory, and implement the add method.
+
+app은 포멜로의 애플리케이션 객체이고, app.rpc는 프론트와 끝단 서버 사이의 원격 rpc 호출을 나타내고, 마지막으로 3개의 파라메터들은 각가 서버명, 파일명, 메서드명에 해당 합니다. 이 RPC 호출을 완료하기 위해, 당신은 단지 chat/remote 디렉토리에 chatRemote.js 라는 이름의 새 파일을 생성하고, add 메서드를 구현하면 됩니다.
 
 ```javascript
 handler.add = function(uid, sid, cb){
@@ -235,15 +256,24 @@ handler.add = function(uid, sid, cb){
 
 In the add method, firstly get the channel from channelService provided by pomelo, then add the user into the channel. This completes a full rpc call, in pomelo it is that easy to finish complex rpc call.
 
+add 메서드에서, 첫째로 포멜로에서 제공되는 channelService에서 채널을 얻고(get), 다음엔 channel에 user를 추가합니다.
+이것으로 전체 RPC 호출을 완료시키는데, 포멜로에서 이것은 복잡한 RPC 호출을 끝내는 쉬운 일입니다.
+
 #### User initiate chatting and server receive message
 
 client code:
+
+#### 유저는 채팅을 시작하고 서버는 메시지를 받음
+
+클라이언트 코드:
 
 ```javascript
 pomelo.request('chat.chatHandler.send', {content: msg, from: username, target: target}, function(){});
 ```
 
 server code:
+
+서버 코드:
 
 ```javascript
 handler.send = function(request, session, next) {
@@ -256,12 +286,18 @@ handler.send = function(request, session, next) {
 
 In server side, add the code into the send method:
 
+#### 서버는 메시지를 전파하고 클라이언트는 받음
+
+서버 측에서 Send 메서드에 코드를 추가 :
+
 ```javascript
 var channel = channelService.getChannel('pomelo', false);
 channel.pushMessage(param);
 ```
 
 In client side, all users in the same channel receive and show messages.
+
+클라이언트 측에서, 동일한 채널의 모든 사용자가 메시지를 수신하고 보여줍니다.
 
 ```javascript
 pomelo.on('onChat', function() {
@@ -274,11 +310,17 @@ pomelo.on('onChat', function() {
 
 When user's session is disconnected, remove the user from the channel.
 
+### 나가기
+
+유저의 세션이 끊어질때, 채널에서 유저를 제거합니다.
+
 ```javascript
 app.rpc.chat.chatRemote.kick(session, session.uid, app.get('serverId'), 'pomelo', null);
 ```
 
 Like entering into the chat room, add the kick method in chatRemote can achieve the functionality of user exits chat room.
+
+채팅방에 입장하는 거와 같이, chatRemote에 유저가 채팅방을 나가는 기능 구현을 할 수 있는 킥(kick)메소드를 추가합니다.
 
 ```javascript
 handler.kick = function(uid, sid, name){
@@ -292,6 +334,10 @@ handler.kick = function(uid, sid, name){
 ## Start
 ### Configure servers.json
 the specific configuration is as follows：
+
+## 시작하기
+### servers.json 설정하기
+상세 설정은 아래와 같습니다：
 ```json
 {
   "development":{
@@ -314,7 +360,10 @@ the specific configuration is as follows：
 ```
 The number of servers that developers can determine based on the number of users, which only need to add a line of code including server id, server type, host and port number in corresponding position in the configuration file.
 
+유저의 숫자를 기준으로 개발자가 결정할 수 있는 서버의 숫자는 서버id, 서버type, 호스트(host), 포트(port) 숫자를 포함한 코드 라인을 설정 파일의 해당 위치에 추가 하기만 하면 됩니다.
+
 ### Run
+### 실행하기
 >pomelo start
 
 ##  scale up
@@ -322,9 +371,15 @@ Next we can see the scale up in pomelo is so easy.
 
 The architecture diagram now is below:
 
+##  스케일 확장
+다음은 포멜로에서 스케일 확인이 쉽다는 것을 볼 수 있습니다.
+
+아키텍처 다이어그램은 이제 아래와 같습니다:
+ 
 ![single chat](http://pomelo.netease.com/resource/documentImage/single_chat.png)
 
 If we want to scale up, we just need to modify servers.json.
+스케일을 확장하려면, servers.json만 수정하면 됩니다.
 ```json
 {
   "development":{
@@ -364,10 +419,17 @@ This way we easily change the single connector, chat server into multiple connec
 
 The architecture diagram after scale up is as follow:
 
+이 방법은 싱글 커넥터, 채팅 서버에서 멀티 커넥터, 채팅 서버 아키텍처로 쉽게 바꾸는 것입니다. 스케일 확장 후, 프론트에 커넥터를 한개 이상으로 하고, 다른 커넥터 서버들간에 로드 발란스를 위해 게이트(gate) 서버를 추가하였습니다. gate 서버는 주로 다른 커넥터 서버들에 유저를 할당하는데, 이 애플리케이션에서는 유저 이름의 해쉬 값을 커넥터 서버를 선택하는데 사용합니다.
+
+스케일 확장 후 아키텍처 다이어그램은 아래와 같습니다.
+
 ![multi chat](http://pomelo.netease.com/resource/documentImage/multi_chat.png)
 
 ### Configure router
 When extended to multiple servers, we need to add different routing configurations for different types of servers.The code below is the chat server routing configuration, in order to reduce application's complexity, we just do hash processing on room name, the detailed description of the configuration can refer to[Reference configuration of app.js](https://github.com/NetEase/pomelo/wiki/Reference-configuration-of-app.js)。Specific code is as follow：
+
+### 라우터 구성하기
+멀티 서버로 확장 할때, 서버 타입을 구별하기 위해 다른 라우팅 설정을 추가해야 합니다. 아래 코드는 설정의 복잡함을 줄이기 위한 채팅 서버 라우팅 설정인데, 방 이름으로 해쉬 처리한 것입니다. 자세한 설정에 관한 설명은 Reference configuration of app.js 문서를 참조 하세요. 상세 코드는 아래 입니다:
 
 ```javascript
 //routeUtil.js
@@ -391,3 +453,6 @@ app.configure('production|development', function() {
 # Source Code
 The tutorial source code can be obtained by using the following command:
 >git clone https://github.com/NetEase/chatofpomelo.git
+
+# 소스 코드
+튜토리얼 소스 코드는 아래 명령어 사용으로 얻을 수 있습니다.
