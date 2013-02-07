@@ -6,10 +6,10 @@ Pomelo is a fast, scalable, distributed game server framework for [Node.js](http
 It provides the basic development framework and a lot of related components, including libraries and tools. 
 Pomelo is also suitable for realtime web application, its distributed architecture makes Pomelo scale better than other realtime web frameworks.
 
-### 포멜로(Pomelo)는 무엇인가?
-포멜로는 Node.js.을 위한 빠르고, 규모 가변적인, 분산 게임 서버 프레임 워크입니다. 라이브러리와 도구를 포함하며 기본 개발 프레임워크와 관련된 많은 컴포넌트를 제공합니다. 포멜로는 실시간 웹 응용 프로그램에 적합한데, 포멜로의 분산 아키텍처는 다른 실시간 웹 프레임워크보다 규모 가변적(Scale)입니다.
-
 The following is the composition of Pomelo:
+
+### 포멜로(Pomelo)는 무엇인가요?
+포멜로는 Node.js.을 위한 빠르고, 규모 가변적인, 분산 게임 서버 프레임 워크입니다. 라이브러리와 도구를 포함하며 기본 개발 프레임워크와 관련된 많은 컴포넌트를 제공합니다. 포멜로는 실시간 웹 응용 프로그램에 적합한데, 포멜로의 분산 아키텍처는 다른 실시간 웹 프레임워크보다 규모 가변적(Scale)입니다.
 
 다음은 포멜로의 구성입니다:
 
@@ -74,7 +74,7 @@ The following are the advantages:
 * The framework is extensible. Based on Node.js micro module principle, the core of Pomelo is small. All the components, libraries and tools are individual npm modules, anyone can create their own module to extend the framework.
 * The reference is quite complete, we have complete documents. In addition to documents, we also provide a full open source MMO demo(HTML5 client), which is a far more better reference than any books.
 
-### 왜 포멜로를 사용해야 하나?
+### 왜 포멜로를 사용해야 하나요?
 빠르고, 규모가변적인, 실시간 게임 서버 개발은 쉬운 일이 아닙니다.
 좋은 컨테이너 또는 프레임워크는 복잡성을 줄일 수 있습니다.
 불행히도 웹과 다르게 게임 서버 프레임워크 솔루션은 특히 오픈 소스로 매우 드문니다.
@@ -95,7 +95,7 @@ With the following references, we can quickly familiar the Pomelo development pr
 You can also learn from our MMO demo:
 * [An introduction to demo --- Lord of Pomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
 
-### 포멜로를 이용하여 개발하는 방법은?
+### 어떻게 포멜로(Pomelo)로 개발하나요?
 다음의 자료들을 통해 Pomelo 개발 프로세스에 빠르게 적응할 수 있습니다:
 
 * [Pomelo 아키텍쳐 개요](https://github.com/NetEase/pomelo/wiki/Pomelo-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EA%B0%9C%EC%9A%94)
