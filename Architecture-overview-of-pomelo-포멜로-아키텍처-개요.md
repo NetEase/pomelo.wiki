@@ -245,6 +245,7 @@ RPC 프레임워크는 정말 간단한데, 설정 없이도 자동으로 경로
 ![rpc invocation](http://pomelo.netease.com/resource/documentImage/rpcInterface.png)
 
 The picture above defined a rpc interface in chatRemotejs, the definition is following:
+
 위 그림은 chatRemote.js의 rpc 인터페이스를 정의합니다.
 ```
 chatRemote.kick = function(uid, player, cb) {
@@ -252,6 +253,7 @@ chatRemote.kick = function(uid, player, cb) {
 ```
 
 The rpc client just invoke like this:
+
 RPC 클라이언트는 다음과 같이 호출하면 됨:
 ```
 app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
