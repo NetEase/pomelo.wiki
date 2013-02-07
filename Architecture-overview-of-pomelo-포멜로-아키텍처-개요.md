@@ -15,7 +15,7 @@ But IO is not the only reason for us to choose node.js, here is all the reasons 
 * The node.js thread model. Single thread is quite suitable for game server, it helps us to handle all the troubles about concurrency, lock and other annoying questions. Multi-process, single thread is ideal for game server.
 * The language advantages. Javascript is powerful, popular and performance good. Further more, if you choose HTML 5 for client, you can reuse a lot of code logic between server and client.
 
-## 왜 우리는 Node.js를 선택 했는가?
+## 왜 Node.js를 선택해야 하나요?
 
 Node.js는 게임 서버 개발에 놀라울 정도로 적합합니다. Node.js에 정의된 고속, 규모 가변적, 리얼타임, 네트워크등의 이러한 모든 기능들은 게임 서버 개발에 굉장히 적합합니다. 
 
@@ -28,11 +28,13 @@ Node.js는 게임 서버 개발에 놀라울 정도로 적합합니다. Node.js�
 
 A scalable game server runtime architecture must be multi-process, single process does not scale, even node.js. [gritsgame](http://code.google.com/p/gritsgame) from google and [browserquest](https://github.com/mozilla/BrowserQuest) from mozilla all use node.js as game server, but only single process, which means their online users are limited.
 
-### 게임 서러 런타임 아키텍처
+### 게임 서버 런타임 아키텍처
 
 규모 가변적인 게임 서버 런타임 아키텍처는 반드시 멀티 프로세스여야 합니다. 싱글 프로세스는 가변적이지 않습니다. 구글의 gritsgame과 mozilla의 browerquest는 모두 Node.js를 게임 서버로 씁니다. 오직 싱글 프로세스라면 이것은 온라인 유저의 제한을 뜻합니다.
 
 ### A typical multi-process MMO runtime is following:
+
+### 전형적인 멀티-프로세스 MMO 런타임 이렇습니다:
 
  ![runtime architecture of MMO](http://pomelo.netease.com/resource/documentImage/mmoArchitecture.png)
 
@@ -44,7 +46,7 @@ A scalable game server runtime architecture must be multi-process, single proces
 * The backend servers will send back the result to connector, connector then broadcast to related clients.
 * Master manages all these servers, including startup, monitor, close etc.
 
-### 런타임 아키텍처의 요점
+#### 런타임 아키텍처의 요점
 * 클라이언트는 웹소켓(websocket)을 통해 서버에 연결
 * 커넥터(Connectors)는 로직을 처리하지 않고, 그냥 백엔드 서버(backend server)로 메시지를 전달
 * 백엔드 서버는 area, chat, status 그리고 다른 타입의 서버들 포함하고 그것들이 로직을 처리합니다. 게임과 관련되 대부분의 로직은 area 서버에서 처리됩니다.
