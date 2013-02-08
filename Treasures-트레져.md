@@ -155,9 +155,6 @@ Handler.prototype.queryEntry = function(msg, session, next) {
 ```
 그럼 클라이언트는 `connector`서버와 연결을 할 수 있습니다.
 
-[[TableOfContents]]
-`connector`
-
 ###2. Enter the Game
 After establishing a connection with the `connector` server, began to enter the game.
 ```javascript
@@ -210,6 +207,57 @@ pomelo.on('addEntities', function(data) {
 });
 ```
 
+###2. 게임 들어가기
+`connector` 서버와 연결이 확인된 후에, 게임이 시작 됩니다. 
+```javascript
+pomelo.request('connector.entryHandler.entry', {name: name}, function(data) {
+  // ...
+});
+```
+
+먼저 클라이언트에서 `connector` 서버로 요청을 보내면, 서버는 약간은 이벤트들을 묶어서 `session`을 초기화 할 것입니다.
+```javascript
+// session bind with playerId
+session.bind(playerId);
+// set player's areaId
+session.set('areaId', 1);
+```
+
+클라이언트는 게임 화면에 들어가면서 서버에 요청을 보냅니다. 
+```javascript
+pomelo.request("area.playerHandler.enterScene", {name: name, playerId: data.playerId}, function(data) {
+  // ...
+});
+```
+
+클라이언트가 서버에 요청을 보낸 후, 먼저 요청은 `connector` 서버에 도달할 것이고, `connector` 서버는 적절한 'area'서버에 요청을 전송할 것입니다.(이 예제에는 'area'서버가 오직 한개만 있습니다.). 그 다음 'area'서버의 `playerHandler` 가 해당 요청을 처리합니다. 플레이어는 게임 화면에 나오게 됩니다.
+
+플레이어가 게임 화면에 나온 후에, 다른 플레이어는 실시간으로 참여한 플레이어를 볼 수 있어야 합니다. 그래서 서버는 게임 화면의 모든 플레이어에게 메시지를 전파 해야 합니다.
+
+게임 화면에 있는 모든 플레이어가 추가 될 채널을 만듭니다.
+```javascript
+// get the channel. If there is no channel exsit, create one.
+channel = pomelo.app.get('channelService').getChannel('area_' + id, true);
+// add the player to channel
+channel.add(e.id, e.serverId);
+```
+
+누군가 참여하거나 상태가 변경되면 이런 메시지는 이 구역의 각 플레이어에게 보내(pushed)지게 됩니다.
+예를들어, 한 플레이어가 이 area에 참여합니다.
+```javascript
+channel.pushMessage({route: 'addEntities', entities: added});
+```
+
+이 메시지들은 `connector` 서버를 통해 클라이언트에 보내집니다. 그리고 'area'는 'session.frontendId'를 통해 어떤 `connector` 서버에 보낼지 결정 합니다.
+
+클라이언트는 메시지를 받습니다:
+```javascript
+// When new players to join, the server will broadcast a message to all players. The client bind through this route, to get the message 
+pomelo.on('addEntities', function(data) {
+  // ...
+});
+```
+
 ###3. Area Server
 Are server is a tick-driven game scenes. Each tick will update the status of the entity in the scene, and if the state has changed, these changes will be pushed to the client.
 
@@ -243,6 +291,39 @@ handler.move = function(msg, session, next) {
 ```
 And this `action` will update in next `tick`.
 
+###3. Area 서버
+Area 서버는 틱(tick) 방식의 게임 구성입니다. 각 틱은 장면의 엔티티 상태를 업데이트하고, 상태가 변경되면 클라이언트에게 푸쉬됩니다.
+
+```javascript
+function tick() {
+  //모든 액션을 실행 합니다.
+  area.actionManager().update();
+  // 엔티티 업데이트
+  area.entityUpdate();
+  // 랭크 업데이트
+  area.rankUpdate();
+}
+```
+플레이어가 `move` 액션을 합니다.
+클라이언트:
+```javascript
+// `move` 요청을 서버에 보냅니다
+pomelo.notify('area.playerHandler.move', {targetPos: {x: entity.x, y: entity.y}, target: targetId});
+```
+서버:
+```javascript
+// playerHandler 에서
+handler.move = function(msg, session, next) {
+  // ...
+  // 움직이는 액션을 만듭니다
+  var action = new Move({
+    entity: player,
+    endPos: endPos,
+  });
+});
+```
+이 'action'은 다음 'tick'를 업데이트 합니다. 
+
 ###4. Client to send and receive messages
 The client and server communications in several ways:
 
@@ -267,6 +348,35 @@ pomelo.notify('area.playerHandler.move', {targetPos: {x: entity.x, y: entity.y},
 
 ```javascript
 // When new players to join, the server will broadcast a message to all players.The client bind through this route, to get the message
+pomelo.on('addEntities', function(data) {
+  // ...
+});
+```
+
+###4. 클라이언트에게 메시지 주고 받기
+클라이언트와 서버의 통신은 여러가지 방식이 있습니다:
+
+* 요청(Request) - 응답(Response)
+
+```javascript
+// connector 서버에 요청 보내기，파라메터 {name: name}
+pomelo.request('connector.entryHandler.entry', {name: name}, function(data) {
+  // callback
+  // do something
+});
+```
+
+* 공지(Notify)
+
+```javascript
+// 서버에 공지 보내기
+pomelo.notify('area.playerHandler.move', {targetPos: {x: entity.x, y: entity.y}, target: targetId});
+```
+
+* 푸쉬(Push)
+
+```javascript
+// 새로운 플레이어가 접속할 때, 서버는 모든 플레이어에게 메시지를 전파합니다. 클라이언트는 메시지를 얻기 위해 이 경로에 바인드 됩니다.
 pomelo.on('addEntities', function(data) {
   // ...
 });
@@ -302,3 +412,34 @@ exports.playerLeave = function(args, cb) {
 };
 ```
 This easily completed an RPC!
+
+###5. 게임 나가기
+플레이어가 게임에서 나갈 때, 'connector' 서버에 접속 해제 메시지를 받게 되는데, area 서버에서 유저를 제거하고, 다른 접속 중인 플레이어들에게 메시지를 전파하기 위해 필요합니다. 
+
+모든 서버 프로세서는 독립적이라 RPC가 필요합니다. 다행히 Pomelo 프레임워크에서 RPC는 굉장히 쉽습니다.
+
+'area'서버는 다른 서버 프로세스 호출 하기 위한 일련의 원거리 인터페이스를 제공하기 위해 'servers/area' 디렉토리에 `remote` 디렉토리를 만들기만 하면 됩니다. 이 디렉토리의 파일로 드러난 인터페이스는 RPC call 인터페이스로 사용 될 수 있습니다.
+
+예를들어, 플레이어가 게임에서 나갑니다:
+
+```javascript
+// 세션이 끊어 졌을 때 이벤트를 발생 시킵니다
+session.on('closed', onUserLeave.bind(null, self.app));
+
+var onUserLeave = function (app, session, reason) {
+  if (session && session.uid) {
+    // do an rpc
+    app.rpc.area.playerRemote.playerLeave(session, {playerId: session.get('playerId'), areaId: session.get('areaId')}, null);
+  }
+};
+```
+서버: 
+```javascript
+// area/remote/playerRemote.js
+exports.playerLeave = function(args, cb) {
+  // push message
+  area.getChannel().pushMessage({route: 'onUserLeave', code: consts.MESSAGE.RES, playerId: playerId});
+  // ...
+};
+```
+RPC를 쉽게 완료 합니다!
