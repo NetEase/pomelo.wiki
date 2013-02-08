@@ -39,7 +39,7 @@ You can get more details with Pomelo's [quick start guide](https://github.com/Ne
 And another [tutorial](https://github.com/NetEase/pomelo/wiki/Distributed%20Chat) for study.
 
 ##설치와 실행
-'npm'으로 `pomelo`설치
+`npm`으로 `pomelo`설치
 ```bash
 npm install -g pomelo
 ```
@@ -230,7 +230,7 @@ pomelo.request("area.playerHandler.enterScene", {name: name, playerId: data.play
 });
 ```
 
-클라이언트가 서버에 요청을 보낸 후, 먼저 요청은 `connector` 서버에 도달할 것이고, `connector` 서버는 적절한 'area'서버에 요청을 전송할 것입니다.(이 예제에는 'area'서버가 오직 한개만 있습니다.). 그 다음 'area'서버의 `playerHandler` 가 해당 요청을 처리합니다. 플레이어는 게임 화면에 나오게 됩니다.
+클라이언트가 서버에 요청을 보낸 후, 먼저 요청은 `connector` 서버에 도달할 것이고, `connector` 서버는 적절한 'area'서버에 요청을 전송할 것입니다.(이 예제에는 `area`서버가 오직 한개만 있습니다.). 그 다음 `area`서버의 `playerHandler` 가 해당 요청을 처리합니다. 플레이어는 게임 화면에 나오게 됩니다.
 
 플레이어가 게임 화면에 나온 후에, 다른 플레이어는 실시간으로 참여한 플레이어를 볼 수 있어야 합니다. 그래서 서버는 게임 화면의 모든 플레이어에게 메시지를 전파 해야 합니다.
 
@@ -248,7 +248,7 @@ channel.add(e.id, e.serverId);
 channel.pushMessage({route: 'addEntities', entities: added});
 ```
 
-이 메시지들은 `connector` 서버를 통해 클라이언트에 보내집니다. 그리고 'area'는 'session.frontendId'를 통해 어떤 `connector` 서버에 보낼지 결정 합니다.
+이 메시지들은 `connector` 서버를 통해 클라이언트에 보내집니다. 그리고 `area`는 `session.frontendId`를 통해 어떤 `connector` 서버에 보낼지 결정 합니다.
 
 클라이언트는 메시지를 받습니다:
 ```javascript
@@ -322,7 +322,7 @@ handler.move = function(msg, session, next) {
   });
 });
 ```
-이 'action'은 다음 'tick'를 업데이트 합니다. 
+이 `action`은 다음 `tick`를 업데이트 합니다. 
 
 ###4. Client to send and receive messages
 The client and server communications in several ways:
@@ -414,11 +414,11 @@ exports.playerLeave = function(args, cb) {
 This easily completed an RPC!
 
 ###5. 게임 나가기
-플레이어가 게임에서 나갈 때, 'connector' 서버에 접속 해제 메시지를 받게 되는데, area 서버에서 유저를 제거하고, 다른 접속 중인 플레이어들에게 메시지를 전파하기 위해 필요합니다. 
+플레이어가 게임에서 나갈 때, connector 서버에 접속 해제 메시지를 받게 되는데, area 서버에서 유저를 제거하고, 다른 접속 중인 플레이어들에게 메시지를 전파하기 위해 필요합니다. 
 
 모든 서버 프로세서는 독립적이라 RPC가 필요합니다. 다행히 Pomelo 프레임워크에서 RPC는 굉장히 쉽습니다.
 
-'area'서버는 다른 서버 프로세스 호출 하기 위한 일련의 원거리 인터페이스를 제공하기 위해 'servers/area' 디렉토리에 `remote` 디렉토리를 만들기만 하면 됩니다. 이 디렉토리의 파일로 드러난 인터페이스는 RPC call 인터페이스로 사용 될 수 있습니다.
+`area`서버는 다른 서버 프로세스 호출 하기 위한 일련의 원거리 인터페이스를 제공하기 위해 `servers/area` 디렉토리에 `remote` 디렉토리를 만들기만 하면 됩니다. 이 디렉토리의 파일로 드러난 인터페이스는 RPC call 인터페이스로 사용 될 수 있습니다.
 
 예를들어, 플레이어가 게임에서 나갑니다:
 
