@@ -9,7 +9,7 @@ Pomelo is also suitable for realtime web application, its distributed architectu
 The following is the composition of Pomelo:
 
 ### 포멜로(Pomelo)는 무엇인가요?
-포멜로는 Node.js.을 위한 빠르고, 규모 가변적인, 분산 게임 서버 프레임 워크입니다. 라이브러리와 도구를 포함하며 기본 개발 프레임워크와 관련된 많은 컴포넌트를 제공합니다. 포멜로는 실시간 웹 응용 프로그램에 적합한데, 포멜로의 분산 아키텍처는 다른 실시간 웹 프레임워크보다 규모 가변적(Scale)입니다.
+포멜로는 Node.js.을 위한 빠르고, 규모 가변적인, 분산 게임 서버 프레임 워크입니다. 라이브러리와 도구를 포함하며 기본 개발 프레임워크와 많은 관련 컴포넌트를 제공합니다. 포멜로는 실시간 웹 응용 프로그램에 적합한데, 포멜로의 분산 아키텍처는 다른 실시간 웹 프레임워크보다 규모 가변적(Scale)입니다.
 
 다음은 포멜로의 구성입니다:
 
