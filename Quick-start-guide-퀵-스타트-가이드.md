@@ -231,6 +231,11 @@ server should be exactly the same.
 
 Here are some references about 'ssh agent forward':
 
+* [Getting Started with SSH](http://kimmo.suominen.com/docs/ssh/)
+* [What is an SSH Agent](http://en.wikipedia.org/wiki/Ssh-agent)
+* [How SSH Agent Forwarding Works](http://unixwiz.net/techtips/ssh-agent-forwarding.html)
+* [What are deploy keys?](https://help.github.com/articles/managing-deploy-keys)
+
 ## production 환경의 프로젝트
 
 만약 multi-server 환경이라면, 모든 서버는 "ssh agent forward"를 지원 할 뿐만 아니라, 각 서버의 프로젝트 디렉토리 구조는 정확하게 일치합니다.
