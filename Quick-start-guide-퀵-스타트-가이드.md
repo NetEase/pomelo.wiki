@@ -148,6 +148,20 @@ The followings are detail definition of each fields:
 * headUsed: the used heap size of server(Unit: Megabytes)
 * uptime: the duration since this server started(Unit: Minute)
 
+### 서버 상태 질의하기
+
+`pomelo list`명령어로 서버 상태를 질의할 수 있으며, 다음과 같은 예시의 결과가 보여집니다:
+
+![test](http://pomelo.netease.com/resource/documentImage/pomeloList.png)
+
+다음은 각 필드의 세부 사항입니다:
+
+* serverId: 설정과 같은 서버 id
+* serverType: 설정과 같은 서버 type
+* pid: 서버에 해당하는 프로세스 pid
+* headUsed: 서버의 사용 heap 크기 (단위: 메가바이트)
+* uptime: 서버가 시작된 이후 소요 시간(단위: 분)
+
 ### Shutdown project
 
 Both command `pomelo stop` and `pomelo kill` can shutdown the project. The command `pomelo stop` is recommended for some
@@ -159,6 +173,16 @@ reasons as follows:
  
 Please avoid the way with command `pomelo kill` in production environment for it killing process without any remedies. 
 
+### 프로젝트 종료하기
+
+`pomelo stop`과 `pomelo kill` 명령어 둘 다 프로젝프를 종료할 수 있습니다. `pomelo stop`명령어를 다음 몇가지 이유로 권장합니다:
+
+* front-end servers disconnect to keep players from coming in 
+* 특정 순서로 모든 서버를 닫을 수 있는 게임 로직 이점
+* 플레이 정보를 시간별로 데이터베이스에 저장하는 데이터 무결성을 보장
+ 
+어떠한 개선 사항없이 프로세스를 죽이기 위해서 production 환경에서 `pomelo kill`명령어를 쓰는 방법은 꼭 피하세요.
+
 ## AdminConsole
 
 AdminConsole is a powerful tool which can monitor the project and get valuable information. You can do the following things with adminConsole.
@@ -166,6 +190,14 @@ AdminConsole is a powerful tool which can monitor the project and get valuable i
 * Monitor server status, logs, online users and scene data etc.
 * Get related information with scripts flexibly.
 * Trace and analyze memory stack, CPU consumption 
+
+## 관리 콘솔 (AdminConsole)
+
+adminConsole 은 프로젝트를 모니터링하고 유용한 정보를 얻을 수 있는 강력한 도구 입니다. adminConsole로 다음을 할 수 있습니다.
+
+* 서버 상태, 로그, 접속 유저, 화면 데이터 등 모니터하기
+* 스크립트로 유연하게 관련 정보 얻기
+* 메모리 스택, CPU 점유율 추적하고 분석하기
 
 ### Install adminConsole
 
@@ -178,12 +210,32 @@ AdminConsole is a powerful tool which can monitor the project and get valuable i
 >node app
 
 Open the console by visiting website of 'http://localhost:7001' with browser which supports websocket. If any port conflicts, please fix configuration in 'config/admin.json'.The system closes the admin console module in default, so you need to open it in game-server/app.js and add the code app.enable('systemMonitor'). You can refer to the source code of lordofpomelo in detail.
+
+### adminConsole 설치하기
+
+>git clone https://github.com/NetEase/pomelo-admin-web.git
+
+>cd pomelo-admin-web
+
+>npm install -d
+
+>node app
+
+websocket이 지원되는 브라우저로 'http://localhost:7001' 접속하고 콘솔을 열어 주세요. 만약 포트 충돌이 발생하면, 'config/admin.json'의 설정을 수정하세요. 시스템은 디폴트로 관리 콘솔 모듈을 닫기 때문에, `game-server/app.js`을 열고
+`app.enable('systemMonitor')`코드를 추가할 필요가 있습니다. lordofpomelo 소스 코드의 세부사항을 참고 할 수 있습니다. 
+
 ## Project in production environment
 
 If multi-server environment, not only all the servers should support "ssh agent forward", but also the project directory structure of each
 server should be exactly the same.
 
 Here are some references about 'ssh agent forward':
+
+## production 환경의 프로젝트
+
+만약 multi-server 환경이라면, 모든 서버는 "ssh agent forward"를 지원 할 뿐만 아니라, 각 서버의 프로젝트 디렉토리 구조는 정확하게 일치합니다.
+
+'ssh agent forward'에 관한 참고 사항입니다:
 
 * [Getting Started with SSH](http://kimmo.suominen.com/docs/ssh/)
 * [What is an SSH Agent](http://en.wikipedia.org/wiki/Ssh-agent)
