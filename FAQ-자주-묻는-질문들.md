@@ -4,7 +4,7 @@
 
 * c++ 언어와 같은 전통적인 언어와 비교해서 노드는 성능 이슈가 있나요 ?
 
-> 노드는 매우 빠름 크롬 v8 자바스크립트 엔진에 내장 됩니다. 노드의 IO 장점은 다른 전통 언어 보다 훨씬 놀랍다. 유일한 단점인 연산 집중 문제를 다루는 것인데, 잘 디자인된 아키텍처로 해결할 수 있습니다. 
+> 노드는 매우 빠름 크롬 v8 자바스크립트 엔진에 내장 됩니다. 
 
 * Do I have to develop using node.js on the server side because of using pomelo framework?
 
