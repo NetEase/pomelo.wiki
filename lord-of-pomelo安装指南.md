@@ -41,7 +41,7 @@ Lordofpomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在线
 `mysql> source ./game-server/config/schema/Pomelo.sql;
 
 ## 修改数据库配置
-数据库配置文件为./game-server/shared/config/mysql.json
+数据库配置文件为./shared/config/mysql.json
 ```json
 
     {
