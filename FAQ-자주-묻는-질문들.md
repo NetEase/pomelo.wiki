@@ -4,25 +4,41 @@
 
 * c++ 언어와 같은 전통적인 언어와 비교해서 노드는 성능 이슈가 있나요 ?
 
-> 노드는 매우 빠름 크롬 v8 자바스크립트 엔진에 내장 됩니다. 
+> 노드는 매우 빠른 크롬 v8 자바스크립트 엔진에 내장 됩니다. Node.js 의 IO 이점은 다른 전통적인 언어 보다 더 놀랍습니다. 유일한 단점인 연산 집약 문제들을 다루는 일은 잘 설계된 아키텍처로 해결할 수 있습니다. 실제 게임 개발에서 Node.js는 전통적인 언어 보다 성능이 좋습니다.
 
 * Do I have to develop using node.js on the server side because of using pomelo framework?
 
 > At present, pomelo does not support multi-language extension. But the language which can be compiled to js 
 like coffeescript is ok.  
 
+* 포멜로 프레임워크를 이용하기 위해서는 Node.js를 사용해서 개발해야 하나요?
+
+> 현재, 포멜로은 다중 언어 확장을 지원하지 않습니다. 그러나 coffeescript와 같이 js로 컴파일 될 수 있는 언어는 ok입니다.
+
 * What operating system do pomelo framework support?
 
 > Linux, Windows and Mac os.
+
+* 어떤 운영 체제가 포멜로 프레임 워크를 지원합니까?
+
+> 리눅스(Linux), 윈도우즈(Windows), 맥(Mac) 운영체제.
 
 * Does pomelo framework work well in project without javascript on client side?
 
 > Yes, it does. Almost all client languages are supported by pomelo because it is built on socket.io,  which supports clients of almost all languages. You can read reference in [wiki of socket.io](https://github.com/LearnBoost/socket.io/wiki) 
 
+* 포멜로 프레임워크는 클라이언트 측에 자바스크립트가 없는 프로젝트에서도 잘 작동합니까?
+
+> 네, 그렇습니다. 거의 모든 언어의 클라이언트를 지원하는 socket.io를 내장하고 있기 때문에 포멜로는 거의 모든 클라이언트 언어로 지원 됩니다. [위키 socket.io](https://github.com/LearnBoost/socket.io/wiki)에 있는 참고 사항을 읽어보세요.
+
 * Is there any difference between `pomelo start` and `cd game-server && node app` to start game server?
 
 > Generally, `pomelo start` is recommended because it records the started server states like daemon and production/development mode, and `pomelo stop` will work 
 well to shutdown all the servers. if you use `cd game-server && node app`, there may be port conflicts when restart a new project because the servers are not thoroughly killed.
+
+* 게임 서버를 시작할 때 `pomelo start`와 `cd game-server && node app`의 차이점이 있나요?
+
+> 일반적으로, deamon과 production/development 모드와 같이 시작된 서버 상태를 기록하기 때문에 `pomelo start`를 권장하고, `pomelo stop`은 모든 서버를 중지하는 하는 일을 잘 작동합니다. 만약 `cd game-server && node app`를 사용하면, 서버가 확실히 죽지 않아 재시작 했을 때 포트 충돌이 발생할 수 있습니다.
 
 * How can I deal with the port conflicts caused by project already running in the backgroud?
 
