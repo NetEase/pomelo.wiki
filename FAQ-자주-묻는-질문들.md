@@ -72,15 +72,32 @@ parameters to connector server:
 > By default, the project runs in development environment. If running in production environment,
 the project needs start parameter 'production'. And the parameter '--daemon' can make the project run in background, which requires the module 'forever' be installed
 
+* development와 production 환경의 차이점은 무엇인가요?
+
+> 기본적으로, 프로젝트는 development 환경에서 실행합니다. production 환경에서 실행 한다면, 프로젝트를 시작하는데  'production' 파라메터가 필요합니다. 그리고 설치된 'forever' 모듈이 필요한 '--daemon' 파라메터는 프로젝트를 백그라운드에서 실행되게 합니다.
+
 * How can you extend servers in production environment?
 
 > If you just want to extend server numbers, you can simply add the server configuration to './game-server/config/server.json'. If you want to divide some business logic to other servers, things will be a little complicated. 
+
+* 어떻게 production 환경에서 서버를 확장 할 수 있나요?
+
+> 만약 서버의 숫자만 늘리고 싶다면, 간단하게 서버 설정 './game-server/config/server.json'을 추가 하세요. 만약에 비즈니스 로직을 다른 서버로 나누고 싶다면, 조금 복잡해 집니다.
 
 * What can I do if I can not login to the game lordofpomelo in local deployment?
 
 > Please checkout your browser and make sure it supports websocket which can be tested in the website of http://websocketstest.com.
 If any port conflicts, please modify the configuration file './game-server/config/server.json'.
 
+* 로컬에서 lordofpomelo 게임에 로그인 할 수 없는데 무엇을 해야하나요?
+
+> 브라우저를 확인하고, http://websocketstest.com 웹사이트에서 테스트 할 수 있는 websocket 지원 여부를 알아보세요.
+만약에 포트 충돌이라면, './game-server/config/server.json' 설정 파일을 수정하세요.
+
 * How do I contribute to pomelo?
 
 > Welcome anyone contribute code to pomelo, we will put your name on the contributor list. You can follow us on github, and contribute code or modules to pomelo project.
+
+* 어떻게 포멜로에 기여할 수 있나요?
+
+포멜로에 코드 기여는 누구나 환영합니다. 당신의 이름을 기여자 목록에 올릴 것입니다. 우리의 github에 팔로우 할 수 있으며, 포멜로 프로젝트에 코드나 모듈을 기여할 수 있습니다.
