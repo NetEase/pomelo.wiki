@@ -43,12 +43,24 @@ well to shutdown all the servers. if you use `cd game-server && node app`, there
 * How can I deal with the port conflicts caused by project already running in the backgroud?
 
 > If the servers run in development mode, you can use ‘pomelo kill’ or ‘pomelo kill –force’ to kill the background processes. If in production mode, you should use ‘pomelo stop’ which is more safer.
+
+* 백그라운드에서 이미 실행되고 있는 프로젝트에 의해서 발생하는 포트 충돌을 어떻게 다뤄야 하나요?
  
+> 만약에 서버를 development 모드로 실행하면, `pomelo kill` 또는 `pomelo kill –force`를 백그라운드 프로세스를 죽이는데 사용할 수 있습니다. 만약에 production 모드라면, 좀 더 안전한 `pomelo stop`를 사용할 수 있습니다.
 
 * How to add parameters to command line for some process?
 
 > Modify configuration file './game-server/config/server.json' and add parameters to target server. For instance, you can add 
 parameters to connector server:
+
+```json
+ {"connector":[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
+"args":"--debug=[port] --trace --prof --gc"}]}
+```
+
+* 커맨드라인에 프로세스 파라메터를 어떻게 추가하나요?
+
+> `./game-server/config/server.json` 설정 파일을 수정하고, 타겟 서버에 파라메서들을 추가하세요. 예를들어 컨넥터 서버를 위한 파라메터를 추가한 것입니다.
 
 ```json
  {"connector":[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
