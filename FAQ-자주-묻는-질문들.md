@@ -2,22 +2,17 @@
 
 > node.js는 상당히 빠른 크롬 v8 자바스크립트 엔진 기반으로 작성되었습니다. IO 측면에서 node.js의 장점은 굉장한 것으로, 기존의 다른 언어에 비해 우수합니다. 단점이 하나 있다면 그것은 컴퓨팅 작업이 많은 작업(compute-intensive)에서 나타나는데, 이것은 우수한 아키텍쳐 설계로써 해결될 수 있습니다. 실제 게임 개발에서 느낀 우리의 경험 상, node.js 플랫폼은 기존의 다른 언어에 비해 우수합니다.
 
-* c++ 언어와 같은 전통적인 언어와 비교해서 노드는 성능 이슈가 있나요 ?
+* pomelo 프레임워크는 서버 사이드에서 node.js 밖에 지원하지 않습니까?
 
-> 노드는 매우 빠름 크롬 v8 자바스크립트 엔진에 내장 됩니다. 
+> 현재, pomelo는 다중 언어 확장을 지원하지 않습니다. 하지만 자바스크립트로 컴파일되는 coffeescript와 같은 언어를 사용할 수 있습니다.
 
-* Do I have to develop using node.js on the server side because of using pomelo framework?
+* pomelo 프레임워크가 지원하는 운영체제는 무엇입니까?
 
-> At present, pomelo does not support multi-language extension. But the language which can be compiled to js 
-like coffeescript is ok.  
+> 리눅스, 윈도우즈와 Mac os 가 있습니다.
 
-* What operating system do pomelo framework support?
+* pomelo 프레임워크는 클라이언트 사이드에서 자바스크립트를 사용하지 않는 경우에도 잘 작동합니까?
 
-> Linux, Windows and Mac os.
-
-* Does pomelo framework work well in project without javascript on client side?
-
-> Yes, it does. Almost all client languages are supported by pomelo because it is built on socket.io,  which supports clients of almost all languages. You can read reference in [wiki of socket.io](https://github.com/LearnBoost/socket.io/wiki) 
+> 그렇습니다. pomelo는 여러 언어로 작성된 대부분의 클라이언트에서 지원하는 socket.io 를 기반으로 작성되었기 때문에 거의 모든 클라이언트 언어 상에서 사용이 가능합니다. [wiki of socket.io](https://github.com/LearnBoost/socket.io/wiki) 에서 관련 정보를 확인할 수 있습니다.
 
 * Is there any difference between `pomelo start` and `cd game-server && node app` to start game server?
 
