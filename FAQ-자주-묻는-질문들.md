@@ -1,6 +1,6 @@
-* Are there any performance issues with nodejs comparing to traditional languages like c++ etc ?
+* c++ 언어와 같은 전통적인 언어와 비교해서 node.js는 성능 이슈가 있나요?
 
-> Node.js is built on chrome's v8 javascript engine which is fairly fast. The io advantage of node.js is amazing, which is better than any traditional language. The only disadvantage is dealing with compute-intensive problems, which we can solve with a well-designed architecture. In our actual game development, node.js performs better than the traditional languages.
+> node.js는 상당히 빠른 크롬 v8 자바스크립트 엔진 기반으로 작성되었습니다. IO 측면에서 node.js의 장점은 굉장한 것으로, 기존의 다른 언어에 비해 우수합니다. 단점이 하나 있다면 그것은 컴퓨팅 작업이 많은 작업(compute-intensive)에서 나타나는데, 이것은 우수한 아키텍쳐 설계로써 해결될 수 있습니다. 실제 게임 개발에서 느낀 우리의 경험 상, node.js 플랫폼은 기존의 다른 언어에 비해 우수합니다.
 
 * c++ 언어와 같은 전통적인 언어와 비교해서 노드는 성능 이슈가 있나요 ?
 
