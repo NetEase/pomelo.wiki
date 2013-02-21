@@ -14,14 +14,16 @@
 
 > 그렇습니다. pomelo는 여러 언어로 작성된 대부분의 클라이언트에서 지원하는 socket.io 를 기반으로 작성되었기 때문에 거의 모든 클라이언트 언어 상에서 사용이 가능합니다. [wiki of socket.io](https://github.com/LearnBoost/socket.io/wiki) 에서 관련 정보를 확인할 수 있습니다.
 
-* 게임 서버를 시작시킬 때 pomelo start 커맨드와 cd game-server && node app 상에 차이가 있습니까?
+* Is there any difference between `pomelo start` and `cd game-server && node app` to start game server?
 
-> 대개의 경우에 `pomelo start` 를 추천합니다. `pomelo start`는 daemon 그리고 production/development 모드와 같은 시작되는 서버의 정보를 기록하고, 또한 `pomelo stop` 이 모든 서버를 잘 중지(shutdown)시킬 수 있기 때문입니다. 만약 `cd game-server && node app` 를 사용할 경우에는, 모든 서버가 완전히 멈추지 않기 때문에 서버를 다시 시작시킬 때 포트 상의 충돌이 있을 수 있습니다.
+* 게임 서버를 시작시킬 때 `pomelo start` 커맨드와 `cd game-server && node app` 상에 차이가 있습니까?
+
+> 대개의 경우에 'pomelo start' 를 추천합니다. 'pomelo start'는 daemon 그리고 production/development 모드와 같은 시작되는 서버의 정보를 기록하고, 또한 `pomelo stop` 이 모든 서버를 잘 중지(shutdown)시킬 수 있기 때문입니다. 만약 `cd game-server && node app`를 사용할 경우에는, 모든 서버가 완전히 멈추지 않기 때문에 서버를 다시 시작시킬 때 포트 상의 충돌이 있을 수 있습니다.
 
 * 기존에 이미 백그라운드에서 돌고 있던 프로젝트로 인해서 생기는 포트 상의 충돌은 어떻게 해결할 수 있습니까?
 
-> 만약 서버가 development 모드라면, `pomelo kill` 또는 `pomelo kill –force` 명령어로 백그라운드 프로세스를 정지시킬 수 있습니다. production 모드에서는 `pomelo stop` 커맨드가 보다 안전합니다.
- 
+> 만약 서버가 development 모드라면, ‘pomelo kill’ 또는 ‘pomelo kill –force’ 명령어로 백그라운드 프로세스를 정지시킬 수 있습니다. production 모드에서는 ‘pomelo stop’ 커맨드가 보다 안전합니다.
+
 * How to add parameters to command line for some process?
 
 > Modify configuration file './game-server/config/server.json' and add parameters to target server. For instance, you can add 
