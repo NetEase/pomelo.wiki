@@ -24,30 +24,28 @@
 
 > 만약 서버가 development 모드라면, ‘pomelo kill’ 또는 ‘pomelo kill –force’ 명령어로 백그라운드 프로세스를 정지시킬 수 있습니다. production 모드에서는 ‘pomelo stop’ 커맨드가 보다 안전합니다.
 
-* How to add parameters to command line for some process?
+* 특정 프로세스에 대하여 커맨드 라인 패러미터를 줄 수 있는 방법이 있나요?
 
-> Modify configuration file './game-server/config/server.json' and add parameters to target server. For instance, you can add 
-parameters to connector server:
+> './game-server/config/server.json' 안에서 타겟 서버에 대해 패러미터를 설정하면 됩니다. 예를 들어, connect 서버에 패러미터를 다음과 같이 추가할 수 있습니다: 
 
 ```json
  {"connector":[{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "wsPort":3050, 
 "args":"--debug=[port] --trace --prof --gc"}]}
 ```
 
-* What is the difference between development and production environment?
+* development 모드와 production 모드의 다른 점은 무엇입니까?
 
-> By default, the project runs in development environment. If running in production environment,
-the project needs start parameter 'production'. And the parameter '--daemon' can make the project run in background, which requires the module 'forever' be installed
+> Default로는 프로젝트는 development 환경에서 동작합니다. production 환경에서 동작시키기 위해서는 start 커맨드에 'production' 패러미터를 추가해야 합니다. 또한 --daemon 옵션은 프로젝트가 백그라운드에서 작동을 하게 하는데, 이를 위해서는 'forever' 모듈이 미리 설치되어 있어야 합니다.
 
-* How can you extend servers in production environment?
+* production 환경에서 서버를 확장하는 방법은 무엇입니까?
 
-> If you just want to extend server numbers, you can simply add the server configuration to './game-server/config/server.json'. If you want to divide some business logic to other servers, things will be a little complicated. 
+> 서버의 수를 확장하고자 한다면, 간단하게 './game-server/config/server.json' 파일에서 서버 설정을 추가하면 됩니다. 만약 비즈니스 로직을 다른 서버로 나눈다면, 그것은 어느 정도 복잡한 작업이 필요합니다.
 
-* What can I do if I can not login to the game lordofpomelo in local deployment?
+* local에서 deploy한 lordofpomelo에 로그인할 수 없다면 어떠한 해결책이 있습니까?
 
-> Please checkout your browser and make sure it supports websocket which can be tested in the website of http://websocketstest.com.
-If any port conflicts, please modify the configuration file './game-server/config/server.json'.
+> 브라우저 설정을 다시 한번 확인해보십시오. 브라우저는 websocket을 지원할 수 있어야 합니다. websocket 지원 여부는 http://websocketstest.com 에서 확인 가능합니다.
+포트 충돌이 일어날 경우에는, './game-server/config/server.json' 설정 파일을 수정하십시오.
 
-* How do I contribute to pomelo?
+* pomelo 프로젝트에 기여할 방법이 있습니까?
 
-> Welcome anyone contribute code to pomelo, we will put your name on the contributor list. You can follow us on github, and contribute code or modules to pomelo project.
+> pomelo 프로젝트에 대한 코드 수정은 언제나 환영입니다. 참여자의 이름은 contributor list에 등록됩니다. github에서 우리 프로젝트를 follow 하고, 코드 혹은 모듈을 수정하세요.
