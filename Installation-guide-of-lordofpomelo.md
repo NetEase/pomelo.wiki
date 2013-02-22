@@ -33,7 +33,7 @@ Create database with file './game-server/config/schema/Pomelo.sql'.
 
 ### Modify database configuration
 
-The database configuration file is ‘/game-server/config/mysql.json', and you can modify corresponding parameters according to your own configuration.
+The database configuration file is ‘/lordofpomelo/shared/config/mysql.json', and you can modify corresponding parameters according to your own configuration.
 ```json
 
     {
