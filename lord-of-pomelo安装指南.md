@@ -24,7 +24,7 @@ Lordofpomelo 是一个基于pomelo游戏框架开发的MMORPG(大型多人在线
 安装依赖包：
 `sh npm-install.sh`(Windows: `npm-install.bat`)
 
-### 安装 客户端 components
+## 安装 客户端 components
 `cd web-server && sh bin/component.sh`   
 
 # 创建mysql数据库
