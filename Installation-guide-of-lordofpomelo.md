@@ -21,6 +21,9 @@ players concurrent access in one scene and shorten the response time to 200 mill
 
 `cd lordofpomelo && sh npm-install.sh`
 
+### Install components
+`cd lordofpomelo/web-server && sh bin/component.sh`  
+
 ## Create database
 
 Create database with file './game-server/config/schema/Pomelo.sql'.
@@ -150,7 +153,6 @@ This is the most common configuration composed of IMAGE_URL, GATE_HOST and GATE_
 
 Not only can you create a new account, but also use account of github, google, facebook, twitter and sina weibo after authorized
 to access to lordofpomelo. Of course, you should get the authority and modify the configuration parameters locating in './web-server/config/oauth.json'.
-
 
 
 
