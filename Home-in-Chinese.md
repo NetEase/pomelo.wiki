@@ -28,6 +28,7 @@
 
 * [node.js之网游服务器实践](http://www.infoq.com/cn/articles/nodeJs-online-game)
 * [深入浅出node.js游戏服务器开发1---基础架构与框架介绍](http://www.infoq.com/cn/articles/game-server-development-1)
+* [深入浅出Node.js游戏服务器开发2--分布式聊天服务器搭建] (http://www.infoq.com/cn/articles/game-server-development-2)
 
 ### 演示
 
