@@ -110,6 +110,10 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 
 >node app
 
+如果你的linux系统未安装sysstat， 先执行以下命令
+
+>apt-get install sysstat
+
 浏览器中访问： http://localhost:7001， 就可以打开管理控制台界面。
 如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome。系统默认是将监控禁掉了，如果需要开启可以在game-server/app.js配置app.enable('systemMonitor')，具体可以参考lordofpomelo源码。
 # production环境背景知识
