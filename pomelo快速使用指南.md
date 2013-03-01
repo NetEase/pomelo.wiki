@@ -99,6 +99,8 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 * 运用脚本灵活获取相关游戏数据。
 * 运用profiler对项目中各个服务器的内存堆栈及cpu消耗动态实时跟踪和分析。
 
+管理控制台会对系统内存、cpu等信息搜集，请确保操作系统(linux)安装了sysstat工具集，参加命令`apt-get install sysstat`.
+
 ## 安装管理控制台
 >git clone https://github.com/NetEase/pomelo-admin-web.git
 
