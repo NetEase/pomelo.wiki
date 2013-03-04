@@ -68,10 +68,11 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 + dict - route字段压缩的映射表
 + protos - protobuf压缩的数据定义
 
-
 握手的流程如下：
 
+![handshake](/Users/chang/Documents/drawing/pomelo-handshake.png)
 
+当底层连接建立后，客户端向服务器发起握手请求，并附带必要的数据。服务器检验握手数据后，返回握手响应。如果握手成功，客户端向服务器发送一个握手ack，握手阶段至此成功结束。
 
 ####心跳
 
@@ -79,7 +80,11 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 
 心跳的流程如下：
 
+![heartbeat](/Users/chang/Documents/drawing/pomelo-heartbeat.png)
 
+服务器可以配置心跳时间间隔。当握手结束后，服务器发起第一个心跳。服务器和客户端收到心跳包后，延迟心跳间隔的时间后再向对方发送一个心跳包。
+
+心跳超时时间为2倍的心跳间隔时间。服务器检测到心跳超时并不会主动断开客户端的连接。客户端检测到心跳超时，可以根据策略选择是否要主动断开连接。
 
 ####数据
 
