@@ -22,6 +22,9 @@ app.configure('production|development', 'connector', function(){
     heartbeat: 3,
     useDict: true,
     useProtobuf: true,
+    checkVersion: function(version) {
+    	// check the version and return true or false
+    },
     handshake: function(msg, cb){
       cb(null, {/* message pass to client in handshake phase */});
     }
@@ -35,6 +38,7 @@ app.configure('production|development', 'connector', function(){
 + heartbeat - 客户端与服务器的心跳间隔。不指定则表示不需要心跳。具体心跳流程在协议文档心跳小结介绍。
 + useDict - 是否进行route字典压缩，默认为false。具体字典压缩原理请参考协议文档字典压缩小结。
 + useProtobuf - 是否对协议内容进行protobuf压缩，默认为false。protobuf的流程请参考协议文档protobuf压缩小结。
++ checkVersion - 可选的客户端鉴定函数。如果设置该字段，则要求客户端在握手阶段*必须*传递其版本号给服务器，并通过此函数来鉴定该版本客户端是否适用。如果该函数的返回值为false，则拒绝该客户端的后续操作。
 + handshake - 可选的握手函数，在客户端和服务器握手过程中被调用，用来在握手阶段向客户端传递自定义的信息。
 
 ###1.3 不同connector的共存
