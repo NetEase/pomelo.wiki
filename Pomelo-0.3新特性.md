@@ -1,16 +1,17 @@
+
 #Pomelo 0.3版本新特性
 
-##新协议支持
+##1 新协议支持
 
 0.3版Pomelo开始支持二进制协议，并支持对请求route的字典压缩和请求内容进行protobuf压缩。0.3版同时兼容以前版本基于socket.io的通讯协议。通过在应用中配置不同的connector component来实现协议的切换或共存。
 
 目前Pomelo服务器提供两类connector：sioconnector和hybridconnector，分别对于基于socket.io和二进制的通讯。
 
-###sioconnector
+###1.1 sioconnector
 
 支持基于socket.io的通讯协议，也是Pomelo框架默认采用的connector（主要是兼容老版本）。之前基于socket.io的服务器和客户端代码不用修改就可以使用。
 
-###hybridconnector
+###1.2 hybridconnector
 
 支持socket和websocket，使用二进制通讯协议，并且支持route字典压缩和protobuf压缩的connector，需要在app.js中显式配置。以下是一个hybridconnector的配置例子：
 
@@ -36,7 +37,7 @@ app.configure('production|development', 'connector', function(){
 + useProtobuf - 是否对协议内容进行protobuf压缩，默认为false。protobuf的流程请参考协议文档protobuf压缩小结。
 + handshake - 可选的握手函数，在客户端和服务器握手过程中被调用，用来在握手阶段向客户端传递自定义的信息。
 
-###不同connector的共存
+###1.3 不同connector的共存
 
 不同的connector可以在同一个项目中共存，支持不同的客户端连接，只要配置不同的前端服务器，监听不同的端口即可。例如：
 
@@ -75,7 +76,7 @@ servers.json的配置
 
 关于Pomelo二进制协议的具体格式，请参考[Pomelo协议文档](#)。
 
-##动态服务器扩展
+##2 动态服务器扩展
 Pomelo 0.3版开始支持动态增加和移除服务器进程机制，并提供相应的命令行工具。每台新增的服务器都会连接到master服务器上进行注册。Master再将新服务器的信息广播给集群中的所有服务器进程。原有的服务器进程再对新增服务器事件进行响应。
 
 当一个服务器进程接收到一个新增服务器的消息后，会将该服务器信息保存到本地的app上下文中，之后可以通过`app.getServers`等系列方法查看到新服务器的信息，从而影响之后的消息路由。
@@ -90,9 +91,9 @@ Pomelo 0.3版开始支持动态增加和移除服务器进程机制，并提供�
 
 TODO
 
-##其他新特性
+##3 其他新特性
 
-###servers.json配置文件的修改
+###3.1 servers.json配置文件的修改
 
 随着Pomelo支持协议的增多，配置文件原先定义的`wsPort`（代表websocket port）已不适用，现调整为`clientPort`。并新增一个字段frontend来标识该服务器是否是前端服务器，前端服务器*必须*设置该字段为true，后端服务器可以不设置或设置成false。
 
@@ -117,7 +118,7 @@ gate服务器配置：
 
 服务器代码中有依赖到配置信息`wsPort`的地方也需要做相应的调整。[lordofpomelo](https://github.com/NetEase/lordofpomelo)中的[gateHandler](https://github.com/NetEase/lordofpomelo/blob/master/game-server/app/servers/gate/handler/gateHandler.js#L29)中的`res.wsPort`需要改为`res.clientPort`。
 
-###新增channel广播接口
+###3.2 新增channel广播接口
 
 `ChannelService`新增`broadcast`接口，适用于给全世界广播的场景。该接口会将消息推送到指定类型的所有前端服务器进程，再由后者将消息推送给连接的所有客户端。
 
@@ -133,7 +134,7 @@ app.get('channelService').broadcast(frontendType, route, msg, bindedClient, func
 });
 ```
 
-###新增session获取接口
+###3.3 新增session获取接口
 
 `LocalSessionService`新增根据session id获取`localSession`接口`get`和根据user id获取`localSession`接口`getByUid`。
 
@@ -153,6 +154,6 @@ app.get('localSessionService').getByUid(frontendId, uid, function(err, localSess
 
 ```
 
-###客户端build系统
+###3.4 客户端build系统
 
 TODO
