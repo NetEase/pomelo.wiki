@@ -13,7 +13,9 @@ Package协议主要用来封装在面向连接的二进制流的通讯协议（�
 
 Package分为header和body两部分。Header描述package包的类型和包的长度，body则是需要传输的数据内容。具体格式如下：
 
-![pomelo package](/Users/chang/Documents/drawing/pomelo_package.png)
+<center>
+![pomelo package](http://pomelo.netease.com/resource/documentImage/pomelo-package.png)
+</center>
 
 + type - package类型，1个byte，取值如下。
 	* 0x01: 客户端到服务器的握手请求以及服务器到客户端的握手响应
