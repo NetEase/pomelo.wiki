@@ -37,7 +37,8 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 ```
 {
   'sys': {
-    'version': '1.1.1'
+    'version': '1.1.1',
+    'type': 'js-websocket'
   }, 
   'user': {
   	// any customized request data
@@ -45,7 +46,8 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 }
 ```
 
-+ sys.version - 客户端的版本号。与所连接的服务器的要求有关。有的服务器要求鉴别适用的客户端版本号，如果不提供该字段或版本号过低，则无法执行后续流程。
++ sys.version - 客户端的版本号。每个客户端SDK的每一个版本都有一个固定的版本号。在握手阶段客户端将该版本号上传给服务器，服务器可以由此来判断当前客户端是否合适与服务器通讯。
++ sys.type - 客户端的类型。可以通过客户端类型和版本号一起来确定客户端是否合适。
 
 握手响应：
 
@@ -70,7 +72,9 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 
 握手的流程如下：
 
-![handshake](/Users/chang/Documents/drawing/pomelo-handshake.png)
+<center>
+![handshake](http://pomelo.netease.com/resource/documentImage/pomelo-handshake.png)
+</center>
 
 当底层连接建立后，客户端向服务器发起握手请求，并附带必要的数据。服务器检验握手数据后，返回握手响应。如果握手成功，客户端向服务器发送一个握手ack，握手阶段至此成功结束。
 
@@ -80,7 +84,9 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 
 心跳的流程如下：
 
-![heartbeat](/Users/chang/Documents/drawing/pomelo-heartbeat.png)
+<center>
+![heartbeat](http://pomelo.netease.com/resource/documentImage/pomelo-heartbeat.png)
+</center>
 
 服务器可以配置心跳时间间隔。当握手结束后，服务器发起第一个心跳。服务器和客户端收到心跳包后，延迟心跳间隔的时间后再向对方发送一个心跳包。
 
