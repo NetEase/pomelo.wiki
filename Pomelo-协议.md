@@ -95,5 +95,26 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 当服务器主动断开客户端连接时（如：踢掉某个在线玩家），会先向客户端发送一个控制消息，然后再断开连接。客户端可以通过这个消息来判断是否是服务器主动断开连接的。
 
 ###Pomelo Message
+Message 协议的主要作用是封装消息头，包括route和消息类型两部分，不同的消息类型有着不同的消息头。
 
-TODO
+#### Message 头格式
+消息头分为三部分，flag，message id，route。如下图所示：
+
+从上图可以看出，Pomelo消息头是可变的，会根据具体的消息类型和内容而改变。其中，flag位是必须的，占用一个byte，它决定了后面的消息类型和内容的格式。message id和route则是可选的，具体的长度要根据实际内容和flag来决定。
+##### 标志位Flag
+Flag占用Message头的第一个byte，其内容如下
+现在只用到了其中的4个bit，这四个bit包括两部分，占用4个字节的message type字段和占用1个字节的route标识，其中：
+* message type用来标识消息类型,范围为0～7，现在消息共有四类，request，notify，response，push，值的范围是0～3。不同的消息类型有着不同的消息内容，下面会有详细分析。
+* 最后一位的route表示route是否压缩，影响route字段的长度。
+这两部分之间相互独立，互不影响。
+#####消息类型Message Type 解析
+Message type与消息类型的关系如下表：
+
+不同的消息类型对应着不同的消息头，具体的对应关系如下图：
+
+#####Route标志位
+route主要分为压缩和未压缩两种，由flag的最后一位（route位）指定，当flag中的route标志为0时，表示未压缩的route，为1则表示是压缩route。route通过系统生成和用户自定义的字典进行压缩，具体内容见（pomelo压缩协议-字典压缩）。
+
+上图是不同的flag标志对应的route字段的内容：
+* flag的最后一位为1时，后面跟的是一个uInt16表示的route字典编号，需要通过查询字典来获取route。
+* flag最后一位为0是，后面第一位unt8的byte，用来表示route的字节长度。之后是通过utf8编码后的route，其长度就是前面一位byte的uInt8的值。
