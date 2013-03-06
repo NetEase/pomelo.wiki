@@ -7,7 +7,10 @@ Pomelo的二进制协议包含两层编码：package和message。Message层主�
 
 Pomelo协议层的结构如下图所示：
 
+<center>
 ![Pomelo Protocol](http://pomelo.netease.com/resource/documentImage/protocol/Data transport.png)
+</center>
+
 ###Pomelo Package
 
 Package协议主要用来封装在面向连接的二进制流的通讯协议（如：tcp）上的Pomelo数据包。Package分为控制包和数据包两种类型。前者用来实现Pomelo应用层面的控制流程，包括客户端和服务器的握手，心跳和服务器主动断开连接的通知等控制信息。后者则是用来在客户端和服务器之间传输应用数据。
@@ -117,7 +120,9 @@ Message 协议的主要作用是封装消息头，包括route和消息类型两�
 ##### 标志位Flag
 Flag占用Message头的第一个byte，其内容如下
 
+<center>
 ![flag](http://pomelo.netease.com/resource/documentImage/protocol/MessageFlag.png)
+</center>
 
 现在只用到了其中的4个bit，这四个bit包括两部分，占用4个字节的message type字段和占用1个字节的route标识，其中：
 * message type用来标识消息类型,范围为0～7，现在消息共有四类，request，notify，response，push，值的范围是0～3。不同的消息类型有着不同的消息内容，下面会有详细分析。
@@ -127,16 +132,22 @@ Flag占用Message头的第一个byte，其内容如下
 #####消息类型Message Type 解析
 Message type与消息类型的关系如下表：
 
+<center>
 ![Message Type](http://pomelo.netease.com/resource/documentImage/protocol/MessageType.png)
+</center>
 
 不同的消息类型对应着不同的消息头，具体的对应关系如下图：
 
+<center>
 ![Message Head Content](http://pomelo.netease.com/resource/documentImage/protocol/MessageHeadContent.png)
+</center>
 
 #####Route标志位
 route主要分为压缩和未压缩两种，由flag的最后一位（route位）指定，当flag中的route标志为0时，表示未压缩的route，为1则表示是压缩route。route通过系统生成和用户自定义的字典进行压缩，具体内容见（pomelo压缩协议-字典压缩）。
 
+<center>
 ![Message Type](http://pomelo.netease.com/resource/documentImage/protocol/MessageRoute.png)
+</center>
 
 上图是不同的flag标志对应的route字段的内容：
 * flag的最后一位为1时，后面跟的是一个uInt16表示的route字典编号，需要通过查询字典来获取route。
