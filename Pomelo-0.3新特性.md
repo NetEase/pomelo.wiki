@@ -187,7 +187,8 @@ app.get('localSessionService').getByUid(frontendId, uid, function(err, localSess
 
 #### 3.4.2 客户端javscript build系统
 
-客户端js代码目前采用以[component](https://github.com/component/component)的形式统一管理与维护  
+以前的pomelo-jsclient版本管理异常混乱， 经常将好几个文件复制到不同的项目各自修改。因此我们引入了[component](https://github.com/component/component)来管理js的库。
+客户端js代码目前采用以[component](https://github.com/component/component)的形式统一管理与维护。
 因此在lordofpomelo的web-server下面的js库代码就只剩下，component.json，local文件夹，以及colorbox文件夹  
 其中，component.json包含了指向local这个文件夹所指定的本地component，用于在component build的时候作为初始化操作  
 而local文件夹里面有一个boot component，里面对lordofpomelo需要用到的客户端js库进行了配置，配置类似于npm的配置方式  
