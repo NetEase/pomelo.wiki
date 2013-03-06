@@ -114,7 +114,9 @@ Message 协议的主要作用是封装消息头，包括route和消息类型两�
 #### Message 头格式
 消息头分为三部分，flag，message id，route。如下图所示：
 
+<center>
 ![Message Head](http://pomelo.netease.com/resource/documentImage/protocol/MessageHead.png)
+</center>
 
 从上图可以看出，Pomelo消息头是可变的，会根据具体的消息类型和内容而改变。其中，flag位是必须的，占用一个byte，它决定了后面的消息类型和内容的格式。message id和route则是可选的，具体的长度要根据实际内容和flag来决定。
 ##### 标志位Flag
