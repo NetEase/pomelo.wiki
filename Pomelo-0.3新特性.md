@@ -169,4 +169,38 @@ app.get('localSessionService').getByUid(frontendId, uid, function(err, localSess
 
 ###3.4 客户端build系统
 
-TODO
+客户端js代码目前采用以[component](https://github.com/component/component)的形式统一管理与维护  
+因此在lordofpomelo的web-server下面的js库代码就只剩下，component.json，local文件夹，以及colorbox文件夹  
+其中，component.json包含了指向local这个文件夹所指定的本地component，用于在component build的时候作为初始化操作  
+而local文件夹里面有一个boot component，里面对lordofpomelo需要用到的客户端js库进行了配置，配置类似于npm的配置方式  
+
+```  
+{  
+  "name": "boot",  
+  "description": "Main app boot component",  
+  "dependencies": {  
+    "component/emitter":"master",  
+    "NetEase/pomelo-protocol": "0.3.x",  
+    "pomelonode/pomelo-protobuf": "*",  
+    "pomelonode/pomelo-jsclient-websocket": "master",  
+    "component/jquery": "*"  
+  },  
+  "scripts": ["index.js"]  
+}    
+```  
+
+使用component之前，需要进行build，为了便于开发，在web-server目录的bin文件夹下面，有一个 component.sh 
+web-server目录下执行命令，即可完成install和build客户端代码的工作  
+```  
+sh bin/component.sh  
+```  
+
+如果你只是修改了本地的component而不需要install线上的版本，那么你可以在web-server目录下执行命令  
+
+```  
+sh bin/build-component.sh  
+```  
+
+即可对本地的component进行build操作，而不去线上install  
+
+具体详情还请到 [component](https://github.com/component/component) 上去了解  
