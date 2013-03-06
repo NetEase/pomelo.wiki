@@ -84,6 +84,7 @@ protobuf协议是由Google制定的，主要用于其内部的rpc调用和文件
 这里的key就相当于原生protobuf中的proto文件中的消息名称，proto定义具体的语法也是按照protobuf标准来实现的，只是采用了对于js更容易解析的json形式。
 
 在pomelo中，对于同样route的消息，如‘area.playerHander.attack'，在客户端和服务端的格式可能完全不同，这就意味着对于客户端的编码器和解码器对于同样route的消息需要不同的定义。因此，我们需要两套protos文件，server protos和client protos，具体的关系如下图：
+![pomelo protobuf protos](http://pomelo.netease.com/resource/documentImage/protocol/Server_Client_Protos.png)
 
 ####使用Protobuf
 虽然protobuf的实现看上去十分复杂，但由于这一层对用户是完全透明的，使用会非常简单。用户只需要通过简单的两步定义就可以在原有的项目中开启protobuf功能。
