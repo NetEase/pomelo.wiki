@@ -2,7 +2,7 @@
 
 Pomelo 0.3版为移动端性能优化做了很多工作， 新协议的数据包压缩后的传输量仅为0.2版的十分之一， 并保留了0.2版基于socket.io的传输协议。socket.io对开发浏览器端器端的实时应用非常适合，而socket（websocket）、protobuf、二进制等协议则对移动端、桌面客户端的开发更具优势。pomelo对它们的同时支持使同时支持浏览器、移动、桌面客户端的高实时应用或游戏变得非常容易。
 
-服务器的动态扩展是另一个重要的特性， 这不仅使系统适应了弹性的工作环境（类似云环境），也为游戏的一些动态功能提供了更多方便， 如MMORPG游戏的动态副本等。
+服务器的动态扩展是另一个重要的特性， 这不仅使系统适应了弹性的工作环境，也为游戏的一些动态功能提供了更多方便， 如MMORPG游戏的动态副本等。
 
 0.3版还提供了其它很多特性，如新的广播接口， 新的客户端支持等。
 
@@ -170,7 +170,12 @@ app.get('localSessionService').getByUid(frontendId, uid, function(err, localSess
 ###3.4  javascript客户端支持
 
 #### 3.4.1 支持两类javascript客户端 --- socket.io与websocket
-目前socket.io与websocket两套协议 
+目前socket.io与websocket两套协议在javascript都有用武之地。socket.io的兼容好，可以适应各种浏览器，适合开发类似聊天室这样的高实时应用。websocket客户端则在数据压缩上做到了很多优化，大大减少了消息的传输量，适合开发基于HTML 5的游戏应用。
+
+两个客户端的发布地址如下：
+
+* [websocket客户端](https://github.com/pomelonode/pomelo-jsclient-websocket)
+* [socket.io客户端](https://github.com/pomelonode/pomelo-jsclient-socket.io)
 
 #### 3.4.2 客户端javscript build系统
 
