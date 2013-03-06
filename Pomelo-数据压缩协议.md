@@ -45,3 +45,35 @@ Pomelo 0.3版中实现了基于字典的route压缩，其基本的思路如下�
 ]
 ```
 dictionary.json的内容就是一个string的数组，其中的内容是需要压缩的route。
+
+##基于protobuf的数据编码协议 
+在Pomelo 中，我们实现了基于protobuf的数据编码协议，与其他的编码协议如xml，json相比，protobuf有着更好的传输效率和压缩比率。在我们的lordofpomelo项目中，使用protobuf进行数据编码后要比原有的基于Json的编码平均节省80%左右的带宽。
+###protobuf介绍
+protobuf协议是由Google制定的，主要用于其内部的rpc调用和文件编码。google提供的protobuf包括两部分内容：基于二进制的数据编码协议和基于proto元数据的代码生成器。首先，需要根据每条消息来编写对应的proto文件，然后使用google提供的代码生成器，基于proto文件来生成相应的编码器和解码器，然后使用生成的编/解码器来进行编/解码操作，对应的流程如下图：
+
+
+这种方式的优势是代码静态生成，运行时时不需要proto信息，而且可以根据具体的信息内容进行优化。但缺点也是十分明显的：使用流程复杂（涉及到代码生成，编译，部署），改动成本高昂（需要重新生成，编译代码，并对代码进行部署），当消息较多时需要生成，管理大量代码（每个消息都需要一个独立的编码/解码器）。
+
+关于protobuf协议的更多内容，可以参见其官网（link）
+###Pomelo 中的protobuf
+与google实现的protobuf解析器不同，pomelo中实现了基于protos文件对protobuf编码的动态解析。我们实现了一个通用的编/解码器，通过分析proto文件来实现对消息的编码/解码。这样，当修改/添加消息类型时，只需要修改对应的proto文件就可以了，而不需要实现复杂的代码生成，编译部署流程。我们的实现方式如下图所示：
+
+从上图可以看出，与原生的protobuf生成代码的方式相比，pomelo中的解决方案要更将灵活，轻量。当需要对原有的编码消息进行修改时，不需要重新生成对应的编码代码，只需要修改proto文件就可以了，通用的编码/解码器会根据修改后的proto内容来实现对新的消息格式的编码/解码。
+
+对于具体的消息，我们没有实现一个消息与，而是将所有的proto定义放在一个json文件中，不同的消息编码通过route来进行区分，如下图所示：
+```
+"onMove" : {
+    "required uInt32 entityId" : 1,
+    "message Path": {
+      "required uInt32 x" : 1,
+      "required uInt32 y" : 2
+    },
+    "repeated Path path" : 2,
+    "required uInt32 speed" : 3
+  },
+  "onAttack" : {
+    "required uInt32 attacker" : 1,
+    "required uInt32 target" : 2
+  }
+```
+
