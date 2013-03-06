@@ -100,6 +100,7 @@ protobuf协议是由Google制定的，主要用于其内部的rpc调用和文件
 		});
 ```
 实际上需要加入的就是“useProtobuf：true”这一项。当设置这一标识后，pomelo会在客户端握手时将protos内容同步到客户端，并默认开启protobuf压缩功能。
-在protobuf功能开启用，用户还需要加入protos定义来实现对具体消息的编码/解码。protos文件默认在/game-server/config目录下，包括两个文件：serverProtos.json和clientProtos.json，分别表示服务端->客户端消息的protos和 服务端->客户端消息的protos。只要在其中加入有效的proto定义，就可以开启对应消息的protobuf编码功能。对于没有定义的消息，会采用默认的二进制格式进行传输。
-
-用户可以简单的选择是否使用protobuf，并且支持消息粒度的protobuf定义，
+在protobuf功能开启用，用户还需要加入protos定义来实现对具体消息的编码/解码。protos文件默认在/game-server/config目录下，包括两个文件：serverProtos.json和clientProtos.json，分别表示服务端->客户端消息的protos和 服务端->客户端消息的protos。只要在其中加入有效的proto定义，就可以开启对应消息的protobuf编码功能。
+####与老项目的兼容性
+Pomelo中的protobuf实现对原有项目是完全兼容的，你可以直接在老的项目中打开protobuf开关而不会引起任何问题。只是时proto定义是空的，默认所有的消息都不会经过protobuf压缩，而是采用默认的二进制格式进行传输。
+当你相对某个消息进行protobuf编码时，只需要在对应的protos文件（serverProtos.json或clientProtos）中加入对应的protobuf项，pomelo在启动时就会自动识别并对消息进行压缩，而不会对其他未定义的消息产生任何影响。
