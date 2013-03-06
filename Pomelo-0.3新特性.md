@@ -116,7 +116,7 @@ pomelo stop [id]
 
 ###3.1 servers.json配置文件的修改
 
-随着Pomelo支持协议的增多，配置文件原先定义的`wsPort`（代表websocket port）已不适用，现调整为`clientPort`。并新增一个字段frontend来标识该服务器是否是前端服务器，前端服务器*必须*设置该字段为true，后端服务器可以不设置或设置成false。
+随着Pomelo支持协议的增多，配置文件原先定义的`wsPort`（代表websocket port）已不适用，现调整为`clientPort`。并新增一个字段frontend来标识该服务器是否是前端服务器，前端服务器 *必须* 设置该字段为true，后端服务器可以不设置或设置成false。
 
 以[lordofpomelo](https://github.com/NetEase/lordofpomelo)为例，[servers.js](https://github.com/NetEase/lordofpomelo/blob/master/game-server/config/servers.json)文件修改如下。
 
@@ -141,7 +141,7 @@ gate服务器配置：
 
 ###3.2 新增channel广播接口
 
-`ChannelService`新增`broadcast`接口，适用于给全世界广播的场景。该接口会将消息推送到指定类型的所有前端服务器进程，再由后者将消息推送给连接的所有客户端。
+`ChannelService`新增`broadcast`接口，适用于给全世界广播的场景。该接口会将消息推送到指定类型的所有前端服务器进程，再由后者将消息推送给连接的所有客户端。详细接口描述请参考[Pomelo API](http://pomelo.netease.com/api.html)。
 
 使用例子：
 
@@ -149,8 +149,8 @@ gate服务器配置：
 var frontendType = 'connector';
 var route = 'test.hello';
 var msg = {msg: 'hello world'};
-var bindedClient = true;
-app.get('channelService').broadcast(frontendType, route, msg, bindedClient, function(err) {
+var opts = {binded: true};
+app.get('channelService').broadcast(frontendType, route, msg, opts, function(err) {
   // check the broadcast result
 });
 ```
