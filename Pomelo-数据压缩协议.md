@@ -56,11 +56,13 @@ protobuf协议是由Google制定的，主要用于其内部的rpc调用和文件
 
 关于protobuf协议的更多内容，可以参见其官网（link）
 ###Pomelo 中的protobuf
+####Pomelo protobuf实现
 与google实现的protobuf解析器不同，pomelo中实现了基于protos文件对protobuf编码的动态解析。我们实现了一个通用的编/解码器，通过分析proto文件来实现对消息的编码/解码。这样，当修改/添加消息类型时，只需要修改对应的proto文件就可以了，而不需要实现复杂的代码生成，编译部署流程。我们的实现方式如下图所示：
 
-从上图可以看出，与原生的protobuf生成代码的方式相比，pomelo中的解决方案要更将灵活，轻量。当需要对原有的编码消息进行修改时，不需要重新生成对应的编码代码，只需要修改proto文件就可以了，通用的编码/解码器会根据修改后的proto内容来实现对新的消息格式的编码/解码。
+从上图可以看出，与原生的protobuf生成代码的方式相比，pomelo中的解决方案要更将灵活，轻量。当需要对原有的编码消息进行修改时，不需要重新生成对应的编码代码，只需要修改proto文件就可以了，通用的编码/解码器会根据修改后的proto内容来实现对新消息的解析。
 
-对于具体的消息，我们没有实现一个消息与，而是将所有的proto定义放在一个json文件中，不同的消息编码通过route来进行区分，如下图所示：
+####Proto 文件定义
+对于proto文件的定义，我们没有使用每个消息对应一个独立的proto文件的格式，而是将所有的proto定义放在一个json文件中，不同的消息编码通过用户自定义一个独立的key来进行区分，在pomelo中，可以就是消息的route，我们的protos文件格式如下：
 ```
 "onMove" : {
     "required uInt32 entityId" : 1,
@@ -76,4 +78,26 @@ protobuf协议是由Google制定的，主要用于其内部的rpc调用和文件
     "required uInt32 target" : 2
   }
 ```
+实际上，这里的key就相当于原生protobuf中的proto文件中的消息名称，而具体的语法也是按照protobuf标准来实现的，只是采用了对于js更容易解析的json形式。
+
+####Proto 文件定义
+在pomelo中，对于同样route的消息，如‘area.playerHander.attack'，在客户端和服务端的格式可能完全不同，这就意味着对于客户端的编码器和解码器对于同样route的消息需要不同的定义。Pomelo protobuf支持对于编码器和解码器设置不同的protos定义，实际上，pomelo中的protos文件会有两个，分别表示server protos和client protos，他们具体的对应关系如下图：
+
+####使用Protobuf
+虽然protobuf的实现结构看上去十分复杂，但这一层对用户是完全透明的，用户可以简单的选择是否使用protobuf，并且支持消息粒度的protobuf定义，要使用protobuf，需要以下几步，
+首先，打开protobuf开关，在app.js中的配置如下：
+
+```
+	app.set('connectorConfig',
+		{
+			connector : pomelo.connectors.hybridconnector,
+			heartbeat : 3,
+			useProtobuf : true,
+			handshake : function(msg, cb){
+				cb(null, {});
+			}
+		});
+```
+实际上需要加入的就是“useProtobuf：true”这一项，表示打开protobuf功能。当设置这一标识后，pomelo会在客户端握手时将protos定义同步到客户端。
+之后，用户需要加入protos文件定义，需要在项目的game-server端的config目录下加入serverProtos.json和clientProtos.json文件，分别表示服务端->客户端消息的protos和服务端->客户端消息的protos。之后就可以在其中进行需要压缩的消息的proto定义。
 
