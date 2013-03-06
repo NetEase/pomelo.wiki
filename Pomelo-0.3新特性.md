@@ -167,7 +167,12 @@ app.get('localSessionService').getByUid(frontendId, uid, function(err, localSess
 
 ```
 
-###3.4 客户端build系统
+###3.4  javascript客户端支持
+
+#### 3.4.1 支持两类javascript客户端 --- socket.io与websocket
+目前socket.io与websocket两套协议 
+
+#### 3.4.2 客户端javscript build系统
 
 客户端js代码目前采用以[component](https://github.com/component/component)的形式统一管理与维护  
 因此在lordofpomelo的web-server下面的js库代码就只剩下，component.json，local文件夹，以及colorbox文件夹  
@@ -204,3 +209,8 @@ sh bin/build-component.sh
 即可对本地的component进行build操作，而不去线上install  
 
 具体详情还请到 [component](https://github.com/component/component) 上去了解  
+
+###  3.5 其它客户端支持
+
+* 提供新的C客户端，支持socket协议，基于libuv开发，提供了完整的数据与消息压缩， 支持cocos2d-x
+* 其余客户端，如flash,android, ios, unity3d， 目前还只支持socket.io协议，后续会推出基于socket协议客户端
