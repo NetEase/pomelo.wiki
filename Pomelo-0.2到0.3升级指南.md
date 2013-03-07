@@ -121,4 +121,5 @@ sh bin/build-component.sh
 即可对本地的component进行build操作，而不去线上install  
 
 最后你只需要把build完成之后的 build.js 引入到你的前端页面中即可  
+
 具体详情还请到 [component](https://github.com/component/component) 上去了解  
