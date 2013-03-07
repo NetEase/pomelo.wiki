@@ -49,7 +49,7 @@ app.configure('production|development', 'connector', function(){
 更详细的信息和多connector的共存请参考[Pomelo 0.3新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3%E6%96%B0%E7%89%B9%E6%80%A7)文档。
 
 ##route字典压缩配置
-route字典压缩支持在传输过程中对route字段进行压缩，这一修改对用户是完全透明的，只要在app.js中打开可以启用，具体配置如下：
+route字典压缩支持在传输过程中对route字段进行压缩，这一修改对用户是完全透明的，用户可以在不修改任何代码的情况下应用这一功能。只要在app.js中加入配置开关就可以启用字典压缩功能，具体配置如下：
 ```
 
   app.set('connectorConfig', {
