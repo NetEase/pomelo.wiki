@@ -83,7 +83,7 @@ servers.json的配置
 
 ```
 
-关于Pomelo二进制协议的具体格式，请参考[Pomelo协议文档](https://github.com/NetEase/pomelo/wiki/Pomelo-%E5%8D%8F%E8%AE%AE)。
+关于Pomelo二进制协议的具体格式，请参考[Pomelo协议文档](https://github.com/NetEase/pomelo/wiki/Pomelo-%E5%8D%8F%E8%AE%AE)，字典压缩和protobuf压缩相关内容请参考[Pomelo数据压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AE)。
 
 ##2 动态服务器扩展
 Pomelo 0.3版开始支持动态增加和移除服务器进程机制，并提供相应的命令行工具。每台新增的服务器都会连接到master服务器上进行注册。Master再将新服务器的信息广播给集群中的所有服务器进程。原有的服务器进程再对新增服务器事件进行响应。
