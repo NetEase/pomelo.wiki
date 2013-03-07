@@ -51,7 +51,6 @@ app.configure('production|development', 'connector', function(){
 ##route字典压缩配置
 route字典压缩支持在传输过程中对route字段进行压缩，这一修改对用户是完全透明的，用户可以在不修改任何代码的情况下应用这一功能。只要在app.js中加入配置开关就可以启用字典压缩功能，具体配置如下：
 ```
-
   app.set('connectorConfig', {
     connector: pomelo.connectors.hybridconnector,
     heartbeat: 3,
@@ -77,11 +76,38 @@ route字典压缩支持在传输过程中对route字段进行压缩，这一修�
 	"onPathCheckout"
 ]
 ```
-关于route压缩的更多内容，见以[Pomelo 压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AEo)为例，
-##protobuf压缩配置
-
-TODO
-
+关于route压缩的更多内容，见以[Pomelo 压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AEo)
+##protobuf编码配置
+protobuf消息内容的编码格式，与之前的json相比，可以大大的减少数据的传输量。在lordofpomelo的测试中，编码后的消息大小只有json格式的20%左右。
+pomelo中的porotobuf编码与之前是完全兼容的，可以在不修改代码的情况下直接开启这一功能，只需要在app.js中配置开启并加入消息的proto文件即可，app.js中的配置如下：
+```
+  app.set('connectorConfig', {
+    connector: pomelo.connectors.hybridconnector,
+    heartbeat: 3,
+    useProtobuf: true,
+    handshake: function(msg, cb){
+      cb(null, {/* message pass to client in handshake phase */});
+    }
+  });
+```
+其中的“useProtobuf：true”选项就会开启protobuf编码功能。
+要对某个消息进行编码，只需要在pomelo指定文件中加入对应消息的protobuf编码就可以了，默认的protobuf编码文件位置是/game-sever/config/serverProtos.json和/game-server/config/clientProtos.json，分别表示服务端->客户端的消息和客户端->服务端的消息，以[lordofpomelo](https://github.com/NetEase/lordofpomelo)为例，其内容格式如下：
+```
+"onMove" : {
+    "required uInt32 entityId" : 1,
+    "message Path": {
+      "required uInt32 x" : 1,
+      "required uInt32 y" : 2
+    },
+    "repeated Path path" : 2,
+    "required uInt32 speed" : 3
+  },
+  "onAttack" : {
+    "required uInt32 attacker" : 1,
+    "required uInt32 target" : 2
+  }
+```
+关于protobuf压缩的更多内容，见以[Pomelo 压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AEo)
 ##web客户端build配置
 
 客户端js代码目前采用以[component](https://github.com/component/component)的形式统一管理与维护。如果升级客户端代码则需要进行简单的配置，比如在lordofpomelo的web-server下面的js库代码就只剩下，component.json，local文件夹，以及colorbox文件夹  
