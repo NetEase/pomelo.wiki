@@ -49,8 +49,34 @@ app.configure('production|development', 'connector', function(){
 更详细的信息和多connector的共存请参考[Pomelo 0.3新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3%E6%96%B0%E7%89%B9%E6%80%A7)文档。
 
 ##route字典压缩配置
+route字典压缩支持在传输过程中对route字段进行压缩，这一修改对用户是完全透明的，只要在app.js中打开可以启用，具体配置如下：
+```
 
-TODO
+  app.set('connectorConfig', {
+    connector: pomelo.connectors.hybridconnector,
+    heartbeat: 3,
+    useDict: true,
+    handshake: function(msg, cb){
+      cb(null, {/* message pass to client in handshake phase */});
+    }
+  });
+```
+其中“useDict：true”项就会打开字典压缩功能，之后所有的系统生成route在传输时就会自动进行压缩，而这一过程对用户是完全透明的。
+对于用户自定义的route，需要在项目中加入/game-server/config/dictionary.json文件，在其中定义需要压缩的route，系统在传输时会自动进行替换，以[lordofpomelo](https://github.com/NetEase/lordofpomelo)为例，dictionary.json的格式如下：
+```
+[
+	"onDropItem",
+	"onAttack",
+	"onDied",
+	"onMove",
+	"onUpgrage",
+	"onPickItem",
+	"onRevive",
+	"addEntities",
+	"onRemoveEntities",
+	"onPathCheckout"
+]
+```
 
 ##protobuf压缩配置
 
