@@ -207,7 +207,7 @@ handler.kick = function(uid, sid, name){
 {
   "development":{
        "connector":[
-            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
+            { "id":"connector-server-1", "host":"127.0.0.1", "clientPort":3050, "frontend": true }
         ],
        "chat":[
             { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
@@ -215,7 +215,7 @@ handler.kick = function(uid, sid, name){
    },
   "production":{
        "connector":[
-            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 }
+            { "id":"connector-server-1", "host":"127.0.0.1", "clientPort":3050, "frontend": true }
         ],
        "chat":[
             { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }
@@ -241,12 +241,12 @@ handler.kick = function(uid, sid, name){
 {
   "development":{
        "gate":[
-            { "id":"gate-server-1", "host":"127.0.0.1", "port":3014 }
+            { "id":"gate-server-1", "host":"127.0.0.1", "clientPort":3014, "frontend": true }
         ],
        "connector":[
-            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 },
-            { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 },
-            { "id":"connector-server-3", "host":"127.0.0.1", "port":3052 }
+            { "id":"connector-server-1", "host":"127.0.0.1", "clientPort":3050, "frontend": true },
+            { "id":"connector-server-2", "host":"127.0.0.1", "clientPort":3051, "frontend": true },
+            { "id":"connector-server-3", "host":"127.0.0.1", "clientPort":3052, "frontend": true }
         ],
        "chat":[
             { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }, 
@@ -256,12 +256,12 @@ handler.kick = function(uid, sid, name){
    },
  "production":{
        "gate":[
-            { "id":"gate-server-1", "host":"127.0.0.1", "port":3014 }
+            { "id":"gate-server-1", "host":"127.0.0.1", "clientPort":3014, "frontend": true }
         ],
        "connector":[
-            { "id":"connector-server-1", "host":"127.0.0.1", "port":3050 },
-            { "id":"connector-server-2", "host":"127.0.0.1", "port":3051 },
-            { "id":"connector-server-3", "host":"127.0.0.1", "port":3052 }
+            { "id":"connector-server-1", "host":"127.0.0.1", "clientPort":3050, "frontend": true },
+            { "id":"connector-server-2", "host":"127.0.0.1", "clientPort":3051, "frontend": true },
+            { "id":"connector-server-3", "host":"127.0.0.1", "clientPort":3052, "frontend": true }
         ],
        "chat":[
             { "id":"chat-server-1", "host":"127.0.0.1", "port":6050 }, 
@@ -301,5 +301,10 @@ app.configure('production|development', function() {
 ```
 
 # tutorial源码获取
-通过以下命令可获得tutorial源代码：
+当前chatofpomelo有两个版本，一种是底层基于socket.io的版本，git地址如下：
 >git clone https://github.com/NetEase/chatofpomelo.git
+
+另一种是底层基于websocket的版本，git地址如下：
+>git clone https://github.com/NetEase/chatofpomelo-websocket.git
+
+两个都是基于pomelo的0.3版本，0.3版Pomelo开始支持二进制协议，并支持对请求route的字典压缩和请求内容进行protobuf压缩。0.3版同时兼容以前版本基于socket.io的通讯协议。通过在应用中配置不同的connector component来实现协议的切换或共存。
