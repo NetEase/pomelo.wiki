@@ -7,6 +7,10 @@
 * [pomelo启动流程](https://github.com/NetEase/pomelo/wiki/pomelo启动流程)
 * [FAQ] (https://github.com/NetEase/pomelo/wiki/%E4%B8%AD%E6%96%87FAQ)
 
+### 新版特性
+ 
+* [pomelo 0.3版新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3新特性)
+* [pomelo 0.2到0.3版升级指南](https://github.com/NetEase/pomelo/wiki/Pomelo-0.2到0.3升级指南)
 
 ### Demo指引
 * [lordofpomelo介绍](https://github.com/NetEase/pomelo/wiki/lordofpomelo)
