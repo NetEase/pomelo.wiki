@@ -31,7 +31,9 @@
    浏览器不支持websocket,需要chrome等支持websocket的浏览器。可以使用网站 http://websocketstest.com/ 检测是否支持websocket; 端口被占用，修改./game-server/config/server.json。
 
 * pomelo 安装失败？
-> gyp ERR! build error 
+>
+```
+gyp ERR! build error 
 gyp ERR! stack Error: make failed with exit code: 2
 gyp ERR! stack at ChildProcess.onExit (/usr/lib/nodejs/npm/node_modules/node-gyp/lib/build.js:236:23)
 gyp ERR! stack at ChildProcess.EventEmitter.emit (events.js:99:17)
@@ -59,11 +61,16 @@ npm ERR! cwd /home/benqy
 npm ERR! node -v v0.8.14
 npm ERR! npm -v 1.1.65
 npm ERR! code ELIFECYCLE
+```
 导致该错误的原因可能是node不是源码安装，没有安装g++。
 
 * Mac 安装pomelo失败？
-> gyp ERR! command "node" "/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
-gyp ERR! cwd /usr/local/lib/node_modules/pomelo/node_modules/pomelo-admin/node_modules/v8-profiler 原因：Xcode中没有安装command line tools。
+>
+```
+gyp ERR! command "node" "/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+gyp ERR! cwd /usr/local/lib/node_modules/pomelo/node_modules/pomelo-admin/node_modules/v8-profiler 
+```
+原因：Xcode中没有安装command line tools。
 
 * How do I contribute to pomelo?
 > Welcome anyone contribute code to pomelo, we will put your name on the contributor list. You can follow us on github, and contribute code or modules to pomelo project.
