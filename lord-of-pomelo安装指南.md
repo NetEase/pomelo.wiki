@@ -86,43 +86,25 @@ web-server的启动方式：
 修改服务器配置文件./game-server/config/server.json,内容如下：
 ```json
 {
-  "development":
-    {
-      "connector": [
-  	{"id": "connector-server-1", "host": "127.0.0.1", "port": 4050, "wsPort":3050},
-      ],
-      "area": [
-	{"id": "area-server-1", "host": "127.0.0.1", "port": 8050, "area": 1},
-	{"id": "area-server-2", "host": "127.0.0.1", "port": 8051, "area": 2},
-	{"id": "area-server-3", "host": "127.0.0.1", "port": 8052, "area": 3}
-      ],
-      "status": [
-	{"id": "status-server-1", "host": "127.0.0.1", "port": 9050}
-      ],
-      "chat":[
-        {"id":"chat-server-1","host":"127.0.0.1","port":6050}
-      ],
-      "path": [
-	{"id": "path-server-1", "host": "127.0.0.1", "port": 7050}
-      ] 
-    },
-  "production":
-    {
-      "connector": [
-	{"id": "connector-server-1", "host": "192.168.144.136", "port": 4050, "wsPort":3050}
-      ],
-      "area": [
-	{"id": "area-server-1", "host": "192.168.135.46", "port": 8050, "area": 1},
-	{"id": "area-server-2", "host": "192.168.135.46", "port": 8051, "area": 2},
-	{"id": "area-server-3", "host": "192.168.135.46", "port": 8052, "area": 3}
-      ],
-      "status": [
-	 {"id": "status-server-1", "host": "192.168.127.146", "port": 9050}
-      ]
-    }
+  "development": {
+    "connector": [
+	{"id": "connector-server-1", "host": "127.0.0.1", "port": 3150, "clientPort": 3010, "frontend": true},
+	{"id": "connector-server-2", "host": "127.0.0.1", "port": 3151, "clientPort":3011, "frontend": true}
+    ],
+  "area": [
+	{"id": "area-server-1", "host": "127.0.0.1", "port": 3250, "area": 1},
+	{"id": "area-server-2", "host": "127.0.0.1", "port": 3251, "area": 2},
+	{"id": "area-server-3", "host": "127.0.0.1", "port": 3252, "area": 3}
+  ],
+  "chat": [{"id":"chat-server-1","host":"127.0.0.1","port":3450}],
+  "path": [{"id": "path-server-1", "host": "127.0.0.1", "port": 3550}],
+  "auth": [{"id": "auth-server-1", "host": "127.0.0.1", "port": 3650}],
+  "gate": [{"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true}]
+ },
+  "production": { }
 }
 ```
-该配置文件分别定义了development和production环境下的各个服务器的配置信息，包括服务器类型，地址，端口号等。端口冲突问题可以修改相应的端口号。
+该配置文件分别定义了development和production环境下的各个服务器的配置信息，包括服务器类型，地址，端口号等，production环境下的参数和development环境的结构类似，填充相关信息即可。frontend参数为true时表示前端服务器。端口冲突问题可以修改相应的端口号。
 
 或者修改文件./web-server/public/js/config/config.js，内容如下：
 ```json
