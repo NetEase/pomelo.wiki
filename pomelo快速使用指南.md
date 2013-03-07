@@ -93,6 +93,10 @@ daemon模式运行项目需安装forever模块，安装命令：`npm install for
 ### pomelo kill [--force]
 该方式直接kill掉项目进程，比较粗暴，安全性低，开发环境下可以使用，产品环境慎用。如果还有残留进程杀不干净可使用--force参数。 
 
+### pomelo add host=[host] port=[port] id=[id] serverType=[serverType]
+
+动态添加服务器，添加的参数必须包括服务器ip地址(host),服务器端口号(port)，服务器标识(id)，服务器类型(serverType)。目前只支持后端服务器的动态添加，该命令需在项目的根目录下使用。
+
 # 管理控制台(adminConsole)
 管理控制台是方便用户对项目的运行状态进行监控获取感兴趣的信息，配合pomelo项目使用。该控制台web的形式提供了以下功能：
 * 监控服务器状态、日志、在线用户和场景数据等。
