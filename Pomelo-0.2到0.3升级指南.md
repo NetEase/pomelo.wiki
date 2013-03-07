@@ -76,7 +76,7 @@ route字典压缩支持在传输过程中对route字段进行压缩，这一修�
 	"onPathCheckout"
 ]
 ```
-关于route压缩的更多内容，见以[Pomelo 压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AEo)
+关于route压缩的更多内容，见以[Pomelo 压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AE)。
 ##protobuf编码配置
 protobuf消息内容的编码格式，与之前的json相比，可以大大的减少数据的传输量。在lordofpomelo的测试中，编码后的消息大小只有json格式的20%左右。
 pomelo中的porotobuf编码与之前是完全兼容的，可以在不修改代码的情况下直接开启这一功能，只需要在app.js中配置开启并加入消息的proto文件即可，app.js中的配置如下：
@@ -107,7 +107,7 @@ pomelo中的porotobuf编码与之前是完全兼容的，可以在不修改代�
     "required uInt32 target" : 2
   }
 ```
-关于protobuf压缩的更多内容，见以[Pomelo 压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AEo)
+关于protobuf压缩的更多内容，见以[Pomelo 压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AE)。
 ##web客户端build配置
 
 客户端js代码目前采用以[component](https://github.com/component/component)的形式统一管理与维护。如果升级客户端代码则需要进行简单的配置，比如在lordofpomelo的web-server下面的js库代码就只剩下，component.json，local文件夹，以及colorbox文件夹  
