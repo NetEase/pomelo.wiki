@@ -77,7 +77,7 @@ route字典压缩支持在传输过程中对route字段进行压缩，这一修�
 	"onPathCheckout"
 ]
 ```
-
+关于route压缩的更多内容，见以[Pomelo 压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AEo)为例，
 ##protobuf压缩配置
 
 TODO
