@@ -47,13 +47,13 @@
 
 ### 客户端
 * **Javascript**
-   * websocket version: [NetEase / pomelo-jsclient-websocket](https://github.com/pomelonode/pomelo-jsclient-websocket)  
-   * socket.io version: [NetEase / pomelo-jsclient-socket.io](https://github.com/pomelonode/pomelo-jsclient-socket.io) 
+   * websocket version: [pomelonode/pomelo-jsclient-websocket](https://github.com/pomelonode/pomelo-jsclient-websocket)  
+   * socket.io version: [pomelonode/pomelo-jsclient-socket.io](https://github.com/pomelonode/pomelo-jsclient-socket.io) 
 * **IOS**
-   * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)  
+   * [NetEase/pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)  
 * **Android & Java**
-   * [NetEase / pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient) 
+   * [NetEase/pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient) 
 * **unity3d**
-   * [NetEase / pomelo-unityclient](https://github.com/NetEase/pomelo-unityclient) 
+   * [NetEase/pomelo-unityclient](https://github.com/NetEase/pomelo-unityclient) 
 * **flash**
-   * [stokegames / pomelo-flashclient](https://github.com/stokegames/pomelo-flashclient)
+   * [stokegames/pomelo-flashclient](https://github.com/stokegames/pomelo-flashclient)
