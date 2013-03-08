@@ -53,7 +53,7 @@ protobuf协议是由Google制定的，主要用于其内部的rpc调用和文件
 ![原生protobuf](http://pomelo.netease.com/resource/documentImage/protocol/Protobuf_origin.png)
 
 这种方式的优势是代码静态生成，运行时不需要proto文件信息，而且可以根据具体的信息内容对代码进行优化。但缺点也十分明显：使用复杂（涉及到代码生成，编译，部署），改动成本高昂（需要重新生成，编译代码，并对代码进行部署），需要生成大量新代码（每个消息都需要一个独立的编码/解码器）。
-关于protobuf协议的更多内容，可以参见其官网[Protobuf](https://www.google.com.hk/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=0CDEQFjAA&url=http%3a%2f%2fcode%2egoogle%2ecom%2fp%2fprotobuf%2f&ei=i-w2Uc7BD8jKmgXNm4HABA&usg=AFQjCNEH5XQOuk2HkPhnqqJRXpNgRAOWdQ)
+关于protobuf协议的更多内容，可以参见其官网[Protobuf项目](https://code.google.com/p/protobuf/)。
 ###Pomelo 中的protobuf
 原生的带有代码生成器的protobuf过于重量级，缺乏灵活性，任何消息的修改都会是一个非常重量级的操作，而这个在pomelo中应该是经常发生的。而随之带来的大量的代码生成会大大增加客户端的体积和部署难度。因此，我们没有采用生成代码的方式，而是根据proto文件的定义，对消息进行即时的解析。
 ####Pomelo protobuf实现
