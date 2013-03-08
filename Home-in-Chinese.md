@@ -48,7 +48,8 @@
 ### 客户端
 * **Javascript**
    * websocket version: [NetEase / pomelo-jsclient-websocket](https://github.com/pomelonode/pomelo-jsclient-websocket)  
-   * socket.io version: [NetEase / pomelo-jsclient-socket.io](https://github.com/pomelonode/pomelo-jsclient-socket.io) * **IOS**
+   * socket.io version: [NetEase / pomelo-jsclient-socket.io](https://github.com/pomelonode/pomelo-jsclient-socket.io) 
+* **IOS**
    * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)  
 * **Android & Java**
    * [NetEase / pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient) 
