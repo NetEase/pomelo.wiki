@@ -24,4 +24,5 @@ Backend server则主要用来处理游戏逻辑，包括多种不同类型的游
 ##Lordofpomelo 分析
 * [Lordofpomelo 启动流程](https://github.com/NetEase/pomelo/wiki/Lordofpomelo-%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B)
 * [Lordofpomelo 代码结构](https://github.com/NetEase/pomelo/wiki/Lordofpomelo-%E4%BB%A3%E7%A0%81%E7%BB%84%E7%BB%87)
-* [Lordofpomelo服务器介绍](https://github.com/NetEase/pomelo/wiki/Lordofpomelo-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D)
+* [Lordofpomelo 服务器介绍](https://github.com/NetEase/pomelo/wiki/Lordofpomelo-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D)
+* [Lordofpomelo 中的数据压缩](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AE)
