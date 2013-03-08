@@ -16,7 +16,7 @@ pomelo中的route是用来确定消息的分发路径，将其交给相应的服
 Pomelo 0.3版中实现了基于字典的route压缩，其实现如下：
 * 对于系统生成的route，如“area.playerHandler.attack"，在系统启动时会对每一个route生成唯一的字典（16位的short int）。
 * 对于用户自定义的route，如“onMove”，“onAttack”，则需要用户提供一个自定义的route列表，pomelo会根据这一个列表对每个用户自定义的route生成一个字典项。
-	在开启字典功能并生成字典之后，在系统运行时，当发生消息交互时，如果改消息有对应的字典项，则在传输过程中会被pomelo自动替换为一个16位的short int，而在收到时会自动解包。这个过程对于用户而言是完全透明的，如果用户要使用这一功能，只需要在项目的app.js中加入以下配置。
+	在开启字典功能的状态下，当有消息传递时，其中的route在发送时会被替换为在字典项（16bit short int），而接收端会自动还原，这一过程对于用户而言是完全透明的。要使用这一功能，只需要在app.js中配置开启就可以了，具体示例如下：
 ```
 	app.set('connectorConfig',
 		{
@@ -28,7 +28,7 @@ Pomelo 0.3版中实现了基于字典的route压缩，其实现如下：
 			}
 		});
 ```
-其中的userDic：true就表示打开字典压缩。默认的系统字典只包括所有系统自动生成的route，即"area.playerHandeler.move"之类的，而用户自定义的route则需要用户在项目的config目录下加入dictionary.json文件，其中列出需要压缩的自定义route，pomelo会自动对其进行压缩。dictionary.json的示例如下：
+其中的userDic：true就表示打开字典压缩。默认字典包括所有系统自动生成的route，如"area.playerHandeler.move"等。用户自定义的route则需要用户自己指定，具体方式是在项目的/game-server/config/dictionary.json文件中列出需要压缩的自定义route，其内容示例如下：
 ```
 [
 	"onDropItem",
@@ -43,7 +43,7 @@ Pomelo 0.3版中实现了基于字典的route压缩，其实现如下：
 	"onPathCheckout"
 ]
 ```
-dictionary.json的内容就是一个string的数组，其中的内容是需要压缩的route。
+可以看到，dictionary.json的内容就是一个string的数组，其中的内容是需要压缩的route。Pomelo在启动时会自动读取其中的内容，生成数据字典，并在数据传输时进行替换/还原。
 
 ##基于protobuf的数据编码协议 
 在Pomelo 0.3中，我们实现了基于protobuf的数据编码协议，与其他的编码协议如xml，json相比，protobuf有着更好的传输效率和压缩比率。在我们的lordofpomelo项目中，使用protobuf进行数据编码后的消息大小只有基于Json的编码的20%左右。
