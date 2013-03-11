@@ -79,44 +79,26 @@ Modify configuration in './game-server/config/server.json':
 
 ```json
 {
-  "development":
-    {
-      "connector": [
-  	{"id": "connector-server-1", "host": "127.0.0.1", "port": 4050, "wsPort":3050},
-      ],
-      "area": [
-	{"id": "area-server-1", "host": "127.0.0.1", "port": 8050, "area": 1},
-	{"id": "area-server-2", "host": "127.0.0.1", "port": 8051, "area": 2},
-	{"id": "area-server-3", "host": "127.0.0.1", "port": 8052, "area": 3}
-      ],
-      "status": [
-	{"id": "status-server-1", "host": "127.0.0.1", "port": 9050}
-      ],
-      "chat":[
-        {"id":"chat-server-1","host":"127.0.0.1","port":6050}
-      ],
-      "path": [
-	{"id": "path-server-1", "host": "127.0.0.1", "port": 7050}
-      ] 
-    },
-  "production":
-    {
-      "connector": [
-	{"id": "connector-server-1", "host": "192.168.144.136", "port": 4050, "wsPort":3050}
-      ],
-      "area": [
-	{"id": "area-server-1", "host": "192.168.135.46", "port": 8050, "area": 1},
-	{"id": "area-server-2", "host": "192.168.135.46", "port": 8051, "area": 2},
-	{"id": "area-server-3", "host": "192.168.135.46", "port": 8052, "area": 3}
-      ],
-      "status": [
-	 {"id": "status-server-1", "host": "192.168.127.146", "port": 9050}
-      ]
-    }
+  "development": {
+    "connector": [
+	{"id": "connector-server-1", "host": "127.0.0.1", "port": 3150, "clientPort": 3010, "frontend": true},
+	{"id": "connector-server-2", "host": "127.0.0.1", "port": 3151, "clientPort":3011, "frontend": true}
+    ],
+  "area": [
+	{"id": "area-server-1", "host": "127.0.0.1", "port": 3250, "area": 1},
+	{"id": "area-server-2", "host": "127.0.0.1", "port": 3251, "area": 2},
+	{"id": "area-server-3", "host": "127.0.0.1", "port": 3252, "area": 3}
+  ],
+  "chat": [{"id":"chat-server-1","host":"127.0.0.1","port":3450}],
+  "path": [{"id": "path-server-1", "host": "127.0.0.1", "port": 3550}],
+  "auth": [{"id": "auth-server-1", "host": "127.0.0.1", "port": 3650}],
+  "gate": [{"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true}]
+ },
+  "production": { }
 }
 ```
 
-This file regulates the servers configuration information, such as serverType, serverId, host, port etc. 
+This file regulates the servers configuration information, such as serverType, serverId, host, port etc. The configuration information in production is similar with development, and the frontend is the flag for frontend server. 
 
 Also you can modify configuration of '/web-server/public/js/config/config.js':
 
@@ -153,7 +135,6 @@ This is the most common configuration composed of IMAGE_URL, GATE_HOST and GATE_
 
 Not only can you create a new account, but also use account of github, google, facebook, twitter and sina weibo after authorized
 to access to lordofpomelo. Of course, you should get the authority and modify the configuration parameters locating in './web-server/config/oauth.json'.
-
 
 
 
