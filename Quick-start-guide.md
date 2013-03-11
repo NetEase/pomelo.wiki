@@ -87,14 +87,19 @@ The followings are detail definition of each fields:
 
 ### Shutdown project
 
-Both command `pomelo stop` and `pomelo kill` can shutdown the project. The command `pomelo stop` is recommended for some
+Both commands `pomelo stop` and `pomelo kill` can shutdown the project. The command `pomelo stop` is recommended for some
 reasons as follows:
 
 * front-end servers disconnect to keep players from coming in 
 * Guarantee game logic with closing all of the servers by certain order
 * Ensure data integrity with writing plays' information to the database in time 
  
+command `pomelo stop id` will dynamically shutdown the server corresponding to the given id.
+
 Please avoid the way with command `pomelo kill` in production environment for it killing process without any remedies. 
+
+### add server
+`pomelo add host=[host] port=[port] id=[id] serverType=[serverType]` can help you add server with the given arguments dynamically. Now this command is only for bankend server, and required in the project root directory.
 
 ## AdminConsole
 
