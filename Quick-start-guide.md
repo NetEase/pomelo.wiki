@@ -109,6 +109,8 @@ AdminConsole is a powerful tool which can monitor the project and get valuable i
 * Get related information with scripts flexibly.
 * Trace and analyze memory stack, CPU consumption 
 
+sysstat tool is required for AdminConsole on linux, so you should install sysstat tool by `apt-get install sysstat` .
+
 ### Install adminConsole
 
 >git clone https://github.com/NetEase/pomelo-admin-web.git
