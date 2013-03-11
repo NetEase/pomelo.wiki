@@ -99,7 +99,7 @@ command `pomelo stop id` will dynamically shutdown the server corresponding to t
 Please avoid the way with command `pomelo kill` in production environment for it killing process without any remedies. 
 
 ### add server
-`pomelo add host=[host] port=[port] id=[id] serverType=[serverType]` can help you add server with the given arguments dynamically. Now this command is only for bankend server, and required in the project root directory.
+`pomelo add host=[host] port=[port] id=[id] serverType=[serverType]` can help you add server with the given arguments dynamically. Now this command is only for backend server, and required in the project root directory.
 
 ## AdminConsole
 
