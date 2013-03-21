@@ -1,7 +1,9 @@
-#Pomleo 数据压缩协议
-在pomelo 0.3中，为了减少数据传输带宽，提高传输效率，我们支持了基于字典的route压缩和基于protobuf的传输数据压缩。
-##基于字典的route压缩
-###route字段分析
+#Pomleo data compression protocol
+In pomelo 0.3, we support two data compression method : route compression based on dictionary and message compression based on protobuf.
+
+##Roue compression based on dictionary
+###The route field
+In pomelo, we use the route to dispatch a message to particular handler.There are two kinds of route : The route used to 
 pomelo中的route是用来确定消息的分发路径，将其交给相应的服务器和服务处理的。route分为两类，由客户端发给服务端消息时使用的route和服务端向客户端广播时使用的route。
 * 前一种route是由服务器自动生成的，其中的字段就代表了对应的方法在服务端的位置。如“area.playerHandeler.attack”则表示在“area”服务器上的“playerHandler”接口中提供的“attack”方法。
 * 后一种route是服务端想客户端推送消息时使用，如“onMove”，“onAttack”等，这些字段是由用户自己定义的。
