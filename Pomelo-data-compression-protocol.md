@@ -61,19 +61,16 @@ As in the above picture, to use the google protbuf, you have to generate code fo
 So in pomelo protobuf, we use a differnt way to use the protobuf protocol.
 
 ###Pomelo-protobuf
-In Pomelo-protobuf we 
-原生的带有代码生成器的protobuf过于重量级，缺乏灵活性，任何消息的修改都会是一个非常重量级的操作，而这个在pomelo中应该是经常发生的。而随之带来的大量的代码生成会大大增加客户端的体积和部署难度。因此，我们没有采用生成代码的方式，而是根据proto文件的定义，对消息进行即时的解析。
-
-####Pomelo protobuf实现
-在pomelo中，我们实现了一个通用的protobuf编/解码器，以及一个proto文件解析器。通过分析proto文件内容，实现了对消息的编码/解码。这样，当修改/添加消息类型时，只需要修改对应的proto文件就可以了。具体的运行流程如下图：
+In Pomelo-protobuf we implement a universal protobuf encoder/decoder. By directly use the meta data in protos, we can decode/encode protobuf message without generate any code. To add/modify a message, you just need to modify the protos files. The procedure of Pomelo-protobuf is as follow : 
 
 ![pomelo protobuf](http://pomelo.netease.com/resource/documentImage/protocol/Protobuf_pomelo.png)
 
-从上图可以看出，与原生的protobuf生成代码的方式相比，pomelo中的解决方案要更将灵活，轻量。不需要生成任何代码，在运行时通过proto文件中对消息的定义，实现对消息的动态编码/解码功能。
+To read more information about pomelo protobur, you can see here [pomelo-protobuf](https://github.com/pomelonode/pomelo-protobuf).
 
-####Proto 文件定义
-原生的protobuf中，每一个消息与一个proto文件对应，而在生成编码/解码器之后，这个proto文件就不再被使用。
-而在pomelo中，因为我们需要proto的内容来动态的对消息进行编码/解码，因此需要维护一个完整的protos信息表，一一对应的方式不但管理困难，也没有必要。因此将所有的proto定义放在一个json文件中，通过一个独立的key来进行区分，在pomelo中，key就是消息的route，我们的protos文件格式如下：
+###Use Pomelo-protobuf
+In pomelo 0.3, at server side, we include pomelo-protobuf as a component of pomelo, at client side, the protbuf encoder/decoder are integrated in the clients. So you don't need to directly include the Pomelo-protobuf module, it's already in your project.
+
+As in the google protobuf, to use the protobuf protocol, the first thing you do is to write the proto files. In Pomelo-protobuf, all the protos are defined in the same file instead of a single proto for a single message in google protobuf. And there is a unique key for each proto, the format is as foolow:
 ```
 "onMove" : {
     "required uInt32 entityId" : 1,
@@ -89,14 +86,16 @@ In Pomelo-protobuf we
     "required uInt32 target" : 2
   }
 ```
-这里的key就相当于原生protobuf中的proto文件中的消息名称，proto定义具体的语法也是按照protobuf标准来实现的，只是采用了对于js更容易解析的json形式。
 
-在pomelo中，对于同样route的消息，如‘area.playerHander.attack'，在客户端和服务端的格式可能完全不同，这就意味着对于客户端的编码器和解码器对于同样route的消息需要不同的定义。因此，我们需要两套protos文件，server protos和client protos，具体的关系如下图：
+As you can see, in pomelo, the key is the route of the message. The syntax of the proto file is the same as in google protobuf, we just use the json format to write them, which is much more easy to use in JS.
+
+In pomelo-protobuf, we support different protos for encoder and decoder. In pomelo, it means for the same route, we can use different format of a message for server side and client side. This function is useful, because for a request message, like 'area.playerHandler.attck', the request and response can be completely different, but with the same route. So there are to protos.json in pomelo, /game-server/config/serverProtos.json and /game-server/config/clientProtos.json, the relation of the them is as follow: 
+
 ![pomelo protobuf protos](http://pomelo.netease.com/resource/documentImage/protocol/Server_Client_Protos.png)
 
-####使用Protobuf
-虽然protobuf的实现看上去十分复杂，但由于这一层对用户是完全透明的，使用会非常简单。用户只需要通过简单的两步定义就可以在原有的项目中开启protobuf功能。
-首先，需要在connector组件上打开protobuf开关，在app.js中的配置如下：
+clientProtos.json and serverProtos.json will be created at the pomelo init command. The two protos files will be empty at create time, and it's the developer's job to add message proto in them. All of our demos : pomelo-chat, treasures, lordofpomelo are use the protobuf to encode the message.
+
+To use the protobuf fuction, it is also need to set the useProtobuf flag in the app.js to tell pomelo to open the protobuf encode/decode function, the config is as follow:
 ```
 	app.set('connectorConfig',
 		{
@@ -108,8 +107,10 @@ In Pomelo-protobuf we
 			}
 		});
 ```
-实际上需要加入的就是“useProtobuf：true”这一项。当设置这一标识后，pomelo会在客户端握手时将protos内容同步到客户端，并默认开启protobuf压缩功能。
-在protobuf功能开启用，用户还需要加入protos定义来实现对具体消息的编码/解码。protos文件默认在/game-server/config目录下，包括两个文件：serverProtos.json和clientProtos.json，分别表示服务端->客户端消息的protos和 服务端->客户端消息的protos。只要在其中加入有效的proto定义，就可以开启对应消息的protobuf编码功能。
-####与老项目的兼容性
-Pomelo中的protobuf实现对原有项目是完全兼容的，你可以直接在老的项目中打开protobuf开关而不会引起任何问题。只是当proto定义是空的，默认所有的消息都不会经过protobuf压缩，而是采用默认的二进制编码进行传输。
-当你相对某个消息进行protobuf编码时，只需要在对应的protos文件（serverProtos.json或clientProtos）中加入对应的protobuf项，pomelo在启动时就会自动识别并对消息进行压缩，而不会对其他未定义的消息产生任何影响。
+The 'useProtobuf:true' is the flag, after set that, pomelo will transport the protos data to client, and open protobuf decompress function.
+
+##Compatibility with older pomelo
+The dictionary compression and pomelo-protobuf are fully compatible with old project, you can open them in your project without any problem. 
+
+After open the dictionary compression in the project, all the request route are automatically compressed, and all the routes in publish message, which use user define route, are note compressed. 
+When you open the protobuf function, all the message defined in the proto files will be encode by protobuf at transport time, with other messages will not be effected.
