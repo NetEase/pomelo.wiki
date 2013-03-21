@@ -1,7 +1,7 @@
 Pomelo is a fast, scalable, distributed game server framework for node.js. Some commands can help you simplify the development process. All these commands are thoroughly tested on linux, mac and windows os.
 
 ## Installation
-If you are on windows, please make sure you have installed Node.js source code compiling tools. Nodejs is written by C++ and javascript, and it use [gyp](http://code.google.com/p/gyp/) which is written by python to manage the source code. On Windows platform, Node.js use gyp to generate the Visual Studio Solution file, and then is compiled as binary file by VC++ compiler. So you should satisfy the following two conditions to install pomelo on windows platform:
+If you are on windows, please make sure you have installed Node.js source code compiling tools. Nodejs is written in C++ and javascript, and it uses [gyp](http://code.google.com/p/gyp/) which is written by python to manage the source code. On Windows platform, Node.js uses gyp to generate the Visual Studio Solution file, and then its compiled as binary file by VC++ compiler. So you should satisfy the following two conditions to install pomelo on windows platform:
 * [Python](http://python.org/)(2.5<version<3.0).
 * VC++ compiler，included in[Visual Studio 2010](http://msdn.microsoft.com/en-us/vstudio/hh388567) or VC++ 2010 Express.
 
@@ -41,7 +41,7 @@ Generally, a project needs some configuration files, which we use in JSON format
 
 #### logs
 
-Logs are essential for the project and contain some information which you can get the project running state from.  
+Logs are essential for the project and contains information which you can get the project running state.  
 
 #### shared
 
@@ -73,11 +73,11 @@ websocket support.
 
 ### Query server status
 
-You can query server status with command `pomelo list`, and the example of result is shown as follows:
+You can query server status with the command `pomelo list`, and the example of result is shown as follows:
 
 ![test](http://pomelo.netease.com/resource/documentImage/pomeloList.png)
 
-The followings are detail definition of each fields:
+The followings are detailed definition of each fields:
 
 * serverId: the id of server which is the same as configuration
 * serverType: the type of server which is the same as configuration
@@ -96,7 +96,7 @@ reasons as follows:
  
 command `pomelo stop id` will dynamically shutdown the server corresponding to the given id.
 
-Please avoid the way with command `pomelo kill` in production environment for it killing process without any remedies. 
+Please avoid the way with command `pomelo kill` in production environment. Use it only to kill if there is  no other remedy. 
 
 ### add server
 `pomelo add host=[host] port=[port] id=[id] serverType=[serverType]` can help you add server with the given arguments dynamically. Now this command is only for backend server, and required in the project root directory.
@@ -125,7 +125,7 @@ If you have not installed sysstat on linux, execute the following command:
 
 >apt-get install sysstat
 
-Open the console by visiting website of 'http://localhost:7001' with browser which supports websocket. If any port conflicts, please fix configuration in 'config/admin.json'.The system closes the admin console module in default, so you need to open it in game-server/app.js and add the code app.enable('systemMonitor'). You can refer to the source code of lordofpomelo in detail.
+Open the console by visiting website of 'http://localhost:7001' with browser which supports websocket. If there are any port conflicts, please fix configuration in 'config/admin.json'.The system closes the admin console module in default, so you need to open it in game-server/app.js and add the code app.enable('systemMonitor'). You can refer to the source code of lordofpomelo in detail.
 ## Project in production environment
 
 If multi-server environment, not only all the servers should support "ssh agent forward", but also the project directory structure of each
