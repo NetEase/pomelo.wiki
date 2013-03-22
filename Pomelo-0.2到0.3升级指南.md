@@ -91,7 +91,7 @@ pomelo中的porotobuf编码与之前是完全兼容的，可以在不修改代�
   });
 ```
 其中的“useProtobuf：true”选项就会开启protobuf编码功能。
-要对某个消息进行编码，只需要在pomelo指定文件中加入对应消息的protobuf编码就可以了，默认的protobuf编码文件位置是/game-sever/config/serverProtos.json和/game-server/config/clientProtos.json，分别表示服务端->客户端的消息和客户端->服务端的消息，以[lordofpomelo](https://github.com/NetEase/lordofpomelo)为例，其内容格式如下：
+要对某个消息进行编码，只需要在pomelo指定文件中加入对应消息的protobuf编码就可以了，默认的protobuf编码文件位置是**/game-sever/config/serverProtos.json**和**/game-server/config/clientProtos.json**，分别表示服务端->客户端的消息和客户端->服务端的消息，以[lordofpomelo](https://github.com/NetEase/lordofpomelo)为例，其内容格式如下：
 ```
 "onMove" : {
     "required uInt32 entityId" : 1,
