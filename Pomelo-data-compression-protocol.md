@@ -89,7 +89,7 @@ As in the google protobuf, to use the protobuf protocol, the first thing you do 
 
 As you can see, in pomelo, the key is the route of the message. The syntax of the proto file is the same as in google protobuf, we just use the json format to write them, which is much more easy to use in JS.
 
-In pomelo-protobuf, we support different protos for encoder and decoder. In pomelo, it means for the same route, we can use different format of a message for server side and client side. This function is useful, because for a request message, like 'area.playerHandler.attck', the request and response can be completely different, but with the same route. So there are to protos.json in pomelo, /game-server/config/serverProtos.json and /game-server/config/clientProtos.json, the relation of the them is as follow: 
+In pomelo-protobuf, we support different protos for encoder and decoder. In pomelo, it means for the same route, we can use different format of a message for server side and client side. This function is useful, because for a request message, like 'area.playerHandler.attck', the request and response can be completely different, but with the same route. So there are two protos.json in pomelo, /game-server/config/serverProtos.json and /game-server/config/clientProtos.json, the relation of the them is as follow: 
 
 ![pomelo protobuf protos](http://pomelo.netease.com/resource/documentImage/protocol/Server_Client_Protos.png)
 
