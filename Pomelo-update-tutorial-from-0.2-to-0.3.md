@@ -82,21 +82,25 @@ To add the dictionary for user defined route, like 'onMove', 'onAttack', you nee
 
 For more information of route compress, see [pomelo data compression protocol](https://github.com/NetEase/pomelo/wiki/Pomelo-data-compression-protocol).
 
-##protobuf编码配置
-protobuf消息内容的编码格式，与之前的json相比，可以大大的减少数据的传输量。在lordofpomelo的测试中，编码后的消息大小只有json格式的20%左右。
-pomelo中的porotobuf编码与之前是完全兼容的，可以在不修改代码的情况下直接开启这一功能，只需要在app.js中配置开启并加入消息的proto文件即可，app.js中的配置如下：
+##Protobuf encode config
+In pomelo 0.3, we support message compression based on protobuf. The protbuf encode protocol will reduce the message size dramaticly, comprae to JSON format. The average compressed rate is 20% in the demo lordofpomelo.
+ 
+To use the protobuf fuction, you need to open it in app.js, the config is as follow:
 ```
-  app.set('connectorConfig', {
-    connector: pomelo.connectors.hybridconnector,
-    heartbeat: 3,
-    useProtobuf: true,
-    handshake: function(msg, cb){
-      cb(null, {/* message pass to client in handshake phase */});
-    }
-  });
+	app.set('connectorConfig',
+		{
+			connector : pomelo.connectors.hybridconnector,
+			heartbeat : 3,
+			useProtobuf : true,
+			handshake : function(msg, cb){
+				cb(null, {});
+			}
+		});
 ```
-其中的“useProtobuf：true”选项就会开启protobuf编码功能。
-要对某个消息进行编码，只需要在pomelo指定文件中加入对应消息的protobuf编码就可以了，默认的protobuf编码文件位置是 /game-sever/config/serverProtos.json 和 /game-server/config/clientProtos.json，分别表示服务端->客户端的消息和客户端->服务端的消息，以[lordofpomelo](https://github.com/NetEase/lordofpomelo)为例，其内容格式如下：
+The 'useProtobuf:true' is the flag, after set that, pomelo will transport the protos data to client, and open protobuf decompress function.
+
+After set the protbuf flag in app.js, to encode a message with protobuf, all you need to do is to add the protobuf protos in the proto file. There are two porotos files in pomelo:  /game-sever/config/serverProtos.json and /game-server/config/clientProtos.json, which means Server->Client message and Client->Server messages, the content format is as follow:
+
 ```
 "onMove" : {
     "required uInt32 entityId" : 1,
@@ -112,7 +116,8 @@ pomelo中的porotobuf编码与之前是完全兼容的，可以在不修改代�
     "required uInt32 target" : 2
   }
 ```
-关于protobuf压缩的更多内容，见以[Pomelo 压缩协议](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AE)。
+To get more information about protobuf compression, you can see [Pomelo compression protocal](https://github.com/NetEase/pomelo/wiki/Pomelo-data-compression-protocol), and [Pomleo-protobuf module](https://github.com/pomelonode/pomelo-protobuf).
+
 ##web客户端build配置
 
 客户端js代码目前采用以[component](https://github.com/component/component)的形式统一管理与维护。如果升级客户端代码则需要进行简单的配置，比如在lordofpomelo的web-server下面的js库代码就只剩下，component.json，local文件夹，以及colorbox文件夹  
