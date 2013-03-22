@@ -109,48 +109,52 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 当服务器主动断开客户端连接时（如：踢掉某个在线玩家），会先向客户端发送一个控制消息，然后再断开连接。客户端可以通过这个消息来判断是否是服务器主动断开连接的。
 
 ###Pomelo Message
-The Pomelo Message protocol is used to build the message head, which include two kinds of information: message route and the message type. Different type of messages have different message head.
+The Pomelo Message protocol is used to build the message head, which includes message route and message type. Different type of messages have different head.
 
-#### The pattern of message head
-消息头分为三部分，flag，message id，route。如下图所示：
+#### The format of message head
+Message head is composed by three parts: flag, message id, route, as in the image below. 
 
 <center>
 ![Message Head](http://pomelo.netease.com/resource/documentImage/protocol/MessageHead.png)
 </center>
 
-从上图可以看出，Pomelo消息头是可变的，会根据具体的消息类型和内容而改变。其中，flag位是必须的，占用一个byte，它决定了后面的消息类型和内容的格式。message id和route则是可选的，具体的长度要根据实际内容和flag来决定。
-##### 标志位Flag
-Flag占用Message头的第一个byte，其内容如下
+Flag is used to identify the message type and other information. Message id is a unique id for the message, used in the request/response mode. Message route is used to find idnetify the handler of the message, used at request/response mode and server publish mode.
+
+As in the above picture, the flag field is necessary for message head, it will occupy a byte, it decide the other fields of the head. Message id and message route are exchangeable, the length and content are decided by message flag.
+##### Flag field
+Flag field always at the first byte of message head, it's content is as follow:
 
 <center>
 ![flag](http://pomelo.netease.com/resource/documentImage/protocol/MessageFlag.png)
 </center>
 
-现在只用到了其中的4个bit，这四个bit包括两部分，占用4个字节的message type字段和占用1个字节的route标识，其中：
-* message type用来标识消息类型,范围为0～7，现在消息共有四类，request，notify，response，push，值的范围是0～3。不同的消息类型有着不同的消息内容，下面会有详细分析。
-* 最后一位的route表示route是否压缩，影响route字段的长度。
-这两部分之间相互独立，互不影响。
+In pomelo 0.3, we only used 4 bits of the flag field, and the 4 bits can be divided into two parts: message type field for 3 bits and route compression flag for 1 bit.
 
-#####消息类型Message Type 解析
-Message type与消息类型的关系如下表：
+* Message type filed is used to identify the message type,it can represent 8 kinds of message with value from 0 to 7, now we only use 4 kinds of message with the value from 0~3. The message type and there meaning will be explanation later.
+* Route compression flag is used to identify if the route field in the message head is compressed, it will affect the length of the route field.
+
+#####Message type filed
+The value of the message type filed represent the kinds of different messages, as in the follow form:
 
 <center>
 ![Message Type](http://pomelo.netease.com/resource/documentImage/protocol/MessageType.png)
 </center>
 
-不同的消息类型对应着不同的消息头，具体的对应关系如下图：
+And different message type may have different message head, as in the follow picture :
 
 <center>
 ![Message Head Content](http://pomelo.netease.com/resource/documentImage/protocol/MessageHeadContent.png)
 </center>
 
-#####Route标志位
-route主要分为压缩和未压缩两种，由flag的最后一位（route位）指定，当flag中的route标志为0时，表示未压缩的route，为1则表示是压缩route。route通过系统生成和用户自定义的字典进行压缩，具体内容见（pomelo压缩协议-字典压缩）。
+#####Route field
+We use the route flag in the flag field to identify if the route is compressed, where 1 means a compressed route and 1 means no compressed. The contents of different route are as follow :  
 
 <center>
 ![Message Type](http://pomelo.netease.com/resource/documentImage/protocol/MessageRoute.png)
 </center>
 
-上图是不同的flag标志对应的route字段的内容：
-* flag的最后一位为1时，后面跟的是一个uInt16表示的route字典编号，需要通过查询字典来获取route。
-* flag最后一位为0是，后面第一位unt8的byte，用来表示route的字节长度。之后是通过utf8编码后的route，其长度就是前面一位byte的uInt8的值。
+As we can see in the above picture:
+* For a compressed route, the route is a uInt16.
+* For a original route, we use an uInt8 to identify it's length(0~255), which followed by route content encoded with utf8.
+
+For more information of route compression, see at [Pomelo data compression protocol](https://github.com/NetEase/pomelo/wiki/Pomelo-data-compression-protocol).
