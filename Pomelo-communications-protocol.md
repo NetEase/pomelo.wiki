@@ -1,11 +1,16 @@
-##Pomelo通讯协议
+##Pomelo protocol
 
-###背景
-0.3版本之前的Pomelo采用json格式的文本作为客户端和服务器的通讯协议，方便协议定制和修改，但同时也带来了较多的通讯冗余数据。Pomelo在0.3版本，底层通讯提供了二进制版本通讯协议的支持，同时提供了route字典压缩和protobuf压缩，提高带宽利用率，以满足诸如移动环境的需求。同时上层接口仍保持json格式的接口，对0.3版本之前的代码不产生任何影响，也保留了开发的便利。
+###Background
 
-Pomelo的二进制协议包含两层编码：package和message。Message层主要实现route压缩和protobuf压缩，message层的编码结果将传递给package层。Package层主要实现Pomelo应用基于二进制协议的握手过程，心跳和数据传输编码，package层的编码结果可以通过tcp，websocket等协议以二进制数据的形式进行传输。Message层编码可选，也替换成其他二进制编码格式，都不影响package层编码和发送。
+Pomelo uses json as the communication protocol between client and server in the 0.2 versions. The protocol based on json is flexible and easy to modify. But it also introduces a lot of redundant data. Pomelo 0.3 replaces the json string protocol with a new binary protocol and makes great efforts on content compression to improve the efficiency of bandwidth.
 
-Pomelo协议层的结构如下图所示：
+The new Pomelo protocol contains to layer encoding: `package` and `message`. The message layer provides the route string compression and protobuf compression. And the encoding result from message layer would be passed to the package layer. 
+
+The package layer provides a series mechanism of handshake, heartbeat and data transmission based on binary stream. The encoding result from package layer is free to transmitted on TCP or websocket.
+
+Both of the message layer and package layer could be replaced independently since neither of them relies on the other one directly.
+
+The layers of Pomelo protocol is as below:
 
 <center>
 ![Pomelo Protocol](http://pomelo.netease.com/resource/documentImage/protocol/Data transport.png)
@@ -13,34 +18,46 @@ Pomelo协议层的结构如下图所示：
 
 ###Pomelo Package
 
-Package协议主要用来封装在面向连接的二进制流的通讯协议（如：tcp）上的Pomelo数据包。Package分为控制包和数据包两种类型。前者用来实现Pomelo应用层面的控制流程，包括客户端和服务器的握手，心跳和服务器主动断开连接的通知等控制信息。后者则是用来在客户端和服务器之间传输应用数据。
+There are two kinds of package run on the package layer: control package and data package. 
 
-####Package格式
+Control package is used to the control operaion, such as handshake, heartbeat and disconnect message from server.
 
-Package分为header和body两部分。Header描述package包的类型和包的长度，body则是需要传输的数据内容。具体格式如下：
+While the data package is mainly used to transmit data between cilent and server.
+
+####Package format
+
+Package is composed by two parts: header and body.
+
+Header contains the descriptions of the package, such as the package type and the length of package body.
+
+Body contains the binary payload of the package.
+
+The format of package:
 
 <center>
 ![pomelo package](http://pomelo.netease.com/resource/documentImage/pomelo-package.png)
 </center>
 
-+ type - package类型，1个byte，取值如下。
-	* 0x01: 客户端到服务器的握手请求以及服务器到客户端的握手响应
-	* 0x02: 客户端到服务器的握手ack
-	* 0x03: 心跳包
-	* 0x04: 数据包
-	* 0x05: 服务器主动断开连接通知
-+ length - body内容长度，3个byte的大端整数。
-+ body - 二进制的传输内容。
++ type - package type, one byte
+	* 0x01: handshake request from client to server and handshake response from server to client.
+	* 0x02: handshake ack from client to server.
+	* 0x03: heartbeat package.
+	* 0x04: data package.
+	* 0x05: disconnect message from server.
++ length - length of body in byte, 3 bytes big-endian integer.
++ body - binary payload.
 
-各个package类型的具体描述和控制流程如下。
+The mainly process flow of each package type as below:
 
-####握手
+####Handshake
 
-握手流程主要提供一个机会，让客户端和服务器在连接建立后，进行一些初始化的数据交换。交换的数据分为系统和用户两部分。系统部分为Pomelo框架所需信息，用户部分则是用户可以在具体应用中自定义的内容。
+Handshake phase provides a chance to exchange initialization data between client and server after the connection established on the application level.
 
-握手的内容为utf-8编码的json字符串（不压缩），通过body字段传输。
+The handshake data splited into two parts: system and user. The system data is used by Pomelo framework and the user data is customized by the upper level application.
 
-握手请求：
+The handshake data is encoded as a utf-8 json string without any compression and transmitted by the body of the handshake package.
+
+A handshake request is as following:
 
 ```
 {
@@ -54,10 +71,10 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 }
 ```
 
-+ sys.version - 客户端的版本号。每个客户端SDK的每一个版本都有一个固定的版本号。在握手阶段客户端将该版本号上传给服务器，服务器可以由此来判断当前客户端是否合适与服务器通讯。
-+ sys.type - 客户端的类型。可以通过客户端类型和版本号一起来确定客户端是否合适。
++ sys.version - client version. Each version client SDK should assign a constant version number and should upload this version number to the server during the handshake phase. And the server could use this information to figure out whether the client is suitable to communicate with.
++ sys.type - client type, such as c, android and ios. Used with `sys.version` together to check the client.
 
-握手响应：
+A handshake response is as following:
 
 ```
 {
@@ -73,40 +90,40 @@ Package分为header和body两部分。Header描述package包的类型和包的�
 }
 ```
 
-+ code - 握手响应的状态码。目前的取值：200代表成功，500为处理用户自定义握手流程时失败，501为客户端版本号不符合要求。
-+ sys.heartbeat - 心跳时间间隔，单位为秒。
-+ dict - route字段压缩的映射表
-+ protos - protobuf压缩的数据定义
++ code - response code of handshake, such as 200 for ok, 500 for handshake fails and 501 for invalid client type and version.
++ sys.heartbeat - optional heartbeat interval in second. Empty for no heartbeat.
++ dict - optional route dictionary that used for route string compression. Empty for no route string compression.
++ protobuf - optional protobuf definitions. Empty for no protobuf compression.
 
-握手的流程如下：
+The process flow of handshake as below:
 
 <center>
 ![handshake](http://pomelo.netease.com/resource/documentImage/pomelo-handshake.png)
 </center>
 
-当底层连接建立后，客户端向服务器发起握手请求，并附带必要的数据。服务器检验握手数据后，返回握手响应。如果握手成功，客户端向服务器发送一个握手ack，握手阶段至此成功结束。
+####Heartbeat
 
-####心跳
+The length of heartbeat package is 0 and the body is empty.
 
-心跳包的length字段为0，body为空。
-
-心跳的流程如下：
+The process flow of heartbeat as below:
 
 <center>
 ![heartbeat](http://pomelo.netease.com/resource/documentImage/pomelo-heartbeat.png)
 </center>
 
-服务器可以配置心跳时间间隔。当握手结束后，服务器发起第一个心跳。服务器和客户端收到心跳包后，延迟心跳间隔的时间后再向对方发送一个心跳包。
+Congiure the heartbeat interval in server. And server would fire the first heartbeat after handshake. And then both of server and client delays a heartbeat interval and then sends a heartbeat request to the other after receiving a heartbeat request.
 
-心跳超时时间为2倍的心跳间隔时间。服务器检测到心跳超时并不会主动断开客户端的连接。客户端检测到心跳超时，可以根据策略选择是否要主动断开连接。
+The heartbeat timeout is double of the heartbeat interval. Server would not break the connection when it detectes a heartbeat timeout. And the client can make it desision whether to break the connection when it detectes a heartbeat timeout. 
 
-####数据
+####Data
 
-数据包用来在客户端和服务器之间传输数据所用。数据包的body是由上层传下来的任意二进制数据，package层不会对body内容做任何处理。
+Data package is used to transmit binary data between client and server. The payload of data package could be any binary data from the upper layer. The package layer would not do any modifcation of the payload.
 
-####服务器主动断开
+####Disconnect by server
 
-当服务器主动断开客户端连接时（如：踢掉某个在线玩家），会先向客户端发送一个控制消息，然后再断开连接。客户端可以通过这个消息来判断是否是服务器主动断开连接的。
+When server wants to break a client connection, such as kicking a player offline, it would send a control package, known as kick package, and then breaks the connection.
+
+The client can figure out that the connection is broken by the server by this package.
 
 ###Pomelo Message
 The Pomelo Message protocol is used to build the message head, which includes message route and message type. Different type of messages have different head.
