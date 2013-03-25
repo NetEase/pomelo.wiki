@@ -121,11 +121,32 @@ After set the protbuf flag in app.js, to encode a message with protobuf, all you
 ```
 To get more information about protobuf compression, you can see [Pomelo compression protocal](https://github.com/NetEase/pomelo/wiki/Pomelo-data-compression-protocol), and [Pomleo-protobuf module](https://github.com/pomelonode/pomelo-protobuf).
 
-##web客户端build配置
+##Building system for Javascript client
 
-客户端js代码目前采用以[component](https://github.com/component/component)的形式统一管理与维护。如果升级客户端代码则需要进行简单的配置，比如在lordofpomelo的web-server下面的js库代码就只剩下，component.json，local文件夹，以及colorbox文件夹  
-其中，component.json包含了指向local这个文件夹所指定的本地component，用于在component build的时候作为初始化操作  
-而local文件夹里面有一个boot component，里面对lordofpomelo需要用到的客户端js库进行了配置，配置类似于npm的配置方式  
+In Pomelo 0.3, we import the [component](https://github.com/component/component) system to manage the client Javascript libraries. And the client Javascript codes would be downloaded from `github` repository directly when building the client system.
+
+The client building system is composed by the `component.json` description file and the `local/` directory under the `web-server/publilc/js/lib/`.
+
+`component.json` in `public/js/lib/` describes the global component information of the client which points to the `local/` folder and contains a local component named `boot`.
+
+Contents of `public/js/lib/component.json`
+
+```
+{
+  "name": "pomelo-client",
+  "description": "pomelo-client",
+  "local": [ "boot" ],
+  "paths": [ "local"]
+}
+```
+
+And the `loacl/` folder contains the local components description. These is only one local component in the client system which named `boot` and located in `public/js/lib/boot/`. And the `boot` local component mainly includes two files: `component.json` and `index.js`.
+
+The `boot/component.json` is a component description file like the one in `npm` and it mainly describes the base information and dependencies of the local component.
+
+The conents of `boot/component.json`:
+
+`component.json` is used to describe 
 
 ```  
 {  
@@ -140,25 +161,27 @@ To get more information about protobuf compression, you can see [Pomelo compress
   },  
   "scripts": ["index.js"]  
 }    
-```  
+```
 
-其中index.js 则是对component的具体使用开发逻辑，在lordofpomelo中，我们只是把各个依赖的库给挂到windows作用域下面，以兼容老的代码    
-如果你是新开发的话，完全可以利用component的规范采用类似node.js的开发方式来开发客户端js代码  
+There are several tools located in `web-server/bin/` to help to build the client system.
 
-最后使用component之前，需要进行build，比如在lordofpomelo中，为了便于开发，在web-server目录的bin文件夹下面，有一个 component.sh 
-web-server目录下执行命令，即可完成install和build客户端代码的工作  
+`bin/component.sh` - install and build the client codes. It would fetch the latest codes from github and build the client.
+
+Usage:
+
+Input the command below in the `web-server` directory.
+
 ```  
 sh bin/component.sh  
 ```  
 
-如果你只是修改了本地的component而不需要install线上的版本，那么你可以在web-server目录下执行命令  
+`bin/build-component.sh` - build the client system. It would only build the client from the local files and would not fetch them from github.
+
+For development, developers can modify the local files and build the new client by typing the following command in the `web-server` directory.
+
 
 ```  
 sh bin/build-component.sh  
 ```  
 
-即可对本地的component进行build操作，而不去线上install  
-
-最后你只需要把build完成之后的 build.js 引入到你的前端页面中即可  
-
-具体详情还请到 [component](https://github.com/component/component) 上去了解  
+More detail about component system, please refer to [component](https://github.com/component/component). 
