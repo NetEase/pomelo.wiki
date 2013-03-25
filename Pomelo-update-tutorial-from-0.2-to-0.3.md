@@ -1,10 +1,12 @@
-##servers.json配置文件的修改
+## Modification fo server.json
 
-随着Pomelo支持协议的增多，配置文件原先定义的`wsPort`（代表websocket port）已不适用，现调整为`clientPort`。并新增一个字段frontend来标识该服务器是否是前端服务器，前端服务器 *必须* 设置该字段为true，后端服务器可以不设置或设置成false。
+`wsPort` in `servers.json` is replaced with `clientPort` since the protocol supported in Pomelo is not only websocket yet and the `wsPort` which means 'websocket port' is not suitable anymore. 
 
-以[lordofpomelo](https://github.com/NetEase/lordofpomelo)为例，[servers.js](https://github.com/NetEase/lordofpomelo/blob/master/game-server/config/servers.json)文件修改如下。
+And a new field `frontend` is imported to indicate a server is whether a frontend server or backend server which is checked by the `wsPort` whether is specified in the previous versions. So for the frontend servers *MUST* set the `frontend` to true while the backend servers could set it to false or leave it empty by default.
 
-connector服务器配置：
+For example, in [lordofpomelo](https://github.com/NetEase/lordofpomelo), the modification of [servers.js](https://github.com/NetEase/lordofpomelo/blob/master/game-server/config/servers.json) is as below:
+
+connector server configuration：
 
 ```
 "connector": [
@@ -13,7 +15,7 @@ connector服务器配置：
 ]
 ```
 
-gate服务器配置：
+gate server configuration：
 
 ```
 "gate": [
@@ -21,13 +23,14 @@ gate服务器配置：
 ]
 ```
 
-服务器代码中有依赖到配置信息`wsPort`的地方也需要做相应的调整。[lordofpomelo](https://github.com/NetEase/lordofpomelo)中的[gateHandler](https://github.com/NetEase/lordofpomelo/blob/master/game-server/app/servers/gate/handler/gateHandler.js#L29)中的`res.wsPort`需要改为`res.clientPort`。
+And remember to modify the dependecies of the `wsPort` in the codes. Such as replace the `res.wsPort` with `res.clientPort` in [gateHandler](https://github.com/NetEase/lordofpomelo/blob/master/game-server/app/servers/gate/handler/gateHandler.js#L29).
 
-##connector配置
 
-0.2中基于socket.io connector的服务器代码可以无需修改就能使用。
+##Configuration of connectors
 
-如要使用支持socket和websocket的connector，在app.js配置指定使用hybridconnector即可。使用例子如下：
+The code based on socket.io in the previous version can be ported to 0.3 version without any modification.
+
+To use the new connector which based on socket and websocket, just only need to add a simple configuration in the `app.js` as following:
 
 ```
 app.configure('production|development', 'connector', function(){
@@ -46,9 +49,9 @@ app.configure('production|development', 'connector', function(){
 });
 ```
 
-更详细的信息和多connector的共存请参考[Pomelo 0.3新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3%E6%96%B0%E7%89%B9%E6%80%A7)文档。
+More details of connectors, please refer to [New features of Pomelo 0.3](#).
 
-##Config route compression
+##Configure route compression
 Route compression support compress the route to a 2 bytes integer at transport time. User can open this function without change any code.  The below code is how to open the route compression function at app.js:
 
 ```
