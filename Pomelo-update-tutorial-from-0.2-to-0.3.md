@@ -49,7 +49,7 @@ app.configure('production|development', 'connector', function(){
 });
 ```
 
-More details of connectors, please refer to [New features of Pomelo 0.3](#).
+More details of connectors, please refer to [New features of Pomelo 0.3](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3-new-features).
 
 ##Configure route compression
 Route compression support compress the route to a 2 bytes integer at transport time. User can open this function without change any code.  The below code is how to open the route compression function at app.js:
