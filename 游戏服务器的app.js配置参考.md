@@ -7,12 +7,11 @@ var pomelo = require('pomelo');
 var app = pomelo.createApp();
 
 app.set('name', 'nameofproject');
-app.defaultConfiguration();
 
 app.start();
 ```
 
-首先根据pomelo创建一个应用；然后会设置应用的名称、接着会进行pomelo的默认配置，这些配置都是创建一个项目必要条件；最后配置完成后就可以启动项目。
+首先根据pomelo创建一个应用；然后会设置应用的名称、最后启动服务，这些配置都是创建一个项目必要条件；最后配置完成后就可以启动项目。
 
 # 设置变量与状态
 应用的变量可以通过set和get方法进行存取，例如要存取server对象，具体代码如下：
