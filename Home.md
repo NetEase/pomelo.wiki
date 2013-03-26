@@ -12,6 +12,10 @@
 * [Pomelo startup procedure](https://github.com/NetEase/pomelo/wiki/Pomelo-startup-procedure)
 * [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
+### New Features
+* [Pomelo 0.3 new features](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3-new-features)
+* [Pomelo update tuorial from 0.2 to 0.3](https://github.com/NetEase/pomelo/wiki/Pomelo-update-tutorial-from-0.2-to-0.3)
+
 ### Demo guide
 * [Introduction to lordofpomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
 * [Snapshot of lordofpomelo](http://pomelo.netease.com/demo.html)
