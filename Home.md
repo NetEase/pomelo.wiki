@@ -42,7 +42,8 @@
 
 ### Clients
 * **Javascript**
-   * [NetEase / pomelo-jsclient](https://github.com/NetEase/pomelo-jsclient)
+   * websocket version: [pomelonode/pomelo-jsclient-websocket](https://github.com/pomelonode/pomelo-jsclient-websocket)  
+   * socket.io version: [pomelonode/pomelo-jsclient-socket.io](https://github.com/pomelonode/pomelo-jsclient-socket.io) 
 * **iOS**
    * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
 * **Android & Java**
