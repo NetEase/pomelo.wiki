@@ -29,12 +29,12 @@
 * [数据压缩协议参考](https://github.com/NetEase/pomelo/wiki/Pomelo-数据压缩协议)
 * [网络通讯协议参考](https://github.com/NetEase/pomelo/wiki/Pomelo-通讯协议)
 
-
 ### 相关文章
 
 * [node.js之网游服务器实践](http://www.infoq.com/cn/articles/nodeJs-online-game)
 * [深入浅出node.js游戏服务器开发1---基础架构与框架介绍](http://www.infoq.com/cn/articles/game-server-development-1)
 * [深入浅出Node.js游戏服务器开发2--分布式聊天服务器搭建] (http://www.infoq.com/cn/articles/game-server-development-2)
+* [使用 WebStorm IDE 调试 Pomelo 应用程序] (https://github.com/NetEase/pomelo/wiki/%E4%BD%BF%E7%94%A8-WebStorm-IDE-%E8%B0%83%E8%AF%95-Pomelo-%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F)
 
 ### 演示
 
