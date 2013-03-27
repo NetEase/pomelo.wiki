@@ -33,6 +33,7 @@
 * [Performance reference of pomelo](https://github.com/NetEase/pomelo/wiki/Performance-reference-of-pomelo)
 * [Pomelo network communication protocol](https://github.com/NetEase/pomelo/wiki/Pomelo-communications-protocol)
 * [Pomelo data compression protocol](https://github.com/NetEase/pomelo/wiki/Pomelo-data-compression-protocol)
+* [Debugging Pomelo apps With WebStorm IDE](https://github.com/NetEase/pomelo/wiki/Debugging-Pomelo-ServerApps-With-WebStorm-IDE)
 
 
 ### Presentations and slides
