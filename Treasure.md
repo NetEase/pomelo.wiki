@@ -13,7 +13,7 @@ npm install -g pomelo
 ```
 Get the source code
 ```bash
-git clone git@github.com:NetEase/treasures.git
+git clone git://github.com/NetEase/treasures.git
 ```
 Install the dependencies (enter the project directory first)
 ```bash

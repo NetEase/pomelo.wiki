@@ -28,6 +28,7 @@
 * [pomelo性能参考](https://github.com/NetEase/pomelo/wiki/pomelo%E6%80%A7%E8%83%BD%E5%8F%82%E8%80%83)
 * [数据压缩协议参考](https://github.com/NetEase/pomelo/wiki/Pomelo-数据压缩协议)
 * [网络通讯协议参考](https://github.com/NetEase/pomelo/wiki/Pomelo-通讯协议)
+* [使用 WebStorm IDE 调试 Pomelo 应用程序] (https://github.com/NetEase/pomelo/wiki/%E4%BD%BF%E7%94%A8-WebStorm-IDE-%E8%B0%83%E8%AF%95-Pomelo-%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F)
 
 
 ### 相关文章

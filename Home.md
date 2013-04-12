@@ -12,6 +12,10 @@
 * [Pomelo startup procedure](https://github.com/NetEase/pomelo/wiki/Pomelo-startup-procedure)
 * [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
+### New Features
+* [Pomelo 0.3 new features](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3-new-features)
+* [Pomelo update tuorial from 0.2 to 0.3](https://github.com/NetEase/pomelo/wiki/Pomelo-update-tutorial-from-0.2-to-0.3)
+
 ### Demo guide
 * [Introduction to lordofpomelo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
 * [Snapshot of lordofpomelo](http://pomelo.netease.com/demo.html)
@@ -27,7 +31,11 @@
 * [Library reference of pomleo](https://github.com/NetEase/pomelo/wiki/Library-reference-of-pomleo)
 * [Tools reference of pomelo](https://github.com/NetEase/pomelo/wiki/Tools-reference-of-pomelo)
 * [Performance reference of pomelo](https://github.com/NetEase/pomelo/wiki/Performance-reference-of-pomelo)
+* [Pomelo network communication protocol](https://github.com/NetEase/pomelo/wiki/Pomelo-communications-protocol)
 * [Pomelo data compression protocol](https://github.com/NetEase/pomelo/wiki/Pomelo-data-compression-protocol)
+* [Debugging Pomelo apps With WebStorm IDE](https://github.com/NetEase/pomelo/wiki/Debugging-Pomelo-ServerApps-With-WebStorm-IDE)
+
+
 ### Presentations and slides
 
 * [hujs 2012 (slide)](http://pomelo.netease.com/resource/ppt/Game server development in node hujs.pptx)
@@ -35,7 +43,8 @@
 
 ### Clients
 * **Javascript**
-   * [NetEase / pomelo-jsclient](https://github.com/NetEase/pomelo-jsclient)
+   * websocket version: [pomelonode/pomelo-jsclient-websocket](https://github.com/pomelonode/pomelo-jsclient-websocket)  
+   * socket.io version: [pomelonode/pomelo-jsclient-socket.io](https://github.com/pomelonode/pomelo-jsclient-socket.io) 
 * **iOS**
    * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
 * **Android & Java**

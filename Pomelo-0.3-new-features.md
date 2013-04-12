@@ -90,7 +90,7 @@ servers.json
 
 ```
 
-##2 Dynamic expansion
+##2 Dynamic server extension
 
 Pomelo 0.3 supports add and remove server processes dynamically and provides the associated command line tools. 
 
