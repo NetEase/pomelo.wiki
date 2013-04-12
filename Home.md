@@ -53,3 +53,5 @@
    * [NetEase / pomelo-unityclient](https://github.com/NetEase/pomelo-unityclient)
 * **flash**
    * [stokegames / pomelo-flashclient](https://github.com/stokegames/pomelo-flashclient)
+* **C**
+   * [NetEase/libpomelo](https://github.com/NetEase/libpomelo/)
