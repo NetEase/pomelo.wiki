@@ -28,6 +28,7 @@ app.set('connectorConfig', {
 ####配置
 
 * broadcastFilter - broadcast的过滤函数。会在执行broadcast操作时，在每个frontend server上，在将消息发送给每个session之前触发。返回true表示可以将消息发送给该session；false则消息将不会发送给对应的session。
+
 #####参数
 	* session - 消息将发往的session。
 	* msg - 待发消息。
@@ -54,6 +55,7 @@ app.set('channelConfig', {
 
 ####配置
 * connector - connector工厂方法，创建并返回新的connector实例。
+
 #####参数
 	* port - 监听端口
 	* host - 监听的host名
