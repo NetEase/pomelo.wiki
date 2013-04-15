@@ -94,6 +94,7 @@ A handshake response is as following:
 + sys.heartbeat - optional heartbeat interval in second. Empty for no heartbeat.
 + dict - optional route dictionary that used for route string compression. Empty for no route string compression.
 + protobuf - optional protobuf definitions. Empty for no protobuf compression.
++ user - optional customized handshake data. Empty for no customized handshake data.
 
 The process flow of handshake as below:
 
