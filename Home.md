@@ -51,6 +51,7 @@
    * [NetEase / pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient)
 * **unity3d**
    * [NetEase / pomelo-unityclient](https://github.com/NetEase/pomelo-unityclient)
+   * [NetEase / pomelo-unityclient-socket](https://github.com/NetEase/pomelo-unityclient-socket)
 * **flash**
    * [stokegames / pomelo-flashclient](https://github.com/stokegames/pomelo-flashclient)
 * **C**
