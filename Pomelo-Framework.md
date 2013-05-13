@@ -93,7 +93,7 @@ app.set('errorHandler', handleFunc);
 After filter的接口声明如下：
 
 ```javascript
-	filter.after = function(err, msg, resp, session, next)
+	filter.after = function(err, msg, session, resp, next)
 ```
 
 参数含义与error handler的一样。After filter中原则上不应再出现流程控制的逻辑，只需要在完成后置工作后，通过next把前面传递过来的结果继续传递下去即可。
