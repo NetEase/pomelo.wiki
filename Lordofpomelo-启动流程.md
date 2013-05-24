@@ -64,6 +64,6 @@ app.configure('production|development', 'area|auth|connector|master', function()
 
 ### 服务器的启动
 
-Lordofpomelo中的启动也采用了Pomelo框架中的启动方式，即将master作为一个默认组件，在app.js调用app.setart()方法后加载，启动master服务。
+Lordofpomelo中的启动也采用了Pomelo框架中的启动方式，即将master作为一个默认组件，在app.js调用app.start()方法后加载，启动master服务。
 
 Master组件会负责启动其他所有服务。这个启动过程分为两个阶段：第一阶段，master服务启动其他所有服务器，在服务器启动完毕后，其中的monitor组件会连到master上对应的监听端口上，表明该服务器启动完毕。第二阶段，在所有服务器都启动完毕之后，mater会调用所有服务器上的afterStart接口，来进行启动后的处理工作。
