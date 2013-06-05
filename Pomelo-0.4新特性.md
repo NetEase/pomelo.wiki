@@ -16,26 +16,24 @@
 
 Protocol层的编解码算法可以通过向`connector`组件传递encode/decode初始化参数来定制。具体例子如下：
 
-``` javascript
-
+```javascript
 var encode = function(reqId, route, msg) {
-	// do some customized encode with reqId, route and msg
-	return result;	// return encode result
+  // do some customized encode with reqId, route and msg
+  return result;	// return encode result
 };
 
 var decode = function(msg) {
-	// do some customized decode with msg
-	return result;	// return decode result
+  // do some customized decode with msg
+  return result;	// return decode result
 };
 
 app.configure('production|development', 'connector', function(){
   app.set('connectorConfig', {
-	connector : pomelo.connectors.hybridconnector,
-	encode: encode,
-	decode: decode
+    connector : pomelo.connectors.hybridconnector,
+    encode: encode,
+    decode: decode
   });
 });
-
 ```
 
 每当connector上有数据包需要编解码即会触发对应的encode/decode函数。
@@ -44,22 +42,21 @@ app.configure('production|development', 'connector', function(){
 
 * `decode(msg)` - 负责将底层获取到的数据包解码成上层的消息。`msg`为底层传输模块获取到的数据，与客户端相同层次所传输的数据一致。返回结果为解码后的结果，是上层框架所能处理的消息，格式为：{id: id, route: route, body: body}。其中id为消息的id，request类型的消息为正整数，notify消息可以没有id字段。route为String类型，消息的route字段；body为Object类型，即消息体。
 
-可以通过`pomelo.connectors.hybridconnector.encode/decode`和`pomelo.connectors.sioconnector.encode/decode`获取对应connector的默认编解码方法。
+可以通过 `pomelo.connectors.hybridconnector.encode/decode` 和 `pomelo.connectors.sioconnector.encode/decode` 获取对应connector的默认编解码方法。
 
 ###JS客户端实现
 
 与服务器端类似，Pomelo客户端也提供了相应的定制参数，具体例子如下：
 
 ```javascript
-
 var encode = function(reqId, route, msg) {
-	// do some customized encode with reqId, route and msg
-	return result;	// return encode result
+  // do some customized encode with reqId, route and msg
+  return result;	// return encode result
 };
 
 var decode = function(msg) {
-	// do some customized decode with msg
-	return result;	// return decode result
+  // do some customized decode with msg
+  return result;	// return decode result
 };
 
 pomelo.init({
@@ -69,7 +66,6 @@ pomelo.init({
   encode: encode, 
   decode: decode}, function() {
 });
-
 ```
 
 ##数据包发送的调度
@@ -79,7 +75,6 @@ pomelo.init({
 Transpot层负责决定消息发送的调度策略，比如：消息的发送优先级，广播时的分批发送等。
 
 ```javascript
-
 var SchedulerService = function() {
 };
 
@@ -92,7 +87,6 @@ app.configure('production|development', 'connector', function(){
     scheduler: new SchedulerService()
   });
 });
-
 ```
 
 schedule(route, msg, recvs, opts, cb)负责实现具体的调度逻辑。在schedule函数内部可以调用`sessionService.sendMessage`将消息发送出去。
@@ -127,11 +121,9 @@ Pomelo框架默认提供两类scheduler。
 0.3版本中，`hybridconnector`服务器端检测到心跳超时不会主动断开连接。在0.4.2版本中，添加`disconnectoOnTimeout`选项，当服务器检测到服务器断开后主动断开该客户端连接。使用的例子如下：
 
 ```javascript
-
-	app.set('connectorConfig', {
-		connector : pomelo.connectors.hybridconnector,
-		heartbeat : 3,
-		disconnectOnTimeout: true
-	});
-	
+  app.set('connectorConfig', {
+    connector : pomelo.connectors.hybridconnector,
+    heartbeat : 3,
+    disconnectOnTimeout: true
+  });	
 ```
