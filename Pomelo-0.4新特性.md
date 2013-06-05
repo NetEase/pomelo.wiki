@@ -16,7 +16,8 @@
 
 Protocol层的编解码算法可以通过向`connector`组件传递encode/decode初始化参数来定制。具体例子如下：
 
-```
+``` javascript
+
 var encode = function(reqId, route, msg) {
 	// do some customized encode with reqId, route and msg
 	return result;	// return encode result
@@ -34,6 +35,7 @@ app.configure('production|development', 'connector', function(){
 	decode: decode
   });
 });
+
 ```
 
 每当connector上有数据包需要编解码即会触发对应的encode/decode函数。
@@ -48,7 +50,8 @@ app.configure('production|development', 'connector', function(){
 
 与服务器端类似，Pomelo客户端也提供了相应的定制参数，具体例子如下：
 
-```
+```javascript
+
 var encode = function(reqId, route, msg) {
 	// do some customized encode with reqId, route and msg
 	return result;	// return encode result
@@ -66,6 +69,7 @@ pomelo.init({
   encode: encode, 
   decode: decode}, function() {
 });
+
 ```
 
 ##数据包发送的调度
@@ -74,7 +78,8 @@ pomelo.init({
 
 Transpot层负责决定消息发送的调度策略，比如：消息的发送优先级，广播时的分批发送等。
 
-```
+```javascript
+
 var SchedulerService = function() {
 };
 
@@ -87,6 +92,7 @@ app.configure('production|development', 'connector', function(){
     scheduler: new SchedulerService()
   });
 });
+
 ```
 
 schedule(route, msg, recvs, opts, cb)负责实现具体的调度逻辑。在schedule函数内部可以调用`sessionService.sendMessage`将消息发送出去。
@@ -115,3 +121,17 @@ Pomelo框架默认提供两类scheduler。
 
 * `sessionService.getByUid` - 语义改为获取指定uid下所有的session信息，返回的session改为session数组。
 * `sessionService.kickByUid` - 语义改为踢对应uid所有的session下线。
+
+##HybridConnector添加心跳超时断开连接选项
+
+0.3版本中，`hybridconnector`服务器端检测到心跳超时不会主动断开连接。在0.4.2版本中，添加`disconnectoOnTimeout`选项，当服务器检测到服务器断开后主动断开该客户端连接。使用的例子如下：
+
+```javascript
+
+	app.set('connectorConfig', {
+		connector : pomelo.connectors.hybridconnector,
+		heartbeat : 3,
+		disconnectOnTimeout: true
+	});
+	
+```
