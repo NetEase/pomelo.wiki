@@ -22,6 +22,7 @@ players concurrent access in one scene and shorten the response time to 200 mill
 `cd lordofpomelo && sh npm-install.sh`
 
 ### Install components
+`npm install -g component`
 `cd lordofpomelo/web-server && sh bin/component.sh`  
 
 ## Create database
