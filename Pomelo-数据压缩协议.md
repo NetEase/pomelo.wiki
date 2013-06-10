@@ -3,13 +3,13 @@
 ##基于字典的route压缩
 ###route字段分析
 pomelo中的route是用来确定消息的分发路径，将其交给相应的服务器和服务处理的。route分为两类，由客户端发给服务端消息时使用的route和服务端向客户端广播时使用的route。
-* 前一种route是由服务器自动生成的，其中的字段就代表了对应的方法在服务端的位置。如“area.playerHandeler.attack”则表示在“area”服务器上的“playerHandler”接口中提供的“attack”方法。
+* 前一种route是由服务器自动生成的，其中的字段就代表了对应的方法在服务端的位置。如“area.playerHandler.attack”则表示在“area”服务器上的“playerHandler”接口中提供的“attack”方法。
 * 后一种route是服务端想客户端推送消息时使用，如“onMove”，“onAttack”等，这些字段是由用户自己定义的。
 在一般的web应用等带宽不敏感的环境中，route字段的开销是可以接受的。而在一些移动应用中，带宽～money的情况下，精简route字段就变得有必要了。
 
 ###Pomelo中route压缩的问题
 原有的route模式不能支持方便的数据压缩；
-* 对pomelo生成的route来说，如“area.playerHandeler.attack”,其中的每一个都表示系统中的路径，因此除非修改目录和方法名称，否则无法进行精简。
+* 对pomelo生成的route来说，如“area.playerHandler.attack”,其中的每一个都表示系统中的路径，因此除非修改目录和方法名称，否则无法进行精简。
 * 用户自定义的route，如“onMove”，“onAttack“等可以较方便的进行精简。但是用户直接可对内容修改会导致route名与实际的语义脱离，从而降低代码的可读性，而简化后的route也增加了路由冲突的可能性，更整个项目的管理带来困难。
 
 ### Pomelo 中的route压缩
@@ -28,14 +28,14 @@ Pomelo 0.3版中实现了基于字典的route压缩，其实现如下：
 			}
 		});
 ```
-其中的userDic：true就表示打开字典压缩。默认字典包括所有系统自动生成的route，如"area.playerHandeler.move"等。用户自定义的route则需要用户自己指定，具体方式是在项目的/game-server/config/dictionary.json文件中列出需要压缩的自定义route，其内容示例如下：
+其中的userDic：true就表示打开字典压缩。默认字典包括所有系统自动生成的route，如"area.playerHandler.move"等。用户自定义的route则需要用户自己指定，具体方式是在项目的/game-server/config/dictionary.json文件中列出需要压缩的自定义route，其内容示例如下：
 ```
 [
 	"onDropItem",
 	"onAttack",
 	"onDied",
 	"onMove",
-	"onUpgrage",
+	"onUpgrade",
 	"onPickItem",
 	"onRevive",
 	"addEntities",
