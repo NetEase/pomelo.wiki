@@ -27,7 +27,7 @@ Start the `game-server` (enter the `game-server` directory first)
 ```bash
 pomelo start
 ```
-visit [http://localhost:3001](http://localhost:3001) in your modern brower(the latest chrome is best), and enter the game.
+visit [http://localhost:3001](http://localhost:3001) in your modern browser(the latest chrome is best), and enter the game.
 
 You can get more details with Pomelo's [quick start guide](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)
 
@@ -72,7 +72,7 @@ The relationship between the servers, as the following diagram:
 Analyzed the code by the flow of the game.
 
 ###1. Connect to the server
-clinet: `web-server/public/js/main.js`
+client: `web-server/public/js/main.js`
 
 ```javascript
 pomelo.request('gate.gateHandler.queryEntry', {uid: name}, function(data) {
@@ -120,7 +120,7 @@ After a player is added to the game scene, the other players must be able to see
 
 Create a channel, all players in this game scene will be added to the channel.
 ```javascript
-// get the channel. If there is no channel exsit, create one.
+// get the channel. If no channel exists, create one.
 channel = pomelo.app.get('channelService').getChannel('area_' + id, true);
 // add the player to channel
 channel.add(e.id, e.serverId);
