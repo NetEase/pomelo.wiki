@@ -1,4 +1,4 @@
-* Are there any performance issues with nodejs comparing to traditional languages like c++ etc ?
+* Are there any performance issues with nodejs comparing to traditional languages like c++ etc?
 
 > Node.js is built on chrome's v8 javascript engine which is fairly fast. The io advantage of node.js is amazing, which is better than any traditional language. The only disadvantage is dealing with compute-intensive problems, which we can solve with a well-designed architecture. In our actual game development, node.js performs better than the traditional languages.
 
@@ -7,11 +7,11 @@
 > At present, pomelo does not support multi-language extension. But the language which can be compiled to js 
 like coffeescript is ok.  
 
-* What operating system do pomelo framework support?
+* What operating system does the pomelo framework support?
 
 > Linux, Windows and Mac os.
 
-* Does pomelo framework work well in project without javascript on client side?
+* Does pomelo framework work well in projects without javascript on client side?
 
 > Yes, it does. Almost all client languages are supported by pomelo because it is built on socket.io,  which supports clients of almost all languages. You can read reference in [wiki of socket.io](https://github.com/LearnBoost/socket.io/wiki) 
 
@@ -20,12 +20,11 @@ like coffeescript is ok.
 > Generally, `pomelo start` is recommended because it records the started server states like daemon and production/development mode, and `pomelo stop` will work 
 well to shutdown all the servers. if you use `cd game-server && node app`, there may be port conflicts when restart a new project because the servers are not thoroughly killed.
 
-* How can I deal with the port conflicts caused by project already running in the backgroud?
+* How can I deal with the port conflicts caused by a project already running in the backgroud?
 
 > If the servers run in development mode, you can use ‘pomelo kill’ or ‘pomelo kill –force’ to kill the background processes. If in production mode, you should use ‘pomelo stop’ which is more safer.
  
-
-* How to add parameters to command line for some process?
+* How to add parameters to the command line for some process?
 
 > Modify configuration file './game-server/config/server.json' and add parameters to target server. For instance, you can add 
 parameters to connector server:
