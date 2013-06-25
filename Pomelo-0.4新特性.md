@@ -72,7 +72,7 @@ pomelo.init({
 
 从上面的图可以看到，消息经过protocol层编码后，还需要经过一个scheduler层才能到达最下面的transport层。
 
-Transpot层负责决定消息发送的调度策略，比如：消息的发送优先级，广播时的分批发送等。
+scheduler层负责决定消息发送的调度策略，比如：消息的发送优先级，广播时的分批发送等。
 
 ```javascript
 var SchedulerService = function() {
