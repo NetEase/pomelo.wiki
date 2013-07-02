@@ -54,5 +54,6 @@
    * [NetEase / pomelo-unityclient-socket](https://github.com/NetEase/pomelo-unityclient-socket)
 * **flash**
    * [stokegames / pomelo-flashclient](https://github.com/stokegames/pomelo-flashclient)
+   * [D-Deo/pomelo-flash-tcp](https://github.com/D-Deo/pomelo-flash-tcp)
 * **C**
    * [NetEase/libpomelo](https://github.com/NetEase/libpomelo/)
