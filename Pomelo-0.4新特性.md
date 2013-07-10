@@ -118,7 +118,7 @@ Pomelo框架默认提供两类scheduler。
 
 ##HybridConnector添加心跳超时断开连接选项
 
-0.3版本中，`hybridconnector`服务器端检测到心跳超时不会主动断开连接。在0.4.2版本中，添加`disconnectoOnTimeout`选项，当服务器检测到服务器断开后主动断开该客户端连接。使用的例子如下：
+0.3版本中，`hybridconnector`服务器端检测到心跳超时不会主动断开连接。在0.4.2版本中，添加`disconnectOnTimeout`选项，当服务器检测到服务器断开后主动断开该客户端连接。使用的例子如下：
 
 ```javascript
   app.set('connectorConfig', {
