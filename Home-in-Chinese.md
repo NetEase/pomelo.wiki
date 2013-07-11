@@ -37,6 +37,8 @@
 * [node.js之网游服务器实践](http://www.infoq.com/cn/articles/nodeJs-online-game)
 * [深入浅出node.js游戏服务器开发1---基础架构与框架介绍](http://www.infoq.com/cn/articles/game-server-development-1)
 * [深入浅出Node.js游戏服务器开发2--分布式聊天服务器搭建] (http://www.infoq.com/cn/articles/game-server-development-2)
+*[深入浅出node.js游戏服务器开发3——基于Pomelo的MMO RPG开发](http://www.infoq.com/cn/articles/game-server-development-3)
+*[深入浅出node.js游戏服务器开发4——Pomelo框架的设计动机与架构介绍](http://www.infoq.com/cn/articles/game-server-development-4)
 
 ### 演示
 
