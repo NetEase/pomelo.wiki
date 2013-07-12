@@ -2,11 +2,11 @@
 
 在0.5版本中，主要增强了Pomelo高可用的特性，包括master服务器的高可用和其它服务器的可配置自动重启，另外还提供一个全局的globalChannel和服务器进程与cpu绑定的功能。
 
-##master服务器高可用
+##master 高可用
 
 ##globalChannel
 
-globalChannel是提供全局的channel服务，其实现主要是通过redis将相关信息存储;Pomelo原有的channelService只能在具体某个服务器中创建channel，这种channel只能存储该服务器的用户信息，而globalChannelService则可以创建全局的globalChannel，所有服务器的用户信息都可以通过globalChannel进行存储。
+globalChannel是提供全局的channel服务，其默认实现是通过redis将相关信息存储，开发者可以根据自身需求开发其它实现;Pomelo原有的channelService只能在具体某个服务器中创建channel，这种channel只能存储该服务器的用户信息，而globalChannelService则可以创建全局的globalChannel，所有服务器的用户信息都可以通过globalChannel进行存储。
 
 ###使用说明
 
@@ -20,4 +20,46 @@ app.configure('production|development', 'connector', function(){
 		        port: 6379
 		});
 });
+```
+
+需要使用只需要从application中获取，即app.get('globalChannelService')；具体的接口可以参考Pomelo的API说明文档。
+
+##服务器自动重启
+
+根据网友的需求，在Pomelo0.5版本中增加了服务器（非master）自动重启的功能，默认情况下服务器不会自动重启，如果需要开启自动重启功能需要在servers.json中进行配置auto-restart，具体配置如下：
+
+```json```
+{
+    "development":{
+        "connector":[
+             {"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "clientPort": 3050, "frontend": true}
+         ],
+        "chat":[
+             {"id":"chat-server-1", "host":"127.0.0.1", "port":6050, "auto-restart": true}
+        ],
+        "gate":[
+	       {"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true, "auto-restart": true}
+	    ]
+    }
+}
+```
+
+##服务器绑定CPU
+
+为了更加充分的利用服务器的CPU，Pomelo在0.5版本中增加了服务器进程与指定CPU进行绑定，该功能限于linux系统的多核服务器，如果需要将服务器与具体CPU进行绑定，只需要在servers.json中进行配置，具体配置如下：
+
+```json```
+{
+    "development":{
+        "connector":[
+             {"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "clientPort": 3050, "frontend": true, "cpu": 2}
+         ],
+        "chat":[
+             {"id":"chat-server-1", "host":"127.0.0.1", "port":6050, "cpu": 1}
+        ],
+        "gate":[
+	       {"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true, "cpu": 3}
+	    ]
+    }
+}
 ```
