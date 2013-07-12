@@ -22,7 +22,7 @@ app.configure('production|development', function(){
 });
 ```
 
-需要使用只需要从application中获取，即app.get('globalChannelService')；具体的接口可以参考Pomelo的API说明文档。
+需要使用只需要从application中获取，即app.get('globalChannelService')；具体的接口可以参考[Pomelo的API说明文档](http://pomelo.netease.com/api.html)。
 
 ##服务器自动重启
 
@@ -32,14 +32,14 @@ app.configure('production|development', function(){
 {
     "development":{
         "connector":[
-             {"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "clientPort": 3050, "frontend": true}
-         ],
+            {"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "clientPort": 3050, "frontend": true}
+         ]
         "chat":[
-             {"id":"chat-server-1", "host":"127.0.0.1", "port":6050, "auto-restart": true}
-        ],
+           {"id":"chat-server-1", "host":"127.0.0.1", "port":6050, "auto-restart": true}
+        ]
         "gate":[
-	       {"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true, "auto-restart": true}
-	    ]
+	   {"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true}
+	]
     }
 }
 ```
@@ -53,13 +53,13 @@ app.configure('production|development', function(){
     "development":{
         "connector":[
              {"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "clientPort": 3050, "frontend": true, "cpu": 2}
-         ],
+         ]
         "chat":[
              {"id":"chat-server-1", "host":"127.0.0.1", "port":6050, "cpu": 1}
-        ],
+        ] 
         "gate":[
-	       {"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true, "cpu": 3}
-	    ]
-    }
+	     {"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true, "cpu": 3}
+	]
+     }
 }
 ```
