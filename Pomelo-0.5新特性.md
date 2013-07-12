@@ -13,7 +13,7 @@ globalChannel是提供全局的channel服务，其默认实现是通过redis将�
 globalChannel默认不加载，需要使用只需要在app.js中进行配置即可,参考配置如下(开启redis-server)。
 
 ```javascript```
-app.configure('production|development', 'connector', function(){
+app.configure('production|development', function(){
 	app.set('globalChannelConfig',
 		{
 			host: '127.0.0.1',
