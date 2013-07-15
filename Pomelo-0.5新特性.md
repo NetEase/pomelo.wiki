@@ -5,7 +5,20 @@
 ##master 高可用
 Pomelo 虽然是分布式服务器，但是master确实全局唯一的。为了提高整体服务的可用性，我们在0.5版中引入了master高可用功能，提供可靠的master服务。
 ### 实现原理
-master高可用采用多机热备技术，对于全局的master，可以启动多个备份节点。当主master宕机时，从master会自动接管主master的工作，这些全部是自动进行的。从而保证了master的
+master高可用采用多机热备技术，对于全局的master，可以启动多个备份节点。当主master宕机时，从master会自动接管主master的工作，这些全部是自动进行的。
+### 使用说明
+要开启Master高可用，只需要在app.js中加入以下配置：
+```javascript```
+app.configure('production|development', function(){
+	app.enable('masterHA');
+	app.set('masterHAConfig',
+		{
+			server : '127.0.0.1:2181',
+			path : '/pomelo/master'
+		});
+});
+```
+app.enable('masterHA')表示开启master ha功能，这时服务器会加载zookeeper客户端，并尝试连接zookeeper默认端口“127.0.0.1:2181"。用户可以通过app.set('masterHAConfig'来加载自定义zookpeeper配置。server表示zookeeper服务器，path表示使用的zookeeper节点。该节点必须是zookeeper上已经存在并可以正常访问的节点。
 
 ##globalChannel
 
