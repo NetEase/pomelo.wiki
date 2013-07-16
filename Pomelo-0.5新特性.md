@@ -92,8 +92,9 @@ app.configure('production|development', function(){
 
 ```javascript```
 app.configure('production|development', 'connector', function() {
-          var fun = function(){
+          var fun = function(app, cb){
             //do something
+            cb();
           }
           app.beforeStopHook(fun);
 });
