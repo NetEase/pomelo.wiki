@@ -12,6 +12,7 @@
 * [pomelo 0.3版新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3新特性)
 * [pomelo 0.2到0.3版升级指南](https://github.com/NetEase/pomelo/wiki/Pomelo-0.2到0.3升级指南)
 * [pomelo 0.4版新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.4%E6%96%B0%E7%89%B9%E6%80%A7)
+* [pomelo 0.5版新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.5%E6%96%B0%E7%89%B9%E6%80%A7)
 
 ### Demo指引
 * [lordofpomelo介绍](https://github.com/NetEase/pomelo/wiki/lordofpomelo)
