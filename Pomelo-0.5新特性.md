@@ -21,9 +21,8 @@ app.configure('production|development', function(){
 ```
 app.enable('masterHA')表示开启master ha功能，这时服务器会加载zookeeper客户端，并尝试连接zookeeper默认端口“127.0.0.1:2181"。用户可以通过app.set('masterHAConfig'来加载自定义zookpeeper配置。server表示zookeeper服务器，path表示使用的zookeeper节点。该节点必须是zookeeper上已经存在并可以正常访问的节点。
 
-启动从Master节点：
-现在有两种方式启动从Master：
-* 一个是在加入高可用配置后修改/config/master.json，采用与主master不同的Ip和端口，然后采用正常方式启动。这时，如果有主master启动的话，Pomelo会自动识别出主Master的存在，在启动时只会启动一个master备份节点，而不会重复启动其他服务。
+现在有两种方式启动从Master节点：
+* 第一种方式是在加入高可用配置后修改/config/master.json，采用与主master不同的Ip和端口，然后采用正常方式启动。这时，如果有主master启动的话，Pomelo会自动识别出主Master的存在，在启动时只会启动一个master备份节点，而不会重复启动其他服务。
 * 第二种方式是使用命令行工具，直接启动一个独立的master节点。
 
 ##globalChannel
