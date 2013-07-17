@@ -18,9 +18,9 @@ Use npm(node package manage tool) install pomelo and command line tool in the gl
 
 * kill: kills the application immediately.
 
-* version: lists the current version of pomelo.
+* --version: lists the current version of pomelo.
 
-* help: lists all the commands currently supported by Pomelo.
+* --help: lists all the commands currently supported by Pomelo.
 
 ## Command Usage
 
@@ -40,6 +40,10 @@ If need to debug in a certain server, just add the parameter '--debug=[port]'.Fo
 
 notice: application run in daemon need to install forever, install command： `npm install forever`
 
+>pomelo add host=[host] port=[port] id=[id] serverType=[serverType]
+
+Developers can add server dynamically. The parameters include server ip(host), server port(port)，server identity (id)，server type(serverType). The command must be used in master server.    
+
 >pomelo list
 
 List all servers' information after the application started. The command must be used in root directory of the application.
@@ -53,10 +57,10 @@ Close all servers and stop the application gracefully. Unlike the kill command, 
 Close the application forcefully.If happens that there left application processes after killing when you develop in local, you can use the command `pomelo kill --force` to kill all application processes. It may lead to bad influences like data loss, so we do not recommend using this command in production mode. The command must be used in root directory of the application.
 
 
->pomelo version
+>pomelo --version
 
 List the current version of pomelo. The command can be used in the global.
 
->pomelo help
+>pomelo --help
 
 List all the commands currently supported by pomelo. The command can be used in the global.
