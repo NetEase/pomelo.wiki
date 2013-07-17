@@ -88,7 +88,7 @@ In order to use cpu resource fully, Pomelo 0.5 add the ability that developers c
 
 ## Before server stop hook
 
-为了让开发者能够在服务器关闭前自定义处理事件，在Pomelo0.5版本中增加了这种服务器生命周期的自定义事件。开发者可以通过application对象的beforeStopHook方法添加自定义事件，示例代码如下：
+In order to add custom handler before servers stop for developers, Pomelo 0.5 add this kind of custom event of servers' lifecycle. Developers can use app.beforeStopHook add custom handler as follows:
 
 ```javascript```
 app.configure('production|development', 'connector', function() {
