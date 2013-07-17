@@ -8,7 +8,7 @@ Since the HA of master server is implemented by zookeeper, the zookeeper service
 ### Principle
 master server uses the hot standby technology, which uses one machine as a master and others as slaves. When the master goes down，one of the slaves will take over from the master, and connect with other servers to provide service. All this procedures are automatically applied.
 ### Instruction
-要开启Master高可用，只需要在app.js中加入以下配置：
+If you want to use the HA of master server, you just need to configure app.js as follows：
 ```javascript```
 app.configure('production|development', function(){
 	app.enable('masterHA');
@@ -19,19 +19,19 @@ app.configure('production|development', function(){
 		});
 });
 ```
-app.enable('masterHA')表示开启master ha功能，这时服务器会加载zookeeper客户端，并尝试连接zookeeper默认端口“127.0.0.1:2181"。用户可以通过app.set('masterHAConfig'来加载自定义zookpeeper配置。server表示zookeeper服务器，path表示使用的zookeeper节点。该节点必须是zookeeper上已经存在并可以正常访问的节点。
+app.enable('masterHA') means opening the ability of master HA, at this time the server will load zookeeper client and try to connect the server(127.0.0.1:2181) which configured in app.js. Developers can use app.set('masterHAConfig') to configure zookeeper, in which server represents zookeeper server and path represents the node that zookeeper uses. This node must be visited normally.
 
-现在有两种方式启动从Master节点：
-* 第一种方式是在加入高可用配置后修改/config/master.json，采用与主master不同的Ip和端口，然后采用正常方式启动。这时，如果有主master启动的话，Pomelo会自动识别出主Master的存在，在启动时只会启动一个master备份节点，而不会重复启动其他服务。
-* 第二种方式是使用命令行工具，直接启动一个独立的master节点。
+There are two ways to start slave server：
+* The first way is to modify /config/master.json，using different ip and port, then start it. At this time, the system knows it is a slave server so other services will not be started repeatedly.
+* The second way is to start it with the command line tool. [pomelo add command](https://github.com/NetEase/pomelo/wiki/Command-Line-Document)
 
 ## globalChannel
 
-globalChannel是提供全局的channel服务，其默认实现是通过redis将相关信息存储，开发者可以根据自身需求开发其它实现;Pomelo原有的channelService只能在具体某个服务器中创建channel，这种channel只能存储该服务器的用户信息，而globalChannelService则可以创建全局的globalChannel，所有服务器的用户信息都可以通过globalChannel进行存储。
+globalChannel provides global channel service, which implements by storing information in redis. Developers can replace redis with other dbs; Pomelo channelService can only create channel in one specified server, and the channel can only store users' information in this server. The globalChannelService can create global channel, which can store users' information in any server.
 
-### 使用说明
+### Instruction
 
-globalChannel默认不加载，需要使用只需要在app.js中进行配置即可,参考配置如下(开启redis-server)。
+globalChannel will not load as default，if you want to use, just configure it in app.js as follows:(redis-server opened)
 
 ```javascript```
 app.configure('production|development', function(){
@@ -43,11 +43,11 @@ app.configure('production|development', function(){
 });
 ```
 
-需要使用只需要从application中获取，即app.get('globalChannelService')；具体的接口可以参考[Pomelo的API说明文档](http://pomelo.netease.com/api.html)。
+you can get the globalChannelService from application object like app.get('globalChannelService'); if you want to know specific interfaces, please refer to [Pomelo API document](http://pomelo.netease.com/api.html).
 
-## 服务器自动重启
+## Servers auto restart
 
-根据网友的需求，在Pomelo0.5版本中增加了服务器（非master）自动重启的功能，服务器的自动重启是以服务器与master服务器的连接状态为判断依据，即当服务器与master服务器断开后触发该服务器的重新启动。建议只对无状态的服务器配置自动重启，这样能够保证服务器重启后不影响原系统的运行。默认情况下服务器不会自动重启，如果需要开启自动重启功能需要在servers.json中进行配置auto-restart，具体配置如下：
+Pomelo 0.5 add the ability that servers(not master) can automatic restart after disconnect from master server. We suggest to developers that only servers without status can be configured as auto-restart, only in this way the system will not be disrupted by the restart of servers. Servers will not automatic restart as default, if you want to open this ability just configure servers.json as follows:
 
 ```json```
 {
@@ -65,9 +65,9 @@ app.configure('production|development', function(){
 }
 ```
 
-## 服务器绑定CPU
+## Binding Process with CPU
 
-为了更加充分的利用服务器的CPU，Pomelo在0.5版本中增加了服务器进程与指定CPU进行绑定，该功能限于linux系统的多核服务器，如果需要将服务器与具体CPU进行绑定，只需要在servers.json中进行配置，具体配置如下：
+In order to use cpu resource fully, Pomelo 0.5 add the ability that developers can bind specific cpu with different processes, this ability can only be used in linux sysstem. If you want to bind specific cpu with process, just configure in servers.json as follows:
 
 ```json```
 {
@@ -86,7 +86,7 @@ app.configure('production|development', function(){
 
 ```
 
-## 自定义服务器关闭前事件
+## Before server stop hook
 
 为了让开发者能够在服务器关闭前自定义处理事件，在Pomelo0.5版本中增加了这种服务器生命周期的自定义事件。开发者可以通过application对象的beforeStopHook方法添加自定义事件，示例代码如下：
 
