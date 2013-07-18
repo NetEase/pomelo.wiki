@@ -56,14 +56,14 @@
    * socket.io version: [pomelonode/pomelo-jsclient-socket.io](https://github.com/pomelonode/pomelo-jsclient-socket.io) 
 * **IOS**
    * socket.io version: [NetEase/pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)  
-   * websocket version: [ETiV/PomeloClient-iOS-WebSocket](https://github.com/ETiV/PomeloClient-iOS-WebSocket)
+   * socket version: [ETiV/PomeloClient-iOS-WebSocket](https://github.com/ETiV/PomeloClient-iOS-WebSocket)
 * **Android & Java**
    * [NetEase/pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient) 
 * **unity3d**
-   * [NetEase/pomelo-unityclient](https://github.com/NetEase/pomelo-unityclient) 
-   * [NetEase/pomelo-unityclient-socket](https://github.com/NetEase/pomelo-unityclient-socket)
+   * socket.io version: [NetEase/pomelo-unityclient](https://github.com/NetEase/pomelo-unityclient) 
+   * socket version: [NetEase/pomelo-unityclient-socket](https://github.com/NetEase/pomelo-unityclient-socket)
 * **flash**
-   * [stokegames/pomelo-flashclient](https://github.com/stokegames/pomelo-flashclient)
-   * [D-Deo/pomelo-flash-tcp](https://github.com/D-Deo/pomelo-flash-tcp)
+   * socket.io version: [stokegames/pomelo-flashclient](https://github.com/stokegames/pomelo-flashclient)
+   * socket version: [D-Deo/pomelo-flash-tcp](https://github.com/D-Deo/pomelo-flash-tcp)
 * **C**
-   * [NetEase/libpomelo](https://github.com/NetEase/libpomelo/)
+   * socket version: [NetEase/libpomelo](https://github.com/NetEase/libpomelo/)
