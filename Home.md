@@ -47,7 +47,8 @@
    * websocket version: [pomelonode/pomelo-jsclient-websocket](https://github.com/pomelonode/pomelo-jsclient-websocket)  
    * socket.io version: [pomelonode/pomelo-jsclient-socket.io](https://github.com/pomelonode/pomelo-jsclient-socket.io) 
 * **iOS**
-   * [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
+   * socket.io version: [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
+   * websocket version: [ETiV / PomeloClient-iOS-WebSocket](https://github.com/ETiV/PomeloClient-iOS-WebSocket)
 * **Android & Java**
    * [NetEase / pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient)
 * **unity3d**
