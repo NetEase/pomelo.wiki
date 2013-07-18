@@ -38,12 +38,16 @@ app.configure('production|development', function(){
 	app.set('globalChannelConfig',
 		{
 			host: '127.0.0.1',
-		        port: 6379
+		        port: 6379,
+                        channelManager: mysqlManager
 		});
 });
+var mysqlManager = function() {
+// necessary methods (refer to redisGlobalChannelManager.js)
+}
 ```
 
-需要使用只需要从application中获取，即app.get('globalChannelService')；具体的接口可以参考[Pomelo的API说明文档](http://pomelo.netease.com/api.html)。
+需要使用只需要从application中获取，即app.get('globalChannelService')；如果需要自己配置manager的实现，只需要在globalChannelConfig中配置channelManager,并参考Pomelo默认的redis的实现完成相应的方法就可以配置自己的globalChannel;具体的接口可以参考[Pomelo的API说明文档](http://pomelo.netease.com/api.html)。
 
 ## 服务器自动重启
 
