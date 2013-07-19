@@ -1,14 +1,14 @@
-# New feature in Pomelo 0.5
+# New features in Pomelo 0.5
 
-Pomelo 0.5 enhances the high availability of servers，including the HA of master server and configurable auto-restart of other servers. In addition, this version supplies the globalChannel component and the ability that processes can bind with specified cpu.
+Pomelo 0.5 enhances the high availability of servers，including the HA of the master server and a configurable auto-restart for other servers. In addition, this version supplies the globalChannel component and the ability to bind processes to specified CPUs.
 
 ## Master HA
-Although Pomelo is a distributed server framework, the master server as a global controller is single. In order to improve the availability of integrated service in Pomelo, so we import zookeeper to implement the HA of master server.
-Since the HA of master server is implemented by zookeeper, the zookeeper service itself need to be high-available.
+Although Pomelo is a distributed server framework, the master server is as a global controller a single player. In order to improve the availability of integrated service in Pomelo, we import zookeeper to implement the HA of the master server.
+Since the HA of the master server is implemented by zookeeper, the availability of the zookeeper service itself needs to be as high as possible.
 ### Principle
-master server uses the hot standby technology, which uses one machine as a master and others as slaves. When the master goes down，one of the slaves will take over from the master, and connect with other servers to provide service. All this procedures are automatically applied.
+The master server uses the hot standby technology, which uses one machine as a master and others as slaves. When the master goes down，one of the slaves will act as the new master, and connect with other servers to provide services. All these procedures are automatically applied.
 ### Instruction
-If you want to use the HA of master server, you just need to configure app.js as follows：
+If you want to use the HA of the master server, you just need to configure app.js as follows：
 ```javascript```
 app.configure('production|development', function(){
 	app.enable('masterHA');
