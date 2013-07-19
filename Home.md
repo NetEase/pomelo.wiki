@@ -13,7 +13,7 @@
 * [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
 ### New Features
-* [Pomelo 0.5 new features](https://github.com/NetEase/pomelo/wiki/Pomelo-0.5-new-features)
+* [Pomelo 0.5 new features](https://github.com/NetEase/pomelo/wiki/Pomelo%27s-new-features-in-version-0.5)
 * [Pomelo 0.4 new features](https://github.com/NetEase/pomelo/wiki/Pomelo-0.4-new-features)
 * [Pomelo 0.3 new features](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3-new-features)
 * [Pomelo update tuorial from 0.2 to 0.3](https://github.com/NetEase/pomelo/wiki/Pomelo-update-tutorial-from-0.2-to-0.3)
