@@ -40,7 +40,7 @@ app.configure('production|development', 'connector', function(){
 
 * `encode(reqId, route, msg)` - 负责将`reqId`, `route`和`msg`进行编码。可以通过`reqId`对判断协议包的类型，如果`reqId > 0`，表示是request消息，如果`reqId === 0`，表示是push消息。返回值即编码结果，将直接投递给底层传输模块发送出去。
 
-* `decode(msg)` - 负责将底层获取到的数据包解码成上层的消息。`msg`为底层传输模块获取到的数据，与客户端相同层次所传输的数据一致。返回结果为解码后的结果，是上层框架所能处理的消息，格式为：{id: id, route: route, body: body}。其中id为消息的id，request类型的消息为正整数，notify消息可以没有id字段。route为String类型，消息的route字段；body为Object类型，即消息体。
+* `decode(msg)` - 负责将底层获取到的数据包解码成上层的消息。`msg`为底层传输模块获取到的数据，与客户端相同层次所传输的数据一致。返回结果为解码后的结果，是上层框架所能处理的消息，格式为：{id: id, route: route, body: body}。其中id为消息的id，request类型的消息id为正整数，notify消息可以没有id字段。route为String类型，消息的route字段；body为Object类型，即消息体。
 
 可以通过 `pomelo.connectors.hybridconnector.encode/decode` 和 `pomelo.connectors.sioconnector.encode/decode` 获取对应connector的默认编解码方法。
 
@@ -118,7 +118,7 @@ Pomelo框架默认提供两类scheduler。
 
 ##HybridConnector添加心跳超时断开连接选项
 
-0.3版本中，`hybridconnector`服务器端检测到心跳超时不会主动断开连接。在0.4.2版本中，添加`disconnectOnTimeout`选项，当服务器检测到服务器断开后主动断开该客户端连接。使用的例子如下：
+0.3版本中，`hybridconnector`服务器端检测到心跳超时不会主动断开连接。在0.4.2版本中，添加`disconnectOnTimeout`选项，当服务器检测到心跳超时后会主动断开该客户端连接。使用的例子如下：
 
 ```javascript
   app.set('connectorConfig', {
