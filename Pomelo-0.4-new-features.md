@@ -101,7 +101,7 @@ Pomelo provides two kinds of scheduler.
 * `pomelo.schedulers.direct` - Default scheduler，which will send messages directly.
 * `pomelo.schedulers.buffer` - Optional scheduler, which will cache messages and send messages in batch. You can adjust messages sending interval by modifying `flushInterval`, which default value is 20ms.
 
-## Option of closing connection when hybridConnector heartbeat timeout
+## HybridConnector heartbeat timeout
 
 In Pomelo 0.3 `hybridconnector` will not close the connection after heartbeat timeout. In Pomelo 0.4.2, we add the option `disconnectOnTimeout`, when the server side detecting heartbeat timeout it will close the client connection, code example is as follow:
 
