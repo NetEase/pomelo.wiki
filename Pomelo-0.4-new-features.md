@@ -14,7 +14,7 @@ Pomelo 0.4 makes a more detailed protocol division to support more flexible cust
 
 We add the protocol layer to encode/decode data packages between the upper layer and under layer. Protocol layer is mainly in charge of encoding and decoding transmission data for upper layer, and is associated with specific connector. Hybridconnector is responsible for dealing with Message layer data, and sioconnector is responsible for dealing with data from socket.io layer.
 
-Encoding and decoding algorithm in protocol layer can be custom made by passing it to connector, example code is as follow:
+Encoding and decoding algorithm in protocol layer can be custom made by passing it to connector, code example is as follow:
 
 ```javascript
 var encode = function(reqId, route, msg) {
@@ -46,7 +46,7 @@ We can get default encode and decode method by `pomelo.connectors.hybridconnecto
 
 ### Implementation of JS client
 
-Client side is similar to server side, which also provides corresponding custom parameters, example code is as follow:
+Client side is similar to server side, which also provides corresponding custom parameters, code example is as follow:
 
 ```javascript
 var encode = function(reqId, route, msg) {
@@ -101,4 +101,14 @@ Pomelo provides two kinds of scheduler.
 * `pomelo.schedulers.direct` - Default scheduler，which will send messages directly.
 * `pomelo.schedulers.buffer` - Optional scheduler, which will cache messages and send messages in batch. You can adjust messages sending interval by modifying `flushInterval`, which default value is 20ms.
 
-## HybridConnector 
+## Option of closing connection when hybridConnector heartbeat timeout
+
+In Pomelo 0.3 `hybridconnector` will not close the connection after heartbeat timeout. In Pomelo 0.4.2, we add the option `disconnectOnTimeout`, when the server side detecting heartbeat timeout it will close the client connection, code example is as follow:
+
+```javascript
+  app.set('connectorConfig', {
+    connector : pomelo.connectors.hybridconnector,
+    heartbeat : 3,
+    disconnectOnTimeout: true
+  });	
+```
