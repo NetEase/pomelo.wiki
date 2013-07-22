@@ -3,3 +3,13 @@
 对于好文章我们将在论坛、wiki上重点推荐， 并将作者加入到pomelo贡献者的名单。
 
 pomelo开源社区需要大家的贡献，加油！！！
+
+[pomelo笔记一 通读API](http://blog.gfdsa.net/2013/06/03/pomelo_study_one/)
+
+[pomelo笔记二 请求与响应](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
+
+[pomelo笔记三 会话机制](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
+
+[pomelo笔记四 广播与RPC的使用](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
+
+[用pomelo搭建一个建议的消息推送](http://blog.gfdsa.net/2013/06/17/pomelo_study_appserver/)
