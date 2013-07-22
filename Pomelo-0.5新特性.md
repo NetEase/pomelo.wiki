@@ -39,6 +39,7 @@ app.configure('production|development', function(){
 		{
 			host: '127.0.0.1',
 		        port: 6379,
+                        //optional
                         channelManager: mysqlManager
 		});
 });
