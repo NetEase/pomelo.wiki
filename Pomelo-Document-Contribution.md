@@ -12,4 +12,4 @@ pomelo开源社区需要大家的贡献，加油！！！
 
 [pomelo笔记四 广播与RPC的使用](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
 
-[用pomelo搭建一个建议的消息推送](http://blog.gfdsa.net/2013/06/17/pomelo_study_appserver/)
+[用pomelo搭建一个简易的消息推送](http://blog.gfdsa.net/2013/06/17/pomelo_study_appserver/)
