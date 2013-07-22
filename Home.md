@@ -1,6 +1,8 @@
 <br/>
 ***[中文文档] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)***
 <br/>
+***[pomelo document contribution] (https://github.com/NetEase/pomelo/wiki/Home-Contribution)***
+<br/>
 ***[한글문서] (https://github.com/NetEase/pomelo/wiki/Home-in-Korean)***
 
 ### User guide
