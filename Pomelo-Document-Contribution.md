@@ -3,11 +3,11 @@
 对于好文章我们将在论坛、wiki上重点推荐， 并将作者加入到pomelo贡献者的名单。
 
 pomelo开源社区需要大家的贡献，加油！！！
-##Author: youyudehexie##
+##Author: [youyudehexie](https://github.com/youyudehexie)##
 * [lordofpomelo游戏分析](https://github.com/youyudehexie/lordofpomelo/wiki)
 
 
-##Author: youxiachai##
+##Author: [youxiachai](https://github.com/youxiachai)##
 * [pomelo笔记一 通读API](http://blog.gfdsa.net/2013/06/03/pomelo_study_one/)
 
 * [pomelo笔记二 请求与响应](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
