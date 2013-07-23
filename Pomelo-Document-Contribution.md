@@ -4,6 +4,8 @@
 
 pomelo开源社区需要大家的贡献，加油！！！
 
+[lordofpomelo游戏分析 by youyudehexie](https://github.com/youyudehexie/lordofpomelo/wiki)
+
 [pomelo笔记一 通读API by youxiachai](http://blog.gfdsa.net/2013/06/03/pomelo_study_one/)
 
 [pomelo笔记二 请求与响应 by youxiachai](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
