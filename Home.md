@@ -1,9 +1,11 @@
 <br/>
 ***[中文文档] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)***
 <br/>
-***[pomelo document contribution] (https://github.com/NetEase/pomelo/wiki/Pomelo-Document-Contribution)***
-<br/>
 ***[한글문서] (https://github.com/NetEase/pomelo/wiki/Home-in-Korean)***
+<br/>
+***[pomelo贡献文档] (https://github.com/NetEase/pomelo/wiki/Pomelo-Document-Contribution)***
+<br/>
+***[pomelo document contribution] (https://github.com/NetEase/pomelo/wiki/Pomelo-Document-Contribution-en)***
 
 ### User guide
 
