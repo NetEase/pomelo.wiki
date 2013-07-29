@@ -33,3 +33,6 @@ pomelo开源社区需要大家的贡献，加油！！！
 * [pomelo 源码阅读(九)](http://golanger.cn/?p=880)
 * [pomelo 源码阅读(十)](http://golanger.cn/?p=894)
 * [pomelo 源码阅读(十一)](http://golanger.cn/?p=1007)
+##Author: [YoungCold](http://youngcold.blog.51cto.com)##
+* [Pomelo官方demo ChatofPomelo简析之一——用户登录 ](http://youngcold.blog.51cto.com/6366865/1240944)
+* [chatofpomelo简析之二——聊天 ](http://youngcold.blog.51cto.com/6366865/1241795)
