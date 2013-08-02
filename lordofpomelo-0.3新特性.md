@@ -1,14 +1,10 @@
 # Lordofpomelo介绍
 Lordofpomelo是一个基于pomelo框架开发的分布式MMO RPG游戏Demo。
 
-##Lordofpomelo 的组队模块
-
-
-
-涵盖了主流MMORPG的核心内容：多个不同游戏场景，8种不同职业，多种类型的游戏任务，丰富多彩的道具和武器，以及与各种怪物和boss战斗。玩家可以在多个虚拟场景中穿梭，完成各种任务，提升等级，并和其他玩家互动.
+## Lordofpomelo 的组队功能模块
+组队功能是玩家之间互动的一种方式. 玩家可以创建队伍并邀请其他玩家加入, 其他玩家也可以主动向队长提出申请加入队伍, 队伍的人数上限为3. <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/team.png" width="764px"></img> 在同一个队伍中的玩家可以进入同一个组队副本.
 
 ##Lordofpomelo 整体架构
-
 <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/lordofpomelo-all-arch.png" alt="lordofpomelo overall architecture" width="600px"></img>
 
 如上图所示，lordofpomelo包括两种类型的服务器：game-server和web-server。web-server是基于http的web服务器，玩家通过web-server实现登录和注册逻辑。在玩家完成验证之后就会通过websocket连接到game-server集群，进入实际的游戏场景之中。Game-server是lordofpomelo的核心服务器集群，包括一组前端的websocket服务器，以及后端的游戏逻辑服务器集群，game-server的架构如下图：
