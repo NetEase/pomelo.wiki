@@ -2,14 +2,14 @@
 Lordofpomelo是一个基于pomelo框架开发的分布式MMO RPG游戏Demo。
 
 ## Lordofpomelo 的组队功能模块
-组队功能是玩家之间互动的一种方式. 玩家可以创建队伍并邀请其他玩家加入, 其他玩家也可以主动向队长提出申请加入队伍, 队伍的人数上限为3. <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/team.png" width="764px"></img> 在同一个队伍中的玩家可以进入同一个组队副本.
+组队功能是玩家之间互动的一种方式. 玩家可以创建队伍并邀请其他玩家加入, 其他玩家也可以主动向队长提出申请加入队伍, 队伍的人数上限为3, 如下图所示:
+<img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/team.png" width="765px"></img>
+同一队伍中的玩家可以进入同一个组队副本.
 
-##Lordofpomelo 整体架构
-<img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/lordofpomelo-all-arch.png" alt="lordofpomelo overall architecture" width="600px"></img>
-
-如上图所示，lordofpomelo包括两种类型的服务器：game-server和web-server。web-server是基于http的web服务器，玩家通过web-server实现登录和注册逻辑。在玩家完成验证之后就会通过websocket连接到game-server集群，进入实际的游戏场景之中。Game-server是lordofpomelo的核心服务器集群，包括一组前端的websocket服务器，以及后端的游戏逻辑服务器集群，game-server的架构如下图：
-
-<img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/game-server.png" alt="game server" width="600px"></img>
+## Lordofpomelo 的副本功能模块
+目前有两种副本可以供玩家进入: 组队副本和单人副本. 在desert场景(Scene I)中的Malygos, Illidan可以分别把玩家带入组队副本和单人副本, 如下图所示:
+<img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/gameCopy.png" width="765px"></img>
+创建组队副本时, 副本的id与队伍id相关. 当队伍中有两个及以上玩家时, 队长点击Malygos进入组队副本时, 队伍中的队员会被同时拉入副本中. 队伍中的其他队员也可以进入组队副本, 但不会触发将队伍中的其他成员拉入副本的操作, 其他成员可以分别进入该副本.
 
 上图中的Client可以是任何支持websocket的客户端，lordofpomelo中自带的客户端是通过html5实现的，不但可以运行在PC的浏览器上，而且可以运行在支持html5的终端中（如iphone，ipad和配置较高的android设备），不同平台之间的玩家可以进行对等、实时的互动。
 
