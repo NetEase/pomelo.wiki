@@ -2,7 +2,6 @@
 Lordofpomelo是一个基于pomelo框架开发的分布式MMO RPG游戏Demo。
 
 ##Lordofpomelo 的组队模块
-
 涵盖了主流MMORPG的核心内容：多个不同游戏场景，8种不同职业，多种类型的游戏任务，丰富多彩的道具和武器，以及与各种怪物和boss战斗。玩家可以在多个虚拟场景中穿梭，完成各种任务，提升等级，并和其他玩家互动.
 
 ##Lordofpomelo 整体架构
