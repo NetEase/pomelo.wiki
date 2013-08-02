@@ -1,4 +1,4 @@
-#Lordofpomelo介绍
+# Lordofpomelo介绍
 Lordofpomelo是一个基于pomelo框架开发的分布式MMO RPG游戏Demo。
 
 ##Lordofpomelo 的主要内容
