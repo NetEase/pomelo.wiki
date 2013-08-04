@@ -6,7 +6,8 @@ Lordofpomelo是一个基于pomelo框架开发的分布式MMO RPG游戏Demo。
 
 <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/team.png" width="765px"></img>
 
-队伍id从1开始递增, 所有场景中的队伍使用统一的id序列. 当manager服务器重启时, 队伍id也重新初始化为1.
+
+队伍id从1开始递增, 所有场景中的队伍使用统一的id序列. 当manager服务器重启时, 队伍id也重新初始化为1. 
 同一队伍中的玩家可以进入同一个组队副本.
 
 ## Lordofpomelo 的副本功能模块
