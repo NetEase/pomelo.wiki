@@ -4,6 +4,7 @@ Lordofpomelo是一个基于pomelo框架开发的分布式MMO RPG游戏Demo。
 ## Lordofpomelo 的组队功能模块
 组队功能是玩家之间互动的一种方式. 玩家可以创建队伍并邀请其他玩家加入, 其他玩家也可以主动向队长提出申请加入队伍, 队伍的人数上限为3, 如下图所示:
 
+![新建项目目录结构](http://pomelo.netease.com/resource/documentImage/helloWorldFolder.png)
 <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/team.png" alt="team" width="765px"></img>
 
 <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/lordofpomelo-all-arch.png" alt="lordofpomelo overall architecture" width="600px"></img>
