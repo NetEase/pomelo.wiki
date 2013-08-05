@@ -19,7 +19,7 @@
 * [lordofpomelo截图](http://pomelo.netease.com/demo.html)
 * [lordofpomelo安装指南](https://github.com/NetEase/pomelo/wiki/lord-of-pomelo安装指南)
 * [online demo] (http://pomelo.netease.com/lordofpomelo)
-* [lordofpomelo 0.3新特性](https://github.com/NetEase/pomelo/wiki/lordofpomelo-0.3%E6%96%B0%E7%89%B9%E6%80%A7)
+* [lordofpomelo 0.3版新特性](https://github.com/NetEase/pomelo/wiki/lordofpomelo-0.3%E6%96%B0%E7%89%B9%E6%80%A7)
 
 ### 参考文档
 * [api文档](http://pomelo.netease.com/api.html)
