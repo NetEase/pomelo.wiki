@@ -8,6 +8,8 @@ Lordofpomelo是一个基于pomelo框架开发的分布式MMO RPG游戏Demo。
 
 ![team](http://pomelo.netease.com/resource/documentImage/lordofpomelo/team.png)
 
+<img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/team.png" alt="lordofpomelo overall architecture" width="600px"></img>
+
 <img src="http://pomelo.netease.com/resource/documentImage/lordofpomelo/lordofpomelo-all-arch.png" alt="lordofpomelo overall architecture" width="600px"></img>
 
 "teamHandler.js"为协议入口模块, 负责处理队伍相关操作的前期判断和后期通知. teamHandler做完前期判断之后, 通过一个rpc将操作所需的参数传给manager服务器. 队伍对象的管理工作是由manager服务器所持有一个全局的"teamManager.js"模块来负责的. 在teamManager中管理所有的team对象的创建,更改及销毁等操作. 队伍id从"1"开始递增, 所有场景中的队伍使用统一的id序列, 当manager服务器重启时, 队伍id也重新初始化为"1". 在"team.js"模块中维护一个队伍对象中的所有成员及成员身份, 维护一个队伍频道来通知各成员队伍相关的消息及进行队伍内的聊天. 同一队伍中的玩家可以进入同一个组队副本.
