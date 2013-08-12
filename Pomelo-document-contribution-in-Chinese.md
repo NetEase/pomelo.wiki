@@ -12,9 +12,9 @@ pomelo开源社区需要大家的贡献，加油！！！
 
 * [pomelo笔记二 请求与响应](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
 
-* [pomelo笔记三 会话机制](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
+* [pomelo笔记三 会话机制](http://blog.gfdsa.net/2013/06/05/pomelo_study_three/)
 
-* [pomelo笔记四 广播与RPC的使用](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
+* [pomelo笔记四 广播与RPC的使用](http://blog.gfdsa.net/2013/06/06/pomelo_study_four/)
 
 * [用pomelo搭建一个简易的消息推送](http://blog.gfdsa.net/2013/06/17/pomelo_study_appserver/)
 
