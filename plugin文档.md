@@ -6,7 +6,7 @@
 
 components跟pomelo中原有的组件功能一致，具体可以参考 [pomelo 组件](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework #)。它是服务器生命周期的服务单元，一个组件负责实现一类具体的功能。在plugin中开发者可以根据需要定义多个组件，开发者可以根据需要实现服务器不同生命周期的回调方法，包括start、afterStart、stop三个生命周期过程。
 
-events是为了开发者可以对pomelo中基本事件进行处理，开发者可以根据自身的需求对不同的事件进行监听并作出相应的处理。events现在主要包括add_servers、remove_servers、replace_servers、bind_session、close_session。
+events是为了开发者可以对pomelo中基本事件进行处理，开发者可以根据自身的需求对不同的事件进行监听并作出相应的处理。现在主要包括add_servers、remove_servers、replace_servers、bind_session、close_session。
 
 + add_servers：系统添加服务器事件，参数为添加的服务器信息，参数类型是数组。
 + remove_servers: 系统移除服务器事件，参数为移除的服务器信息，参数类型是数组。
@@ -38,7 +38,7 @@ app.use(statusPlugin, {
  }
 });
 ```
-由于plugin中可以有多个component，所以相应的配置参数也可能为多个，为了区分不同组件的配置参数，在use方法的第二个参数中可以配置多个组件的配置参数，key为相应组件的文件名，value为配置参数。
+ps: 由于plugin中可以有多个component，所以相应的配置参数也可能为多个，为了区分不同组件的配置参数，在use方法的第二个参数中可以配置多个组件的配置参数，key为相应组件的文件名，value为配置参数。
 
 ##构建方法
 
