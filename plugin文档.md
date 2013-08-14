@@ -4,7 +4,7 @@
 
 ![plugin](http://pomelo.netease.com/resource/documentImage/plugin.png)
 
-components跟pomelo中原有的组件功能一致，具体可以参考 [pomelo 组件](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework #)。它是服务器生命周期的服务单元，一个组件负责实现一类具体的功能。在plugin中开发者可以根据需要定义多个组件，开发者可以根据需要实现服务器不同生命周期的回调方法，包括start、afterStart、stop三个生命周期过程。
+components跟pomelo中原有的组件功能一致，具体可以参考 [pomelo 组件](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework)。它是服务器生命周期的服务单元，一个组件负责实现一类具体的功能。在plugin中开发者可以根据需要定义多个组件，开发者可以根据需要实现服务器不同生命周期的回调方法，包括start、afterStart、stop三个生命周期过程。
 
 events是为了开发者可以对pomelo中基本事件进行处理，开发者可以根据自身的需求对不同的事件进行监听并作出相应的处理。现在主要包括add_servers、remove_servers、replace_servers、bind_session、close_session。
 
