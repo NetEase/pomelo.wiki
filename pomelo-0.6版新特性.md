@@ -1,7 +1,60 @@
+在Pomelo 0.6版本中，对pomelo部分结构进行了调整，将原有的globalChannel组件从框架中移出，以一种插件的形式提供给用户；同时在新版本中提供了一个交互式命令行工具，相比之前的命令行工具，使用更为方便、安全，对于项目的运维会更加方便；另外为了进一步提高pomelo的安全性，在0.6版本中引入了数据的签名验证，同时对hybridconnector的非法连接进行了相关处理；其它新的特性还包括详细的rpc debug日志和前端服务器的基本过载保护功能。
 ##交互式命令行
-##demon启动模式
 ##plugin机制
+为了方便开发者根据自身的需求对pomelo原有的功能进行有效的扩展，在新版本中提供了插件机制的功能，具体情况可以参考 [pomelo plugin](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3)。
 ##连接加密
-##rpc debug日志
+在pomelo 0.6版本中，对hybridconnector增加了数据签名的功能。客户端首先产生rsa的密钥对，客户端保留rsa私钥，在握手阶段客户端将公钥发到服务端；在发送消息阶段，客户端使用私钥对消息进行签名，客户端将消息和签名一起发送到服务端，服务端进行签名验证，如果验证成功后面的流程继续，如果验证失败则该数据包则不进行处理。具体流程可以参考下图：
+
+![rsa](http://pomelo.netease.com/resource/documentImage/rsa.png)
+
+###使用方法
+在客户端连接的过程中增加encrypt:true，在服务端app.js中配置useCrypt，具体代码参考：
+
+客户端
+```javascript```
+pomelo.init({
+ host:'127.0.0.1',
+ port:3014,
+ encrypt:true
+}, function() {
+// do something connected
+});
+```
+
+服务端
+```javascript```
+app.set('connectorConfig', {
+ connector: pomelo.connectors.hybridconnector,
+ heartbeat: 3,
+ useDict: true,
+ useProtobuf: true,
+ useCrypto: true
+});
+```
+
 ##非法连接处理
+在pomelo中sioconnector是基于socket.io，socket.io本身是有对非socket.io的连接进行处理的。对于hybridconnector，底层是基于socket的，在pomelo 0.6版本中增加了对不符合规定协议的连接进行拒绝处理。主要包括两个部分：1.对空连接进行了超时处理；2.对不符合协议规范的连接进行拒绝处理。
+##rpc debug日志
+根据网友的建议，在pomelo 0.6版本中增加了更多的rpc日志。开发者只需要在app.js中使用app.enable('rpcDebugLog')即可，另外需要在game-server/config/servers.json中配置category为rpc-debug的appender，具体配置可以参考如下代码：
+
+```json```
+{
+ "type": "file",
+ "filename": "./logs/rpc-debug-${opts:serverId}.log",
+ "fileSize": 1048576,
+ "layout": {
+  "type": "basic"
+ }
+ "backups":5,
+ "category": "rpc-debug"
+}
+```
+
 ##过载保护
+在pomelo之前的版本中有toobusy模块对服务器进行过载保护，在新版本中增加了一个对connector连接数的限制功能，开发者只需要在servers.json中对不同的connector进行最大连接数量的配置，当connector超过配置的最大数量，服务器会拒绝连接。配置可以参考如下代码：
+
+```json```
+{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "clientPort":3050, "frontend":true, "max-connections": 100}
+```
+
+##deamon启动模式
