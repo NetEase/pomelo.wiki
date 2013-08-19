@@ -57,4 +57,7 @@ app.set('connectorConfig', {
 {"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "clientPort":3050, "frontend":true, "max-connections": 100}
 ```
 
+##服务器断网重连机制
+在之前pomelo的版本中，在分布式环境下，存在服务器(非master)网络短时间断开，然后网络恢复后服务无法恢复的情况。在pomelo 0.6版本中，如果服务器(非master)短时间断开，网络恢复后服务器可以正常工作。
+
 ##deamon启动模式
