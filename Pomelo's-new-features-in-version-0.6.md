@@ -37,5 +37,37 @@ app.set('connectorConfig', {
 });
 ```
 
-## illegal connections
+## Illegal connections
 
+In pomelo sioconnector is based on socket.io, and socket.io itself has dealt with illegal connections. For hybridconnector is based on socket which does not do anything about illegal connections, we have dealt with this problem in pomelo 0.6, including empty connections and connections which do not meet with pomelo protocol standard.
+
+## Rpc debug log
+
+According to pomelo developers' suggestion, we add more logs in pomelo-rpc. Developers only need to add app.enable('rpcDebugLog') in app.js, and modify game-server/config/servers.json as follow code:
+
+```json```
+{
+ "type": "file",
+ "filename": "./logs/rpc-debug-${opts:serverId}.log",
+ "fileSize": 1048576,
+ "layout": {
+  "type": "basic"
+ }
+ "backups":5,
+ "category": "rpc-debug"
+}
+```
+
+## Overload protection
+
+We have toobusy module to protect servers from overload in pomelo, and in new edition we add a feature to limit the max connections of frontend server. When the frontend server's connections exceed the max connections, it would refuse new connections. The configure code is as follow:
+
+```json```
+{"id":"connector-server-1", "host":"127.0.0.1", "port":4050, "clientPort":3050, "frontend":true, "max-connections": 100}
+```
+
+## Servers reconnect after disconnecting
+
+In distributed environment, there exists situations that servers(not master) disconnect from intranet. When the server recovers from disconnecting, it would also has problems for the whole system. So we have solved this problem in pomelo 0.6.
+
+## Daemon start mode
