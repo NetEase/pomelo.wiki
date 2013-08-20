@@ -1,4 +1,4 @@
-在Pomelo 0.6版本中，对pomelo部分结构进行了调整，将原有的globalChannel组件从框架中移出，以一种插件的形式提供给用户；同时在新版本中提供了一个交互式命令行工具，相比之前的命令行工具，使用更为方便、安全，对于项目的运维会更加方便；另外为了进一步提高pomelo的安全性，在0.6版本中引入了数据的签名验证，同时对hybridconnector的非法连接进行了相关处理；其它新的特性还包括详细的rpc debug日志和前端服务器的基本过载保护功能。
+在Pomelo 0.6版本中，对pomelo部分结构进行了调整，将原有的globalChannel组件和master高可用组件从框架中移出，以一种插件的形式提供给用户，具体可以参考[pomelo-globalchannel-plugin](https://github.com/NetEase/pomelo-globalchannel-plugin), [pomelo-masterha-plugin](https://github.com/NetEase/pomelo-masterha-plugin)；同时在新版本中提供了一个交互式命令行工具，相比之前的命令行工具，使用更为方便、安全，对于项目的运维会更加方便；另外为了进一步提高pomelo的安全性，在0.6版本中引入了数据的签名验证，同时对hybridconnector的非法连接进行了相关处理；其它新的特性还包括详细的rpc debug日志和前端服务器的基本过载保护功能。
 ##交互式命令行
 ##plugin机制
 为了方便开发者根据自身的需求对pomelo原有的功能进行有效的扩展，在新版本中提供了插件机制的功能，具体情况可以参考 [pomelo plugin](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3)。
@@ -60,4 +60,4 @@ app.set('connectorConfig', {
 ##服务器断网重连机制
 在之前pomelo的版本中，在分布式环境下，存在服务器(非master)网络短时间断开，然后网络恢复后服务无法恢复的情况。在pomelo 0.6版本中，如果服务器(非master)短时间断开，网络恢复后服务器可以正常工作。
 
-##deamon启动模式
+##Daemon启动模式
