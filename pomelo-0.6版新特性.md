@@ -64,3 +64,8 @@ app.set('connectorConfig', {
 ##Daemon启动模式
 pomelo-daemon提供对pomelo服务进行分布式环境下的启动以及rpc debug日志的收集  
 详细情况请看 [pomelo-daemon](https://github.com/NetEase/pomelo-daemon)
+
+##升级的logger
+在新版中对pomelo中的logger进行了升级  
+新的日志，去掉了一些冗余信息，修复了一些bug，打印的日志分明，可以方便的添加到在log4js.json中配置的appenders中  
+详细情况情况 [pomelo-logger](https://github.com/NetEase/pomelo-logger)
