@@ -42,7 +42,7 @@ app.set('connectorConfig', {
 {
  "type": "file",
  "filename": "./logs/rpc-debug-${opts:serverId}.log",
- "fileSize": 1048576,
+ "maxLogSize": 1048576,
  "layout": {
   "type": "basic"
  }
@@ -62,3 +62,5 @@ app.set('connectorConfig', {
 在之前pomelo的版本中，在分布式环境下，存在服务器(非master)网络短时间断开，然后网络恢复后服务无法恢复的情况。在pomelo 0.6版本中，如果服务器(非master)短时间断开，网络恢复后服务器可以正常工作。
 
 ##Daemon启动模式
+pomelo-daemon提供对pomelo服务进行分布式环境下的启动以及rpc debug日志的收集  
+详细情况请看 [pomelo-daemon](https://github.com/NetEase/pomelo-daemon)
