@@ -38,4 +38,73 @@ app.use(statusPlugin, {
 });
 ```
 
+##How to build
 
+First, you need to create a plugin project, the directories is as follow diagram:
+
+![plugin-dir](http://pomelo.netease.com/resource/documentImage/plugin-dir.png)
+
+Second, you need to configure the components and events in index.js, and the example code is as follow:
+
+```javascript```
+module.exports = {
+ components: __dirname + '/lib/components/',
+ events: __dirname + '/lib/events/'
+};
+```
+
+At last, you can add your components and events in plugin. For components, you need to export its constructor, the example code is as follow:
+
+```javascript```
+module.exports = function(app, opts) {
+ return new Component(app, opts);
+};
+
+var Component = function(app, opts) {
+ //do construction
+};
+
+Component.prototype.start = function(cb) {
+// do something application start
+};
+
+Component.prototype.afterStart = function(cb) {
+// do something after application started
+};
+
+Component.prototype.afterStart = function(cb) {
+// do something on application stop
+};
+```
+
+For events, it is the same as components, the example code is as follow:
+
+```javascript```
+module.exports = function(app) {
+ return new Event(app, opts);
+};
+
+var Event = function(app) {
+ //do construction
+};
+
+Event.prototype.add_servers = function(servers) {
+ //do something when application add servers
+};
+
+Event.prototype.remove_servers = function(ids) {
+ //do something when application remove servers
+};
+
+Event.prototype.replace_servers = function(servers) {
+ //do something when server reconnected
+};
+
+Event.prototype.bind_session = function(session) {
+ //do something when session binded
+};
+
+Event.prototype.close_session = function(session) {
+ //do something when session closed
+};
+```
