@@ -67,7 +67,9 @@ pomelo-daemon提供对pomelo服务进行分布式环境下的启动以及rpc deb
 
 ##升级的logger
 在新版中对pomelo中的logger进行了升级  
-新的日志中，去掉了一些冗余信息，修复了一些bug，打印的日志分明，可以方便的添加到在log4js.json中配置的appenders中  
+新的日志中，去掉了一些冗余信息，修复了一些bug，打印的日志分明，可以方便的把日志输出到在log4js.json中配置的appenders中  
 详细情况请看 [pomelo-logger](https://github.com/NetEase/pomelo-logger)
 
 ##pomelo-protobuf支持rootMsg的proto文件定义  
+通过定义rootMsg，可以很好的进行复用，简化protos文件的大小  
+详细情况情况 [pomelo-protobuf](https://github.com/pomelonode/pomelo-protobuf#rootmessage-support)
