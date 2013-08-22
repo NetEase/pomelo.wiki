@@ -4,6 +4,8 @@ Pomelo 0.6 imports a new structure called plugin, and we make globalChannel and 
 
 ## Interactive command-line tool
 
+In order to give more convenience for developers to maintain services developed by pomelo, we provide an interactive command-line tool. The detail information can refer to [pomelo-cli](https://github.com/NetEase/pomelo-cli)  
+
 ## Plugin
 
 In order to give more convenience for developers to improve pomelo according to different custom demands, we creates plugin for pomelo. The detail information can refer to [plugin](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3).
@@ -71,3 +73,12 @@ We have toobusy module to protect servers from overload in pomelo, and in new ed
 In distributed environment, there exists situations that servers(not master) disconnect from intranet. When the server recovers from disconnecting, it would also has problems for the whole system. So we have solved this problem in pomelo 0.6.
 
 ## Daemon start mode
+We provide [pomelo-daemon](https://github.com/NetEase/pomelo-daemon) for pomelo services to deploy better in distributed enviroment, besides pomelo-daemon provides rpc debug log collector to sync log files to mongodb. The detail information can refer to [pomelo-daemon](https://github.com/NetEase/pomelo-daemon)
+
+## Updated logger
+
+we update new version of logger, which is clearer, nicer and easier. The detail information can refer to [pomelo-daemon](https://github.com/NetEase/pomelo-logger) 
+
+## pomelo-protobuf provides support for rootMsg defined protos  
+
+with rootMsg defined in protos, developers can write proto files easier. The detail information can refer to [pomelo-protobuf](https://github.com/pomelonode/pomelo-protobuf#rootmessage-support)
