@@ -54,7 +54,7 @@ According to pomelo developers' suggestion, we add more logs in pomelo-rpc. Deve
  "fileSize": 1048576,
  "layout": {
   "type": "basic"
- }
+ },
  "backups":5,
  "category": "rpc-debug"
 }
@@ -77,8 +77,44 @@ We provide [pomelo-daemon](https://github.com/NetEase/pomelo-daemon) for pomelo 
 
 ## Updated logger
 
-we update new version of logger, which is clearer, nicer and easier. The detail information can refer to [pomelo-daemon](https://github.com/NetEase/pomelo-logger) 
+we update new version of logger.
+- logger supports prefix appended ahead of log, prefix can be filename, serverId, host etc  
+- logger support output line in debug environment  
+- in pomelo, logger will output to appender named by **pomelo**  
+The detail information can refer to [pomelo-daemon](https://github.com/NetEase/pomelo-logger) 
 
 ## pomelo-protobuf provides support for rootMsg defined protos  
-
+```
+{
+  "message Path": {
+    "required double x" : 1,
+    "required double y" : 2
+  },
+  "message Equipment" : {
+    "required uInt32 entityId" : 1,
+    "required uInt32 kindId" : 2
+  },
+  "onMove" : {
+    "required uInt32 entityId" : 1,
+    "repeated Path path" : 2,
+    "required float speed" : 3
+  },
+  "area.playerHandler.enterScene" : {
+    "message Player" : {
+      "message Bag" : {
+        "message Item" : {
+          "required uInt32 id" : 1,
+          "optional string type" : 2
+        },
+        "repeated Item items" : 1
+      },
+      "required uInt32 entityId" : 1,
+      "required uInt32 kindId" : 2,
+      "required Bag bag" : 3,
+      "repeated Equipment equipments" : 4
+    },
+    "optional Player curPlayer" : 2
+  }
+}
+```
 with rootMsg defined in protos, developers can write proto files easier. The detail information can refer to [pomelo-protobuf](https://github.com/pomelonode/pomelo-protobuf#rootmessage-support)
