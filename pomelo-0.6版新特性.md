@@ -45,7 +45,7 @@ app.set('connectorConfig', {
  "maxLogSize": 1048576,
  "layout": {
   "type": "basic"
- }
+ },
  "backups":5,
  "category": "rpc-debug"
 }
