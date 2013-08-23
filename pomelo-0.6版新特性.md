@@ -2,7 +2,7 @@
 ##交互式命令行
 为了方便开发者更好的对使用pomelo开发的服务进行运维，在新版本中提供了交互式命令行工具，具体情况可以参考[pomelo-cli](https://github.com/NetEase/pomelo-cli)  
 ##plugin机制
-为了方便开发者根据自身的需求对pomelo原有的功能进行有效的扩展，在新版本中提供了插件机制的功能，具体情况可以参考 [pomelo plugin](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3)。
+为了方便开发者根据自身的需求对pomelo原有的功能进行有效的扩展，在新版本中提供了插件机制的功能，同时将之前版本中的globalChannel和master服务器高可用部分以plugin的形式提供，具体情况可以参考 [pomelo plugin](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3)。
 ##连接加密
 在pomelo 0.6版本中，对hybridconnector增加了数据签名的功能。客户端首先产生rsa的密钥对，客户端保留rsa私钥，在握手阶段客户端将公钥发到服务端；在发送消息阶段，客户端使用私钥对消息进行签名，客户端将消息和签名一起发送到服务端，服务端进行签名验证，如果验证成功后面的流程继续，如果验证失败则该数据包则不进行处理。具体流程可以参考下图：
 
