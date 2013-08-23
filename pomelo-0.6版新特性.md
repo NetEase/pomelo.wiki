@@ -67,9 +67,44 @@ pomelo-daemon提供对pomelo服务进行分布式环境下的启动以及rpc deb
 
 ##升级的logger
 在新版中对pomelo中的logger进行了升级  
-新的日志中，去掉了一些冗余信息，修复了一些bug，打印的日志分明，可以方便的把日志输出到在log4js.json中配置的appenders中  
+- logger支持自定义prefix输出，把prefix打印在消息的头部，prefix可以是文件名，serverId, host 等等
+- logger在debug模式下支持log行号的打印，方便开发者分析调试  
+- 在pomelo中的日志统一输出到了category为pomelo的appenders   
 详细情况请看 [pomelo-logger](https://github.com/NetEase/pomelo-logger)
 
 ##pomelo-protobuf支持rootMsg的proto文件定义  
 通过定义rootMsg，可以很好的进行复用，简化protos文件的大小  
+```
+{
+  "message Path": {
+    "required double x" : 1,
+    "required double y" : 2
+  },
+  "message Equipment" : {
+    "required uInt32 entityId" : 1,
+    "required uInt32 kindId" : 2
+  },
+  "onMove" : {
+    "required uInt32 entityId" : 1,
+    "repeated Path path" : 2,
+    "required float speed" : 3
+  },
+  "area.playerHandler.enterScene" : {
+    "message Player" : {
+      "message Bag" : {
+        "message Item" : {
+          "required uInt32 id" : 1,
+          "optional string type" : 2
+        },
+        "repeated Item items" : 1
+      },
+      "required uInt32 entityId" : 1,
+      "required uInt32 kindId" : 2,
+      "required Bag bag" : 3,
+      "repeated Equipment equipments" : 4
+    },
+    "optional Player curPlayer" : 2
+  }
+}
+```
 详细情况情况 [pomelo-protobuf](https://github.com/pomelonode/pomelo-protobuf#rootmessage-support)
