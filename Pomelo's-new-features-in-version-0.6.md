@@ -20,11 +20,13 @@ In pomelo 0.6, we provide data signature for hybridconnector. The following is h
 * Firstly, the client generates rsa key pair and it would keep the private key; 
 * Then the server would get the public key during the handshake phrase
 * Thirdly, the client would send the message and the signature which is signed by the private key in the client side to the server
-* Finally, the server would verify the signature with the public key from the client. The detail flow is as follow chart:
+* Finally, the server would verify the signature with the public key from the client. The detail flow is as following chart:
 
 ![rsa](http://pomelo.netease.com/resource/documentImage/rsa.png)
 
 ### How to use
+You need to add an option 'encrypt' on both client and server as below:
+
 client
 ```javascript```
 pomelo.init({
@@ -81,7 +83,7 @@ We have toobusy module to protect servers from overload in pomelo, and in new ed
 In distributed environment, there exists situations that servers(not master) disconnect from intranet. When the server recovers from disconnecting, it would also has problems for the whole system. So we have solved this problem in pomelo 0.6.
 
 ## Daemon start mode
-We provide [pomelo-daemon](https://github.com/NetEase/pomelo-daemon) for pomelo services to deploy better in distributed enviroment, besides pomelo-daemon provides rpc debug log collector to sync log files to mongodb. The detail information can refer to [pomelo-daemon](https://github.com/NetEase/pomelo-daemon)
+We provide [pomelo-daemon](https://github.com/NetEase/pomelo-daemon) for pomelo services to deploy better in distributed enviroment, besides, pomelo-daemon provides rpc debug log collector to sync log files to mongodb. The detail information can refer to [pomelo-daemon](https://github.com/NetEase/pomelo-daemon)
 
 ## Updated logger
 
@@ -125,4 +127,6 @@ The detail information can refer to [pomelo-daemon](https://github.com/NetEase/p
   }
 }
 ```
-with rootMsg defined in protos, developers can write proto files easier. The detail information can refer to [pomelo-protobuf](https://github.com/pomelonode/pomelo-protobuf#rootmessage-support)
+
+In this example, Path, Equipment is root message. It can be reused in the whole definition.
+With rootMsg defined in protos, developers can write proto files easier. The detail information can refer to [pomelo-protobuf](https://github.com/pomelonode/pomelo-protobuf#rootmessage-support)
