@@ -7,15 +7,20 @@ Pomelo 0.6 introduces plugin mechanism, and we make globalChannel and zookeeper 
 
 ## Interactive command-line tool
 
-In order to make maintain servers much easier, we provide an interactive command-line tool. The detail information can be referred to [pomelo-cli](https://github.com/NetEase/pomelo-cli)  
+In order to make servers' maintenance much easier, we provide an interactive command-line tool. The detail information can be referred to [pomelo-cli](https://github.com/NetEase/pomelo-cli)  
 
 ## Plugin
 
-In order to give more convenience for developers to improve pomelo according to different custom demands, we creates plugin for pomelo. The detail information can refer to [plugin](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3).
+In order to make the developers customize the framework, we introduces the plugin mechanism to pomelo. The detail information can be referred to [plugin](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3).
 
 ## Connections encryption
 
-In pomelo 0.6, we provide data signature for hybridconnector. Firstly, the client generates rsa key pair and it would keep the private key; then the server would get the public key during the handshake phrase; thirdly, the client would send the message and the signature which is signed by the private key in the client side to the server; finally, the server would verify the signature with the public key from the client. The detail flow is as follow chart:
+In pomelo 0.6, we provide data signature for hybridconnector. The following is how it works:
+
+* Firstly, the client generates rsa key pair and it would keep the private key; 
+* Then the server would get the public key during the handshake phrase
+* Thirdly, the client would send the message and the signature which is signed by the private key in the client side to the server
+* Finally, the server would verify the signature with the public key from the client. The detail flow is as follow chart:
 
 ![rsa](http://pomelo.netease.com/resource/documentImage/rsa.png)
 
