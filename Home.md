@@ -5,7 +5,6 @@
 <br/>
 ***[pomelo贡献文档] (https://github.com/NetEase/pomelo/wiki/Pomelo-Document-Contribution-in-Chinese)***
 <br/>
-***[pomelo document contribution] (https://github.com/NetEase/pomelo/wiki/Pomelo-Document-Contribution-in-English)***
 
 ### User guide
 
