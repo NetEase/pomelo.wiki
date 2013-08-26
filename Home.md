@@ -17,6 +17,7 @@
 * [FAQ](https://github.com/NetEase/pomelo/wiki/FAQ)
 
 ### New Features
+* [Pomelo 0.6 new features](https://github.com/NetEase/pomelo/wiki/Pomelo%27s-new-features-in-version-0.6)
 * [Pomelo 0.5 new features](https://github.com/NetEase/pomelo/wiki/Pomelo%27s-new-features-in-version-0.5)
 * [Pomelo 0.4 new features](https://github.com/NetEase/pomelo/wiki/Pomelo-0.4-new-features)
 * [Pomelo 0.3 new features](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3-new-features)
@@ -40,6 +41,7 @@
 * [Pomelo network communication protocol](https://github.com/NetEase/pomelo/wiki/Pomelo-communications-protocol)
 * [Pomelo data compression protocol](https://github.com/NetEase/pomelo/wiki/Pomelo-data-compression-protocol)
 * [Debugging Pomelo apps With WebStorm IDE](https://github.com/NetEase/pomelo/wiki/Debugging-Pomelo-ServerApps-With-WebStorm-IDE)
+* [pomelo plugin](https://github.com/NetEase/pomelo/wiki/plugin)
 
 
 ### Presentations and slides
