@@ -107,4 +107,5 @@ pomelo-daemon提供对pomelo服务进行分布式环境下的启动以及rpc deb
   }
 }
 ```
+以上定义的Equipment和Path都是可能复用的root message。
 详细情况情况 [pomelo-protobuf](https://github.com/pomelonode/pomelo-protobuf#rootmessage-support)
