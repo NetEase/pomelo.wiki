@@ -1,5 +1,8 @@
 # New features in Pomelo 0.6
 
+
+Pomelo 0.6 is by far the biggest upgrade since version 0.3.
+
 Pomelo 0.6 introduces plugin mechanism, and we make globalChannel and zookeeper as plugins for pomelo. Meanwhile, we provide a new interactive command-line tool which is quite convenient to do some maintenance operations. In addition, in order to enhance pomelo's safety, in pomelo 0.6 we import data signature and deal with illegal connections for hybridconnector. There are many other features, like more detailed rpc log , max connections for frontend server, servers reconnect after disconnecting from master and [pomelo-daemon](https://github.com/fantasyni/pomelo-daemon) etc.
 
 ## Interactive command-line tool
