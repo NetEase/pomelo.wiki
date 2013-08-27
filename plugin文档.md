@@ -1,6 +1,6 @@
 为了方便开发者根据自身的需求对pomelo原有的功能进行有效的扩展，pomelo在0.6版本提供了一种灵活的插件机制。
 ##Plugins
-在pomelo 0.6版中，已开发完成组件包括：[pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)，[pomelo-globalchannel-plugin](https://github.com/NetEase/pomelo-globalchannel-plugin)，[pomelo-status-plugin](https://github.com/NetEase/pomelo-status-plugin)，[pomelo-masterha-plugin](https://github.com/NetEase/pomelo-masterha-plugin)。
+在pomelo 0.6版中，已开发完成组件包括：[pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)，[pomelo-globalchannel-plugin](https://github.com/NetEase/pomelo-globalchannel-plugin)，[pomelo-status-plugin](https://github.com/NetEase/pomelo-status-plugin)，[pomelo-masterha-plugin](https://github.com/NetEase/pomelo-masterha-plugin)；另外可以参考使用插件机制完成的 [chatofpomelo-plugins](https://github.com/py8765/chatofpomelo-plugins)。
 
 + [pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)：提供数据同步服务，将[pomelo-sync](https://github.com/NetEase/pomelo-sync)以plugin形式提供使用。
 + [pomelo-globalchannel-plugin](https://github.com/NetEase/pomelo-globalchannel-plugin)：提供全局channel服务，默认使用redis存储。
