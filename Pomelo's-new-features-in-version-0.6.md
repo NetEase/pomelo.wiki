@@ -9,6 +9,51 @@ Pomelo 0.6 introduces plugin mechanism, and we make globalChannel and zookeeper 
 
 In order to make servers' maintenance much easier, we provide an interactive command-line tool. The detail information can be referred to [pomelo-cli](https://github.com/NetEase/pomelo-cli)  
 
+## Server connection authorization  
+server connect to master with authorization  
+pomelo-admin provides a simple auth function in [pomelo-admin auth](https://github.com/NetEase/pomelo-admin/blob/master/lib/util/utils.js#L117)  
+developers can provide self-defined auth in pomelo by  
+in master server
+```javascript
+app.set('adminAuthServerMaster', function(msg, cb){
+  if(auth success) {
+    cb('ok');
+  } else {
+    cb('bad');
+  }
+})
+```
+
+in monitor server
+```javascript
+app.set('adminAuthServerMonitor', function(msg, cb){
+  if(auth success) {
+    cb('ok');
+  } else {
+    cb('bad');
+  }
+})
+```
+
+**note**: by default you should provide adminServer.json file under the **config** dir  
+adminServer.json
+```
+[{
+    "type": "connector",
+    "token": "agarxhqb98rpajloaxn34ga8xrunpagkjwlaw3ruxnpaagl29w4rxn"
+}, {
+    "type": "chat",
+    "token": "agarxhqb98rpajloaxn34ga8xrunpagkjwlaw3ruxnpaagl29w4rxn"
+},{
+    "type": "gate",
+    "token": "agarxhqb98rpajloaxn34ga8xrunpagkjwlaw3ruxnpaagl29w4rxn"
+}
+]
+```
+
+**type** is the serverType, **token** is a string you can genrate by yourself  
+when using in pomelo, you should fill all your servers with type:token  
+
 ## Plugin
 
 In order to make the developers customize the framework, we introduces the plugin mechanism to pomelo. The detail information can be referred to [plugin](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3).
