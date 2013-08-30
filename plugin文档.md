@@ -81,7 +81,7 @@ Component.prototype.afterStart = function(cb) {
 // do something after application started
 };
 
-Component.prototype.stop = function(cb) {
+Component.prototype.stop = function(force, cb) {
 // do something on application stop
 };
 ```
