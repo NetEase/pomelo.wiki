@@ -18,7 +18,7 @@ You can also download the source with following command:
 ### Create a new project
 
 
-Both the command "pomelo init ./helloWorld" and "mkdir helloWorld && cd helloWorld && pomelo init ." 
+Both the command "pomelo init ./helloWorld" or "mkdir helloWorld && cd helloWorld && pomelo init ." 
 can create a new project. The first one will automatically create directory and init it.
 Then, you can install dependencies with the following command: 'sh npm-install.sh'.
  
