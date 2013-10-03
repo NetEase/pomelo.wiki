@@ -332,3 +332,6 @@ app.configure('production|development', 'gate', function(){
 
 另一种是底层基于websocket的版本，git地址如下：
 >git clone https://github.com/NetEase/chatofpomelo-websocket.git
+
+基于Flash客户端的Demo地址如下：
+>https://github.com/mani95lisa/PomeloFlashDemo
