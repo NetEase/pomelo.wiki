@@ -4,14 +4,14 @@
 *  [安装pomelo](安装pomelo "安装pomelo")
 *  [pomelo的HelloWorld](pomelo的HelloWorld "hello world")
 
-pomelo概述
+概述
 ----------
 * [动机](pomelo的设计动机 "动机")
 * [框架概述](pomelo框架概述 "pomelo框架概述")
 * [工具和库介绍](pomelo工具和库介绍 "pomelo工具和库")
 * [客户端支持介绍](客户端支持介绍 "客户端支持介绍")
 
-pomelo教程
+教程
 ------------------
 * [前言](前言 "前言")
 * [术语解释](术语解释 "术语解释")
@@ -25,7 +25,7 @@ pomelo教程
 * [增加一个admin-module](增加admin-module  "增加一个admin-module")
 * [总结](总结 "chat总结")
 
-pomelo开发指南
+开发指南
 -----------------
 * [pomelo风格及惯例约定](风格与约定 "风格与约定")
 * 框架分析
@@ -53,7 +53,7 @@ pomelo开发指南
   -  [pomelo-sync](PomeloSync-使用文档 "pomelo-sync使用")
 * [FAQ] (中文FAQ)
 
-pomelo实战
+实战
 ----------------
 
 *  treasures
@@ -67,7 +67,7 @@ pomelo实战
   - [lordofpomelo启动流程](LordOfPomelo-启动流程)
   - [lordofpomelo运行截图](http://pomelo.netease.com/demo.html)
 
-pomelo 版本发布说明
+版本发布说明
 ------------------
 
 * [pomelo 0.6版新特性](https://github.com/NetEase/pomelo/wiki/pomelo-0.6%E7%89%88%E6%96%B0%E7%89%B9%E6%80%A7)
@@ -76,12 +76,12 @@ pomelo 版本发布说明
 * [pomelo 0.3版新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.3新特性)
 * [pomelo 0.2到0.3版升级指南](https://github.com/NetEase/pomelo/wiki/Pomelo-0.2到0.3升级指南)
 
-pomelo API参考
+API参考
 -----------------
 * [pomelo API](http://pomelo.netease.com/api.html "pomelo API")
 * [客户端API](pomelo客户端开发 "pomelo 客户端开发")
 
-pomelo 相关文章
+相关文章
 -----------------
 
 * [node.js之网游服务器实践](http://www.infoq.com/cn/articles/nodeJs-online-game)
