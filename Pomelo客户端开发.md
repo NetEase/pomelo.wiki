@@ -1,4 +1,4 @@
-使用pomelo做服务端开发时，无论什么客户端，只要能遵循与服务端的线上协议，就能够与服务端建立通信。pomelo内建提供的sioconnector和hybridconnector都定义了自己的协议格式，其中sioconnector用于socket.io的通信，hybridconnector则用来处理websocket和tcp的连接通信。为了方便客户端的开发，pomelo提供了部分平台的客户端SDK，这里主要会介绍一下用于Web端的JavaScript的SDK以及基于C语言的libpomelo的使用。
+使用pomelo做服务端开发时，无论什么客户端，只要能遵循与服务端的线上协议，就能够与服务端建立通信。pomelo内建提供的sioconnector和hybridconnector都定义了自己的协议格式，其中sioconnector用于socket.io的通信，hybridconnector则用来处理websocket和tcp的连接通信。为了方便客户端的开发，pomelo提供了部分平台的客户端SDK。这些SDK的API基本上保持一致，当然对于不同平台，不同编程语言的绑定会有一些差异，但是大致语义都是一致的。不外乎连接到服务器，给服务器发送请求/通告，对服务的推送作出反应等等。这里主要介绍一下用于Web端的JavaScript语言绑定的的SDK以及基于C语言的libpomelo的使用。
 
 Web端JavaScript开发库
 =======================
