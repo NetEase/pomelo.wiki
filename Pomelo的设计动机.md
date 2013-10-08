@@ -190,9 +190,3 @@ javascript语言已经不是昔日的吴下阿蒙，使用javascript开发可以
 
 本文首先分析了游戏服务器的特点，从而得出相对于web服务器来讲，游戏服务器由于其自身的复杂性所带了的开发难点，分析了现有游戏服务器框架的不足，阐述了设计pomelo的动机。下面是对[pomelo框架的介绍](Pomelo框架概述 "pomelo框架概述")。
 
-参考文献
-==============
-
-[深入浅出node.js游戏服务器开发——Pomelo框架的设计动机与架构介绍](http://www.infoq.com/cn/articles/design-motivation-and-introduction-of-Pomelo-framework)
-
-[深入浅出node.js游戏服务器开发1——基础架构与框架介绍](http://www.infoq.com/cn/articles/game-server-development-1)
