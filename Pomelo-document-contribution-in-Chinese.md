@@ -8,15 +8,15 @@ pomelo开源社区需要大家的贡献，加油！！！
 
 
 ##Author: [youxiachai](https://github.com/youxiachai)##
-* [pomelo笔记一 通读API](http://blog.gfdsa.net/2013/06/03/pomelo_study_one/)
+* [pomelo笔记一 通读API](http://blog.gfdsa.net/2013/06/03/pomelo/pomelo_study_one/)
 
-* [pomelo笔记二 请求与响应](http://blog.gfdsa.net/2013/06/04/pomelo_study_two/)
+* [pomelo笔记二 请求与响应](http://blog.gfdsa.net/2013/06/04/pomelo/pomelo_study_two/)
 
-* [pomelo笔记三 会话机制](http://blog.gfdsa.net/2013/06/05/pomelo_study_three/)
+* [pomelo笔记三 会话机制](http://blog.gfdsa.net/2013/06/05/pomelo/pomelo_study_three/)
 
-* [pomelo笔记四 广播与RPC的使用](http://blog.gfdsa.net/2013/06/06/pomelo_study_four/)
+* [pomelo笔记四 广播与RPC的使用](http://blog.gfdsa.net/2013/06/06/pomelo/pomelo_study_four/)
 
-* [用pomelo搭建一个简易的消息推送](http://blog.gfdsa.net/2013/06/17/pomelo_study_appserver/)
+* [用pomelo搭建一个简易的消息推送](http://blog.gfdsa.net/2013/06/17/pomelo/pomelo_study_appserver/)
 
 ##Author: roytan##
 * [小心gate的默认route](http://nodejs.netease.com/topic/51a41dab3e8b1fca031eda2a)
