@@ -1,1 +1,0 @@
-Framework reference of pomelo
