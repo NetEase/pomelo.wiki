@@ -79,7 +79,7 @@
 API参考
 -----------------
 * [pomelo API](http://pomelo.netease.com/api.html "pomelo API")
-* [客户端API](pomelo客户端开发#web端API简介 "pomelo 客户端开发")
+* [客户端API](pomelo客户端开发#web端api简介 "pomelo 客户端开发")
 
 相关文章
 -----------------
