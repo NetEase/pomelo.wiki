@@ -18,6 +18,7 @@ Web端JavaScript开发库
 
 component会自动寻找依赖，完成客户端js的打包。用户只需要引用编译后的build.js即可，然后就可以使用pomelo的调用了。关于component的使用，请参考component的wiki。我们的例子[chatofpomelo-websocket](https://github.com/NetEase/chatofpomelo-websocket/tree/master/web-server/public/js/lib)，这里就是使用了component来管理前端js的，可以作为用户使用的一个参考。
 
+<a name="clientAPI"/>
 #### web端API简介
 
 无论是socket.io的还是websocket的，都提供了统一的API，下面对这些API进行简单的介绍。
