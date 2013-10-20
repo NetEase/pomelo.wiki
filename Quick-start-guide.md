@@ -1,17 +1,31 @@
-Pomelo is a fast, scalable, distributed game server framework for node.js. Some commands can help you simplify the development process. All these commands are thoroughly tested on linux, mac and windows os.
+This document will guide you through the process of installing Pomelo, show you how to create your first application & explain some of the core concepts behind the framework itself. 
 
-## Installation
-If you are on windows, please make sure you have installed Node.js source code compiling tools. Nodejs is written in C++ and javascript, and it uses [gyp](http://code.google.com/p/gyp/) which is written in python to manage the source code. On Windows platform, Node.js uses gyp to generate the Visual Studio Solution file, and then its compiled as binary file by VC++ compiler. So you should satisfy the following two conditions to install pomelo on windows platform:
-* [Python](http://python.org/)(2.5<version<3.0).
-* VC++ compiler，included in[Visual Studio 2010](http://msdn.microsoft.com/en-us/vstudio/hh388567) or VC++ 2010 Express.
+Pomelo comes with a command line utility which provides a range of commands to simplify the development process. All these commands are thoroughly tested on linux, mac and windows os.
 
-Install pomelo globally using npm(node package manager):
+## Installing Pomelo
 
->npm install pomelo -g
+This guide assumes you have already installed `node` & `npm`.
 
-You can also download the source with following command:
- 
-`git clone https://github.com/NetEase/pomelo.git `
+**Linux / OSX**:
+```bash
+$ npm install pomelo -g
+```
+
+**Windows**:
+
+Make sure you have installed `node.js source code compiling tools`.
+
+node.js uses [gyp](http://code.google.com/p/gyp/) to generate the Visual Studio Solution file, which is compiled to a binary file by the VC++ compiler.
+
+Minimum requirements for installing Pomelo on windows:
+* [Python](http://python.org/) ( 2.5 < version < 3.0 ).
+* VC++ compiler, included in [Visual Studio 2010](http://msdn.microsoft.com/en-us/vstudio/hh388567) or VC++ 2010 Express.
+
+Then install the Pomelo command line utility.
+```bash
+> npm install pomelo -g
+```
+
 
 ## Usage
 
