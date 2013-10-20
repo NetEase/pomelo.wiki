@@ -15,41 +15,33 @@ You can also download the source with following command:
 
 ## Usage
 
-### Create a new project
+### Creating a new project
 
+Pomelo provides an interactive installer which will guide you through the process & install all the files you will need for your first project.
 
-Both the command "pomelo init ./helloWorld" or "mkdir helloWorld && cd helloWorld && pomelo init ." 
-can create a new project. The first one will automatically create directory and init it.
-Then, you can install dependencies with the following command: 'sh npm-install.sh'.
+To create your first project:
+```bash
+$ cd /var/www/
+$ pomelo init helloWorld
+$ cd helloWorld/
+$ sh npm-install.sh 
+```
  
 
-A new project is made up of the following folders :
+A new project is made up of the following directories:
 
 ![directory structure](http://pomelo.netease.com/resource/documentImage/helloWorldFolder.png)
 
-The directory structure clearly classify the game logic, all you should do is filling code in related directory.
+Your new application is split in to 2 main directories called `game-server` and `web-server`.
 
-The following are details of the directory:
+| Directory | More Info |
+|:----------------------------------------- |:----------- |
+| **/game-server** | Contains all server side code related to the game dynamics & components. |
+| **/web-server** | Contains a web server based on expressjs for serving client-side code & web content.  |
+| /game-server/config | Contains configuration files to set up & tweak your server-side environment. |
+| /logs | Contains all the application logs which prove essential in debugging your application.  |
+| /shared | Can be used to share javascript files between the client & server (if applicable).  |
 
-#### game-server
-
-Game-server is the folder contains all of the game logic and components. All the game server logics live here. 
-
-##### config
-
-Generally, a project needs some configuration files, which we use in JSON format.  The game server project contains configuration including master, servers, databases, logs etc.
-
-#### logs
-
-Logs are essential for the project and contains information which you can get the project running state.  
-
-#### shared
-
-Both some configurations and codes can be shared between client and server if you choose javascript as client.
-
-#### web-server
-
-Web server contains web page and game client logic, which is based on express . It is quite suitable for web based game client, if you choose other client(unity 3d for example), you can totally ignore this folder.
 
 ### Start project
 
