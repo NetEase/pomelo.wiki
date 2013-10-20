@@ -68,7 +68,7 @@ web-server是用[express](http://expressjs.com)框架搭建的web服务器，以
 
 启动web-server服务器：
 
-    $ cd game-server
+    $ cd web-server
     $ node app 
 
 
