@@ -1,4 +1,4 @@
-#Pomleo 数据压缩协议
+#Pomelo 数据压缩协议
 在pomelo 0.3中，为了减少数据传输带宽，提高传输效率，我们支持了基于字典的route压缩和基于protobuf的传输数据压缩。
 ##基于字典的route压缩
 ###route字段分析
