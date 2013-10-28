@@ -25,5 +25,5 @@ Here is the full list of all features pomelo supports, if you're still wondering
 
 ### Extensible
 
-* Support plugin architecture, easy to add new features through plugin. We also provide many plugins like Online status, master high availability
-* Users can define their own client 
+* Support plugin architecture, easy to add new features through plugins. We also provide many plugins like online status, master high availability.
+* Custom features, users can define their own network protocol, custom components very easy
