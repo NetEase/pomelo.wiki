@@ -30,7 +30,7 @@ windows用户，可以直接运行 `npm-install.bat`
 
 ![项目目录结构](images/HelloWorldFolder.png)
 
-该目录结构很清楚的展示了游戏项目的前后端分层结构，分别在各个目录下填写相关代码，即可快速开发游戏。下面对各个目录进行简要分析：
+该目录结构很清楚地展示了游戏项目目录结构，只需要在各个目录下填写相关代码，即可快速开发游戏。下面对各个目录进行简要分析：
 
 #### game-server
 game-server是用pomelo框架搭建的游戏服务器，以文件app.js作为入口，运行游戏的所有逻辑和功能。在接下来的开发中，所有游戏逻辑、功能、配置等都在该目录下进行。
@@ -68,7 +68,7 @@ web-server是用[express](http://expressjs.com)框架搭建的web服务器，以
 
 启动web-server服务器：
 
-    $ cd web-server
+    $ cd game-server
     $ node app 
 
 

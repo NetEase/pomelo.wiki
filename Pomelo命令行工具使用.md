@@ -11,7 +11,8 @@
     $ npm install pomelo -g
 
 
-## 命令介绍
+命令介绍
+=========
 
 目前pomelo支持如下命令及选项:
 

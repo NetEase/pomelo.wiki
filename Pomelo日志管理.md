@@ -1,4 +1,5 @@
-##日志管理
+日志管理
+===========
 
 pomelo 日志是通过 [pomelo-logger](https://github.com/NetEase/pomelo-logger) 模块来管理的，[pomelo-logger](https://github.com/NetEase/pomelo-logger) 是对 [log4js](https://github.com/nomiddlename/log4js-node) 的简单封装，并提供了一些非常有用的 feature。
 
@@ -88,7 +89,6 @@ pomelo 日志是通过 [pomelo-logger](https://github.com/NetEase/pomelo-logger)
   },
 
   "replaceConsole": true,
-
   "lineDebug": false
 }
 

@@ -1,4 +1,4 @@
-pomelo是基于Node.js的，目前pomelo已经完全支持Windows、Linux、Mac等多中平台。
+pomelo是基于Node.js的，目前pomelo已经完全支持Windows、Linux、Mac等多种平台。
 
 准备
 ========

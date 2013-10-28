@@ -113,6 +113,7 @@ example: show proxy
 example: show handler  
 example: show logins  
 ```
+**注意**: 只有查看servers的时候是可以在任何一个context下面的，其他的所有的信息查看必须在某一个server的context下进行。
 
 #### enable
 enable admin module 设置 或者 enable app 设置  

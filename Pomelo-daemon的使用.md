@@ -44,7 +44,7 @@ start all
 pomelo-daemon 提供了 pomelo rpc 日志收集同步到 mongodb，然后可以通过 [pomelo-admin-web](https://github.com/NetEase/pomelo-admin-web) 来进行分析查看  
 * 添加 mongo.json 文件到 config 文件夹下面  
 mongo.json 例子  
-```
+```json
 {
     "host": "localhost",
     "port": 27017,

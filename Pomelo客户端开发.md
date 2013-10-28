@@ -1,4 +1,4 @@
-使用pomelo做服务端开发时，无论什么客户端，只要能遵循与服务端的线上协议，就能够与服务端建立通信。pomelo内建提供的sioconnector和hybridconnector都定义了自己的协议格式，其中sioconnector用于socket.io的通信，hybridconnector则用来处理websocket和tcp的连接通信。为了方便客户端的开发，pomelo提供了部分平台的客户端SDK。这些SDK的API基本上保持一致，当然对于不同平台，不同编程语言的绑定会有一些差异，但是大致语义都是一致的。不外乎连接到服务器，给服务器发送请求/通告，对服务的推送作出反应等等。这里主要介绍一下用于Web端的JavaScript语言绑定的的SDK以及基于C语言的libpomelo的使用。
+使用pomelo做服务端开发时，无论什么客户端，只要能遵循与服务端的线上协议，就能够与服务端建立通信。pomelo内建提供的sioconnector和hybridconnector都定义了自己的协议格式，其中sioconnector用于socket.io的通信，hybridconnector则用来处理websocket和tcp的连接通信。为了方便客户端的开发，pomelo提供了部分平台的客户端SDK，这里主要会介绍一下用于Web端的JavaScript的SDK以及基于C语言的libpomelo的使用。
 
 Web端JavaScript开发库
 =======================
@@ -18,7 +18,6 @@ Web端JavaScript开发库
 
 component会自动寻找依赖，完成客户端js的打包。用户只需要引用编译后的build.js即可，然后就可以使用pomelo的调用了。关于component的使用，请参考component的wiki。我们的例子[chatofpomelo-websocket](https://github.com/NetEase/chatofpomelo-websocket/tree/master/web-server/public/js/lib)，这里就是使用了component来管理前端js的，可以作为用户使用的一个参考。
 
-<a name="clientAPI"/>
 #### web端API简介
 
 无论是socket.io的还是websocket的，都提供了统一的API，下面对这些API进行简单的介绍。
@@ -48,25 +47,25 @@ libpomelo
 
 libpomelo 是 [pomelo](https://github.com/NetEase/pomelo) 的 c 客户端，支持pomelo 0.3版本以后的协议  
 
-## 依赖
+### 依赖
 * [libuv](https://github.com/joyent/libuv) 跨平台开发库，主要使用了网络I/O和线程  
 * [jansson](https://github.com/akheron/jansson) c 的 json 解析库  
 
-## 使用
-### 创建客户端实例
+### 使用
+#### 创建客户端实例
 ```
 // create a client instance.
 pc_client_t *client = pc_client_new();
 ```
 
-### 添加事件监听
+#### 添加事件监听
 ```
 // add some event callback.
 pc_add_listener(client, "onHey", on_hey);
 pc_add_listener(client, PC_EVENT_DISCONNECT, on_close);
 ```
 
-### 监听器的定义
+#### 监听器的定义
 ```
 // disconnect event callback.
 void on_close(pc_client_t *client, const char *event, void *data) {
@@ -74,7 +73,7 @@ void on_close(pc_client_t *client, const char *event, void *data) {
 }
 ```
 
-### 连接到服务器
+#### 连接到服务器
 ```
 struct sockaddr_in address;
 
@@ -91,7 +90,7 @@ if(pc_client_connect(client, &address)) {
 }
 ```
 
-### 发起一个 notify 请求
+#### 发起一个 notify 请求
 ```
 // notified callback
 void on_notified(pc_notify_t *req, int status) {
@@ -122,7 +121,7 @@ void do_notify(pc_client_t *client) {
 }
 ```
 
-### 发起一个 requst 请求
+#### 发起一个 requst 请求
 ```
 // request callback
 void on_request_cb(pc_request_t *req, int status, json_t *resp) {
@@ -242,36 +241,36 @@ void pc_remove_listener(pc_client_t *client, const char *event,
 void pc_emit_event(pc_client_t *client, const char *event, void *data);
 ```
 
-## 编译
-### 前提条件
+### 编译
+#### 前提条件
 下载 [gyp](http://code.google.com/p/gyp/source/checkout)  
 gyp 其实是一个python写的脚本，并不需要安装，只需要下载下来，可以执行gyp里面的脚本就行  
 
-### Mac 环境
+#### Mac 环境
 ```
 ./pomelo_gyp
 xcodebuild -project pomelo.xcodeproj
 ```
 
-### IOS 环境
+#### IOS 环境
 ```
 ./pomelo_gyp -DTO=ios
 ./build_ios
 ```
 
-### IOS 模拟器
+#### IOS 模拟器
 ```
 ./pomelo_gyp -DTO=ios
 ./build_iossim
 ```
 
-### Linux 环境
+#### Linux 环境
 ```
 ./pomelo_gyp
 make
 ```
 
-### Windows 环境
+#### Windows 环境
 在libpomelo项目跟目录下  
 打开[git bash](https://help.github.com/articles/set-up-git#platform-windows)，敲入  
 ```
@@ -285,18 +284,18 @@ build\gyp\gyp.bat --depth=. pomelo.gyp -Dlibrary=static_library -DTO=pc
 之后就会生成pomelo.sln，使用visual studio打开即可进行编译  
 
 
-### Android 环境
+#### Android 环境
 开发前提条件：   
 windows:   
-1：安装 [Cygwin](http://www.cygwin.com/) with make (select make package from the list during the install).    
-2：android adt eclipse 这个只要下载最新的 android sdk 里面就有一个配置好环境的 eclipse    
+* 安装 [Cygwin](http://www.cygwin.com/) with make (select make package from the list during the install).    
+* android adt eclipse 这个只要下载最新的 android sdk 里面就有一个配置好环境的 eclipse    
 
 环境搭建：    
-1：新建一个 android 工程，比如新建一个 test 的 工程，建完之后如图：  
+1: 新建一个 android 工程，比如新建一个 test 的 工程，建完之后如图：  
 ![test工程](http://ww3.sinaimg.cn/large/6a98ae6cgw1e3ym2kkdofj207x0f0q3t.jpg)
 
 
-2：然后在项目根目录下面，新建一个 jni 文件夹  
+2: 然后在项目根目录下面，新建一个 jni 文件夹  
 然后里面添加一个 Android.mk 文件  
 在 Android.mk 里面敲入    
 
@@ -321,10 +320,10 @@ windows:
 
 这样子就表示将在 android 中使用 libpomelo 编译而来的 .so 库  
 
-3：然后在项目目录下面新建一个 pomelo 的文件夹，然后从 github 上把最新的 libpomelo 下载到 刚刚建的 pomelo 文件夹下面  
+3: 然后在项目目录下面新建一个 pomelo 的文件夹，然后从 github 上把最新的 libpomelo 下载到 刚刚建的 pomelo 文件夹下面  
 ![enter image description here](http://ww2.sinaimg.cn/large/6a98ae6cgw1e3ymh7vavqj208h0gtq3v.jpg)
 
-4：然后打开终端（windows 则打开 cygwin）
+4: 然后打开终端（windows 则打开 cygwin）
 在项目目录下敲入  
 ndk-build NDK_MODULE_PATH=/android项目绝对路径/pomelo/  
 即可完成编译  
@@ -332,5 +331,5 @@ ndk-build NDK_MODULE_PATH=/android项目绝对路径/pomelo/
 ![enter image description here](http://ww3.sinaimg.cn/large/6a98ae6cgw1e3ymfi9wk8j20lt0e9787.jpg)
 
 
-5：如果是要结合cocos2d-x进行开发，那么只需要把 libpomelo 放在 /cocos2dx绝对路径/cocos2dx/platform/third_party/android/prebuilt 文件夹里面，然后执行 ./build_native.sh 即可  
+5: 如果是要结合cocos2d-x进行开发，那么只需要把 libpomelo 放在 /cocos2dx绝对路径/cocos2dx/platform/third_party/android/prebuilt 文件夹里面，然后执行 ./build_native.sh 即可  
 具体可参考 [cocos2d-x android](https://github.com/cocos2d/cocos2d-x/tree/master/samples/Cpp/TestCpp/proj.android)

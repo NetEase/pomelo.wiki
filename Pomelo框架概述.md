@@ -6,7 +6,7 @@
 一个典型的多进程MMO运行架构， 如下图所示：
 
 <center>
- ![MMO运行架构](http://pomelo.netease.com/resource/documentImage/mmoArchitecture.png)
+ ![MMO运行架构](images/mmo-arch.png)
 </center>
 
 一些说明：
@@ -26,7 +26,7 @@ pomelo的框架介绍
 pomelo框架的组成如图所示：
 
 <center>
- ![pomelo框架](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
+ ![pomelo框架](images/pomelo-arch.png)
 </center>
 
 下面对架构图的一些说明:
@@ -73,7 +73,7 @@ pomelo的架构设计目标
 该架构把游戏服务器做了抽象， 抽象成为两类：前端服务器和后端服务器， 如图：
 
 <center>
-![服务器抽象](http://pomelo.netease.com/resource/documentImage/serverAbstraction.png)
+![服务器抽象](images/serverAbst.png)
 </center>
  
 前端服务器(frontend)的职责：
@@ -99,7 +99,7 @@ pomelo的架构设计目标
 以下是示例图：
 
 <center>
-![目录结构](http://pomelo.netease.com/resource/documentImage/directory.png)
+![目录结构](images/serverAbsDir.png)
 </center>
 
 图中的connector, area, chat三个目录代表三类服务器类型， 每个目录下的handler与remote决定了这个服务器的行为（对外接口）。 开发者只要往handler与remote目录填代码， 就可以实现某一类的服务器。这让服务器实现起来非常方便。
@@ -131,7 +131,7 @@ pomelo的架构设计目标
 下图的代码是一个request请求示例：
  
 <center>
-![请求示例](http://pomelo.netease.com/resource/documentImage/request.png)
+![请求示例](images/req-resp.png)
 </center>
 
 请求的api与web应用的ajax请求很象，基于convention over configuration的原则， 请求不需要任何配置。 如下图所示，请求的route字符串：chat.chatHandler.send， 它可以将请求分发到chat服务器上chatHandler文件定义的send方法。
@@ -144,7 +144,7 @@ pomelo的框架里还实现了对request的filter机制，广播/组播机制，
 服务器间的rpc调用也实现了零配置。实例如下图所示：
  
 <center>
-![rpc调用](http://pomelo.netease.com/resource/documentImage/rpcInterface.png)
+![rpc调用](images/rpc.png)
 </center>
 
 上图的remote目录里定义了一个rpc接口： chatRemote.js，它的接口定义如下：
@@ -164,7 +164,7 @@ app.rpc.chat.chatRemote.kick(session, uid, player, function(data){
 component是pomelo的核心，pomelo的核心功能都是由component完成，开发者可定制自己的component，并加载到框架中，以完成其功能。component在开发指南部分将有更深入的讨论。
 以下是component的生命周期图：
 <center>
-![components](http://pomelo.netease.com/resource/documentImage/components.png)
+![components](images/components.png)
 </center>
 
 用户只要实现component相关的接口： start, afterStart, stop, 就可以加载自定义的组件：

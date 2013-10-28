@@ -39,7 +39,7 @@ Treasures 分为 web-Server 和 game-Server 两部分.
 
 * `game-server` 是 WebSocket 服务器, 用来运行整个游戏的逻辑. 
 
-首先, 通过配置文件来看 `game-server` 的具体架构 `game-server/config/servers.json`
+首先, 通过配置文件来看 `game-server` 的具体架构 `game-server/config/server.json`
 ```javascript
 {
   "development": {

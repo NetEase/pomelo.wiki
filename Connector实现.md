@@ -8,7 +8,8 @@ pomelo内建的connector包括sioconnector和hybridconnector，这里以sioconne
 
 ```javascript
 
-{ id : <requestId>,
+{ 
+  id : <requestId>,
   route: <handlerRoute>,
   body:  <requestBody>
 }

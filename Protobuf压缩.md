@@ -2,7 +2,7 @@
 
 * 原始的protobuf，首先需要定义一个.proto文件，然后调用protoc进行编译，根据不同的宿主语言，生成源码，然后将生成的源码应用到具体使用protobuf的应用中。这种使用方式比较笨重，因为涉及到了静态编译，应用程序无法在运行时动态地使用，一旦数据格式有变，就需要修改proto，编译，重新生成源码。
 
-* pomelo的protobuf实现，借助了javascript的动态性，使得应用程序可以在运行时解析proto文件，不需要进行proto文件的编译。pomelo的实现中，为了更方便地解析proto文件，使用了json格式，与原生的proto文件语法是相通的，但是是不相同的。用户定义好客户端以及服务端的通信所需要的信息格式的proto文件，服务端的proto配置放在config/serverProtos.json中，客户端的proto配置放在config/clientProtos.json。如果在其配置文件里，配置了所有类型的proto信息，那么在通信过程中，将会全部使用二进制的方式对消息进行编码; 如果没有定义某一类消息相应的proto，pomelo还是会使用初始的json格式对消息进行编码。
+* pomelo的protobuf实现，借助了javascript的动态性，使得应用程序可以在运行时解析proto文件，不需要进行proto文件的编译。pomelo的实现中，为了更方便地解析proto文件，使用了json格式，与原生的proto文件语法是相通的，但是是不相同的。用户定义好客户端以及服务端的通信所需要的信息格式的proto文件，服务端的proto配置放在config/serverProtos.json中，客户端的proto配置放在config/clientProtos.json。如果在其配置文件里，配置了所有类型的proto信息，那么在通信过程中，将会全部使用二进制的方式对消息进行编码，如果对一某一类消息，没有定义相应的proto，pomelo还是会使用初始的json格式对消息进行编码。
 
 chat中使用
 ============
@@ -67,8 +67,7 @@ app.configure('production|development', 'connector',  function() {
 });
 
 app.configure('production|development', 'gate', function(){
-	app.set('connectorConfig',
-		{
+	app.set('connectorConfig', {
 			connector : pomelo.connectors.hybridconnector,
 			useDict: true,
       useProtobuf: true //enable useProtobuf
