@@ -2,7 +2,8 @@ Here is the full list of all features pomelo supports, if you're still wondering
 
 ### Complete support of game server and realtime application server architecture
 
-### Many clients support, including javascript, flash, android, iOS, cocos2d-x, C
+* Multiple-player game: mobile, social, web, MMO rpg(middle size)
+* Realtime application: chat,  message push, etc.
 
 ### Fast, scalable
 
@@ -18,6 +19,7 @@ Here is the full list of all features pomelo supports, if you're still wondering
 
 ### Powerful
 
+* Many clients support, including javascript, flash, android, iOS, cocos2d-x, C
 * Many libraries and tools
 * Good reference materials: full docs, and [an open-source MMO RPG demo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
 
