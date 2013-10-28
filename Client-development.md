@@ -22,6 +22,8 @@ For websocket client SDK, it use the [component] (https://github.com/component/c
 
 component will automatically find all the configured dependencies and package them into a single js file. Developers only need to reference the compiled build.js, and then pomelo is able to work. Here is an example [chatofpomelo-websocket] (https://github.com/NetEase/chatofpomelo-websocket/tree/master/web-server/public/js/lib), in which it uses component to manage the js dependencies at front end.
 
+
+<a name="clientAPI"/>
 #### Javascript API 
 
 Pomelo provides the unified API for both socket.io and websocket, the following is a brief introduction about the API.

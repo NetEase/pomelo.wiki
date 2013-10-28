@@ -82,7 +82,7 @@ Release Notes
 API Reference
 -----------------
 * [Pomelo API] (http://pomelo.netease.com/api.html "pomelo API")
-* [Client API] (Client-Development "pomelo client development " )
+* [Client API] (Client-Development#wiki-clientAPI "pomelo client development " )
 
 Presentations & Slides
 ----------------------
