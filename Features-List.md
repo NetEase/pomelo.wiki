@@ -7,7 +7,7 @@ Here is the full list of all features pomelo supports, if you're still wondering
 
 ### Fast, scalable
 
-* Distributed (multi-process) architecture
+* Distributed (multi-process) architecture, can be easily scale up
 * Flexible server extension
 * Full performance optimization and test
 
@@ -23,3 +23,7 @@ Here is the full list of all features pomelo supports, if you're still wondering
 * Many libraries and tools, including command line tool, admin tool, performance test tool, AI, path finding etc.
 * Good reference materials: full docs, many examples and [an open-source MMO RPG demo](https://github.com/NetEase/pomelo/wiki/Introduction-to--Lord-of-Pomelo)
 
+### Extensible
+
+* Support plugin architecture, easy to add new features through plugin. We also provide many plugins like Online status, master high availability
+* Users can define their own client 
