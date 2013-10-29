@@ -1,4 +1,4 @@
-Initially, pomelo is designed for game server, but after completion of the design and development, it is found that pomelo can be a general-purpose distributed real-time application development framework. Here, we will illustrate pomelo's design motivation by analyzing demands of a game server and problems faced when developing it.
+Initially, pomelo was designed for game server, but after completion of the design and development, it was found that pomelo can be a general-purpose distributed real-time application development framework. Here, we will illustrate pomelo's design motivation by analyzing demands of a game server and problems faced when developing it.
 
 What's Game Server
 =====================
@@ -31,7 +31,7 @@ There is no adjacent concept on interaction between web applications in general,
 
 ![area](images/processArea.png)
 
-A server process can stand one area or multiple areas, so scalability of the game server is limited by area processes. If an area is too busy, out of its capacity, then the whole game server will be blocked and down. Area server is stateful, requests from a particular player must be sent to the same area server. As we know, stateful server brings us many problems, that leads to the area server is less than web server on the aspects of high scalablity and high availability. Typically, we had to alleviate these problems by isolating game servers from each others.
+A server process can stand one area or multiple areas, so scalability of the game server is limited by area processes. If an area is too busy, out of its capacity, then the whole game server will be blocked and down. Area server is stateful, requests from a particular player must be sent to the same area server. As we know, stateful server brings us many problems, that leads to the area server is not as good as web server on the aspects of high scalablity and high availability. Typically, we had to alleviate these problems by isolating game servers from each others.
 
 Web application's partitioning can be determined based on regular load balancing, while the game application's is based on the area partitioning strategy, which enables players within a same area to run in the same area server process, in order to reduce cross-process cost.
 
@@ -147,7 +147,7 @@ There are countless web server frameworks in open source community, so is the ga
 
 * Sun RedDwarf
 
-RedDwarf is only one that we have found, which is a open source game server framework produced by Sun Inc. Unfortunately, it has be stopped to develope since Sun was merged into Oracle. RedDwarf uses distributed architecture, and it invests too many efforts into distributed data storage and task management, it is so idealistic that it is very complex , for example, its implementation of dynamic task migration is very complex, but it acts a rare role in practical applications. Scalability and performance is not good too, so the RedDwarf died.
+RedDwarf is only one that we have found, which is a open source game server framework produced by Sun Inc. Unfortunately, it has be stopped since Sun was merged into Oracle. RedDwarf uses distributed architecture, and it invests too many efforts into distributed data storage and task management, it is so idealistic that it is very complex, for example, its implementation of dynamic task migration is very complex, but it acts a rare role in practical applications. Scalability and performance is not good too, so  RedDwarf died.
 
 * SmartfoxServer
 
@@ -161,7 +161,7 @@ Bigworld is produced by Bigworld Technology from Australia. It is a full 3D MMOR
 
 With situation of market of current game server framework that there is no suitable framework for small and medium game development, we launched the pomelo framework, which is an open source framework using the MIT open source license based on node.js. It aims to provide a high-performance , scalable, lightweight game server framework. Actually, it solves the difficulties in game server development and makes game server development more easier. Comparing to other similar frameworks, its main advantages are shown as follows:
 
-* Development on pomelo is rapid and approachable with being based on the principle of convention over configuration, that makes the code to be simplifed.
+* Development on pomelo is rapid and approachable based on the principle of convention over configuration, that makes the code to be simplifed.
 * High scalability and extensibility the framework architecture provides makes it be very convenient to scale and extend the applications.
 * Lightweight, although pomelo has a distributed architecture, it can start very quickly with little resource requiring.
 * Comprehensive reference, pomelo provides not only complete documentation, but also a complete MMO demo (client uses HTML5), which can serve as a powerful reference to developer.
