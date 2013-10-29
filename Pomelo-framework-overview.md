@@ -167,7 +167,13 @@ All developers have to do is implementing all these interfaces: start, afterStar
 app.load ([name], comp, [opts])
 ```
 
-Further more, pomelo also support plugin, which is based on component. Plugin is an independent npm module, with plugin, programers can extend the framework very easy with our influence the framework core. Pomelo provide some default plugin as follows: 
+Further more, pomelo also support plugin, which is based on component. Plugin is an independent npm module, with plugin, programers can extend the framework very easy with our influence the framework core. Pomelo provides some default plugin as follows: 
+
++ [pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)：data synchronization plugin.
++ [pomelo-globalchannel-plugin](https://github.com/NetEase/pomelo-globalchannel-plugin)：GloableChannel plugin, based on redis.
++ [pomelo-status-plugin](https://github.com/NetEase/pomelo-status-plugin)：User online status plugin, based on redis.
++ [pomelo-masterha-plugin](https://github.com/NetEase/pomelo-masterha-plugin)：master availability plugin, based on zookeeper.
+
 
 
 
