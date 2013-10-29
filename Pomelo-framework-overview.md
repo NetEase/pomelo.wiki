@@ -18,12 +18,12 @@ Some Notes about the figure above:
 * Backend servers will send back response of logic handling to connectors, then connectors broadcast/respond/push it back to clients;
 * Master server manages all these servers, including startup, monitoring and stop etc.
 
-Introduction to Pomelo Framework
+Introduction of Pomelo Framework
 ===================================
 
 #### Components of Pomelo Framework 
 
-Pomelo framework composed as shown:
+Pomelo framework's components is as below:
 
 <center>
 ![pomelo framework] (images/pomelo-arch.png)
@@ -31,15 +31,15 @@ Pomelo framework composed as shown:
 
 * Server Management
 
-pomelo uses multi-process model, so it is especially important to manage the servers. The abstraction of servers in the framework makes server management be very easy to do; 
+pomelo uses multi-process model, so it is especially important to manage the servers. The abstraction of servers in the framework makes server management very easy; 
 
 * Network
 
-Netwok in pomelo framewrork can be divided into two parts: communication between frontend servers and clients, communication inside server cluster.it includes request/response, broadcast, session management, RPC invocation,and all these communications construct the game logic flow .
+Netwok in pomelo framewrork can be divided into two parts: communication between frontend servers and clients, communication inside server cluster. It includes request/response, broadcast, session management, RPC invocation,and all these communications construct the game logic flow .
 
 * Application
 
-This is crucial for a loosely coupled architecture, application is treated as a global context to support components' life cycle, app DSL, etc.,  which make pomelo framework be pluggable and easy to extend.
+This is crucial for a loosely coupled architecture, application is treated as a global context to support components' life cycle, app DSL, etc.,  which make pomelo framework pluggable and easy to extend.
 
 Design Goals
 ============
