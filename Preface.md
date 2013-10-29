@@ -14,11 +14,11 @@ Warm up
 Why chat?
 =================
 
-Pomelo is really a game server framework, but it is essentially a high real-time, scalable, multi-process application framework. In addition to some special parts of the game library in the library section, the rest of the framework can be used for development of real-time web application. And compared with some node.js real-time application frameworks such as derby, socketstream, meteor etc, it is more scalable.
+Pomelo is really a game server framework, but it is essentially a high real-time, scalable, multi-process application framework. In addition to some special parts of the game library in the library section, the rest of the framework can be used for development of real-time web application. And compared with some node.js real-time application frameworks such as derby, socketstream, meteor etc, pomelo is more scalable and adaptable.
 
 Because of the complexity of the game in scene management, client animation, they are not suitable entry level application for the pomelo. Chat application is usually the first application which developers contact with node.js, and therefore more suitable for the tutorial.
 
-Therefore, we have chosen to develop a chat application as a tutorial example and using pomelo to develop a chat application is inherently multi-process, so we can easily extend the server type and quantity.
+Therefore, we have chosen to develop a chat application as a tutorial example and use pomelo to develop a chat application which is inherently multi-process, so we can easily extend the server types and quantities.
 
 Content
 ==============
@@ -36,4 +36,4 @@ In the previous sections, we have seen the HelloWorld project and we should have
 * Add an admin-module, to demonstrate how to use the admin-module to extend server management control framework of pomelo;
 * Finally, summary of pomelo.
 
-Upon completion of the above tutorial, we believe you have been able to skillfully use the various features provided pomelo to do some development, and this is to achieve the purpose of this tutorial. More in-depth discussion can be found in developer's Guide, or directly read the source code are possible. Here enter the [Next] (Explanation of terms "Explanation of Terms"), we will explain some of the terminology in pomelo.
+Upon completion of the above tutorial, we believe you have been able to skillfully use the various features provided pomelo to do some development, and this is to achieve the purpose of this tutorial. More in-depth discussion can be found in developer's Guide, or directly read the source code. Here enter the [Next] (Explanation of terms "Explanation of Terms"), we will explain some of the terminology in pomelo.
