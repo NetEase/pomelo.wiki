@@ -1,4 +1,4 @@
-The runtime architecture of a scalable game server must be multi-process, since single process can not be scaled easily,even based on node.js. [gritsgame] (http://code.google.com/p/gritsgame/) from google and [browserquest] (https://github.com/mozilla/BrowserQuest) from mozilla both use node.js as platform for game server, but they use a single-process model, which means their number of online users are limited and lack of scalability. The multi-process architecture can obtain high scalability for game server,
+The runtime architecture of a scalable game server must be multi-process, since single process can not be scaled easily. [Gritsgame] (http://code.google.com/p/gritsgame/) from google and [Browserquest] (https://github.com/mozilla/BrowserQuest) from mozilla both use node.js as platform for game server, but they use a single-process model, which means their number of online users are limited and lack of scalability. The multi-process architecture can obtain high scalability for game server,
 
 Typical Multi-process Architecture
 ====================================
@@ -11,11 +11,11 @@ A typical runtime architecture of a multi-process MMO game server is shown as fo
 
 Some Notes about the figure above:
 
-* Box in the figure indicate process, that is equivalent to the "server" conceptually;
+* Every rectangle in the figure represents a process, that is equivalent to the "server" conceptually;
 * Clients connect to the `connector` server via websocket or socket;
-* Connectors that are treated as frontend server do not do any game logic, they just forwards the requests from clients to backend servers;
-* Backend servers including area, chat, status and other type servers are responsible for their own business logic. There may be other type servers in actual cases.
-* Backend servers will send back respones of logic handling to connectors, then connectors broadcast/respond/push it back to clients;
+* Connectors that are treated as frontend server. They do not do any game logic, they just forwards the requests from clients to backend servers;
+* Backend servers including area, chat, status and other type servers are responsible for their own business logic. There may be many other type servers in actual cases.
+* Backend servers will send back response of logic handling to connectors, then connectors broadcast/respond/push it back to clients;
 * Master server manages all these servers, including startup, monitoring and stop etc.
 
 Introduction to Pomelo Framework
