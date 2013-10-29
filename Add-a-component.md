@@ -1,6 +1,6 @@
 Pomelo core is composed by a series of loosely-coupled component, and we can also implement our own component to support our specific functionality. For our example application chat, Here we try to add an additional component to it, aiming to demonstrate how to add a component to  pomelo without concerning about the actual functionality of this component. Well, traditionally, we add a component `HelloWorld` to pomelo, which will periodically print "HelloWord" to console, and make this component be loaded only on the master server.
 
-chat application
+Using in Chat 
 =============
 
 The code is in branch `add-component`, use the following command to switch:

@@ -1,1 +1,1 @@
-Getting source code & installation
+getting source code install

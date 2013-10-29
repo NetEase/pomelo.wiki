@@ -44,7 +44,7 @@ Module.prototype.monitorHandler = function(agent, msg, cb) {
 Module.prototype.masterHandler = function(agent, msg) {
     if (!msg) {
       var testMsg = 'testMsg';
-      agent.notifyAll(moduleId, testMsg );
+      agent.notifyAll(moduleId, testMsg);
       return;
     }
 
