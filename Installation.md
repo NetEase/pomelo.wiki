@@ -25,7 +25,7 @@ You can also download the source code to install pomelo using the following comm
 
     $ git clone https://github.com/NetEase/pomelo.git
     $ cd pomelo
-    $ npm install-g
+    $ npm install -g
 
 Where -g option means the global installation. For more infomation on npm, please refer to [npm documentation](https://npmjs.org/doc/ "npm Documents"). 
 

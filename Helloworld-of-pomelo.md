@@ -1,4 +1,4 @@
-Traditionally, let's start our pomelo tour with example "HelloWorld".
+Let's start our pomelo tour with example "HelloWorld".
 
 
 New a Project
@@ -43,7 +43,7 @@ All the game logic and functionality related code will be placed here, where use
 
 * config subdirectory
 
-The config subdirectory inside game-server contains all the configuration informations for the game server. All the configuration files are written in JSON format, including logs, master, servers and other server-specific configurations. This directory can contains configuration for the database connection information, map information, numerical tables, etc. as well. In other word, you can place any configurations relavant to the game server here.
+The config subdirectory inside game-server contains all the configuration informations for the game server. All the configuration files are written in JSON format, including logs, master, servers and other server-specific configurations. This directory can contain configuration for the database connection information, map information, numerical tables, etc. as well. In other word, you can place any configurations relavant to the game server here.
 
 * logs subdirectory
 
@@ -51,11 +51,11 @@ This subdirectory contains all the running logs of the game server.As we know, l
 
 #### shared
 
-Shared directory contains some shared code between server-side and client-side. If your client platform is web or unity3D, then some javascript code implementing utils or algorithms can be used both client and server side, which improves the code reusability.
+Shared directory contains some shared code between server-side and client-side. If your client platform is HTML5 or other platform using javascript, then some javascript code implementing utils or algorithms can be used both client and server side, which improves the code reusability.
 
 #### web-server
 
-web server is built based on [express] (http://expressjs.com)framework, and it provides the static resource service for web client if your client platform is web. Of course, developers can choose other web server like Nginx, Apache instead. If the client platform is not web, such as Android, iOS, then this directory will do nothing. However, in this example, the client platform is web, so the web-server is required.
+Web server is built based on [express] (http://expressjs.com)framework, and it provides the static resource service for web client if your client platform is web. Of course, developers can choose other web server like Nginx, Apache instead. If the client platform is not web, such as Android, iOS, then this directory will do nothing. However, in this example, the client platform is web, so the web-server is required.
 
 Start Project
 ==============
