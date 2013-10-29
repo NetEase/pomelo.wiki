@@ -35,7 +35,7 @@ User Guide
   - [Framework Class Diagram] (Framework-Class-Diagram "Framework-Class-Diagram")
   - [Builtin Components Introduction] (Builtin-Components "Builtin-Components")
   - [Framework Execution Flow] (Framework-Execution-Flow "Framework-Execution-Flow")
-  - [Server Management Framework] (Server-Management-Framework "Server-Management-Framework")
+  - [Server Administration Framework] (Server-Administration-Framework "Server-Administration-Framework")
   - [Frontend Server & Communication with Client] (Communication-with-Client "Communication-with-Client")
   - [Backend Server] (Backend-Server "Backend-Server" )
   - [RPC Framework] (RPC-Framework "RPC-Framework" )

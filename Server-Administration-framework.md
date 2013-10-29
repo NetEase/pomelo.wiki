@@ -1,19 +1,19 @@
-As we know, pomelo supports adding or stoping a server to scale up/down dynamically, so we would ask when adding an application server, how the application server that has been started to know the new additional server; when stoping a server, how the other running servers to know it and make subsequent RPC invocation or messages are not routed to the server has been stopped. Also, if you want to know the running status of the server cluster, how to get it. The answer is management framework pomelo provides. the management framework of pomelo is extensible, users can customize their own admin-module and plug it into management framework to meet their own demands. Here is some introduction to that.
+As we know, pomelo supports adding or stoping a server to scale up/down dynamically, so we would ask when adding an application server, how the application server that has been started to know the new additional server; when stoping a server, how the other running servers to know it and make subsequent RPC invocation or messages are not routed to the server has been stopped. Also, if you want to know the running status of the server cluster, how to get it. The answer is the administration framework pomelo provides. the administration framework of pomelo is extensible, users can customize their own admin-module and plug it into administration framework to meet their own demands. Here is some introduction to that.
 
-Pomelo Management Framework
+Server Administration Framework of Pomelo
 ===========================
 
-* There are three roles in pomelo management framework, namely, master, monitor and client. Master can be treated to correspond to master component loaded by master server. Monitor can be treated to correspond to monitor component loaded by all servers, and client, can be treated as a third-party management tool, pomelo command-line tool , pomelo-cli and admin-console-web provided by pomelo all play as client role.
+* There are three roles in pomelo administration framework, namely, master, monitor and client. Master can be treated to correspond to master component loaded by master server. Monitor can be treated to correspond to monitor component loaded by all servers, and client, can be treated as a third-party administration tool, pomelo command-line tool, pomelo-cli and admin-console-web provided by pomelo all play as client role.
 
-* Typically, monitoring and management model can be roughly divided into two categories :
+* Typically, administration patterns can be roughly divided into two categories :
 
     - Master requests to monitor for certain monitoring information, monitor reports its monitoring information to master as a response, master caches the monitoring informations it has got from monitor. The third-party client connects and registers to master (username and password may be required), and then requests the server cluster's monitoring information to master, master return its cached monitoring information back to client.
     
     - Client connectes and registers to master, and then send a command, for example, shut down the server cluster, to master. Master receives the command, and broadcasts it to all the monitors that registed to master, So long as monitor receives the shutdown command, it will shut itself down.
 
-* The figure presented below shows class diagram of management framework, which is part of the pomelo framework presented before:
+* The figure presented below shows class diagram of the administration framework, which is part of the pomelo framework presented before:
 
-![pomelo Framework class diagram ](images/admin.png)
+![pomelo admin class diagram ](images/admin.png)
 
 In the class diagram above, Master component, Monitor component, AdminClient are corresponding to master, monitor and client role we mentioned before. we will use these term indiscriminately in the following.
 
@@ -23,11 +23,11 @@ In the class diagram above, Master component, Monitor component, AdminClient are
 
 * For client, it connects and registers to master, it may be required toprovide an username and password when registering. AdminClient maintains the connection to master, and then it sends requst/notify to master to manage the server cluster.
 
-* All communication-related classes maintain their own connection socket. For Master, it has to maintain the connection socket and listening socket. The underlying transport for management framework is socket.io. 
+* All communication-related classes maintain their own connection socket. For Master, it has to maintain the connection socket and listening socket. The underlying transport for administration framework is socket.io. 
 
 * A Module (admin-module) defines four callback: monitorHandler, masterHandler, clientHandler and start and all of these callbacks are optional. The callback's function signature is `XXXHandler (agent, msg, cb)`, the first parameter indicates caller's Agent, it can be MonitorAgent/MasterAgent for monitor/master side, the second parameter is body of request/notify, and the third is a callback which is used to respond to requester if it is a request not a notify, otherwise, the third parameter is ignored.
 
-Here we use a sequence-like diagram to illustrate control flow of management framework :
+Here we use a sequence-like diagram to illustrate control flow of administration framework :
 
 ![pomelo Framework class diagram](images/sd_admin.png)
 
@@ -68,7 +68,7 @@ Of course, the request/notify may holds no arguments same as periodical triggere
 
 * After registering to master, client can send request/nofity to master. The request/notify will hold ModuleId and the callback arguments. When master accepts a request/notify from client, clientHandler of Module identified by ModuleId hold in request/notify will be callbacked with arguments hold in request/notify too. Note: master will not send request/notify to client, only responds to client for client's requests.
 
-These scenarios above basically describe the control flow of the server management framework that pomelo provides, the following will analyze two builtin Modules which are important to pomelo.
+These scenarios above basically describe the control flow of the server administration framework that pomelo provides, the following will analyze two builtin Modules which are important to pomelo.
 
 watchdog 
 ========
@@ -76,7 +76,7 @@ watchdog
 We know that for the static applciation server configuration information, it can be obtained directly from the configuration file, but because pomelo supports adding and stopping servers at runtime dynamicly, it requires a mechanism to spread the information when server cluster changing such as adding a server, stoping a server.
 
 pomelo use the built-in Module watchdog to do this. The following is a sequence-like diagram to illustrate how watchdog to work via some typical scenarios:
-![pomelo Framework class diagram](images/sd_watchdog.png)
+![pomelo watchdog class diagram](images/sd_watchdog.png)
 
 #### Bind Events 
 
@@ -94,16 +94,16 @@ In scenario 4, when watchdog being loaded by monitor while a new server launchin
 
 In scenario 3, it shows inter-behavior of servers when adding a new server to server cluster. If a monitor initiates a registration request to master, which triggers a register event and master will handle it by broadcasting the new adding server's information MasterAgent to all servers in its listener list that has subscribed for change infomation before. After accepting notify from master, monitorHandler will be callbacked by all servers, in which app.addServers will be called to add the new adding server to their server map.
 
-#### Stop Server
+#### Stopping Server
 
 In scenario 5, it shows behavior when there is an application server disconnects from master. It will emit disconnect event for MonitorAgent, in event handling for this event, MasterConsoleService will broadcast this disconnected server's information to all servers in master's listener list that has subscribed for change information before. Being similar to add server, After accepting notify from master, monitorHandler will be callbacked by all servers, in which app.addServers will called to remove the stopping server from their server map.
 
-#### Reconnect Server
+#### Reconnecting Server
 
 In scenario 6, it shows behavior when there is an application server disconnect and reconnect to master. It is similar to adding server and stopping server, So analysis about it is ommited here.
 
 
-Watchdog is a core Module of pomelo, used to complete exchange of the server status information among server cluster. Therefore, this Module involves only master and monitor, no client. so callback `clientHandler` definition is omitted. The management event is emitted by the underlying socket connection, rather than periodically task, so it is no need to configure its option type and interval.
+Watchdog is a core Module of pomelo, used to complete exchange of the server status information among server cluster. Therefore, this Module involves only master and monitor, no client. so callback `clientHandler` definition is omitted. The administration event is emitted by the underlying socket connection, rather than periodically task, so it is no need to configure its option type and interval.
 
 Console 
 ========
@@ -125,11 +125,11 @@ The figure above shows a typical pattern for a user to manage the server cluster
 * Master will wait to collect all the monitors' reports. After completely collecting all the monitors' reports, it will respond it to AdminClient, that means the command-line tool will receive all the servers' status from master, and then the information is displayed.
 
 
-In general, most management command execution by client is similar to be shown above. If you configure a periodical monitoring task for Module by configuring its option `type` and `interval`, then master can get all the latest monitoring information periodically. So master can caches the monitoring information, it can directly respond its cache to client without needing to send requests to poll all servers' monitoring information while client send a request.
+In general, most administration command execution by client is similar to be shown above. If you configure a periodical monitoring task for Module by configuring its option `type` and `interval`, then master can get all the latest monitoring information periodically. So master can caches the monitoring information, it can directly respond its cache to client without needing to send requests to poll all servers' monitoring information while client send a request.
 
 In Module console, since there is no request/notify sended from monitor to master, so console's `masterHandler` callback is omitted, so is the  `start` callback.
 
-Note: For the command-line tool, command `add` is obsolete now. When you need to add server, it is recommended to use [pomelo-cli](NetEase/pomelo-cli), which is a powerful interactive command-line tool, pomelo-cli use more Modules that implemented in [pomelo-admin](), including watchServer, Script and so on. In pomelo application, using `app.enable ('systemMonitor')` makes application register these Modules implemented in pomelo-admin. Otherwise, only console and watchdog will be registered by default. There is also a web-based monitoring tool [pomelo-admin-web], which provides server management through web pages, of course it plays as a client role too. 
+Note: For the command-line tool, command `add` is obsolete now. When you need to add server, it is recommended to use [pomelo-cli](NetEase/pomelo-cli), which is a powerful interactive command-line tool, pomelo-cli use more Modules that implemented in [pomelo-admin](), including watchServer, Script and so on. In pomelo application, using `app.enable ('systemMonitor')` makes application register these Modules implemented in pomelo-admin. Otherwise, only console and watchdog will be registered by default. There is also a web-based monitoring tool [pomelo-admin-web], which provides server administration through web pages, of course it plays as a client role too. 
 
 Access Control
 ==============
@@ -139,4 +139,4 @@ When client connected and register to master, it is required to make an authenti
 Summary
 ========
 
-This section introduces the monitoring and management framework of pomelo detailedly and analyze the two core Module watchdog and console of pomelo. Combined with the previous tutorial examples on Module, users can easily complete their own customized Module to meet their special demands.
+This section introduces server administration framework of pomelo detailedly and analyze the two core Module watchdog and console of pomelo. Combined with the previous tutorial examples on Module, users can easily complete their own customized Module to meet their special demands.
