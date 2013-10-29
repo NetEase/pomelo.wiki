@@ -3,6 +3,7 @@ Getting Started
 
 * [Welcome to Pomelo] (Welcome-to-Pomelo "Welcome-to-Pomelo")
 * [Installation] (Installation "Installation")
+* [Quick start guide](Quick-start-guide "Quick-start-guide")
 * [HelloWorld of Pomelo] (HelloWorld-of-Pomelo "HelloWorld-of-Pomelo")
 
 Overview
