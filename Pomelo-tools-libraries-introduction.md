@@ -1,4 +1,4 @@
-Pomelo provides a series of tools and libraries for developers to help developers to develop, debug, and deploy. These tools and libraries provide a large range of functionalities includes server management & control, stress testing, also some of libraries that is commonly used in any applications.
+Pomelo provides a series of tools and libraries for developers to help developers to develop, debug, and deploy. These tools and libraries provide a large range of functionalities including server management & control, stress testing, also some of libraries that is commonly used in any applications.
 
 * **Command-Line Tool of Pomelo**
 
