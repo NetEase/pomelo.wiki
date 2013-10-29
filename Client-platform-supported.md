@@ -1,6 +1,6 @@
-The protocol between client and server in pomelo is open and customizable, theoretically you can connect to game server based on pomelo with any platform by any protocol. 
+The protocol between client and server in pomelo is open and customizable, theoretically you can connect to game server based on pomelo with any platforms in any protocol. 
 
-In order to facilitate developers, pomelo provides client SDKs for some typical platforms. These platforms include web, iOS, java & android, unity3d, flash and a C language library libpomelo etc. It is welcome to contribute your own client SDK, which can facilitate other developers.
+In order to facilitate developers, pomelo provides client SDKs for some typical platforms. These platforms include web, iOS, java & android, unity3d, flash and a C language library libpomelo etc. Welcome to contribute your own client SDK, which can facilitate other developers.
 
 The following lists these SDKs:
 
