@@ -23,11 +23,11 @@ Tutorial
 * [Terminologies] (Terminologies "Terminologies")
 * [Getting Source Code & Installation] (Getting-Source-Code-&-Installation "Getting-Source-Code-&-Installation")
 * [Router & Server Scalability] (Server-Scalability "Server-Scalability")
-* [Adding a Filter] (Adding-Filter "Adding-Filter")
+* [Adding a Filter] (Adding-a-Filter "Adding-Filter")
 * [Route Compression] (Route-Compression "Route-Compression")
 * [Protobuf Compression] (Protobuf-compression "Protobuf-Compression")
 * [RPC Invocation] (RPC-Invocation "RPC-Invocation")
-* [Adding a Component] (Add-a-Component "Add-a-Component")
+* [Adding a Component] (Adding-a-component "Add-a-Component")
 * [Adding an Admin-Module] (Adding-an-Admin-Module "Adding-an-Admin-Module")
 * [Summary] (Tutorial-Summary "Tutorial-Summary")
 
