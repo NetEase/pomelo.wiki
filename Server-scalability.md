@@ -1,4 +1,4 @@
-If there are only a few users to use our appliation simultaneously, only a single server is enough to support it. But with users increasing, a single server may not be able to bear it, it requires us to scale the server out and use mutli-server to providing service.
+If there are only a few users to use our application simultaneously, only a single server is enough to support it. But as users increase, a single server may not be able to bear it, it requires us to scale the server out and use mutli-server to provide service.
 
 Multi-server version of the chat application is on the branch `multi-server`, you can use the following command to switch to `multi-server` branch:
 
@@ -7,7 +7,7 @@ Multi-server version of the chat application is on the branch `multi-server`, yo
 Modifying Configuration 
 ======================
 
-In pomelo, it is very easy and simple to scale server out, it is not required to modify the source code, but add more servers configuration in the servers configuration file. For our chat example, the new server configuration file config/servers.json is shown as below:
+In pomelo, it is very easy to scale server out, it is not required to modify the source code, but add more servers configuration in the servers configuration file. For our chat example, the new server configuration file config/servers.json is shown as below:
 
 ```json
 {
@@ -74,7 +74,7 @@ handler.queryEntry = function (msg, session, next) {
 
 ```
 
-When requests coming, now because there are multiple chat servers, so it is also required to select one to handle coming requests. In other word, frontend server should select a backend server and route the requests to it. Here we use the previously mentioned utility function dispatch to select appropriate chat server and configure the routing strategy using application.route, shown as follows:
+When requests come, because there are multiple chat servers now, so it is also required to select one to handle coming requests. In other words, frontend server should select a backend server and route the requests to it. Here we use the previously mentioned utility function dispatch to select appropriate chat server and configure the routing strategy using application.route, shown as follows:
 
 ```javascript
 // app.js
@@ -103,15 +103,15 @@ In fact, routing requests from frontend server to backend server is a RPC invoca
 Some Notes
 ============
 
-* By modifying the server's configuration file and configuring the router, we can easily scale the server out. For our example application, if we want to continue to scale our server out, then just modifying config/servers.json will works. 
+* By modifying the server's configuration file and configuring the router, we can easily scale the server out. For our example application, if we want to continue to scale our server out, we just need to modify config/servers.json will. 
 
 * If we have considered scalability of the server at the beginning and  implement the router configuration, so later we can just modify the config/servers.json to scale the server out without modifying the source code.
 
-* In the previous example that there is only ONE server for a server type, the router can be ommited, that is because if we do not define the router , then pomelo will use a default router to complete the routing . For chat server, as only one chat server, so pomelo always routes all the requests to this server, the router configuration can be ommited in the example before.
+* In the previous example that there is only ONE server for a server type, the router can be omited, that is because if we do not define the router , then pomelo will use a default router to complete the routing . For chat server, as only one chat server, so pomelo always routes all the requests to this server, the router configuration can be ommited in the example before.
 
 * In practice, it is generally required to implement a certain router, instead of using the default provided by pomelo. When imlementing routers, load balancing should be considered.
 
 Summary
 ========
 
-In this section, we scale the server out. it is so simple and just modify the server configuration file. In the next section, we will try to use the pomelo's [filter mechanism] (Adding-Filter "adding filter") to improve our chat application continually.
+In this section, we scale the server out. it is so easy and just modify the server configuration file. In the next section, we will try to use the pomelo's [filter mechanism] (Adding-Filter "adding filter") to improve our chat application continually.

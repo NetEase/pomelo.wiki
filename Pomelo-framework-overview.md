@@ -59,7 +59,7 @@ Servers need to talk to each other, although we try to avoid it, inter-process c
 
 * Loosely Coupled, Pluggable Application.
 
-Application expansion is very important, pomelo framework supports expansion, you can customize your own components, routing rules , request filter, admin-module and then plug it into pomelo framework.
+Application exptension is very important, pomelo framework supports extension, you can customize your own components, routing rules , request filter, admin-module and then plug it into pomelo framework.
 
 ### Abstraction for Servers
 #### Server Types 
@@ -126,13 +126,13 @@ Although we use long connection in game, but the request/response API is similar
 ![Request Sample] (images/req-resp.png)
 </center>
 
-The API of request/response looks much like "Ajax", although it uses actually a long connection. Based on the principle "convention over configuration", there is no need to config anything. As shown above, the request route string: "chat.chatHandler.send", which is composed by serverTpe, Handler, and request Method.
+The API of request/response looks much like "Ajax", although it uses a long connection actually. Based on the principle "convention over configuration", there is no need to config anything. As shown above, the request route string: "chat.chatHandler.send" is composed by serverTpe, handler, and request Method.
 
 pomelo also provides filter, broadcast/multicast mechanism, and channel support, etc.
 
 ### RPC Invocation Abstraction 
 
-The rpc framework pomelo provides is really simple, it can automatically choose route rules and route invocations to the target server without any configuration. Here is a example:
+The rpc framework pomelo provides is really simple rpc framework. It can automatically choose route rules and route invocations to the target server without any configuration. Here is a example:
 
 <center>
 ![rpc call] (images/rpc.png)
@@ -149,7 +149,7 @@ The RPC client can emit a RPC invoke just like this :
 app.rpc.chat.chatRemote.kick (session, uid, player, function (data) {
 }) ;
 ```
-Notice the parameter, "session", it is used for routing requests. The framework will be help to route invocations to certain server. For example, an invocation for "area" service will be forwarded based on which area is the player in. RPC framework is transparent to the developer and pomelo provides a friendly rpc API for developers.
+Notice the parameter, "session", it is used for routing requests. The framework routes invocations to certain server automatically based on route rule. For example, an invocation for "area" service will be forwarded based on which area is the player in. RPC framework is transparent to the developer and pomelo provides a friendly rpc API for developers.
 
 ### Pluggable Component 
 
@@ -167,7 +167,16 @@ All developers have to do is implementing all these interfaces: start, afterStar
 app.load ([name], comp, [opts])
 ```
 
+Further more, pomelo also support plugin, which is based on component. Plugin is an independent npm module. With plugin, programmers can extend the framework very easy without any influences to the framework core. Pomelo provides some built-in plugin as follows: 
+
++ [pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)：data synchronization plugin, based on [pomelo-sync](https://github.com/NetEase/pomelo-sync).
++ [pomelo-globalchannel-plugin](https://github.com/NetEase/pomelo-globalchannel-plugin)：gloableChannel plugin, based on redis.
++ [pomelo-status-plugin](https://github.com/NetEase/pomelo-status-plugin)：user online status plugin, based on redis.
++ [pomelo-masterha-plugin](https://github.com/NetEase/pomelo-masterha-plugin)：master availability plugin, based on zookeeper.
+
+
+
 Summary
 ==========
 
-In this section, we describe overall architecture of the pomelo framework, as well as its design goals. pomelo framework implements abstractions of server, request/response, rpc and pluggable component. These abstractions make pomelo be very flexible and easy to use, easy to expand.
+In this section, we describe overall architecture of the pomelo framework, as well as its design goals. Pomelo framework implements abstractions of server, request/response, rpc and pluggable component. These abstractions make pomelo very flexible and easy to use, easy to extend.

@@ -14,7 +14,7 @@ Overview
 * [Design Motivation] (Pomelo-design-motivation "Pomelo-design-motivation")
 * [Framework Overview] (Pomelo-framework-overview "Pomelo-framework-overview")
 * [Tools & Libraries] (Pomelo-tools-libraries-introduction "Pomelo-tools-libraries-introduce")
-* [Client Platform Supported] (client-platform-supported "client-platform-supported")
+* [Client Platform Support] (client-platform-supported "client-platform-supported")
 
 Tutorial
 ------------------
