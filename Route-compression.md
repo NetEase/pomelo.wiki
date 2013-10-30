@@ -1,4 +1,4 @@
-In practice, network bandwidth is a worthwhile consideration. Even for mobile clients, the network resource is often not very rich, in order to save network resources, it is often needed to increase the effective payload ratio.
+In practice, network bandwidth is a worthwhile consideration. Especially for mobile clients, the network resource is often not very rich, in order to save network resources, it is often needed to increase the effective payload ratio.
 
 Using the chat application as an example, when a user send a chat message, the route information is required, as shown below:
 
@@ -61,9 +61,9 @@ app.configure('production|development', 'gate', function() {
 ```
 
 * Well, now we have enabled routing compression for our chat example, and all the route will be replaced to a small integer while transferring.
-*  If some routes at client side is not list in the dictionary.json, then pomelo would still use the original route without compression .
+*  If some routes at client side is not listed in the dictionary.json, then pomelo would still use the original route without compression .
 
 Summary
 =========
 
-So far, The format of transmission message between client and server is json. Indeed, while json is very convenient, but it also brought some redundant information, which can be ommited to reduce transmission cost. That means directly sending binary data will be better to reduce overhead. In the nex section we will apply [protobuf encoding/decoding] (Protobuf-compression "Protobuf compression") on our chat application in order make it better.
+So far, The format of transmission message between client and server is json. Indeed, while json is very convenient, but it also brought some redundant information, which can be ommited to reduce transmission cost. That means directly sending binary data will be better to reduce overhead. In the next section we will apply [protobuf encoding/decoding] (Protobuf-compression "Protobuf compression") on our chat application in order make it better.
