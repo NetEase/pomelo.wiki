@@ -2,7 +2,7 @@ As we know, the work has been done by a game server based on pomelo is to manage
 
 ### Master 
 
-Master componenent is only loaded by master server, its main functionalities include starting all application servers , manage and monitor all the application servers and respond to the requests from a management client.
+Master componenent is only loaded by master server, its main functionalities include starting all application servers, manage and monitor all the application servers and respond to the requests from a management client.
 
 In "start" method of the master component, it will spawn all the application servers according to the servers configuration infomation that user supplies. 
 
@@ -12,7 +12,7 @@ After "start" method invocation done, it will listen on configured port to accep
 
 ### Monitor 
 
-Monitor component will be loaded by all the server, of course including the master server as well. its main functionality is to establish a connection to the master, and does some management and monitoring work together with master component. Master server itself will load monitor component because master server also collects its own monitoring information.
+Monitor component will be loaded by all the servers, of course including the master server as well. Its main functionality is to establish a connection to the master, and does some management and monitoring work together with master component. Master server itself will load monitor component because master server also collects its own monitoring information.
 
 It can be said monitor component is opposite to the master component, Servers will get some commands from master server and handle it via its monitor component. For some periodic monitoring information, pomelo provides two collecting mode, pull mode and push mode. The pull mode requires master server periodically to send the monitoring commands to monitored servers for getting monitoring infomation, while push mode does this by monitored servers periodically report their own monitoring information to master servers initiatively.
 
@@ -20,7 +20,11 @@ It can be said monitor component is opposite to the master component, Servers wi
 
 ### Connector 
 
-Connector component is a heavyweight component, which has dependencies on session component, server component, scheduler component and connection component. Connector component can only be loaded by the frontend servers, which is mainly used to manage client connections. Connector component will create underlying transport connector, listen on the clientPort that frontend servers being configured, bind the events related to client request to corresponding handlers. When client establishing a connection or send a request, connector component will accept it and requires session component to maintain its session, connector component also reports it to the connection component the information for statistical use, finally, connector component will deliver the session obtained from session component and the request from clients to server component. After finishing the handling of the request by server component, the response will be returned to the connector component and then connector component diliver it to clients. When responding to clients, there is a cache approach used to increase bandwidth utilization, and this cache approach depends on scheduler component, that means connector component will not deliver the responses to appropriate clients directly, instead, all the response will be delivered to scheduler component, and scheduler component will deliver the response to clients according to its scheduling policy, it may be cached and timely flush or on time and this is configurable .
+Connector component is a heavyweight component, which has dependencies on session component, server component, pushscheduler component and connection component. Connector component can only be loaded by the frontend servers, which is mainly used to manage client connections. Connector component will create underlying transport connector, listen on the clientPort that frontend servers being configured, bind the events related to client request to corresponding handlers. 
+
+When a client establishes a connection or send a request, connector component will accept it and requires session component to maintain its session, connector component also reports it to the connection component the information for statistical use, finally, connector component will deliver the session obtained from session component. 
+
+After finishing the handling of the request by server component, the response will be returned to the connector component and then connector component deliver it to clients. When responding to clients, there is a buffer approach used to increase bandwidth utilization, and this buffer approach depends on pushscheduler component, that means connector component will not deliver the responses to appropriate clients directly, instead, all the response will be delivered to pushscheduler component, and pushscheduler component will deliver the response to clients according to its scheduling policy, it may be bufferred and timely flush or on time.
 
 **Configuration Options** :
     - connector: the underlying transport connector used, default is sioconnector;
