@@ -88,12 +88,12 @@ Here, flushInterval is refresh cycle, default is 20 milliseconds.
 
 ### Proxy 
  
-Proxy component is a heavyweight component, it is loaded by all the servers except master server. Proxy component will scan specific application server directory, due to the dynamic nature of javascript language, the meta-information about remotes can easily be obtained, and then use them to generate stubs, put them under global context app. When RPC invoking, proxy component to will check whether the invocation is valid using the stub information. Meanwhile, proxy will create a RpcClient while launching a RPC, it is responsible for communicating with the remoteserver, and get results from RPC invocation. The router configuration is required so there are more than one servers that provide same remote services.
+Proxy component is a heavyweight component, it is loaded by all the servers except master server. Proxy component will scan specific application server directory, due to the dynamic nature of javascript language, the meta-information about remotes can easily be obtained, and then use them to generate stubs, put them under global context app. When RPC invoking, proxy component will check whether the invocation is valid using the stub information. Meanwhile, proxy will create a RpcClient while launching a RPC, it is responsible for communicating with the remote server, and get results from RPC invocation. The router configuration is required so there are more than one servers that provide same remote services.
 
 **Configuration Options** :
-    - cacheMsg, set to true will enable RPC invocation cache, that means it will not directly launch a RPC as long as a RPC invocation presented, default is false.
-    - interval, if cacheMsg is set to true, interval indicates flush cycle. Otherwise, it does nothing.
-    - mailBoxFactory, it is used to communicate between RPC invoker and invokee, it can be treated as underlying networking transport abstraction. Developers can customize their own mailBoxFactory, default is wsBoxFactory, which uses websocket as its transport. 
+    - bufferMsg, set to true will enable RPC invocation cache, that means it will not directly launch a RPC as long as a RPC invocation presented, default is false.
+    - interval, if bufferMsg is set to true, interval indicates flush cycle. Otherwise, it does nothing.
+    - mailBoxFactory, it is used to communicate between RPC invoker and invoked, it can be treated as underlying networking transport abstraction. Developers can customize their own mailBoxFactory, default is wsBoxFactory, which uses websocket as its transport. 
 
 In addition, you can enable RPC invocation log by:
 
@@ -105,10 +105,10 @@ Configure proxy component by:
 
 ### Remote 
 
-Remote component is a component opposite to proxy component, it is loaded by all the servers except master server. it is used to provide RPC remote services. Remote component will load all remote handlers defined in current server, and listen on configured port, then wait for RPC invocation from RPC clients. When a invocation is accepted, it will dispatch the invocation to corresponding loaded remote hander based on information described inside the invocation, and then return result to RPC client. RPC remote-side also supports the filter on invocations, that is similar to requst/respone that server component does. 
+Remote component is a component opposite to proxy component, it is loaded by all the servers except master server. It is used to provide RPC remote services. Remote component will load all remote handlers defined in current server, and listen on configured port, then wait for RPC invocation from RPC clients. When a invocation is accepted, it will dispatch the invocation to corresponding loaded remote hander based on information described inside the invocation, and then return result to RPC client. RPC remote-side also supports the filter on invocations, that is similar to request/response that server component does. 
 
 **Configuration Options** :
-    - CacheMsg, same as proxy component
+    - BufferMsg, same as proxy component
     - Interval, same as proxy component
     - acceptorFactory, it is opposite to mailBoxFactory option for proxy component, it is also used to do networking commumication.
 
@@ -120,7 +120,7 @@ Configure remote component by:
 
 ### Dictionary 
 
-Dictionary component is an optional component that is not loaded by default, only when connector component is configured to enable "useDict" option. This component will traverse all handler route strings that current server provide and route strings from file config/dictionary.json that are used at client-side, and then assign each route to a unique small integer to compress route when encoding/decoding messages. Client will negotiate the dictionary during handshaking when establishing connection, and after that, it will use small integer other than orignal route string to communicate for information compression.
+Dictionary component is an optional component that is not loaded by default, it will be loaded only when connector component is configured to enable "useDict" option. This component will traverse all handler route strings that current server provides and routes strings from file config/dictionary.json that are used at client-side, and then assign each route to a unique small integer to compress route when encoding/decoding messages. Client will negotiate the dictionary during handshaking when establishing connection, and after that, it will use small integer rather than the original route string to communicate for information compression.
 
 ***Configuration Options** :
     - dict, the file that holds client route strings, default is config/dictionary.json.
