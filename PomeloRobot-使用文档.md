@@ -28,12 +28,10 @@ npm install pomelo-robot
 "config.json"分为两种运行环境: 开发(dev)或生产(prod)环境, "prod"环境的文件内容如下：
 ``` javascript
 {
-  "master": {"host": "127.0.0.1", "port":8888, "webport":8889, "interval":500},
-  "apps": {"host": "127.0.0.1", "port": 3014}
+  "master": {"host": "127.0.0.1", "port":8888, "webport":8889, "interval":500}
 }
 ```
 "master"：主服务器的IP, 与客户端的通讯端口, WEB界面端口, 间隔多少毫秒运行一个自定义JS脚本(如:lord.js). <br/>
-"apps"：应用服务器即游戏服务器对外提供的接口. <br/>
 
 ###实现自定义脚本配置
 #####在"env.json"中配置自定义脚本路径:<br/>
