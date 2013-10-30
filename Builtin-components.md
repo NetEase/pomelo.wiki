@@ -154,7 +154,7 @@ Configure channel component by:
 
 ### BackendSession
 
-BackendSession component is loaded by all the servers except master server, it is a component wrapper for FrontendService, you can get backendSessionService by "app.get ('backendSessionService')" after loading backendSession component. It generates and maintains backendSessions for backend servers, also it can be used to operate raw sessions that maintained by frontend servers by RPC invocation.
+BackendSession component is loaded by all the servers except master server, it is a component wrapper for FrontendSessionService, you can get backendSessionService by "app.get ('backendSessionService')" after loading backendSession component. It generates and maintains backendSessions for backend servers, also it can be used to operate raw sessions that maintained by frontend servers by RPC invocation.
 
 **Configuration Options**: None.
 
