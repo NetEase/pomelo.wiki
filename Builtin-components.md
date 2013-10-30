@@ -131,13 +131,13 @@ Configure dictionary component by:
 
 ### Protobuf
 
-Protobuf component is an optional component that is not loaded by default, only when connector component is configured to enable "useProtobuf" option. This component will load the corresponding proto files and do encoding/decoding messages using protobuf. The configuration file it uses is config/serverProtos.json and config/clientProtos.json.
+Protobuf component is an optional component that is not loaded by default, it will be loaded only when connector component is configured to enable "useProtobuf" option. This component will load the corresponding proto files and do encoding/decoding messages using protobuf. The configuration file it uses is config/serverProtos.json and config/clientProtos.json.
 
 **Configuration Options** : None.
 
 ### Channel 
 
-Channel component maintains the channel information that is loaded by all the servers except master server, it is a component wrapper for channelService, you can get channelService by "app.get ('channelService')" after loading channel component. Channel can be treated as a collection of users that have logined in, each user is corresponding to one or more sessions in frontend servers, Developers can push message to a channel by channel component, which will push messages to all users contained by the channel. 
+Channel component maintains the channel information that is loaded by all the servers except master server, it is a component wrapper for channelService, you can get channelService by "app.get ('channelService')" after loading channel component. Channel can be treated as a collection of users that have logined in, each user is corresponding to one or more sessions in frontend servers, developers can push message to a channel by channel component, which will push messages to all users contained by the channel. 
 
 **Configuration Options** :
     - broadcastFilter, filter for broadcast. when broadcasting, it will filter the messages before sending messages to client in frontend servers. Its function signature is:
@@ -152,9 +152,9 @@ Configure channel component by:
  
     app.set('channelConfig', opts)
 
-### LocalSession
+### BackendSession
 
-LocalSession component is loaded by all the servers except master server, it is a component wrapper for LocalSessionService, you can get localSessionService by "app.get ('localSessionService')" after loading localSession component. It generates and maintains localSessions for backend servers, also it can be used to operate raw sessions that maintained by frontend servers by RPC invocation.
+BackendSession component is loaded by all the servers except master server, it is a component wrapper for FrontendService, you can get backendSessionService by "app.get ('backendSessionService')" after loading backendSession component. It generates and maintains backendSessions for backend servers, also it can be used to operate raw sessions that maintained by frontend servers by RPC invocation.
 
 **Configuration Options**: None.
 
