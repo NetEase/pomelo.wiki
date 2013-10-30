@@ -32,9 +32,9 @@ In addition to system rpc call, the rest are belong to user-defined rpc call, an
 Route is used to identify a specific service or the position where clients accept messages from servers. For server side, its form is generally <ServerType>. <HandlerName>. <MethodName>, such as "chat.chatHandler.send", chat is the server type , chatHandler is a Handler defined in chat server, send is  a method in Handler.For the client side, its general form is onXXX, when servers push messages, the client side would have the corresponding callback.
 Generally speaking the same type application server is not single, when a client request arrives, the frontend server will dispatch the client requests to a specific backend server, which requires a distributed routing function router. The router that can  use user 's session as well as the contents of its request , do some calculations , it will map it to a specific application server id. The route can be invoked through the application of a type of server to configure their router. If you do not configure it, pomelo will use a default router which uses session routing function inside the uid fields, calculates fields crc32 checksums uid. Note that there is a trap that if the session is not bind with uid, at this time the uid field is undefined, and this may cause all requests are routed to the same server. So in the actual development developers still need to configure their own router.
 
-### Session, MockLocalSession, LocalSession， SessionService， LocalSessionService
+### Session, FrondendSession, BackendSession， SessionService， BackendSessionService
 
-In pomelo, the concept of these three kinds of session and two kinds of service: `SessionService` and `LocalSessionService`, is the most confusing place. And here we try to give some explanation, so you understand much more clearly.
+In pomelo, the concept of these three kinds of session and two kinds of service: `SessionService` and `BackendSessionService`, is the most confusing place. And here we try to give some explanation, so you understand much more clearly.
 Session is a abstraction of client connection , its fields are as follow:
 
 ```javasript
@@ -57,8 +57,9 @@ Session is a abstraction of client connection , its fields are as follow:
 * \_\_state\_\_ is used to indicate the current state of session.
 * Settings is a key-value map, which is used to keep some custom attributes of session.
 
-From the above analysis, a session is once established, then the field id, frontendId, \_\_socket\_\_,\_\_state\_\_, uid are identified, and they should only readonly. The settings should not be freely modified.
-Therefore, in the frontend server, we introduce the MockLocalSession, which can be seen as a puppet of real session in frontend server, MockLocalSession fields as follows:
+From the above analysis, once a session is established, the field id, frontendId, \_\_socket\_\_,\_\_state\_\_, uid are identified, and they should be readonly. The settings should not be freely modified.
+
+Therefore, in the frontend server, we introduce the FrondendSession, which can be seen as a puppet of real session in frontend server, FronendSession fields as follows:
 
 ```javascript
 {
@@ -69,8 +70,8 @@ Therefore, in the frontend server, we introduce the MockLocalSession, which can 
 }
 ```
 
-The following is MockLocalSession's function:
+The following is FrontendSession's function:
 
-* Settings can be set by MockLocalSession, and the values of settings in MockLocalSession can be synchronized to the real session by invoking the push method of MockLocalSession;
-* You can bind uid to the session by invoking the bind method of MockLocalSession;
-* Of course, the read-only fields in session can also be accessed via MockLocalSession, but it can not send the changes to the original session.
+* Settings can be set by FrontendSession, and the values of settings in FrontendSession can be synchronized to the real session by invoking the push method of MockLocalSession;
+* You can bind uid to the session by invoking the bind method of FrontendSession;
+* Of course, the read-only fields in session can also be accessed via FrontendSession, but it can not send the changes to the original session.
