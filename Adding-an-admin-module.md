@@ -4,11 +4,11 @@ Pomelo provides a server administration framework, in which there are three role
 
 Master server is responsible for collecting all the information of the server cluster and send instructions to the server cluster, while monitor will report its server status to master and respond to the instructions sent by master. Client is a third-party administration client, it will connect and register to master and then request the information about the server cluster or send instructions to the server cluster through the master. 
 
-For different applications, the requirement of administration varies.  Therefore, pomelo provides an administration framework not a fixed module. Developers can define their own admin-modules and then register them into administration framework to meet their special requirement on administration of the server cluster.
+For different applications, the requirement of administration varies.  Therefore, pomelo provides an administration framework, but not a fixed module. Developers can define their own admin-modules and then register them into administration framework to meet their special requirement on administration of the server cluster.
 
 An admin module is composed of several related callbacks, including `monitorHandler`, `masterHandler`, `clientHandler` and `start`, and either of them can be ommited if possible. `monitorHandler` will be callbacked by monitor once receiving a request/notify from master, while `masterHandler` will be callbacked by master once reveiving a request/notify from monitor. And `clientHandler` will also be callbacked by master when master receiving a request/notify from a third-part client. `start` can be used to do some initilization after an admin-module being registered into the administration framework.
 
-To demonstrate how to customize and use admin module, we will implement a admin module for our example chat, namely "timeReport", which will let monitors report their own current local time to master every five seconds. Nevertheless, this functionality has not much practical significance, even "superfluous", but it is reasonable in order to keep the example simple. Actually, it is a common way to make monitors report something to master, not only local time, but also anything you want. 
+To demonstrate how to customize and use admin module, we will implement a admin module in our example chat, namely "timeReport", which will let monitors report their own current local time to master every five seconds. Nevertheless, this functionality has no much practical significance, even "superfluous", but it is reasonable to keep the example simple. Actually, it is a common way to make monitors report something to master, not only local time, but also anything you want. 
 
 Using in Chat
 =============
@@ -64,7 +64,7 @@ Module.prototype.clientHandler = function(agent, msg, cb) {
 
 ```
 
-* After defining the admin module, then register it into administration framework of our application by app.registerAdmin, add the following code into app.js :
+* After defining the admin module, we can register it into administration framework of our application by app.registerAdmin, add the following code into app.js :
 
 ```javascript
 
@@ -75,7 +75,7 @@ app.registerAdmin(timeReport, {app: app});
 
 Here app.registerAdmin can accept two or three arguments, if three arguments, the first one must be a string as its moduleId. Otherwise, pomelo will regard the "moduleId" property of the first argument as the moduleId. For our example timeReport, property "moduleId" is defined for timeReport, so we just pass two arguments when calling app.registerAdmin. 
 
-The last argument is options that can be used to configure the admin-module. There are two import options for an admin-module: type and interval. `type` can be `pull` or `push` and it indicats the way how monitor to report information to master, and `interval` indicates reporting-cycle. In our example, timeReport would use the `pull` mode and the reporting-cycle is five seconds by default.
+The last argument is options that can be used to configure the admin-module. There are two import options for an admin-module: type and interval. `type` can be `pull` or `push` and it indicates the way how monitor to report information to master, and `interval` indicates reporting-cycle. In our example, timeReport would use the `pull` mode and the reporting-cycle is five seconds by default.
 
 
 
@@ -84,7 +84,7 @@ Notes
 
 * When register admin-module into administration framework, it may need a moduleId property defined, and it also can be passed as the first argument when calling app.registerAdmin.
 
-* There are two import options for an admin-module: type and interval. `type` indicates the way how to report informations to master and can be `pull` or `push`, if `pull`, that means master will periodically request the information of monitors while monitors will periodically report their own information to master if it use `push` mode. `interval` indicates the reporting-cycle. If `type` is not configured, then the administration action will not be periodical. 
+* There are two import options for an admin-module: type and interval. `type` indicates the way how to report informations to master and can be `pull` or `push`. If `pull`, master will periodically request the information of monitors,  while in `push` mode,  monitors will periodically report their own information to master. `interval` indicates the reporting-cycle. If `type` is not configured, then the administration action will not be periodical. 
 
 * For masterHandler, it may be callbacked by master in two cases since it uses `pull` mode: one is triggerd every five seconds by a timely `pull` event emitted, another is triggered when master receiving a reported information from monitors. The two cases can be distinguished by the argument `msg`:
 
@@ -101,4 +101,4 @@ Notes
 Summary
 ==========
 
-In this section , it introduces how to use server administration framework provided by pomelo and how to customize an admin-module for the framework. In fact, by customizing your own admin-module, you can make monitors report anything to master. For example, in practical applications, a connector server can report information about its logged users to the master server. So far, we have introduced almost all the basic functionalities of pomelo, the following will be a simple [summary for this tutorial](Tutorial-summary " tutorial summary" ).
+In this section , we introduce how to use server administration framework provided by pomelo and how to customize an admin-module for the framework. In fact, by customizing your own admin-module, you can make monitors report anything to master. For example, in practical applications, a connector server can report information about its logged users to the master server. So far, we have introduced almost all the basic functionalities of pomelo, the following will be a simple [summary for this tutorial](Tutorial-summary " tutorial summary" ).
