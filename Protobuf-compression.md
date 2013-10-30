@@ -1,8 +1,8 @@
-* In the last section, we apply dictionary-based route compression on our example application chat to reduce  a lot of communication overhead. Here, we will use protobuf-based encoding/decoding on transmission message to reduce communication overhead, too. Protobuf is a data exchange format suggested by google, more information about protobuf, see [here] (https://code.google.com/p/protobuf/).
+* In the last section, we applied dictionary-based route compression on our example application chat to reduce  a lot of communication overhead. Here, we will use protobuf-based encoding/decoding on transmission message to reduce communication overhead, too. Protobuf is a data exchange format suggested by google, more information about protobuf, see [here] (https://code.google.com/p/protobuf/).
 
 * If you use the original protobuf, you may have to follow the next steps: first define a .proto file, and then call protoc to compile it to generate source code  according to the host language, and at last, use the generated code to the applications. This way to use protobuf is relatively heavy, because it involves a static compiling and once the data format has changed, you have to modify the .proto and redo the steps metioned before.
 
-* Pomelo implements a variant of protobuf, it parse the .proto file dynamically at runtime without compling.In pomelo, in order to parse proto file more easily, it uses the json format to represent the message types which has similar syntax with the original proto file. The proto type definitions can be used at client side an server side, the proto file used at server-side should be placed in config/serverProtos.json, while the proto file used at client side should be placed in config/clientProtos.json. If we define a proto type for a kind of message, then it will be encoded/decoded to/from binary data format based on protobuf while transferring. If a certain type of message that does not have a corresponding proto type definition, pomelo will still use the json format.
+* Pomelo implements a variant of protobuf, it parse the .proto file dynamically at runtime without compling.In pomelo, in order to parse proto file more easily, it uses the json format to represent the message types which has similar syntax with the original proto file. The proto type definitions can be used at client side and server side, the proto file used at server-side should be placed in config/serverProtos.json, while the proto file used at client side should be placed in config/clientProtos.json. If we define a proto type for a kind of message, then it will be encoded/decoded to/from binary data format based on protobuf while transferring. If a certain type of message that does not have a corresponding proto type definition, pomelo will still use the json format.
 
 Using in Chat
 ============
@@ -77,11 +77,11 @@ app.configure ('production|development', 'gate', function() {
 
 ``` 
 
-Here we are just for example, in fact, for `onAdd` and `onLeave`, the message size is very small and it is a string,  Using protobuf encoding/decoding on them will not reduce the communication overhead observably, but bring the overhead of encoding/decoding, it is unworthy. In practice, we should find a balance between transferring overhead and encoding/decoding overhead according to the actual cases.
+Here is just an example. In fact, for `onAdd` and `onLeave`, the message size is very small and it is a string,  Using protobuf encoding/decoding on them will not reduce the communication overhead observably, but bring the overhead of encoding/decoding, it is unworthy. In practice, we should find a balance between transferring overhead and encoding/decoding overhead according to the actual cases.
 
 For those message types which don't have a proto type definition in .proto file, pomelo will still use the original json format to communicate.
 
 Summary
 ============
 
-So far, we have implemented a chat application with basic functionalities. we have applied filter mechanism, dictionary-based compression for route, protobuf-based message encoding/decoding on our chat application. In the next sections, we will do some purely "superfluous" work on our chat example to show other features of pomelo, the first one is RPC invocation, and next we will [add an rpc invocation to our example chat application](Rpc-invocation "rpc invocation").
+So far, we have implemented a chat application with basic functionalities. We have applied filter mechanism, dictionary-based compression for route, protobuf-based message encoding/decoding on our chat application. In the next sections, we will do some purely "superfluous" work on our chat example to show other features of pomelo, the first one is RPC invocation, and next we will [add an rpc invocation to our example chat application](Rpc-invocation "rpc invocation").

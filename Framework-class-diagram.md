@@ -2,7 +2,7 @@ In this section, a informal class diagram of the pomelo framework is presented.
 
 There are some notices about the class diagram:
 
-* Actually, since there is not a concept of class but simulative pseudo-class in javascript, so classes within the class diagram is not corresponding to the pseudo-classes defined within the pomelo framework strictly. For example, HandlerFilter, in our class diagram , it is an abstract class to be as the super for all HandlerFilter class, however there is not a corresponding definition in the pomelo framework. we often define just before method and after method for an object and then treat it as a HandlerFilter, without being concerned about their inheritance hierarchy.
+* Actually, since there is not a concept of class but simulative pseudo-class in javascript, so classes within the class diagram is not corresponding to the pseudo-classes defined within the pomelo framework strictly. For example, HandlerFilter, in our class diagram , it is an abstract class to be as the super for all HandlerFilter class, however there is not a corresponding definition in the pomelo framework. We often define just before method and after method for an object and then treat it as a HandlerFilter, without being concerned about their inheritance hierarchy.
 
 * In the class diagram, we name some classes with prefix "Co", in order to indicate that it is a component for pomelo framework.
 
