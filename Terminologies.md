@@ -19,9 +19,9 @@ Gate server and connector server are called frontend servers. Application server
 
 Master server is responsible for loading configuration files, starting the server cluster through the configuration file, and managing all other servers.
 
-### Rpc call
+### RPC invocation 
 
-Pomelo uses rpc call for interprocess communication, the rpc call in pomelo can be divided into two categories by the namespace, the sys rpc call for the system, which is transparent to users, the system rpc call are:
+Pomelo uses RPC invocation for interprocess communication, the rpc call in pomelo can be divided into two categories by the namespace, the sys rpc call for the system, which is transparent to users, the system rpc call are:
 * Backend servers push session information request to frontend servers
 * Backend servers push messages to frontend servers through channel
 * Frontend servers forward client requests to backend servers
@@ -75,3 +75,72 @@ The following is FrontendSession's function:
 * Settings can be set by FrontendSession, and the values of settings in FrontendSession can be synchronized to the real session by invoking the push method of MockLocalSession;
 * You can bind uid to the session by invoking the bind method of FrontendSession;
 * Of course, the read-only fields in session can also be accessed via FrontendSession, but it can not send the changes to the original session.
+
+BackendSession is similar to FrontendSession, it is used in backend servers and created and maintained by BackendSessionService. 
+
+### Channel
+
+channel can be seen as a container of players, it is used in the cases in which broadcasting is very frequent. When broadcasting to a channel, all the users in the channel will receive the broadcasting message. A player can be contained by multiple channels. Note that channel is server-local, that means application server A and B does not share their channel information.
+
+### Request, response, notify, push
+
+There are four types of messages in pomelo:request, response, notify and push. Client initiates request to server, and then server returns a response after handling the request. Notify message is also sent to server by client, but it do not need a response. Pushing message is sent by server to client actively.
+
+### Filter
+
+Filter can be divided into two categories:before filter and after filter. Before filter would do some pre-handling on the request such as recording log for user logining. After filter would do some post-handling on the request, it always do some cleaning up. In after filter, it should not modify the content of the response, because the response has been sent to client before entering into after filters.
+
+### handler
+
+Handler is used to do business logic, which is located between the before filter and after filter in the request-handling-chain, its signature is declared as follows:
+
+```javascript
+handler.methodName = function(msg, session, next) {
+  // ...
+}
+```
+
+Similar meanings before filter parameters . handler processing is complete, if necessary, the response back to the client , you can return the result packaged as js object passed to the back through the next process .
+
+### error handler
+
+Error handler is is used to handle the exceptions generated from handling requests from clients. In error handler, it can record the exception log, respond error message to clients and so on. Error handler is optional, and it can be registered to pomelo framework using following if necessary:
+```javascript
+app.set ('errorHandler', handleFunc);
+```
+The error handler's signature is declared as follows:
+
+```javascript
+errorHandler = function(err, msg, resp, session, next) {
+  // ...
+}
+```
+### component
+
+The pomelo framework is composed of a number of loosely coupled components and the pomelo framework can be regarded as a container of component. Each component defines callbacks: start, afterStart, stop.
+
+### admin client, monitor, master
+
+In pomelo administration framework, there are three roles that servers will act: admin client, monitor, master.
+
+* Monitor will report its server status to master and respond to the instructions sent by master.
+
+* master, master server is responsible for collecting all the information of the server cluster and sending instructions to the server cluster.
+* client is a third-party administration client, it will connect and register to the master and then request the information about the server cluster or send instructions to the server cluster through the master.
+
+### admin module
+
+Admin module is used for server administration. Each module defines four callbacks and all of them are optional :
+* masterHandler(agnet, msg, cb) , it will be callbacked by master once receiving a request/notify from monitor;
+* monitorHandler(agent, msg, cb), it will be callbacked by monitor once receiving a request/notify from master;
+* clientHandler(agent, msg, cb), it will be callbacked by master once receiving a request/notify from a third-party client;
+* start(cb), it will be callbacked to do some initialization after being loaded by the administration framework.
+
+### plugin
+
+Plugin is a new extension mechanism and it is added since pomelo 0.6. A plugin is composed of several components and some event handlers to handle the event emitted by the framework. It provides a very flexible mechanism to extend pomelo.
+
+Summary
+============
+
+we have briefly described some terms used in pomelo, and theses terms will be invoked in the folowing example. Next, we will go to our exampledistributed chat application, and we will [get its source code and install it](Getting-source-code-&-installation) first.
