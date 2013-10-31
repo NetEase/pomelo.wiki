@@ -1,8 +1,9 @@
-LordOfPomelo's startup process is using the startup mode of Pomelo. Before reading the following content, please read [pomelo startup process](https://github.com/NetEase/pomelo/wiki/pomelo%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B). 
+LordOfPomelo's startup process is based on pomelo startup process. Before reading the following content, please read [pomelo execution flow](https://github.com/NetEase/pomelo/wiki/Framework-Execution-Flow). 
  
-app.js is LordOfPomelo's entrance, is mainly responsible for all the servers' configuration, as well as loading and starting components. LordOfPomelo's startup process are divided into two steps: start the master server, start other servers respectively by the master server. 
+app.js is LordOfPomelo's entrance, it is responsible for all the servers' configuration, as well as loading and starting components. LordOfPomelo's startup process are divided into two steps: start the master server, start other servers respectively by the master server. 
  
 ### component configuration and loading
+
 LordOfPomelo uses many external components, these components are loaded at the server startup, providing various services: such as data statistic, routing function replacement, game scene initialization, etc. 
  
 LordOfPomelo uses a script-based statistics. These components collect server's running data and generate reports by running custom script. More specific functions, please see: 
@@ -16,7 +17,7 @@ LordOfPomelo uses a script-based statistics. These components collect server's r
 	}
 ```
  
-When LordOfPomelo is starting, it will load the configuration files for areas, to establish a mapping between scenes and servers: 
+When LordOfPomelo is starting, it will load the configuration files for areas, to establish a mapping between areas and servers: 
  
 ``` javascript
   //Set areasIdMap, a map from area id to serverId.
@@ -30,7 +31,7 @@ When LordOfPomelo is starting, it will load the configuration files for areas, t
 	}
 ```
 
-In order to get the correct routing in multiple scene servers, LordOfPomelo loads custom routing component. By using the mapping information between scenes and servers, LordOfPomelo ensures that the player's requests are distributed to the corresponding scene server: 
+In order to get the correct routing in multiple area servers, LordOfPomelo loads custom routing component. By using the mapping information between scenes and servers, LordOfPomelo ensures that the player's requests are distributed to the corresponding area server: 
  
 ``` javascript
   // route configures
@@ -38,7 +39,7 @@ In order to get the correct routing in multiple scene servers, LordOfPomelo load
 	app.route('connector', routeUtil.connector);
 ```
 
-In addition to the general configuration of the server, the "app.js" is also responsible for the initialization of different services: such as the global server's initialization, scene server's initialization, as well as the pathfinding server's initialization. Different servers will do different initialization process according to the type of server: 
+In addition to the general configuration of the server, the "app.js" is also responsible for the initialization of different services: such as the global server's initialization, area server's initialization, as well as the pathfinding server's initialization. Different servers will do different initialization process according to the type of server: 
  
 ``` javascript
 app.configure('production|development', 'area', function(){
@@ -74,4 +75,3 @@ app.configure('production|development', 'area|auth|connector|master', function()
 LordOfPomelo's startup process is using the startup mode of Pomelo framework, uses the master as a default component. The master component will be loaded and started in the "app.js" after "app.start()".
  
 Master component is responsible for starting all other services. The startup process is divided into two phases: The first stage, the master service starts all other servers. After launching the server, the monitor component will connect to master's corresponding listener port, showing that the server's startup is completed. The second stage, after finishing all servers' startup, mater will call all "afterStart" interfaces on servers, to perform the work after starting. 
-
