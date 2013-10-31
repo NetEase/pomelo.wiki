@@ -1,6 +1,3 @@
-[Features list](Features-List "Features-List")
----------------
-
 Getting Started
 ----------------
 
@@ -21,8 +18,8 @@ Tutorial
 
 * [Preface] (Preface "Preface")
 * [Terminologies] (Terminologies "Terminologies")
-* [Getting Source Code & Installation] (Getting-Source-Code-&-Installation "Getting-Source-Code-&-Installation")
-* [Router & Server Scalability] (Server-Scalability "Server-Scalability")
+* [Chat Source Code & Installation] (Getting-Source-Code-&-Installation "Getting-Source-Code-&-Installation")
+* [Server Scalability] (Server-Scalability "Server-Scalability")
 * [Adding a Filter] (Adding-a-Filter "Adding-Filter")
 * [Route Compression] (Route-Compression "Route-Compression")
 * [Protobuf Compression] (Protobuf-compression "Protobuf-Compression")

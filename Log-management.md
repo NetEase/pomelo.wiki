@@ -106,7 +106,7 @@ There are several categories configured in the configuration file, each category
 * pomelo: logger for pomelo framework;
 * admin-log: logger for server management framework;
 * crash-log: logger for server exception; 
-* rpc-debug: logger for RPC invocation, it is required to enable [rpc-debug feature] (https://github.com/NetEase/pomelo/wiki/pomelo-0.6% E7% 89% 88% E6% 96% B0 % E7% 89% B9% E6% 80% A7 # rpc-debug% E6% 97% A5% E5% BF% 97) first;
+* rpc-debug: logger for RPC invocation, it is required to enable [rpc-debug feature] (https://github.com/NetEase/pomelo/wiki/Pomelo%27s-new-features-in-version-0.6) first;
 * forward-log: logger for frontend servers forwarding requests from clients to backend servers; 
 * rpc-log: logger for RPC filter; 
 * con-log: logger for handler filter. 
@@ -135,7 +135,7 @@ rpc_logger.info ("msg");
 
 Here rpc_logger uses **info** method, meaning the level is INFO, however the levels of that category is configured to ERROR, so the log would not be output. 
 
-But if changing the levels configuration for rpc_logger, make it be below INFO level such as DEBUG, and then the log will be output.
+But if you change the levels configuration for rpc_logger, make it be below INFO level such as DEBUG, and then the log will be output.
 
 ### Configuration Items 
 * type: It specifies the type of appender, it can be console, dataFile, file , etc., more detail at [log4js] (https://github.com/nomiddlename/log4js-node/wiki/Appenders);

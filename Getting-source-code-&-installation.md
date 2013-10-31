@@ -1,4 +1,4 @@
-From now on, we'll implement a simple distributed chat application.
+In this tutorial, we'll implement a simple distributed chat application.
 
 In this section, we will directly obtain the source code from github, and then make it run. Of course, you can use `pomelo init` to get a project template and then fill the code into the template. 
 
@@ -16,9 +16,9 @@ This is a very simple application, and its source code structure is shown below:
 
 #### game-server
 
-All the game business logic code is in `game-server` directory, and the file app.js is the entrance for the server. It can be seen from the figure above that there are three subdirectories in servers directory: gate, connector and chat, As pomelo uses the file path to distinguish the type of servers, so these three directories represent three different types of servers, we can define handlers, remotes for each type of servers and the defined handlers and remotes determin the behavior of the server.
+All the game business logic code is in `game-server` directory, and the file app.js is the entrance of the server. It can be seen from the figure above that there are three subdirectories in servers directory: gate, connector and chat. As pomelo uses the file path to distinguish the type of servers, so these three directories represent three different types of servers, we can define handlers, remotes for each type of servers and the defined handlers and remotes to determine the behavior of the server.
 
-* gate server, its logic code is in its gateHandler.js and it accepts the request from clients and return a certain address (host, port) of a connector server which can be connected by clients;
+* gate server, its logic code is in gateHandler.js and it accepts the request from clients and return a certain address (host, port) of a connector server which can be connected by clients;
 
 * connector server, its logic code is in entryHandler.js and it is mainly to accept the client's requests and route them to chat server, maintain the connections with clients;
 
@@ -30,7 +30,7 @@ The logs subdirectory in game-server contains all running logs.
 
 #### web-server
 
-As the client platform for this chat application is web, so it requires a web server. we will pay more attention on server-side logic and functionalities in this tutorial, for the client, we almost do not need to modify its code, the default works well.
+As the client platform for this chat application is web, so it requires a web server. We will pay more attention on server-side logic and functionalities in this tutorial, for the client, we almost do not need to modify its code, the default works well.
 
 Installation and Launching
 =============================
@@ -53,7 +53,7 @@ If all work well, then we can try our chat service. Go to `http://127.0.0.1:3001
 
 ![chat](images/chatofpomelo.png)
 
-Chat Analysis
+Chat Application Analysis
 ================
 
 Running architecture of the chat application is shown below:
@@ -147,7 +147,7 @@ The detailed client code is in web-server/public/js/client.js, and it uses [comp
 
 ### Server
 
-As we know, in pomelo, as long as the definition of handler and remote for a server is determinated, then behavior of the server is determinated. In this example, there are three type servers: gate, connector, chat, and the logic they do are as follows :
+As we know, in pomelo, as long as the definition of handler and remote for a server is determined, then behavior of the server is determined. In this example, there are three type servers: gate, connector, chat, and the logic they do are as follows :
 
 * Gate server handles the request from client to query an available connector address. Here, we just configure only one connector server for simplication, so just return the connector's address, the code is in  game-server/app/servers/gate/handler/gateHandler.js, as follows: 
 
@@ -170,7 +170,7 @@ handler.enter = function(msg, session, next) {
 };
 ```
 
-* Chat server handles chatting request and maintains channel information. A chat room can be treated as a channel and where there are multiple users in a channel. When a user initiates a speaking, chat server will broadcast it to the users in the same channel. Chat server also provides remote service for connector server to handle user joining and leaving, so chat server has not only handler definition, but also remote definition too, as follows:
+* Chat server handles chatting request and maintains channel information. A chat room can be treated as a channel and  there are multiple users in a channel. When a user initiates a speaking, chat server will broadcast it to the users in the same channel. Chat server also provides remote service for connector server to handle user joining and leaving, so chat server has not only handler definition, but also remote definition too, as follows:
 
 ```javascript
 // chatHandler.js
@@ -191,9 +191,9 @@ chatRemote.prototype.kick = function(uid, sid, name) {
 };
 ```
 
-All the configuration information is in game-server/config directory. Here, we are only concerned on servers.json, master.json. master.js is used to configure the master server, including host and port, while servers.json is used to configure the application servers.
+All the configuration information is in game-server/config directory. Here, we only concern on servers.json, master.json. master.js is used to configure the master server, including host and port, while servers.json is used to configure the application servers.
 
 Summary
 ========
 
-In this section, we obtain a simple chat application and make it run, and briefly analyze its source code. To keep simple, we only configureone server for each server type. [ Next ](Server-scalability "multiple servers"), we will configure multiple servers for each server type in order to demonstrate how to scale the application based on pomelo out. 
+In this section, we obtain a simple chat application and make it run, and briefly analyze its source code. To keep simple, we only configure one server for each server type. [ Next ](Server-scalability "multiple servers"), we will configure multiple servers for each server type in order to demonstrate how to scale the application based on pomelo out. 
