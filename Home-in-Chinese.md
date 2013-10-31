@@ -58,13 +58,13 @@
 *  treasures
   - [treasures实战](Treasures-介绍)
 *  lordofpomelo
-  - [lordofpomelo介绍](LordOfPomelo-介绍)
-  - [线上lordofpomelo体验](http://pomelo.netease.com/lordofpomelo/)
+  - [lordofpomelo介绍](LordOfPomelo-介绍) 
   - [lordofpomelo安装指南](LordOfPomelo-安装指南)
   - [lordofpomelo服务器介绍](LordOfPomelo-服务器介绍)
   - [lordofpomelo代码组织](LordOfPomelo-代码组织)
   - [lordofpomelo启动流程](LordOfPomelo-启动流程)
   - [lordofpomelo运行截图](http://pomelo.netease.com/demo.html)
+  - [线上体验lordofpomelo](http://pomelo.netease.com/lordofpomelo/)
 
 版本发布说明
 ------------------
