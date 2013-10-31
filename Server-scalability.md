@@ -114,4 +114,4 @@ Some Notes
 Summary
 ========
 
-In this section, we scale the server out. it is so easy and just modify the server configuration file. In the next section, we will try to use the pomelo's [filter mechanism] (Adding-Filter "adding filter") to improve our chat application continually.
+In this section, we scale the server out. it is so easy and just modify the server configuration file. In the next section, we will try to use the pomelo's [filter mechanism] (Adding-a-filter "adding filter") to improve our chat application continually.
