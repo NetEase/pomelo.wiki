@@ -1,5 +1,5 @@
 <br/>
-***[中文文档] (https://github.com/NetEase/pomelo/wiki/Home-in-Chinese)***
+***[中文文档] (wiki/Home-in-Chinese)***
 
 Getting Started
 ----------------
