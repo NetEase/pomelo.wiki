@@ -1,4 +1,4 @@
-# Introduction of various types of server
+## Introduction of various types of server
  
 LordOfPomelo adopts the distributed design. The service side is composed of a cluster of servers, including: many scene servers, one or more pathfinding servers, chat server, copy/team server, global server, long connection server, etc. 
  
