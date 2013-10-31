@@ -51,7 +51,6 @@
   -  [pomelo-daemon](pomelo-daemon的使用 "pomelo-daemon的使用")
   -  [pomelo-robot](PomeloRobot-使用文档 "pomelo-robot使用")
   -  [pomelo-sync](PomeloSync-使用文档 "pomelo-sync使用")
-* [FAQ] (中文FAQ)
 
 实战
 ----------------
