@@ -118,6 +118,8 @@ API参考
 
    * socket version: [ETiV / PomeloClient-iOS-WebSocket](https://github.com/ETiV/PomeloClient-iOS-WebSocket)
 
+   * websocket :[GeforceLee / Websocket-Pomelo](https://github.com/GeforceLee/Websocket-Pomelo)
+
 * **Android & Java**
 
    * [NetEase / pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient)
