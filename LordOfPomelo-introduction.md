@@ -1,10 +1,10 @@
-# LordOfPomelo Introduction
+
 LordOfPomelo is a distributed MMORPG game demo based on Pomelo framework.
  
 ## The main content of LordOfPomelo
-LordOfPomelo covers the core elements of mainstream MMORPG: a number of different game scenes, two kinds of career, a variety of types of tasks, the wide variety of items and weapons, team, copy, and with a variety of monsters and boss battles. Players can move back and forth across multiple virtual scenes, complete the various tasks, improve levels, and interact with other players. 
+LordOfPomelo covers the core elements of mainstream MMORPG: a number of different game scenes, two kinds of career, a variety of types of tasks, many items and weapons, team, and with a variety of monsters and boss battles. Players can move back and forth across multiple virtual scenes, complete the various tasks, improve levels, and interact with other players. 
  
-LordOfPomelo adopts a partition-based scene management, said a map to a game scene, and a separate scene server, provides the corresponding service by the server. This design avoids the complex cross-server transactions while providing the server extension support, developers can add new game scene to improve the whole service side load capacity. In order to evaluate the responsiveness of Pomelo server, we adopted real-time game mode in the scene: the player's attack, skill release, pick up and use of items are performed in real time. 
+LordOfPomelo adopts an area-based partition strategy, which means one area is in one process. This design avoids the complex cross-server transactions while providing the server extension support, developers can add new game scene to improve the whole service side load capacity. In order to evaluate the responsiveness of Pomelo server, we adopted real-time game mode in the scene: the player's attack, skill release, pick up and use of items are performed in real time. 
  
 The whole game adopts the standard development mode of Pomelo framework, implements the clustering server management, and you can use the support for the linear expansion in LordOfPomelo, adding a new server to improve the overall load capacity. After several rounds of performance testing and optimization, achieves the load capacity of 800 people per single scene, at the same time can ensure a good response time (around 100 ms). 
  
