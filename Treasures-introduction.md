@@ -40,7 +40,7 @@ Treasures  has 2 parts which are `web-Server` and `game-Server`.
 
 * `game-server` is a webSocket server for running the game logic
 
-Let's have a look at the architecture of the `game-server` from the config file `game-server/config/server.json`
+Let's have a look at the architecture of the `game-server` from the config file `game-server/config/servers.json`
 ```javascript
 {
   "development": {
@@ -69,7 +69,7 @@ The relationship between the servers, as the following diagram:
 ![treasure-arch](http://pomelo.netease.com/resource/documentImage/treasure-arch.png)
 
 ##Source code analysis
-Analyzed the code by the flow of the game.
+We'll analyze the code through the flow of the game.
 
 ###1. Connect to the server
 client: `web-server/public/js/main.js`
@@ -90,7 +90,7 @@ Handler.prototype.queryEntry = function(msg, session, next) {
 So that the client will be able to connect to the `connector` server
 
 ###2. Enter the Game
-After establishing a connection with the `connector` server, began to enter the game.
+After establishing a connection with the `connector` server, we begin to enter the game.
 
 ```javascript
 pomelo.request('connector.entryHandler.entry', {name: name}, function(data) {
@@ -113,7 +113,7 @@ pomelo.request("area.playerHandler.enterScene", {name: name, playerId: data.play
 });
 ```
 
-After the client sends a request to the server, the request will reach the `connector` server at first, and the `connector` server route the request to the appropriate server `area` (There is only one `area` server in this example) according to the route rules(`game-server/app/util/routeUtil.js`). And then `playerHandler` in `area` server treating the corresponding request. Players added to the game scene.
+After the client sends a request to the server, the request will reach the `connector` server at first, and the `connector` server route the request to the appropriate server `area` (There is only one `area` server in this example) according to the route rules(`game-server/app/util/routeUtil.js`). And then `playerHandler` in `area` server will handle the corresponding request, which will add players to the game scene.
 
 
 After a player is added to the game scene, the other players must be able to see the player to join in real time, so the server must broadcast the message to all players in this game scene.
@@ -127,7 +127,8 @@ channel.add(e.id, e.serverId);
 ```
 
 When someone joins or state changes, these messages will be pushed to each player in this area. 
-For example, a player join the area
+For example, a player join the area:
+
 ```javascript
 channel.pushMessage({route: 'addEntities', entities: added});
 ```
@@ -175,7 +176,7 @@ handler.move = function(msg, session, next) {
 ```
 And this `action` will update in next `tick`.
 
-###4. Client to send and receive messages
+###4. Client send and receive messages
 The client and server communications in several ways:
 
 * Request - Response
@@ -207,7 +208,7 @@ pomelo.on('addEntities', function(data) {
 ###5. Leave the game
 When the player leaves the game, the disconnect message is received by connector server, then it needs to removed the user is in area server, and broadcast a message to other online players.
 
-Every server processes are independent, so it need RPC. Fortunately, do an RPC is so easy in Pomelo framework.
+Every server processes are independent, so it need RPC. Fortunately,  RPC is so easy in Pomelo framework.
 
 The `area` server want to provide a series of remote interface for other server process calls only need to create a `remote` directory in `servers/area` directory. Interface exposed by the files in this directory can be used as an RPC call interface.
 
