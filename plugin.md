@@ -1,4 +1,4 @@
-In pomelo 0.6 we create the plugin mechanism for convenience of developers to extend pomelo as their own demands. 
+In pomelo 0.6, we created the plugin mechanism for convenience of developers to extend pomelo as their own demands. 
 
 ## Structure
 The plugin mainly contains two parts: components and events. The components is necessary while the events is optional according to self demands. The structure is as follow diagram:
