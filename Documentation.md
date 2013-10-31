@@ -54,7 +54,6 @@ User Guide
   - [Pomelo-daemon] (Pomelo-daemon-usage "Pomelo-daemon-Usage")
   - [Pomelo-robot] (Pomelo-robot-usage "Pomelo-robot-Usage")
   - [Pomelo-sync] (Pomelo-sync-usage "Pomelo-sync-Usage")
-* [FAQ] (https://github.com/NetEase/pomelo/wiki/FAQ)
 
 Practices
 ----------------
