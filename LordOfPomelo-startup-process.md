@@ -2,7 +2,7 @@ LordOfPomelo's startup process is based on pomelo startup process. Before readin
  
 app.js is LordOfPomelo's entrance, it is responsible for all the servers' configuration, as well as loading and starting components. LordOfPomelo's startup process are divided into two steps: start the master server, start other servers respectively by the master server. 
  
-### component configuration and loading
+### Component configuration and loading
 
 LordOfPomelo uses many external components, these components are loaded at the server startup, providing various services: such as data statistic, routing function replacement, game scene initialization, etc. 
  
@@ -70,7 +70,7 @@ app.configure('production|development', 'area|auth|connector|master', function()
 }); 
 ```
  
-### server startup 
+### Server startup 
  
 LordOfPomelo's startup process is using the startup mode of Pomelo framework, uses the master as a default component. The master component will be loaded and started in the "app.js" after "app.start()".
  
