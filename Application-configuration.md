@@ -1,9 +1,9 @@
-This document introduces how to configure the pomelo framework. As we know, we can configure options for each component, load the configuration file, enable/disable pomelo features to configure the pomelo framework, and all these is placed in game-server/app.js. 
+This document introduces how to configure the pomelo framework. As we know, we can configure options for each component, load the configuration file, enable/disable pomelo features to configure the pomelo framework, and all these are placed in game-server/app.js. 
 
 app.js File 
 ==========
 
-app.js is the entrance of project based on pomelo. In app.js, it firstly creates an instance **app** of class Application, and then uses this app as context of the framework. Developers can mount some global variables or load some configuration to this context, developers can also do some other initializing and configurating operations for the app. At last, it starts the project by call app.start(). The main content of a general app.js is shown as follows:
+app.js is the entrance of project based on pomelo. In app.js, it firstly creates an instance **app** of class Application, and then uses this app as context of the framework. Developers can mount some global variables or load some configuration to this context, developers can also do some other initializing and configuration operations for the app. At last, it starts the project by call app.start(). The main content of a general app.js is shown as follows:
 
 ```javascript
 
@@ -30,7 +30,7 @@ app.start ();
 app.configure() 
 ========================
 
-Configurating on servers is always by calling app.configure() method, whose signature is presented as follows: 
+Configuration on servers is always by calling app.configure() method, whose signature is presented as follows: 
 
 ```javascript
 app.configure([env], [serverType], [function]);
@@ -129,7 +129,7 @@ The app instance has getter/setter for context variables:
 app.set(name, value, [isAttach]);
 app.get(name);
 ```
-* For setter, there are three parameters: variable name , variable value and an optional parameter isAttach. If isAttach is set to true, the variable will be attached to app instance as a property of app. The default for isAttach is false if ommited.
+* For setter, there are three parameters: variable name , variable value and an optional parameter isAttach. If isAttach is set to true, the variable will be attached to app instance as a property of app. The default for isAttach is false if omitted.
 * For getter, it is very simple to obtain a variable value by its name.
 
 Example code is presented as follows:
@@ -142,7 +142,7 @@ app.set('service', service, true);
 var service = app.service;
 ```
 
-In pomelo framework, developers can set options for builtin componentsof pomelo by app.set. Also, the builtin service such as localSessionService, channelService provided by pomelo framework can be obtained by app.get, example code is presented as follows:
+In pomelo framework, developers can set options for builtin components of pomelo by app.set. Also, the builtin service such as localSessionService, channelService provided by pomelo framework can be obtained by app.get, example code is presented as follows:
 
 ```javascript
 
@@ -150,7 +150,7 @@ app.set ('connectorConfig', {
   // ...
 }); // set options for connector component
 
-var localsessionService = app.get ('localSessionService'); // get localSessionService instance
+var frontendSessionService = app.get ('frontendSessionService'); // get localSessionService instance
 ```
 
 Developers can also set some customized variables into app, and access them anywhere by app.get.
@@ -167,7 +167,7 @@ app.disable ('rpcDebugLog');
 app.disabled ('rpcDebugLog'); // return true
 ```
 
-In pomelo framework, when required to do more detailed monitoring and management, it can enable systemMonitor feature to load additional Modules, sample code is shown as follows:
+In pomelo framework, when it is required to do more detailed monitoring and management, you can enable systemMonitor feature to load additional Modules, sample code is shown as follows:
 
 ```javascript
 app.enable ('systemMonitor'); // enable system monitor
@@ -177,7 +177,7 @@ Developers can also make a feature for pomelo that cant be disabled/enabled by a
 
 Loading Configuration File 
 ========================
-Developers can load configuration file by app.loadConfig, and the configuration infomation will be mounted directly to app object. For example, loading mysql.json file which should be placed in game-server/config directory, the following is sample code:
+Developers can load configuration file by app.loadConfig, and the configuration information will be mounted directly to app object. For example, loading mysql.json file which should be placed in game-server/config directory, the following is sample code:
 
 ```javascript
 // mysql.json
