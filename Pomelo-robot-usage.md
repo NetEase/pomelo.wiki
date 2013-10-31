@@ -1,5 +1,5 @@
 # pomelo-robot 
-pomelo-robot is a performance test tool used for testing the pomelo game server framework, also can test performance of the other services based on socket.io. 
+pomelo-robot is a performance test tool used for testing the pomelo game server framework, also can test performance of the other services based on socket.io or socket. 
 This module can be used standalone or distributed test modes. 
  
 # Function 
@@ -94,11 +94,11 @@ You can run the following commands to start the "master" service: <br/>
 "node app.js master" <br/>
 Open a browser to access "http://masterIp:8889" <br/> 
  
-You can Run the following commands to start the "client" service: <br/> 
+You can run the following commands to start the "client" service: <br/> 
 "node app.js client" <br/>
 Note: You can start "client" services on multiple machines to do performance and stress testing. 
  
-WEB interface will display the number of "client" which connects to the "master". You can configure the the number of the sandbox for each "client" at the column of "Per Agent Users". You can click on the "Go" button to notify all of the clients began to run. The WEB interface will obtain the background data regularly to display. <br/> 
+Web interface will display the number of "client" which connects to the "master". You can configure the the number of the sandbox for each "client" at the column of "Per Agent Users". You can click on the "Go" button to notify all of the clients began to run. The Web interface will obtain the background data regularly to display. <br/> 
 Running interface as shown below: <br/> 
  
 ![](https://raw.github.com/palmtoy/ImageBucket/master/Pomelo/Robot/3.jpg) 
