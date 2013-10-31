@@ -3,8 +3,6 @@
 <br/>
 ***[한글문서] (https://github.com/NetEase/pomelo/wiki/Home-in-Korean)***
 <br/>
-***[pomelo贡献文档] (https://github.com/NetEase/pomelo/wiki/Pomelo-Document-Contribution-in-Chinese)***
-<br/>
 
 ### User guide
 
