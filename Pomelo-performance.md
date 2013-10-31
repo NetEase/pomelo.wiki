@@ -1,5 +1,3 @@
-# Pomelo-performance test (take LordOfPomelo as test object) 
- 
 ### Contents
 ##### Test environment 
 1. The server test environment 
