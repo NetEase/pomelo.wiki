@@ -15,7 +15,7 @@ Package layer is used to encapsulate pomelo message for transmitting via a conne
 
 #### Package Format
 
-Pomelo package is composed of two parts: header and body. The header part describes type and length of the package while body contains the binary payload which is encoded/decoded by message layer. The format isshown as follows:
+Pomelo package is composed of two parts: header and body. The header part describes type and length of the package while body contains the binary payload which is encoded/decoded by message layer. The format is shown as follows:
 
 <center>
 ![pomelo package](images/pomelo-pack.png)
@@ -50,8 +50,8 @@ A handshake request is shown as follows:
 }
 ```
 
-* sys.version - client version. Each version of client SDK should be assigned a constant verison, and it should be uploaded to server during the handshake phase. 
-* sys.type - client type, such as C, android, ios. Server can check whether it is compatible between server and client using sys.version and sys.type.
+* sys.version - client version. Each version of client SDK should be assigned a constant version, and it should be uploaded to server during the handshake phase. 
+* sys.type - client type, such as C, android, iOS. Server can check whether it is compatible between server and client using sys.version and sys.type.
 
 A handshake response is shown as follows:
 
@@ -61,7 +61,7 @@ A handshake response is shown as follows:
   "sys": {
     "heartbeat": 3, // heartbeat interval in second
     "dict": {}, // route dictionary
-    "protos": {} // proto definition data
+    "protos": {} // protobuf definition data
   },
   "user": {
     // Any customized response data
@@ -123,7 +123,7 @@ As can be seen from the figure, pomelo message header is variant, depending on t
 
 ### Flag Field 
 
-flag occupies first byte of message header, its content is shown as follows: 
+Flag occupies first byte of message header, its content is shown as follows: 
 
 <center>
 ![flag](images/message-flag.png)
@@ -144,7 +144,7 @@ Different message types is corresponding to different message header, message ty
 ![Message Head Content](images/message-type.png)
 </center>
 
-**-** in the figure above indicates that the bit does not affect the type of message.
+**-** The figure above indicates that the bit does not affect the type of message.
 
 ### Route Compression Flag
 
@@ -161,4 +161,4 @@ As seen from the figure above:
 Summary
 =========
 
-This document describes the wire-protocol for hybridconnector provided by pomelo, including package layer and message layer. When developers uses hybridconnector as the underlying transport, They can implement client SDK for various platforms according to the protocol illustrated here.
+This document describes the wire-protocol for hybridconnector provided by pomelo, including package layer and message layer. When developers uses hybridconnector as the underlying transport, they can implement client SDK for various platforms according to the protocol illustrated here.
