@@ -18,7 +18,7 @@ Currently pomelo supports the following commands:
 * stop: Stop all or specified running server of the application.
 * kill: Kill the application immediately in a rude way. 
 * --version: Show version of pomelo framework.
-* --help: Show information of all commands and instructions supportd by pomelo framework.
+* --help: Show information of all commands and instructions supported by pomelo framework.
 
 
 Command Usage 
@@ -37,7 +37,7 @@ The command should be executed in game-server directory  to launch pomelo applic
 
     $ pomelo start [development|production] [--daemon]
 
-Users can add parameters for different type of servers by modifying server conifguration file <project_dir>/game-server/config/servers.json. The parameter for v8/node is also supportd while launching servers. For example, when debugging a server is required, we can configure the server starting parameters shown as follows:
+Users can add parameters for different type of servers by modifying server configuration file <project_dir>/game-server/config/servers.json. The parameter for v8/node is also supported while launching servers. For example, when debugging a server is required, we can configure the server starting parameters shown as follows:
 
 ```json
 {
@@ -64,7 +64,7 @@ This command is required in the project root directory or game-server directory 
 
 * stop
 
-This command is used to stop the application gracefully. Being defferent from `kill` command, it will first shut down the client connections between clients and the server, and then terminal all servers one by one. You can also stop only a server not all servers by specifying a serverId. Being same as `list` command, This command requires username/password too. 
+This command is used to stop the application gracefully. Being different from `kill` command, it will first shut down the client connections between clients and the server, and then terminate all servers one by one. You can also stop only a server not all servers by specifying a serverId. Being same as `list` command, this command requires username/password too. 
 
 The command is required in the project root directory or game-server directory to execute:
 
@@ -84,6 +84,6 @@ To view the current version of pomelo, you can use the following command, which 
 
     $ pomelo --version
 
-To view the help informatio about this tool, you can use the following command, which can be executed anywhere:
+To view the help information about this tool, you can use the following command, which can be executed anywhere:
 
     $ pomelo --help
