@@ -1,9 +1,9 @@
-Pomelo-cli is a monitoring and management client which provides an interactive command line tool to help developers maintain the applictions based on [pomelo] (https://github.com/NetEase/pomelo) framework.
+Pomelo-cli is a monitoring and management client which provides an interactive command line tool to help developers maintain the applications based on [pomelo] (https://github.com/NetEase/pomelo) framework.
 
 Installation
 =============
 ```
-npm install-g pomelo-cli
+npm install -g pomelo-cli
 ```
 
 Connecting and Registering to Master
@@ -66,7 +66,7 @@ var context = {
   util: util // util module of node
 };
 ```
-Result for the script executing is passed out by a global varible **result**, that means you should assign the executing result to **result** varible. Here is a sample script: 
+Result for the script executing is passed out by a global variable **result**, that means you should assign the executing result to **result** variable. Here is a sample script: 
 ```javascript
 // getCPUs.js
 var cpus = os.cpus();
@@ -90,7 +90,7 @@ Equals to app.set(key, value)
 **Note**: Value here must be JSONfied. 
 
 #### add
-Add a server to pomelo cluster dynamicly at runtime. Arguments for this command are shown as follows, they should be a set of key-value pair same as the configuration information in servers.json:
+Add a server to pomelo cluster dynamically at runtime. Arguments for this command are shown as follows, they should be a set of key-value pair same as the configuration information in servers.json:
 
 ```
 example:
@@ -98,7 +98,7 @@ example:
 > add host=127.0.0.1 port=3152 serverType=connector id=connector-server-3 clientPort=3012 frontend=true
 ```
 
-**Note**: The corrent complete arguments for a server is required when adding a new server, otherwise, the added server will run in a ill state.
+**Note**: The complete arguments for a server is required when adding a new server, otherwise, the added server will run in a ill state.
 #### stop
 Stop server specified by its argument.
 ```
