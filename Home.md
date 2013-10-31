@@ -53,6 +53,7 @@
 * **iOS**
    * socket.io version: [NetEase / pomelo-iosclient](https://github.com/NetEase/pomelo-iosclient)
    * socket version: [ETiV / PomeloClient-iOS-WebSocket](https://github.com/ETiV/PomeloClient-iOS-WebSocket)
+   * websocket :[GeforceLee / Websocket-Pomelo](https://github.com/GeforceLee/Websocket-Pomelo)
 * **Android & Java**
    * [NetEase / pomelo-androidclient](https://github.com/NetEase/pomelo-androidclient)
    * [jzsues / pomelo-websocket-java-client](https://github.com/jzsues/pomelo-websocket-java-client)
