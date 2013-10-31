@@ -2,7 +2,7 @@
  
 LordOfPomelo's code mainly includes two parts: the back-end server code(game-server) and the front-end client code(web-server). The game-server is a game server, including all of the game logic code and the server code. Web-server is the game client, including user registration and login interface code, as well as a game client written in HTML5. In addition to these two parts, there is a common shared directory, used to store shared code and configuration of front-end and back-end.
  
-As a distributed game server, LordOfPomelo can run on multiple servers at the same time, but using the same set of code, different server will load respective directories according to the configuration. Below is the code structure of the LordOfPomelo: 
+As a distributed game server, LordOfPomelo can run on multiple servers at the same time, but using the same set of code, different servers will load respective directories according to the configuration. Below is the code structure of the LordOfPomelo: 
  
 ![lordofpomelo_arch](http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/LOP_arch.png) 
  
@@ -23,20 +23,20 @@ Logic code is mainly used to complete the specific game logic, such as code used
  
 ![logic](http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/logic.png) 
  
-* /action: responsible for dealing with the client's requests. The scene is driven by tick, generally, the interval of tick is short(default 100ms). When the request need to be performed in more than one tick, it will be encapsulated as an action to perform. 
+* /action: responsible for dealing with the client's requests. The area is driven by tick, generally, the interval of tick is short(default 100ms). When the request need to be performed in more than one tick, it will be encapsulated as an action to perform. 
 * /aoi: aoi relate logic codes, including aoi message encapsulation, and handling of aoi messages. 
-* /area: scene related logic codes, provides the main interfaces in the scene. Including: add, update, and delete entities in the scene, broadcast messages, provide services in the scene (AOI, AI etc.), provide scene information, etc. Also includes a timer, used to drive the logic in the scene. 
-* /entity: all entities in the scene, including the player, monster, NPC, treasure, equipment, team, etc. 
+* /area: area related logic codes, provides the main interfaces in the area. Including: add, update, and delete entities in the scene, broadcast messages, provide services in the area (AOI, AI etc.), provide area information, etc. Also includes a timer, used to drive the logic in the scene. 
+* /entity: all entities in the area, including the player, monster, NPC, treasure, equipment, team, etc. 
 * /event: processing logic for a variety of events in the scene, including the player's and monster's messages, etc. 
 * /map: used to complete the loading and parsing the maps, and abstract the area in the map. 
-* /task: task related code, controling task execution and cancellation, obtaining the quest rewards. 
+* /task: task related code, controlling task execution and cancellation, obtaining the quest rewards. 
  
-### server code
+### Server code
  
 ![servers](http://pomelo.netease.com/resource/documentImage/lordofpomelo/code/servers.png) 
  
-Server codes are in "/servers" directory, organized through the statute, provide the RPC interface, deal with the client and server requests and return the results. Servers used in LordOfPomelo including: 
-* /area: scene server, used to store the scene information, dealing with the client's request, such as to add/delete users, to attack monsters, and so on. 
+Server codes are in "/servers" directory, organized through the status, it provides the RPC interface and deal with the client and server requests. Servers used in LordOfPomelo including: 
+* /area: area server, used to store the scene information, dealing with the client's request, such as to add/delete users, to attack monsters, and so on. 
 * /chat: chat server, processing chat messages.
 * /connector: connector server, responsible for maintaining the user session, accept user data, and push the server-side broadcasting data to the players. 
 * /login: login server, used to verify the user login information
@@ -71,5 +71,5 @@ Below is the game js code organization:
 * /model: the game logic code for the client. 
 * /ui: ui code. 
 * /utils: the tool classes used in the client. 
-* /app.js: the entrance of the client initialization, is responsible for the initialization of the logic code for the client. 
+* /app.js: the entrance of the client initialization, which is responsible for the initialization of the logic code for the client. 
 
