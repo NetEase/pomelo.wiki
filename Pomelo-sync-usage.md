@@ -1,8 +1,8 @@
 ## Overview
-pomelo-sync is used to solve the problem that is to synchronize game data which need to be persisted to database or file between memory and storage system. This module provides an asynchronous implementation of the data synchronization. It can do timing data synchronization according to user's configuration to the persistence layer(such as MySQL, Redis, disk files, etc.). 
+Pomelo-sync is used to solve the problem that is to synchronize game data which need to be persisted to database or file between memory and storage system. This module provides an asynchronous implementation of the data synchronization. It can do timing data synchronization according to user's configuration to the persistence layer(such as MySQL, Redis, disk files, etc.). 
  
 ## Application scene
-In the process of the game, updating and synchronizing a large amount of data occur from time to time(such as the role's location coordinates, HP, equipment properties, etc.). If we do much operations with the data persistence layer frequently, the cost of IO operation will be very enormous. With the method of timing synchronization a bulk of changed data is a way to avoid IO cost too much. pomelo-sync is designed and implemented according to this idea. pomelo-sync's configuration is like iBATIS', a different point is that the ORM is controlled completely by the user configuration with great flexibility. Therefore, pomelo-sync can be applied to a variety of databases(such as MongoDB, etc.). 
+In the process of the game, updating and synchronizing a large amount of data occur from time to time(such as the role's location coordinates, HP, equipment properties, etc.). If we do much operations with the data persistence layer frequently, the cost of IO operation will be very enormous. With the method of timing synchronization a bulk of changed data is a way to avoid IO cost too much. Pomelo-sync is designed and implemented according to this idea. Pomelo-sync's configuration is like iBATIS', a different point is that the ORM is controlled completely by the user configuration with great flexibility. Therefore, pomelo-sync can be applied to a variety of databases(such as MongoDB, etc.). 
  
 ## Module structure 
 pomelo-sync module internal structure is as follows: 
@@ -127,7 +127,8 @@ Component.prototype.stop = function(force, cb) {
 ``` 
 
 ## Other parameter options 
-The module's default synchronization interval is "1000 * 60"(1 minute). You can modify it by using the "opt.interval" parameter. <br/>
+The module's default synchronization interval is "1000 * 60"(1 minute). You can modify it by using the "opt.interval" parameter. 
+
 The "AOF" logging function is off by default in the module. If you want to open, you can use "opts.AOF=true" to open it. 
  
 ## Notice 
