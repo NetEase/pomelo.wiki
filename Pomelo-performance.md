@@ -1,4 +1,4 @@
-### Contents
+### Pomelo performance test (based on LordOfPomelo)
 ##### Test environment 
 1. The server test environment 
 2. The client test environment 
