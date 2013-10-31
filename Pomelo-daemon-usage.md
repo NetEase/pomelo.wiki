@@ -1,4 +1,3 @@
-
 Pomelo-daemon provides a daemon service for distributed deployment of pomelo application and collecting RPC logs of servers.
 
 Installation
@@ -39,7 +38,7 @@ pomelo-daemon --mode=server
 ```
 nohup pomelo-daemon - mode = server
 ```
-* Then In the master server run the following command under pomelo-daemon lient:
+* Then in the master server run the following command under pomelo-daemon client:
 ```  
 start all
 ```
