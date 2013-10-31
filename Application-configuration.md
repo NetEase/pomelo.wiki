@@ -251,7 +251,7 @@ In the routing function, The target server id is returned through calling the ca
 Configuring Filter
 =====================
 
-When a request from a client arrives at server, it will be handled by filter-chain and handler. Handler is where the business logic works, and it will do some pre- and post-handling for business logic in filters. In order to facilitate developers, pomelo provides a number of builtin filter such as serialFilter, timeFilter, timeOutFilter. Developers can customize their own filter according to certian requirement. The following example shows how to configure a filter:
+When a request from a client arrives at server, it will be handled by filter-chain and handler. Handler is where the business logic works, and it will do some pre and post-handling for business logic in filters. In order to facilitate developers, pomelo provides a number of builtin filter such as serialFilter, timeFilter, timeOutFilter. Developers can customize their own filter according to certain requirement. The following example shows how to configure a filter:
 
 ```javascript
 app.filter(pomelo.filters.serial()); // configure builtin filter: serialFilter
@@ -278,9 +278,9 @@ Developers can also customize their own Module, and then register it to the fram
 Configuration File for Servers 
 ===============================
 
-There are many configuration file placed in game-server/config directory, among them there are two very important configuration file for serves: servers.json and master.json.
+There are many configuration files placed in game-server/config directory, among them there are two very important configuration file for serves: servers.json and master.json.
 
-Every configuration file includes two environment configurations: development and production, Their configuration item are list as follows:
+Every configuration file includes two environment configurations: development and production. Their configuration item are list as follows:
 
 For master.json:
 
