@@ -5,87 +5,87 @@
 Getting Started
 ----------------
 
-* [Welcome to Pomelo] (Welcome-to-Pomelo "Welcome-to-Pomelo")
-* [Installation] (Installation "Installation")
-* [HelloWorld of Pomelo] (HelloWorld-of-Pomelo "HelloWorld-of-Pomelo")
+* [Welcome to Pomelo] (wiki/Welcome-to-Pomelo "Welcome-to-Pomelo")
+* [Installation] (wiki/Installation "Installation")
+* [HelloWorld of Pomelo] (wiki/HelloWorld-of-Pomelo "HelloWorld-of-Pomelo")
 
 Overview
 ----------
 
-* [Design Motivation] (Pomelo-design-motivation "Pomelo-design-motivation")
-* [Framework Overview] (Pomelo-framework-overview "Pomelo-framework-overview")
-* [Tools & Libraries] (Pomelo-tools-libraries-introduction "Pomelo-tools-libraries-introduce")
-* [Client Platform Support] (client-platform-supported "client-platform-supported")
+* [Design Motivation] (wiki/Pomelo-design-motivation "Pomelo-design-motivation")
+* [Framework Overview] (wiki/Pomelo-framework-overview "Pomelo-framework-overview")
+* [Tools & Libraries] (wiki/Pomelo-tools-libraries-introduction "Pomelo-tools-libraries-introduce")
+* [Client Platform Support] (wiki/client-platform-supported "client-platform-supported")
 
 Tutorial
 ------------------
 
-* [Preface] (Preface "Preface")
-* [Terminologies] (Terminologies "Terminologies")
-* [Chat Source Code & Installation] (Getting-Source-Code-&-Installation "Getting-Source-Code-&-Installation")
-* [Server Scalability] (Server-Scalability "Server-Scalability")
-* [Adding a Filter] (Adding-a-Filter "Adding-Filter")
-* [Route Compression] (Route-Compression "Route-Compression")
-* [Protobuf Compression] (Protobuf-compression "Protobuf-Compression")
-* [RPC Invocation] (RPC-Invocation "RPC-Invocation")
-* [Adding a Component] (Adding-a-component "Add-a-Component")
-* [Adding an Admin-Module] (Adding-an-Admin-Module "Adding-an-Admin-Module")
-* [Summary] (Tutorial-Summary "Tutorial-Summary")
+* [Preface] (wiki/Preface "Preface")
+* [Terminologies] (wiki/Terminologies "Terminologies")
+* [Chat Source Code & Installation] (wiki/Getting-Source-Code-&-Installation "Getting-Source-Code-&-Installation")
+* [Server Scalability] (wiki/Server-Scalability "Server-Scalability")
+* [Adding a Filter] (wiki/Adding-a-Filter "Adding-Filter")
+* [Route Compression] (wiki/Route-Compression "Route-Compression")
+* [Protobuf Compression] (wiki/Protobuf-compression "Protobuf-Compression")
+* [RPC Invocation] (wiki/RPC-Invocation "RPC-Invocation")
+* [Adding a Component] (wiki/Adding-a-component "Add-a-Component")
+* [Adding an Admin-Module] (wiki/Adding-an-Admin-Module "Adding-an-Admin-Module")
+* [Summary] (wiki/Tutorial-Summary "Tutorial-Summary")
 
 User Guide
 --------------
-* [Pomelo Style & Conventions] (Style-and-Conventions "Style-and-Conventions")
+* [Pomelo Style & Conventions] (wiki/Style-and-Conventions "Style-and-Conventions")
 * Framework Analysis
-  - [Framework Class Diagram] (Framework-Class-Diagram "Framework-Class-Diagram")
-  - [Builtin Components Introduction] (Builtin-Components "Builtin-Components")
-  - [Framework Execution Flow] (Framework-Execution-Flow "Framework-Execution-Flow")
-  - [Server Administration Framework] (Server-Administration-Framework "Server-Administration-Framework")
-  - [Frontend Server & Communication with Client] (Communication-with-Client "Communication-with-Client")
-  - [Backend Server] (Backend-Server "Backend-Server")
-  - [RPC Framework] (RPC-Framework "RPC-Framework")
-  - [Message Compression ] (Message-Compression "Message-Compression")
-* [Log Management ] (Log-Management "Log-Management")
-* [Understanding Connector] (Understanding-Connector "Understanding-Connector")
-* [Communication Protocol] (Communication-Protocol "Communication-Protocol")
-* [Application Configuration] (Application-Configuration "Application-Configuration")
-* [Plugin] (plugin)
-* [Client Development] (Client-Development "Client-Development")
-* [Performance] (Pomelo-performance "pomelo performance")
+  - [Framework Class Diagram] (wiki/Framework-Class-Diagram "Framework-Class-Diagram")
+  - [Builtin Components Introduction] (wiki/Builtin-Components "Builtin-Components")
+  - [Framework Execution Flow] (wiki/Framework-Execution-Flow "Framework-Execution-Flow")
+  - [Server Administration Framework] (wiki/Server-Administration-Framework "Server-Administration-Framework")
+  - [Frontend Server & Communication with Client] (wiki/Communication-with-Client "Communication-with-Client")
+  - [Backend Server] (wiki/Backend-Server "Backend-Server")
+  - [RPC Framework] (wiki/RPC-Framework "RPC-Framework")
+  - [Message Compression ] (wiki/Message-Compression "Message-Compression")
+* [Log Management ] (wiki/Log-Management "Log-Management")
+* [Understanding Connector] (wiki/Understanding-Connector "Understanding-Connector")
+* [Communication Protocol] (wiki/Communication-Protocol "Communication-Protocol")
+* [Application Configuration] (wiki/Application-Configuration "Application-Configuration")
+* [Plugin] (wiki/plugin)
+* [Client Development] (wiki/Client-Development "Client-Development")
+* [Performance] (wiki/Pomelo-performance "pomelo performance")
 * Tools & Libraries 
-  - [Pomelo command line tool] (Pomelo-command-line-tool "Pomelo-command-line-tool")
-  - [Pomelo-cli] (Pomelo-cli-Usage "Pomelo-cli-Usage")
-  - [Pomelo-admin-web] (Pomelo-admin-web-tool-Usage "Pomelo-admin-web-tool-Usage")
-  - [Pomelo-daemon] (Pomelo-daemon-usage "Pomelo-daemon-Usage")
-  - [Pomelo-robot] (Pomelo-robot-usage "Pomelo-robot-Usage")
-  - [Pomelo-sync] (Pomelo-sync-usage "Pomelo-sync-Usage")
+  - [Pomelo command line tool] (wiki/Pomelo-command-line-tool "Pomelo-command-line-tool")
+  - [Pomelo-cli] (wiki/Pomelo-cli-Usage "Pomelo-cli-Usage")
+  - [Pomelo-admin-web] (wiki/Pomelo-admin-web-tool-Usage "Pomelo-admin-web-tool-Usage")
+  - [Pomelo-daemon] (wiki/Pomelo-daemon-usage "Pomelo-daemon-Usage")
+  - [Pomelo-robot] (wiki/Pomelo-robot-usage "Pomelo-robot-Usage")
+  - [Pomelo-sync] (wiki/Pomelo-sync-usage "Pomelo-sync-Usage")
 
 Practices
 ----------------
 
 * Treasures
-  - [Treasures Practices] (Treasures-introduction)
+  - [Treasures Practices] (wiki/Treasures-introduction)
 * Lordofpomelo
-  - [Lordofpomelo Introduction ] (LordOfPomelo-introduction)
-  - [Lordofpomelo Installation Guide] (LordOfPomelo-installation-guide)
-  - [Lordofpomelo Server Introduction] (LordOfPomelo-server-introduction)
-  - [Lordofpomelo Code Organization] (LordOfPomelo-code-organization)
-  - [Lordofpomelo Starting Process] (LordOfPomelo-startup-Process)
+  - [Lordofpomelo Introduction ] (wiki/LordOfPomelo-introduction)
+  - [Lordofpomelo Installation Guide] (wiki/LordOfPomelo-installation-guide)
+  - [Lordofpomelo Server Introduction] (wiki/LordOfPomelo-server-introduction)
+  - [Lordofpomelo Code Organization] (wiki/LordOfPomelo-code-organization)
+  - [Lordofpomelo Starting Process] (wiki/LordOfPomelo-startup-Process)
   - [Lordofpomelo Snapshots] (http://pomelo.netease.com/demo.html)
   - [Play LordOfPomelo online](http://pomelo.netease.com/lordofpomelo/)
 
 Release Notes 
 ------------------
 
-* [Pomelo 0.6 version] (Pomelo's-new-features-in-version-0.6)
-* [Pomelo 0.5 version] (Pomelo's-new-features-in-version-0.5)
-* [Pomelo 0.4 version] (Pomelo-0.4-new-features)
-* [Pomelo 0.3 version] (Pomelo-0.3-new-features)
-* [Pomelo 0.2 to version 0.3 Update Guide ] (Pomelo-update-tutorial-from-0.2-to-0.3)
+* [Pomelo 0.6 version] (wiki/Pomelo's-new-features-in-version-0.6)
+* [Pomelo 0.5 version] (wiki/Pomelo's-new-features-in-version-0.5)
+* [Pomelo 0.4 version] (wiki/Pomelo-0.4-new-features)
+* [Pomelo 0.3 version] (wiki/Pomelo-0.3-new-features)
+* [Pomelo 0.2 to version 0.3 Update Guide ] (wiki/Pomelo-update-tutorial-from-0.2-to-0.3)
 
 API Reference
 -----------------
 * [Pomelo API] (http://pomelo.netease.com/api.html "pomelo API")
-* [Client API] (Client-Development#wiki-clientAPI "pomelo client development ")
+* [Client API] (wiki/Client-Development#wiki-clientAPI "pomelo client development ")
 
 Presentations & Slides
 ----------------------
