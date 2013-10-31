@@ -62,12 +62,12 @@ Practices
   - [Treasures Practices] (Treasures-introduction)
 * Lordofpomelo
   - [Lordofpomelo Introduction ] (LordOfPomelo-introduction)
-  - [Online lordofpomelo experience the ] (http://pomelo.netease.com/lordofpomelo/)
   - [Lordofpomelo Installation Guide] (LordOfPomelo-installation-guide)
   - [Lordofpomelo Server Introduction] (LordOfPomelo-server-introduction)
   - [Lordofpomelo Code Organization] (LordOfPomelo-code-organization)
   - [Lordofpomelo Starting Process] (LordOfPomelo-startup-Process)
   - [Lordofpomelo Snapshots] (http://pomelo.netease.com/demo.html)
+  - [Play LordOfPomelo online](http://pomelo.netease.com/lordofpomelo/)
 
 Release Notes 
 ------------------
