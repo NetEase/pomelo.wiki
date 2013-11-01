@@ -236,3 +236,6 @@ exports.playerLeave = function(args, cb) {
 ```
 This easily completed an RPC!
 
+###6. Summary
+Through the above analysis of the source code which is related to the game process, we have more in-depthly understood of the code structure of the Treasures. This process has basically covers some methods which are related to the use of Pomelo framework to develop game client and server. If you want to understand the content of this respect further, please refer to [LordOfPomelo-introduction](https://github.com/NetEase/pomelo/wiki/LordOfPomelo-%E4%BB%8B%E7%BB%8D).
+
