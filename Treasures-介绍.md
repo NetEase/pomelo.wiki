@@ -244,3 +244,7 @@ exp.playerLeave = function(args, cb) {
 ```
 这样就轻松的完成了一个跨进程的调用.
 
+
+###6. 总结
+通过上述对游戏流程相关源代码的分析, 我们对Treasures的代码结构已经有了比较深入的认识. 上述流程也已基本涵盖使用Pomelo框架进行游戏客户端/服务器端开发的相关方法, 如需继续深入了解此方面的内容请参考[LordOfPomelo-介绍](https://github.com/NetEase/pomelo/wiki/LordOfPomelo-%E4%BB%8B%E7%BB%8D).
+
