@@ -16,7 +16,7 @@ pomelo.request('chat.chatHandler.send',
 * 对于服务端，pomelo会扫描所有的Handler信息
 * 对于客户端，用户需要在config/dictionary.json中声明所有客户端使用的路由。
 
-通过这两种方式，pomelo会拿到所有的客户端和服务端的路由信息，然后将每一个路由信息都映射为一个小整数，从1开始映射，累加。目前pomelo的路由信息压缩仅仅支持使用hybirdconnector的方式，使用sioconnector的方式，暂不支持。在hybirdconnector的实现中，如果使用了路由信息压缩，在客户端与服务器建立连接的握手过程中，服务器会将整个字典传给客户端，这样在以后的通信中，对于路由信息，将全部使用定义的小整数进行标记，大大地减少了额外信息开销。
+通过这两种方式，pomelo会拿到所有的客户端和服务端的路由信息，然后将每一个路由信息都映射为一个小整数，从1开始映射，累加。目前pomelo的路由信息压缩仅仅支持使用hybridconnector的方式，使用sioconnector的方式，暂不支持。在hybridconnector的实现中，如果使用了路由信息压缩，在客户端与服务器建立连接的握手过程中，服务器会将整个字典传给客户端，这样在以后的通信中，对于路由信息，将全部使用定义的小整数进行标记，大大地减少了额外信息开销。
 
 chat中使用
 ===========
@@ -44,7 +44,7 @@ chat中使用
 
 app.configure('production|development','connector', function() {
   app.set('connectorConfig', {
-    connector: pomelo.connectors.hydridconnector,
+    connector: pomelo.connectors.hybridconnector,
     heartbeat: 3,
     useDict: true // enable dict
   });
@@ -52,7 +52,7 @@ app.configure('production|development','connector', function() {
 
 app.configure('production|development','gate', function() {
   app.set('connectorConfig', {
-    connector: pomelo.connectors.hydridconnector,
+    connector: pomelo.connectors.hybridconnector,
     useDict: true // enable dict
   });
 });
