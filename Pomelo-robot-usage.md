@@ -106,5 +106,5 @@ Running interface as shown below: <br/>
 ![](https://raw.github.com/palmtoy/ImageBucket/master/Pomelo/Robot/4.jpg) 
 
 ### Other
-Please refer to the source code[pomelo-robot](https://github.com/NetEase/pomelo-robot) 
+Please refer to the source code [pomelo-robot](https://github.com/NetEase/pomelo-robot) 
 
