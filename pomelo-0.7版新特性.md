@@ -64,6 +64,14 @@ removeCron id=8
 
 ##全局filter
 
+在之前pomelo的版本中，filter是在后端服务器进行消息拦截并进行相应处理；根据网友的意见，在0.7版中在前端服务器增加了filter,请求在前端服务器就可以进行统一处理。请求的处理过程由之前的：前端服务器 -> beforeFilter -> 后端服务器 -> afterFilter 变为：globalBeforeFilter -> 前端服务器 -> beforeFilter -> 后端服务器 -> afterFilter -> globalAfterFilter。同之前的filter的错误处理过程一样，全局filter的错误全部进入globalErrorHandler处理。
+
+全局filter与以前的filter可以相互通用，具体的配置样例如下：
+```
+app.configure('production|development', function() {
+  app.globalFilter(pomelo.serial());
+});
+```
 
 ##transaction
 
