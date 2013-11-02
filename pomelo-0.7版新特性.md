@@ -75,4 +75,6 @@ app.configure('production|development', function() {
 
 ##transaction
 
+
 ##pomelo-cli自动提示
+在最新版本的pomelo-cli中提供命令自动补全的功能，具体可以参考[pomelo-cli](https://github.com/NetEase/pomelo-cli)。
