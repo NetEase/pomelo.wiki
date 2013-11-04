@@ -4,7 +4,7 @@
 Getting Started
 ----------------
 
-* [Welcome to Pomelo] (wiki/웰컴-투-Pomelo "웰컴-투-Pomelo")
+* [Welcome to Pomelo] (wiki/Welcome-to-Pomelo-웰컴-투-Pomelo "Welcome-to-Pomelo-웰컴-투-Pomelo")
 * [Installation] (wiki/Installation "Installation")
 * [HelloWorld of Pomelo] (wiki/HelloWorld-of-Pomelo "HelloWorld-of-Pomelo")
 
