@@ -4,7 +4,7 @@
 Getting Started
 ----------------
 
-* [Welcome to Pomelo] (kor/Welcome-to-Pomelo-웰컴-투-Pomelo "Welcome-to-Pomelo-웰컴-투-Pomelo")
+* [Welcome to Pomelo] (https://github.com/NetEase/pomelo/wiki/Welcome-to-Pomelo-%EC%9B%B0%EC%BB%B4-%ED%88%AC-Pomelo)
 * [Installation] (wiki/Installation "Installation")
 * [HelloWorld of Pomelo] (wiki/HelloWorld-of-Pomelo "HelloWorld-of-Pomelo")
 
