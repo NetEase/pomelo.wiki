@@ -74,7 +74,41 @@ app.configure('production|development', function() {
 ```
 
 ##transaction
+在新版本中，pomelo提供简单的事务处理的功能；开发者可以设置相应的事务处理条件和实际事务处理的方法，同时开发还可以定义事务处理的重试次数。事务的具体执行过程是先执行开发者定义的事务处理条件，如果条件报错则直接终止整个事务，如果条件执行通过，再开始执行相应的事务处理方法，当在事务处理方法执行的过程中出现错误则根据开发者定义的重试次数进行执行重试，默认重试次数为1；所有的事务处理的结果都会在相应的日志文件中进行详细记录，开发者可以根据错误日志对失败的事务进行相应处理；相应的API如下所示：
 
+###transaction(name, conditions, handlers, retry)
+事务处理方法
+####Arguments
++ name - transaction name
++ conditions - transaction conditions
++ handlers - transaction handlers
++ retry - retry times of handlers if error occurs in handlers
+
+具体的使用示例如下：
+
+```
+ var conditions = {
+        test1: function(cb) {
+          console.log('condition1');
+          cb();
+        },
+        test2: function(cb) {
+          console.log('condition2');
+          cb();
+        }
+      };
+      var handlers = {
+        do1: function(cb) {
+          console.log('handler1');
+          cb();
+        },
+        do2: function(cb) {
+          console.log('handler2');
+          cb();
+        }
+      };
+   app.transaction('test', conditions, handlers, 3);
+```
 
 ##pomelo-cli自动提示
 在最新版本的pomelo-cli中提供命令自动补全的功能，具体可以参考[pomelo-cli](https://github.com/NetEase/pomelo-cli)。
