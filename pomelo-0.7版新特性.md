@@ -117,7 +117,7 @@ app.configure('production|development', function() {
 
 在最新版本中，对pomelo中一些含混并且可能对用户造成误导的命名做了修改，这样可以使得名字含义更明确，以使得开发者能更好地理解，具体修改如下：
 
-- LocalSession以及LocalSessionService修改为BackendSession和BackendSessionService，具体功能不变，代码中需要注意如下：
+- LocalSession以及LocalSessionService改名为BackendSession和BackendSessionService，具体功能不变，代码中需要注意如下：
 
 ```javascript
 
@@ -130,7 +130,7 @@ var backendSessionService = app.get("backendSessionService");
 ```
 - MockLocalSession 修改为 FrontendSession。
 
-- 组件scheduler修改为pushScheduler， 对pushScheduler组件进行配置选项的时候使用：
+- 组件scheduler改名为pushScheduler， 对pushScheduler组件进行配置选项的时候使用：
 ```
  app.set("pushSchedulerConfig", opts);
 ```
