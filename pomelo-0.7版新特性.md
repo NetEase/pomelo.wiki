@@ -136,7 +136,7 @@ var backendSessionService = app.get("backendSessionService");
 ```
 
 - 组件proxy以及remote的配置选项 cacheMsg 本版本中改名为bufferMsg，使得含义更明确：
-···
+```
 // deprecated
 app.set("proxyConfig", {cacheMsg: true});
 app.set("remoteConfig", {cacheMsg: true});
