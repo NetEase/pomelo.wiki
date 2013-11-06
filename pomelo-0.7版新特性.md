@@ -143,7 +143,7 @@ app.set("remoteConfig", {cacheMsg: true});
 
 //recommended
 app.set("proxyConfig", {bufferMsg: true});
-app.set("remoteConfig", {cacheMsg: true});
+app.set("remoteConfig", {bufferMsg: true});
 ```
 
 这些改名对以前的代码保持兼容。
