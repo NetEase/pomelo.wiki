@@ -54,7 +54,7 @@ In crontab configuration file, id is the unique identification in crontab, and i
 +------------- second (0 - 59)
 </pre>
 
-0 30 10 * * * means crontab is executed at 10:30 every day; serverId is an optional field, if you define this field, the crontab will be executed in specified server, if not the crontab will be executed in this type of server; action is the specified method which will be invoked, chatCron.sendMoney means the method sendMoney in game-server/app/servers/chat/chatCron.js will be invoked.
+0 30 10 * * * means crontab is executed at 10:30 every day; serverId is an optional field, if you define this field, the crontab will be executed in specified server, if not the crontab will be executed in this type of server; action is the specified method which will be invoked, chatCron.sendMoney means the method sendMoney in game-server/app/servers/chat/cron/chatCron.js will be invoked.
 
 Developers can use addCron or removeCron provided by [pomelo-cli](https://github.com/NetEase/pomelo-cli) dynamically add or remove crontab, and the necessary parameters in addCron includes id,action,time; the necessary parameters in removeCron is just id, serverId and serverType is alternative;
 
