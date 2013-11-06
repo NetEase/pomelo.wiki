@@ -115,3 +115,36 @@ the example code is as follow:
 
 ## Auto-complete of pomelo-cli
 In newest edition of [pomelo-cli](https://github.com/NetEase/pomelo-cli), we provide command auto-complete functionality.
+
+## Rename some pomelo terminology
+In newest edition of pomelo, we rename some confusable pomelo terminology. The modification are as follows:
+
+- LocalSession and LocalSessionService rename as BackendSession and BackendSessionService, in your code you need to pay attention:
+
+```javascript
+
+// deprecated
+var localSessionService = app.get("localSessionService");
+
+// recommanded 
+var backendSessionService = app.get("backendSessionService");
+
+```
+- MockLocalSession rename as FrontendSession
+
+- Component scheduler rename as pushScheduler, need to pay attention for configuring pushScheduler:
+```
+ app.set("pushSchedulerConfig", opts);
+```
+
+- Component proxy and remote's option cacheMsg rename as bufferMsg:
+```
+// deprecated
+app.set("proxyConfig", {cacheMsg: true});
+app.set("remoteConfig", {cacheMsg: true});
+
+//recommended
+app.set("proxyConfig", {bufferMsg: true});
+app.set("remoteConfig", {bufferMsg: true});
+```
+And these modifications are compatible for old versions.
