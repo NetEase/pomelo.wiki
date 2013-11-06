@@ -4,7 +4,7 @@
 用户能够通过配置文件或者[pomelo-cli](https://github.com/NetEase/pomelo-cli)的命令addCron和removeCron对定时任务进行动态调度。
 定时任务是针对具体服务器而言，例如需要在chat服务器中配置定时任务：
 
-首先在game-server/app/servers/chat目录下增加cron目录，在game-server/app/servers/cron目录下编写具体的执行的任务的代码chatCron.js，例如：
+首先在game-server/app/servers/chat目录下增加cron目录，在game-server/app/servers/chat/cron目录下编写具体的执行的任务的代码chatCron.js，例如：
 
 ```
 module.exports = function(app) {
