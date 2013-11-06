@@ -112,3 +112,38 @@ app.configure('production|development', function() {
 
 ##pomelo-cli自动提示
 在最新版本的pomelo-cli中提供命令自动补全的功能，具体可以参考[pomelo-cli](https://github.com/NetEase/pomelo-cli)。
+
+##pomelo 部分术语改名
+
+在最新版本中，对pomelo中一些含混并且可能对用户造成误导的命名做了修改，这样可以使得名字含义更明确，以使得开发者能更好地理解，具体修改如下：
+
+- LocalSession以及LocalSessionService修改为BackendSession和BackendSessionService，具体功能不变，代码中需要注意如下：
+
+···javascript
+
+// deprecated
+var localSessionService = app.get("localSessionService");
+
+// recommanded 
+var backendSessionService = app.get("backendSessionService");
+
+```
+- MockLocalSession 修改为 FrontendSession。
+
+- 组件scheduler修改为pushScheduler， 对pushScheduler组件进行配置选项的时候使用：
+···
+ app.set("pushSchedulerConfig", opts);
+```
+
+- 组件proxy以及remote的配置选项 cacheMsg 本版本中改名为bufferMsg，使得含义更明确：
+···
+// deprecated
+app.set("proxyConfig", {cacheMsg: true});
+app.set("remoteConfig", {cacheMsg: true});
+
+//recommended
+app.set("proxyConfig", {bufferMsg: true});
+app.set("remoteConfig", {cacheMsg: true});
+```
+
+这些改名对以前的代码保持兼容。
