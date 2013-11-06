@@ -131,7 +131,7 @@ var backendSessionService = app.get("backendSessionService");
 - MockLocalSession 修改为 FrontendSession。
 
 - 组件scheduler修改为pushScheduler， 对pushScheduler组件进行配置选项的时候使用：
-···
+```
  app.set("pushSchedulerConfig", opts);
 ```
 
