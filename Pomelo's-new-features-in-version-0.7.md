@@ -1,12 +1,12 @@
 # New features in Pomelo 0.7
 
-In pomelo 0.7, we add crontab feature and developers could add or remove crontab dynamically in different servers; On the advice of the developers, we introduce global filter and this allow developers uniformly  to handle requests in frontend servers; in addition, in new edition we introduce simple transaction method, which includes conditions and handlers; others feature includes auto-complete of pomelo-cli.
+In pomelo 0.7, we add crontab feature and developers could add or remove crontab dynamically in different servers; On the advice of the developers, we introduce global filter and this allow developers uniformly  to handle requests in frontend servers; In addition, we introduce simple transaction method, which includes conditions and handlers; Others feature includes auto-complete of pomelo-cli.
 
 ## Crontab
 
 Developers can define crontabs through configuration file game-server/config/crons.json, also can add or remove crons by commands provided in [pomelo-cli](https://github.com/NetEase/pomelo-cli). Crontab in pomelo aims at servers, for example if you want to add crontab in chat server:
 
-Firstly, you need to add cron directory in game-server/app/servers/chat/, then you can put your crontab code like chatCron.js in game-server/app/servers/chat/cron, for example:
+Firstly, you need to add cron directory in game-server/app/servers/chat, then you can put your crontab code like chatCron.js in game-server/app/servers/chat/cron, for example:
 
 ```
 module.exports = function(app) {
