@@ -117,7 +117,7 @@ the example code is as follow:
 In newest edition of [pomelo-cli](https://github.com/NetEase/pomelo-cli), we provide command auto-complete functionality.
 
 ## Rename some pomelo terminology
-In newest edition of pomelo, we rename some confusable pomelo terminology. The modification are as follows:
+In newest edition of pomelo, we rename some confusable pomelo terminology. The modifications are as follows:
 
 - LocalSession and LocalSessionService rename as BackendSession and BackendSessionService, in your code you need to pay attention:
 
