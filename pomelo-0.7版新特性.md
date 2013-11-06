@@ -119,7 +119,7 @@ app.configure('production|development', function() {
 
 - LocalSession以及LocalSessionService修改为BackendSession和BackendSessionService，具体功能不变，代码中需要注意如下：
 
-···javascript
+```javascript
 
 // deprecated
 var localSessionService = app.get("localSessionService");
