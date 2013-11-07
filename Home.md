@@ -91,6 +91,7 @@ Presentations & Slides
 ----------------------
 
 * lxjs 2013 [slide] (http://www.slideshare.net/xieccy/game-server-development-in-nodejs), [video] (http://www.youtube.com/watch?v=nvUGXjGrhg4)
+* jsconf eu [slide](http://www.slideshare.net/xieccy/game-server-development-in-nodejs-in-jsconf-eu), [video](http://www.youtube.com/watch?v=NpC1GbPw-fk)
 
 Clients
 --------------
