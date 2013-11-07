@@ -31,9 +31,10 @@ $ sh npm-install.sh
 详细的步骤请参考[安装pomelo](https://github.com/NetEase/pomelo/wiki/%E5%AE%89%E8%A3%85pomelo)和[LordOfPomelo-安装指南](https://github.com/NetEase/pomelo/wiki/LordOfPomelo-%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97).
 
 #### 3. 修改lordofpomelo中相关配置文件
+
 1. 修改"lordofpomelo/shared/config/mysql.json": 将其中的`host`的地址修改为MySql所在机器的IP地址, 注意: 不要填写"127.0.0.1"或者"localhost". 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
 
-```
+```json
 {
 	"development": {
 	  "host" : "pomelo3.server.163.org",
@@ -50,7 +51,7 @@ $ sh npm-install.sh
 
 2. 修改"lordofpomelo/game-server/config/master.json":  将其中的`host`的地址修改为`master`所在机器的IP地址(即, 将要在哪台机器上使用`pomelo start`来启动`game-server`服务器集群), 注意: 不要填写"127.0.0.1"或者"localhost". 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
 
-```
+```json
 {
     "development":{
         "id": "master-server-1", "host": "pomelo16.server.163.org", "port": 3005
@@ -64,7 +65,7 @@ $ sh npm-install.sh
 
 3. 修改"lordofpomelo/game-server/config/servers.json":  将其中的`host`的地址修改为相应服务进程所在机器的IP地址(即, 将要在哪台机器上运行该服务进程), 注意: 不要填写"127.0.0.1"或者"localhost". 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
 
-```
+```json
 {
 	"development": {
 		...
