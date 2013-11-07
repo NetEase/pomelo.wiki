@@ -100,4 +100,4 @@ $ sh npm-install.sh
 上述步骤都完成后就可以在`master`所在机器(本文所示例的是"pomelo16.server.163.org")的`lordofpomelo/game-server`目录下使用`pomelo start`命令启动`game-server`服务器集群; 在`lordofpomelo/game-server`目录下使用`pomelo stop`命令停止`game-server`服务器集群了. 在另外一台机器(本文所示例的是"pomelo17.server.163.org"; 当然也可以和上面的`master`在同一台机器上)的`lordofpomelo/web-server`目录下使用命令`node app.js`来启动`web-server`; 由于`web-server`是无状态的web服务器, 则可以通过`kill`/`Ctrl+c`来停止.
 
 #### 4. 说明
-1. 在分布式部署中, 启动/停止各应用服务器的代码可以参考`lordofpomelo/game-server/node_modules/pomelo/lib/master/starter.js`中的`sshrun`函数相关部分.
+* 在分布式部署中, 启动/停止各应用服务器的代码可以参考`lordofpomelo/game-server/node_modules/pomelo/lib/master/starter.js`中的`sshrun`函数相关部分.
