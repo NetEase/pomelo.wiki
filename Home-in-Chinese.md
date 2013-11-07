@@ -44,6 +44,7 @@
 * [pomelo插件](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3)
 * [pomelo客户端开发](pomelo客户端开发 "pomelo客户端应用")
 * [pomelo性能分析](Pomelo-性能测试 "pomelo性能分析")
+* [Pomelo的分布式部署方法(以LordOfPomelo为例)](Pomelo的分布式部署方法)
 * 工具和库的使用
   -  [pomelo命令行工具](pomelo命令行工具使用 "pomelo命令行使用")
   -  [pomelo-cli](pomelo-cli使用 "pomelo-cli使用")
