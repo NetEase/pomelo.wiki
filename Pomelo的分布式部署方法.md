@@ -88,7 +88,7 @@ $ sh npm-install.sh
 
 4. 修改"lordofpomelo/web-server/public/js/config/config.js":  将其中的`GATE_HOST`和`GATE_PORT`修改为`game-server的gate服务进程`所在机器的IP地址和端口, 注意: 如果`web-server`与`game-server的gate服务进程`在同一台机器上则可将`GATE_HOST`配置为`window.location.hostname`, 否则配置相应的IP; 该配置应与"lordofpomelo/game-server/config/servers.json"中`gate`的配置相对应. 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
 
-```
+```javascript
 ...
     IMAGE_URL: 'http://pomelo.netease.com/art/',
     GATE_HOST: 'pomelo16.server.163.org',
