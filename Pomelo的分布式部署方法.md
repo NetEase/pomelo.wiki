@@ -32,7 +32,7 @@ $ sh npm-install.sh
 
 #### 3. 修改lordofpomelo中相关配置文件
 
-1. 修改"lordofpomelo/shared/config/mysql.json": 将其中的`host`的地址修改为MySql所在机器的IP地址, 注意: 不要填写"127.0.0.1"或者"localhost". 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
+* 修改"lordofpomelo/shared/config/mysql.json": 将其中的`host`的地址修改为MySql所在机器的IP地址, 注意: 不要填写"127.0.0.1"或者"localhost". 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
 
 ```json
 {
@@ -49,7 +49,7 @@ $ sh npm-install.sh
 }
 ```
 
-2. 修改"lordofpomelo/game-server/config/master.json":  将其中的`host`的地址修改为`master`所在机器的IP地址(即, 将要在哪台机器上使用`pomelo start`来启动`game-server`服务器集群), 注意: 不要填写"127.0.0.1"或者"localhost". 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
+* 修改"lordofpomelo/game-server/config/master.json":  将其中的`host`的地址修改为`master`所在机器的IP地址(即, 将要在哪台机器上使用`pomelo start`来启动`game-server`服务器集群), 注意: 不要填写"127.0.0.1"或者"localhost". 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
 
 ```json
 {
@@ -63,7 +63,7 @@ $ sh npm-install.sh
 }
 ```
 
-3. 修改"lordofpomelo/game-server/config/servers.json":  将其中的`host`的地址修改为相应服务进程所在机器的IP地址(即, 将要在哪台机器上运行该服务进程), 注意: 不要填写"127.0.0.1"或者"localhost". 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
+* 修改"lordofpomelo/game-server/config/servers.json":  将其中的`host`的地址修改为相应服务进程所在机器的IP地址(即, 将要在哪台机器上运行该服务进程), 注意: 不要填写"127.0.0.1"或者"localhost". 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
 
 ```json
 {
@@ -87,7 +87,7 @@ $ sh npm-install.sh
 }
 ```
 
-4. 修改"lordofpomelo/web-server/public/js/config/config.js":  将其中的`GATE_HOST`和`GATE_PORT`修改为`game-server的gate服务进程`所在机器的IP地址和端口, 注意: 如果`web-server`与`game-server的gate服务进程`在同一台机器上则可将`GATE_HOST`配置为`window.location.hostname`, 否则配置相应的IP; 该配置应与"lordofpomelo/game-server/config/servers.json"中`gate`的配置相对应. 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
+* 修改"lordofpomelo/web-server/public/js/config/config.js":  将其中的`GATE_HOST`和`GATE_PORT`修改为`game-server的gate服务进程`所在机器的IP地址和端口, 注意: 如果`web-server`与`game-server的gate服务进程`在同一台机器上则可将`GATE_HOST`配置为`window.location.hostname`, 否则配置相应的IP; 该配置应与"lordofpomelo/game-server/config/servers.json"中`gate`的配置相对应. 具体的配置如下所示, 大家可以根据实际情况修改对应配置项:
 
 ```javascript
 ...
