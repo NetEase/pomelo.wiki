@@ -75,6 +75,7 @@ Practices
 Release Notes 
 ------------------
 
+* [Pomelo 0.7 version] (wiki/Pomelo's-new-features-in-version-0.7)
 * [Pomelo 0.6 version] (wiki/Pomelo's-new-features-in-version-0.6)
 * [Pomelo 0.5 version] (wiki/Pomelo's-new-features-in-version-0.5)
 * [Pomelo 0.4 version] (wiki/Pomelo-0.4-new-features)
@@ -89,6 +90,7 @@ API Reference
 Presentations & Slides
 ----------------------
 
+* jsconf eu 2013 [slide](http://www.slideshare.net/xieccy/game-server-development-in-nodejs-in-jsconf-eu), [video](http://www.youtube.com/watch?v=NpC1GbPw-fk)
 * lxjs 2013 [slide] (http://www.slideshare.net/xieccy/game-server-development-in-nodejs), [video] (http://www.youtube.com/watch?v=nvUGXjGrhg4)
 
 Clients

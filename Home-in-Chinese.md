@@ -70,6 +70,7 @@
 版本发布说明
 ------------------
 
+* [pomelo 0.7版新特性](https://github.com/NetEase/pomelo/wiki/pomelo-0.7%E7%89%88%E6%96%B0%E7%89%B9%E6%80%A7)
 * [pomelo 0.6版新特性](https://github.com/NetEase/pomelo/wiki/pomelo-0.6%E7%89%88%E6%96%B0%E7%89%B9%E6%80%A7)
 * [pomelo 0.5版新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.5%E6%96%B0%E7%89%B9%E6%80%A7)
 * [pomelo 0.4版新特性](https://github.com/NetEase/pomelo/wiki/Pomelo-0.4%E6%96%B0%E7%89%B9%E6%80%A7)
