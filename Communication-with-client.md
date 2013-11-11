@@ -37,7 +37,7 @@ When a client connects to a frontend server, it will trigger connector's connect
 * Frontend server will calls the send method of  connector to send message or response to clients. The responses are produced by its own handling or an RPC returning from a backend server. Send method call does not send a message through the socket directly to client, but schedule the sending task to pushscheduler component, pushscheduler component will do the last step to send message to clients based on its scheduling policy. Pomelo provids two scheduling policy, direct and buffered. direct policy means the message is immediately sent to the client, buffered policy means it will buffer the sending task and flush timely to save resource. Direct policy is default, if you want to use the buffered policy, you can enable it by:
 
 ```javascript
-    app.set ('schedulerConfig', {scheduler: pomelo.schedulers.buffer, flushInterval: 20});
+    app.set ('pushSchedulerConfig', {scheduler: pomelo.pushSchedulers.buffer, flushInterval: 20});
 ```
 Here, flushInterval is flushing cycle, you can also customize your own policy to meet your special demands and configure it into applications.
 

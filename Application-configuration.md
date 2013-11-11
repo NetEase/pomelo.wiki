@@ -142,7 +142,7 @@ app.set('service', service, true);
 var service = app.service;
 ```
 
-In pomelo framework, developers can set options for builtin components of pomelo by app.set. Also, the builtin service such as localSessionService, channelService provided by pomelo framework can be obtained by app.get, example code is presented as follows:
+In pomelo framework, developers can set options for builtin components of pomelo by app.set. Also, the builtin service such as backendSessionService, channelService provided by pomelo framework can be obtained by app.get, example code is presented as follows:
 
 ```javascript
 
@@ -150,7 +150,7 @@ app.set ('connectorConfig', {
   // ...
 }); // set options for connector component
 
-var frontendSessionService = app.get ('frontendSessionService'); // get localSessionService instance
+var backendSessionService = app.get ('backendSessionService'); // get backendSessionService instance
 ```
 
 Developers can also set some customized variables into app, and access them anywhere by app.get.

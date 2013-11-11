@@ -26,7 +26,7 @@ app.start();
 在app.js中调用app.start()方法后，application对象首先会通过loadDefaultComponents方法加载默认的组件。
 
 ## 组件加载
-在加载组件时，系统会根据application对象中服务器的信息，针对不同的服务器加载不同的组件，从而使得不同服务器进程对外提供不同个服务。对于master服务器，主要加载的组件是master组件。Master组件主要负责根据根据servers.json文件中的配置信息和启动参数去启动其他服务器。对于其它服务器默认加载proxy、channel、sync、localSession和server组件，特定的服务器还需要加载特定的组件，例如前端服务器会加载统计客户端连接数量的connection组件。具体组件的说明如下：
+在加载组件时，系统会根据application对象中服务器的信息，针对不同的服务器加载不同的组件，从而使得不同服务器进程对外提供不同个服务。对于master服务器，主要加载的组件是master组件。Master组件主要负责根据根据servers.json文件中的配置信息和启动参数去启动其他服务器。对于其它服务器默认加载proxy、channel、sync、backendSession和server组件，特定的服务器还需要加载特定的组件，例如前端服务器会加载统计客户端连接数量的connection组件。具体组件的说明如下：
 
 * master： master组件主要负责启动master服务器。
 * monitor： monitor组件主要负责启动各个服务器的monitor服务，该服务负责收集服务器的信息并定期向master进行消息推送，保持master与各个服务器的心跳连接。
@@ -38,7 +38,7 @@ app.start();
 * connection: connection组件主要负责启动用户连接信息的统计服务。
 * channel: channel组件主要负责启动channelService服务，该服务主要提供channel相关的功能包括创建channel，通过channel进行消息推送等。
 * session: session组件主要负责启动sessionService服务，该服务主要用来对前端服务器的用户session进行统一管理。
-* localSession: localSession组件主要负责启动localSession服务，该服务主要负责维护服务器本地session并与前端服务器进行交互。
+* backendSession: backendSession组件主要负责启动backendSession服务，该服务主要负责维护服务器本地session并与前端服务器进行交互。
 * dictionary: dictionary组件主要负责生成handler的字典。
 * protobuf: protobuf组件主要负责解析服务端和客户端的proto buffer的定义，从而对客户端和服务端的通信内容进行压缩。
 

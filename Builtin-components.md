@@ -74,15 +74,15 @@ The functionality of pushscheduler component is relatively simple components, it
 
 **Configuration Options** :
 
-    - scheduler: scheduling policy, the default is to directly send to clients, user can implement their own scheduling policy.
+    - scheduler: scheduling strategy, the default is to directly send to clients, user can implement their own scheduling strategy.
 
-Configure scheduler component by:
+Configure pushScheduler component by:
 
-    app.set ('schedulerConfig', opts);
+    app.set ('pushSchedulerConfig', opts);
 
 If you want to enable buffered scheduler, you can do this by:
 
-    app.set('schedulerConfig', {scheduler: pomelo.schedulers.buffer, flushInterval: 20});
+    app.set('pushSchedulerConfig', {scheduler: pomelo.pushSchedulers.buffer, flushInterval: 20});
 
 Here, flushInterval is refresh cycle, default is 20 milliseconds.
 
