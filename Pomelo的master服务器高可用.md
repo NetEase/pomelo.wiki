@@ -30,7 +30,7 @@ $ zkServer.sh start
 
 * 在文件`lordofpomelo/game-server/app.js`中添加`master高可用`相关代码:
 
-```
+```javascript
 ...
 var masterhaPlugin = require('pomelo-masterha-plugin');
 ...
