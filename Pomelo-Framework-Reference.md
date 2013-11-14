@@ -137,11 +137,11 @@ All parameters are the same with above.
 
 ###Session
 
-Session is a object with key/value pairs to keep the player status, eg: current player id. There are two kinds of session in Pomelo: global session and local session.
+Session is a object with key/value pairs to keep the player status, eg: current player id. There are two kinds of session in Pomelo: internal session and backendSession.
 
-Global session is generated and located in the frontend server which the client connects with directly. It is the global place to storage the player informations. It would clone a copy and forward to the backend server attached with the client message. Then the backend server would get a session copy which known as local session.
+Internal session is generated and located in the frontend server which the client connects with directly. It is the place to storage the player informations. It would clone a copy and forward to the backend server attached with the client message. Then the backend server would get a session copy which known as backendSession.
 
-Local session should be a read-only object and is a local read/write object at lease. The modification on local session would not influence the global one. Anyone who want to sync the local session with global session has to call the push methods of local session. More details reference the [API DOC](http://pomelo.netease.com/api.html) LocalSessionService.
+BackendSession should be a read-only object and is a local read/write object at lease. The modification on backendSession would not influence the global one. Anyone who want to sync the backendSession with internal session has to call the push methods of backendSession. More details reference the [API DOC](http://pomelo.netease.com/api.html) backendSessionService.
 
 #Channel and broadcast
 

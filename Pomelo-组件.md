@@ -79,9 +79,9 @@ app.set('dictionaryConfig', {
 });
 ```
 
-###localSession
+###backendSession
 
-无配置项。提供localSession相关服务的组件。加载该组件后，会在app上下文中加入`localSessionService`，可以通过`app.get('localSessionService')`获取。`localSessionService`相关的接口信息请参考[Pomelo API](http://pomelo.netease.com/api.html)。
+无配置项。提供BackendSession相关服务的组件。加载该组件后，会在app上下文中加入`backendSessionService`，可以通过`app.get('backendSessionService')`获取。`backendSessionService`相关的接口信息请参考[Pomelo API](http://pomelo.netease.com/api.html)。
 
 ###master
 

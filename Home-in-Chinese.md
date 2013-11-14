@@ -34,7 +34,7 @@
   -  [框架驱动](框架驱动 "框架驱动")
   -  [master组件、monitor组件与服务器管理框架](服务器管理框架 "服务器管理")
   -  [server、connector等组件与客户端通信](与客户端通信 "客户端连接管理")
-  -  [channel组件、localSession组件与后端服务器](后端服务器 "后端服务器")
+  -  [channel组件、backendSession组件与后端服务器](后端服务器 "后端服务器")
   -  [proxy组件、remote组件与rpc调用原理](rpc调用原理 "rpc调用")
   -  [dictionary组件、protobuf组件与消息压缩](消息压缩  "dict与route压缩")
 * [pomelo日志管理](pomelo日志管理 "pomelo日志")

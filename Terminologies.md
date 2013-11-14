@@ -72,7 +72,7 @@ Therefore, in the frontend server, we introduce the FrondendSession, which can b
 
 The following is FrontendSession's function:
 
-* Settings can be set by FrontendSession, and the values of settings in FrontendSession can be synchronized to the real session by invoking the push method of MockLocalSession;
+* Settings can be set by FrontendSession, and the values of settings in FrontendSession can be synchronized to the real session by invoking the push method of FrontendSession. 
 * You can bind uid to the session by invoking the bind method of FrontendSession;
 * Of course, the read-only fields in session can also be accessed via FrontendSession, but it can not send the changes to the original session.
 
