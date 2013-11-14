@@ -45,6 +45,7 @@
 * [pomelo客户端开发](pomelo客户端开发 "pomelo客户端应用")
 * [pomelo性能分析](Pomelo-性能测试 "pomelo性能分析")
 * [Pomelo的分布式部署方法(以LordOfPomelo为例)](Pomelo的分布式部署方法)
+* [Pomelo的master服务器高可用(以LordOfPomelo为例)](Pomelo的master服务器高可用)
 * 工具和库的使用
   -  [pomelo命令行工具](pomelo命令行工具使用 "pomelo命令行使用")
   -  [pomelo-cli](pomelo-cli使用 "pomelo-cli使用")
