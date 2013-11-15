@@ -21,8 +21,8 @@ LordOfPomelo采用了基于分区的场景管理, 一张地图表示一个游戏
 如图所示, game-server中的服务器也分为两类: frontend server和backend server, frontend server是一组websocket服务器集群, 用来处理与websoket客户端之间消息通讯, 负责消息的转发, 过滤, 以及消息广播等功能. backend server则主要用来处理游戏逻辑, 包括各种不同类型的游戏逻辑服务器. 其中, 场景服务器是最重要的游戏服务器, 主要负责游戏场景管理, 游戏数据的更新和保存, 客户端请求的处理, 以及怪物和NPC行为的驱动等. 这些功能是通过与其他服务器的协同工作来实现的. 同时, 场景服务器也采取了可扩展的形式, 每个场景对应一个独立的场景服务器. 可以通过增加游戏场景来分散单个服务器的压力, 提高整体负载. 
 
 ##LordOfPomelo分析
-* [LordOfPomelo服务器介绍](wiki/LordOfPomelo-服务器介绍)
+* [LordOfPomelo服务器介绍](LordOfPomelo-服务器介绍)
 * [LordOfPomelo中的数据压缩](https://github.com/NetEase/pomelo/wiki/Pomelo-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9%E5%8D%8F%E8%AE%AE)
-* [LordOfPomelo代码组织](wiki/LordOfPomelo-代码组织)
-* [LordOfPomelo启动流程](wiki/LordOfPomelo-启动流程)
+* [LordOfPomelo代码组织](LordOfPomelo-代码组织)
+* [LordOfPomelo启动流程](LordOfPomelo-启动流程)
 
