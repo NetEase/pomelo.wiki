@@ -69,6 +69,8 @@ pomelo masterha /config/masterha.json
 
 * 使用`$ pomelo-cli -P 3007`和`monitor@pomelo : all>show servers`来查看`master`服务器状态, 可以看到当前主`master`服务器的相关信息, 如`master-server-1    master     127.0.0.1 3007 4421 21.18       34.53`. 并且, 此时其它服务进程不受任何应用, 用户仍然可以正常进行游戏.
 
+* 这时可以在目录`lordofpomelo/game-server`下使用`pomelo stop -P 3007`来关闭`game-server`服务器集群.
+
 #### 5. 说明
 
 * 具体代码可以参考[lordofpomelo](https://github.com/NetEase/lordofpomelo)的`master`分支.
