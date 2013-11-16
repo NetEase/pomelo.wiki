@@ -4,20 +4,23 @@ Pomelo는 게임서버 프레임워크이다. 싱글-프로세스 게임서버 �
 
 Also, the powerful scalability and flexibility of pomelo makes pomelo can be used as a general-purpose distributed real-time application development framework. It is more scalable and adaptable than the existing real-time application framework. Pomelo supports all major platform clients and provides client SDKs, it makes the development of client become very friendly.
 
-또한, 포멜로의 강력한 확장 성 및 유연성을 포멜로는 범용 분산 실시간 응용 프로그램 개발 프레임 워크로 사용할 수 있습니다. 그것은 기존의 실시간 응용 프로그램 프레임 워크보다 더 확장하고 적응할 수있다. 포멜로는 모든 주요 플랫폼 클라이언트를 지원하고 클라이언트 SDK를 제공, 그것은 클라이언트의 개발은 매우 친절하게 만든다.
+또한, 포멜로는 강력한 확장성 및 유연성은 포멜로를 범용 분산적인 실시간 응용 프로그램 개발 프레임워크로 사용할 수 있게 한다. 그것은 기존의 실시간 어플리케이션 프레임워크보다 더 확장하고 적응할 수 있다. Pomelo는 모든 주요 플랫폼 클라이언트와 클라이언트 SDK를 제공 한다. 이것은 클라이언트 개발을 매우 편리하게 만든다.
 
 
-
-Composition of Pomelo 
+Composition of Pomelo Pomelo의 구성
 ===================
 Pomelo is a combination of a number of parts, every part is loosely coupled to each other, it includes:
+Pomelo는 다수의 파트로 조합되어 있다. 모든 파트는 각각 loosely coupled로 연결되어 있다. 이것은 포함한다:
 
-* #### Framework
+* #### Framework 프레임워크
 Framework is the core of pomelo.
+프레임워크는 pomelo의 코어이다.
 
-* #### Libraries
+* #### Libraries 라이브러리
 
 Pomelo provides a lot of libraries, some of them are perfectly related with game logic, such as AI, AOI, path-finding, etc.; but some have nothing to do with game logic but are general functionalities to application, such as timing task execution, data synchronization, etc.
+
+Pomelo는 많은 라이브러리를 제공한다. 그것중 몇가지는 게임로직과 완벽하게 관련되어있다. 예를들어 AI, AOI, path-finding, 등등이 있다.; 그러나 일부는 게임 로직과 관련이 없지만, 그것들은 어플레이케이션에 이용된다. 예를들어  timeing task execution, 데이터 동기화 등이 있다.
 
 * #### Tools
 Pomelo provides a lot of tools, including server management & control tool, command-line tool, stress testing tool, etc.
