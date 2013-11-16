@@ -20,18 +20,25 @@ Framework is the core of pomelo.
 
 Pomelo provides a lot of libraries, some of them are perfectly related with game logic, such as AI, AOI, path-finding, etc.; but some have nothing to do with game logic but are general functionalities to application, such as timing task execution, data synchronization, etc.
 
-Pomelo는 많은 라이브러리를 제공한다. 그것중 몇가지는 게임로직과 완벽하게 관련되어있다. 예를들어 AI, AOI, path-finding, 등등이 있다.; 그러나 일부는 게임 로직과 관련이 없지만, 그것들은 어플레이케이션에 이용된다. 예를들어  timeing task execution, 데이터 동기화 등이 있다.
+Pomelo는 많은 라이브러리를 제공한다. 그것중 몇가지는 게임로직과 완벽하게 관련되어있다. 예를들어 AI, AOI, path-finding, 등등이 있다.; 그러나 일부는 게임 로직과 관련이 없지만, 그것들은 일반기능으로 어플레이케이션에 이용된다. 예를들어  timeing task execution, 데이터 동기화 등이 있다.
 
-* #### Tools
+* #### Tools 툴
 Pomelo provides a lot of tools, including server management & control tool, command-line tool, stress testing tool, etc.
 
-* #### Client SDK 
+Pomelo는 서버 관리 도구, command-line 툴, stress 테스트 툴 등과 같은 많은 툴을 제공한다.
+
+* #### Client SDK 클라이언트 SDK
 Pomelo provides client SDK for various platforms, including js, C, C#, Android, iOS, Unity3D, etc., which covers all the major platforms now. As communication protocol of pomelo is open and customizable, developers can easily customize their own communication protocol to support special platforms.So, pomelo can supports the client on any platforms.
 
-* #### Demo
+Pomelo는 현재 모든주요 플랫폼을 커버하는 js, C, C#, Android, iOS, Unity3D 등과 같은 다양한 플랫폼을 위한 클라이언트 SDK를 제공한다. Pomelo의 통신 프로토콜은 열려있고 사용자 정의할 수 있기 때문에, 개발자들은 특별한 플랫폼을 제공하기 위해 그들의 통신 프로토콜을 사용자 정의 할수 있다. 그래서, Pomelo는 클라이언트를 어떤 플랫폼에도 제공할 수 있다.
+
+* #### Demo 데모
 A framework requires powerful demos to show its features and demonstrate how to use it to developers. Pomelo offers a chat demo that can run on all the major platforms, "treasures" that is simple game demo and its client is HTML5-based. Pomelo also provides a big HTML5-based MMO game demo [Lordofpomelo] (http://pomelo.netease.com/lordofpomelo/ "Lordofpomelo") ([source code] (https://github.com/NetEase/lordofpomelo "Lordofpomelo source")) .
 
-Why Pomelo?
+프레임워크는 그것들의 특징을 보여주고, 개발자들에게 그것을 어떻게 사용하는지 설명하기위해 파워풀한 데모를 필요로한다. Pomelo는 모든 주요 플랫폼에서 실행할 수 있는 chat 데모를 제공한다. "treasures"라는 간단한 게임 데모는 클라이언트가 HTML5로 바탕으로 되어있다. Pomelo는 강력한 HTML5를 바탕으로 된 MMO 게임 데모 [Lordofpomelo]를 제공한다.
+(http://pomelo.netease.com/lordofpomelo/ "Lordofpomelo") ([source code] (https://github.com/NetEase/lordofpomelo "Lordofpomelo source")) .
+
+Why Pomelo? 왜 Pomelo 인가?
 ==================
 
 The development of high concurrency and high real-time game server is a complex task. As web application, a powerful framework for game server can reduce developmental complexity greatly. Unfortunately, There is no  suitable open source solutions in the field of game server development now. Given this situation, pomelo aims to create a completely open-source, high-performance, high-concurrency game server framework. The advantages of pomelo are presented as follows:
