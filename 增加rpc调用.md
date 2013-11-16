@@ -47,7 +47,7 @@ app.rpc.time.timeRemote.getCurrentTime(routeParam, arg1, arg2,  function(hour, m
 // app.js
 var router = function(routeParam, msg, context, cb) {
   var timeServers = app.getServersByType('time');
-  var id = timeServers[routeParam % timeServers.length];
+  var id = timeServers[routeParam % timeServers.length].id;
   cb(null, id);
 }
 
