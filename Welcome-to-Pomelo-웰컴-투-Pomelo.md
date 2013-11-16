@@ -1,8 +1,12 @@
 Pomelo is a game server framework. Comparing to a single-process game server framework, pomelo is a fast, scalable , distributed game server framework for Node.js, and it is easy to use. It provides the core development framework and a series of related tools and libraries that can help developers to eliminate boring duplicate work for some common underlying logic. Based on pomelo, developers don't need to "re-invent the wheel", so they can focus more on game-specific logic, and it will also improve developmental efficiency observably. 
 
-Pomelo는 게임서버 프레임워크이다. 싱글-프로세스 게임서버 프레임워크와 비교할 때, pomelo는 Node.js를 위한 매우 빠르고, 확장성이 있는 분산처리 게임서버 프레임워크이다, 그리고 매우 사용하기 쉽다. pomelo는 핵심 개발 프레임워크와 관련된 일련의  툴과 라이브러리르 제공한다. 이를 통해 개발을 하며 생기는 중복 작업을 근본적으로 없앨 수 있다.
+Pomelo는 게임서버 프레임워크이다. 싱글-프로세스 게임서버 프레임워크와 비교할 때, pomelo는 Node.js를 위한 매우 빠르고, 확장성이 있는 분산처리 게임서버 프레임워크이다, 그리고 매우 사용하기 쉽다. pomelo는 핵심 개발 프레임워크와 관련된 일련의  툴과 라이브러리르 제공한다. 이를 통해 개발을 하며 생기는 중복 작업을 근본적으로 없앨 수 있다. pomelo로 개발을 하면, 개발자들은 쓸데없이 시간을 낭비할 필요가 없다. 그래서 게임 로직에 더욱 집중을 할수 있고, 개발상 능률을 눈에뛰게 올릴 수 있다.
 
 Also, the powerful scalability and flexibility of pomelo makes pomelo can be used as a general-purpose distributed real-time application development framework. It is more scalable and adaptable than the existing real-time application framework. Pomelo supports all major platform clients and provides client SDKs, it makes the development of client become very friendly.
+
+또한, 포멜로의 강력한 확장 성 및 유연성을 포멜로는 범용 분산 실시간 응용 프로그램 개발 프레임 워크로 사용할 수 있습니다. 그것은 기존의 실시간 응용 프로그램 프레임 워크보다 더 확장하고 적응할 수있다. 포멜로는 모든 주요 플랫폼 클라이언트를 지원하고 클라이언트 SDK를 제공, 그것은 클라이언트의 개발은 매우 친절하게 만든다.
+
+
 
 Composition of Pomelo 
 ===================
