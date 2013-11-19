@@ -1,5 +1,3 @@
-# Distributed deployment of Pomelo (take LordOfPomelo as an example)
-
 ### Methods and steps of the distributed deployment 
 #### 1. Build and configure the system and application software environment 
 All machines which are participanting in the distributed deployment:
