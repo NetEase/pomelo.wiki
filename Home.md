@@ -50,6 +50,8 @@ User Guide
 * [Plugin] (wiki/plugin)
 * [Client Development] (wiki/Client-Development "Client-Development")
 * [Performance] (wiki/Pomelo-performance "pomelo performance")
+* [Distributed deployment] (wiki/Distributed-deployment-of-pomelo "distributed deployment of pomelo")
+
 * Tools & Libraries 
   - [Pomelo command line tool] (wiki/Pomelo-command-line-tool "Pomelo-command-line-tool")
   - [Pomelo-cli] (wiki/Pomelo-cli-Usage "Pomelo-cli-Usage")
