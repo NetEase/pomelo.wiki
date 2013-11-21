@@ -13,6 +13,8 @@ Prerequisites
     - [Python] (http://python.org/) (2.5 <version <3.0).
     - VC++ compiler, included in the [Visual Studio 2010] (http://msdn.microsoft.com/en-us/vstudio/hh388567)(VC++ 2010 Express also be ok).
 
+* for `Mac`, you should install [Xcode Command Line Tools](https://developer.apple.com/downloads/index.action?q=xcode)or full [Xcode] (https://developer.apple.com/xcode/) and `make` firstly.
+
 
 Installation 
 ================
