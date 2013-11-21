@@ -13,7 +13,7 @@ pomelo是基于Node.js的，目前pomelo已经完全支持Windows、Linux、Mac�
      - [python](http://python.org/)(2.5<version<3.0)。
      - VC++ 编译器，包含在[Visual Studio 2010](http://msdn.microsoft.com/en-us/vstudio/hh388567)中（VC++ 2010 Express亦可）。
 
-* 如果你使用的是`Mac OS X`系统, 则需要安装[Xcode Command Line Tools](https://developer.apple.com/downloads/index.action?q=xcode)或者[Xcode](https://developer.apple.com/xcode/)的完整包.
+* 如果你使用的是`Mac OS X`系统, 则需要安装[Xcode Command Line Tools](https://developer.apple.com/downloads/index.action?q=xcode)或者[Xcode](https://developer.apple.com/xcode/)的完整包以及make工具.
 
 
 安装pomelo
