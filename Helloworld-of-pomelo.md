@@ -69,7 +69,7 @@ Start game-server server by:
 
 Start web-server server by:
 
-    $ cd game-server
+    $ cd web-server
     $ node app
 
 There may be port conflict that leads to fail during startup, if so, just modifying the server's port configuration will work. If all the above are ok and log printed shows that the servers are started sucessfully, then we can test our HelloWorld project.
