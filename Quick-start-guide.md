@@ -23,7 +23,7 @@ Minimum requirements for installing Pomelo on windows:
 
 Then install the Pomelo command line utility.
 ```bash
-> npm install pomelo -g
+> npm install pomelo-cli -g
 ```
 
 
