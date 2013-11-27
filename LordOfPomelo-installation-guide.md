@@ -1,7 +1,8 @@
 # Runtime Environment 
 * [nodejs](http://nodejs.org/) 
 * Windows, Linux, or MacOS
-* MySql database 
+* MySql database
+* install sysstat
  
 # LordOfPomelo installation 
  
