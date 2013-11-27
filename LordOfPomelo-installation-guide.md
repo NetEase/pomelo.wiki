@@ -1,8 +1,7 @@
 # Runtime Environment 
-* [nodejs](http://nodejs.org/) 
+* [node.js](http://nodejs.org/) 
 * Windows, Linux, or MacOS
-* MySql database
-* install sysstat
+* MySQL database
  
 # LordOfPomelo installation 
  
@@ -16,9 +15,10 @@ Enter the directory:
 `cd lordofpomelo`
  
 Install dependencies :
-`sh npm-install.sh`(Windows: `npm-install.bat`)
+* apt-get install sysstat
+* `sh npm-install.sh`(Windows: `npm-install.bat`)
  
-# Create MySql database
+# MySQL database creation and data import
  
 ## Create the database 
 sql file path: ./game-server/config/schema/Pomelo.sql
@@ -34,6 +34,9 @@ sql file path: ./game-server/config/schema/Pomelo.sql
 * Import sql file: 
 `mysql> source ./game-server/config/schema/Pomelo.sql;`
  
+This can also be done in one bash command, like:
+`mysql -u root -p -Bse "create database Pomelo;use Pomelo;source ./lordofpomelo/game-server/config/schema/Pomelo.sql;"`
+
 ## Modify the database configuration
 The database configuration file is "./shared/config/mysql.json"
 ```json
@@ -55,26 +58,28 @@ The database configuration file is "./shared/config/mysql.json"
 }
 ```
  
-Change the "development" environment database configuration to the actual configuration.
+Change the "development" environment database configuration to the actual configuration. This normally means enter the user/password combination.
  
 # Run the game
 Start the game-server and web-server separately.
-game-server's startup method:
+Game-server's startup method:
  
 * `pomelo start` (pomelo installation [pomelo quick start guide](https://github.com/NetEase/pomelo/wiki/Quick-start-guide)) Note: If pomelo processes don't exit completely, you can use `pomelo kill - force` to end all node processes.
  
-web-server's startup method:
+Web-server's startup method:
  
 * `cd web-server && node app`
  
 # Visit the game
 You can run servers locally, visit http://localhost:3001 or http://127.0.0.1:3001 directly in the browser.
  
-Browser must support websocket. We recommend chrome.
+Your browser must support websocket. We recommend Chrome.
  
 # Related problem solution
 1. Port conflicts 
- 
+
+Open the ports 3000-3100.
+
 Modify the server configuration file "./game-server/config/servers.json", reads as follows: 
 ```json
 {
@@ -113,7 +118,7 @@ Modify the server configuration file "./game-server/config/servers.json", reads 
 }
 ```
  
-The configuration file defines various servers' configuration information in development and production environments, including the server type, address and port number, etc. The parameters of the production environment has the similar structure as development environment. When the "frontend" parameter is "true", it means that this is a front-end server. You can modify the corresponding port number when it conflicts with others. 
+The configuration file defines various servers' configuration information in development and production environments, including the server type, address and port number, etc. The parameters of the production environment has a similar structure as the development environment. When the "frontend" parameter is "true", it means that this is a front-end server. You can modify the corresponding port number when it conflicts with others. 
  
 You can modify the file "./web-server/public/js/config/config.js" either, reads as follows: 
 ```json
@@ -147,4 +152,4 @@ This is database configuration information. After the installation of LordOfPome
 This is a configuration file with the client images and other static resources and HTTP access address. 
  
 # Login problem description
-LordOfPomelo provides a new user registration and using github, google, facebook, twitter and weibo in the authorized manner to login. When using github or other authorized manner to login, you need to authenticate themselves through OAuth authorization, then modify corresponding information in the configuration file(./web-server/config/oauth.json).
+LordOfPomelo provides a 'new user' registration and is using either local login, or github, google, facebook, twitter and weibo in the authorized manner to login. When using authorized services to login, you need to modify the corresponding OAuth credentials in the configuration file (./web-server/config/oauth.json).
