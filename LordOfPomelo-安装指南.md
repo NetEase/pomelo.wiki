@@ -39,8 +39,6 @@ sql文件路径：./game-server/config/schema/Pomelo.sql
 * 导入sql文件:
 `mysql> source ./game-server/config/schema/Pomelo.sql`
 
-注: 命令`source .../Pomelo.sql`会将已存在的同名表`DROP`掉, 然后重新创建! 如果有需要请备份原数据库数据.
-
 ## 修改数据库配置
 数据库配置文件为./shared/config/mysql.json
 ```json
