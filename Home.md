@@ -70,7 +70,7 @@ Practices
   - [Lordofpomelo Server Introduction] (wiki/LordOfPomelo-server-introduction)
   - [Lordofpomelo Code Organization] (wiki/LordOfPomelo-code-organization)
   - [Lordofpomelo Starting Process] (wiki/LordOfPomelo-startup-Process)
-  - [Install lordofpomelo on amazon EC2) (wiki/LordofPomelo-install-amazon-ec2)
+  - [Install lordofpomelo on amazon EC2] (wiki/LordofPomelo-install-amazon-ec2)
   - [Lordofpomelo Snapshots] (http://pomelo.netease.com/demo.html)
   - [Play LordOfPomelo online](http://pomelo.netease.com/lordofpomelo/)
 
