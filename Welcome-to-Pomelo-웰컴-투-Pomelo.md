@@ -43,11 +43,17 @@ Why Pomelo? 왜 Pomelo 인가?
 
 The development of high concurrency and high real-time game server is a complex task. As web application, a powerful framework for game server can reduce developmental complexity greatly. Unfortunately, There is no  suitable open source solutions in the field of game server development now. Given this situation, pomelo aims to create a completely open-source, high-performance, high-concurrency game server framework. The advantages of pomelo are presented as follows:
 
-* #### High scalability
+높은 동시성 및 실시간 게임 서버 개발은 복잡한 작업이다. 웹 애플리케이션으로 게임 서버에 대한 강력한 프레임워크는 개발의 복잡성을 크게 줄일 수 있다. 불행히도 게임 서버 개발 분야에 적합한 오픈 소스 솔루션은 현재 없다. 이러한 상황을 감안할 때, Pomelo는 완전히 오픈 소스, 고성능, 동시성 게임 서버 프레임워크를 만드는 것을 목표로 하고 있다.
+
+* #### High scalability 높은 확장성
 Pomelo introduces a single-threaded multi-process architecture, it is very convenient to scale servers up or down through modifying the configuration file of servers easily without impacting the source code of application. Node.js's advantages on network io provides high scalability, too. 
 
-* #### Easy to Use
+Pomelo는 싱글 스레드로 멀티 프로세스 아키텍처를 제공하는데, 그것은 어플리케이션의 소스코드에 영향없이 configuration파일의 수정을 통해 쉽게 서버를 신축할수 있다. 네트워크 IO상의 Node.js의 장점 역시 높은 확장성을 제공한다. 
+
+* #### Easy to Use 사용하기 쉽다
 Pomelo is based on nodejs that is very lightweight. And its development model is similar to web application. It follows a principle "convention over configuration" to reduce configuration work, that makes the application be almost zero-configured. Its api design is also very simple and very easy to use, so development of game server based on pomelo will be very quick and easy;
+
+Pomelo는 node.js를 바탕으로 매우 lightweight 하다. 그리고 그것의 개발 모델은 웹 어플리케이션과 비슷하다. 그것은 거의 zero 구성 어플리케이션을 만드는 configuration 작업을 줄이기 위해 "convention over configuration"의 원칙을 따른다. 그것의 api 디자인 역시 매우 간단하고 사용하기 쉽다. 그래서 Pomelo을 바탕으로한 게임서버의 개발은 매우 빠르고 쉽다.
 
 * #### Loosely coupled and High-extensibility 
 Following micro module principle of node.js, pomelo itself is a small core, all the components, libraries, tools can be a npm module that can be used to extend the framework, and they are all loosely coupled to others. Any third-party can develop customized module according to their own demands, and integrate it into pomelo.
