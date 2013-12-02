@@ -26,14 +26,14 @@ When a client establishes a connection or send a request, connector component wi
 
 After finishing the handling of the request by server component, the response will be returned to the connector component and then connector component deliver it to clients. When responding to clients, there is a buffer approach used to increase bandwidth utilization, and this buffer approach depends on pushscheduler component, that means connector component will not deliver the responses to appropriate clients directly, instead, all the response will be delivered to pushscheduler component, and pushscheduler component will deliver the response to clients according to its scheduling policy, it may be bufferred and timely flush or on time.
 
-**Configuration Options** :
+**Configuration Options**:
 
-    - connector: the underlying transport connector used, default is sioconnector;
-    - useProtobuf: currently supported only if connector option set to use hybridconnector, default is false, set it to true will enable using protobuf to pack message ;
-    - useDict: currently supported only if connector option set to use hybridconnector, default is false, set to true will enable the dictionary-based routing message compression ;
-    - useCrypto: currently supported only if connector option set to use hybridconnector, default is false, set to true will enable digital signature functionality while communicating;
-    - encode/decode: message encoding and decoding methods, if not configured, it will use encode/decode the underlying connector provides.
-    - transports: currently supported only if connector option set to use sioconnector(socket.io), it can be websocket, xhr-polling and so on. With this option you can choose the desired mode.
+* connector: the underlying transport connector used, default is sioconnector;
+* useProtobuf: currently supported only if connector option set to use hybridconnector, default is false, set it to true will enable using protobuf to pack message ;
+* useDict: currently supported only if connector option set to use hybridconnector, default is false, set to true will enable the dictionary-based routing message compression ;
+* useCrypto: currently supported only if connector option set to use hybridconnector, default is false, set to true will enable digital signature functionality while communicating;
+* encode/decode: message encoding and decoding methods, if not configured, it will use encode/decode the underlying connector provides.
+* transports: currently supported only if connector option set to use sioconnector(socket.io), it can be websocket, xhr-polling and so on. With this option you can choose the desired mode.
 
 Configure connector component by:
 
@@ -45,7 +45,7 @@ Session component is related to connector component and it is only loaded by fro
 
 **Configuration Options**:
 
-    - singleSession: set to true will enable forbidden on multiple logins for a particular user simultaneously, default is false. 
+* singleSession: set to true will enable forbidden on multiple logins for a particular user simultaneously, default is false. 
 
 
 Configure session component by:
@@ -74,7 +74,7 @@ The functionality of pushscheduler component is relatively simple components, it
 
 **Configuration Options** :
 
-    - scheduler: scheduling strategy, the default is to directly send to clients, user can implement their own scheduling strategy.
+* scheduler: scheduling strategy, the default is to directly send to clients, user can implement their own scheduling strategy.
 
 Configure pushScheduler component by:
 
@@ -91,9 +91,9 @@ Here, flushInterval is refresh cycle, default is 20 milliseconds.
 Proxy component is a heavyweight component, it is loaded by all the servers except master server. Proxy component will scan specific application server directory, due to the dynamic nature of javascript language, the meta-information about remotes can easily be obtained, and then use them to generate stubs, put them under global context app. When RPC invoking, proxy component will check whether the invocation is valid using the stub information. Meanwhile, proxy will create a RpcClient while launching a RPC, it is responsible for communicating with the remote server, and get results from RPC invocation. The router configuration is required so there are more than one servers that provide same remote services.
 
 **Configuration Options** :
-    - bufferMsg, set to true will enable RPC invocation cache, that means it will not directly launch a RPC as long as a RPC invocation presented, default is false.
-    - interval, if bufferMsg is set to true, interval indicates flush cycle. Otherwise, it does nothing.
-    - mailBoxFactory, it is used to communicate between RPC invoker and invoked, it can be treated as underlying networking transport abstraction. Developers can customize their own mailBoxFactory, default is wsBoxFactory, which uses websocket as its transport. 
+* bufferMsg, set to true will enable RPC invocation cache, that means it will not directly launch a RPC as long as a RPC invocation presented, default is false.
+* interval, if bufferMsg is set to true, interval indicates flush cycle. Otherwise, it does nothing.
+* mailBoxFactory, it is used to communicate between RPC invoker and invoked, it can be treated as underlying networking transport abstraction. Developers can customize their own mailBoxFactory, default is wsBoxFactory, which uses websocket as its transport. 
 
 In addition, you can enable RPC invocation log by:
 
@@ -108,9 +108,9 @@ Configure proxy component by:
 Remote component is a component opposite to proxy component, it is loaded by all the servers except master server. It is used to provide RPC remote services. Remote component will load all remote handlers defined in current server, and listen on configured port, then wait for RPC invocation from RPC clients. When a invocation is accepted, it will dispatch the invocation to corresponding loaded remote hander based on information described inside the invocation, and then return result to RPC client. RPC remote-side also supports the filter on invocations, that is similar to request/response that server component does. 
 
 **Configuration Options** :
-    - BufferMsg, same as proxy component
-    - Interval, same as proxy component
-    - acceptorFactory, it is opposite to mailBoxFactory option for proxy component, it is also used to do networking commumication.
+* BufferMsg, same as proxy component
+* Interval, same as proxy component
+* acceptorFactory, it is opposite to mailBoxFactory option for proxy component, it is also used to do networking commumication.
 
 Same as proxy component, users can enable rpcDebugLog for remote component too.
 
@@ -122,8 +122,8 @@ Configure remote component by:
 
 Dictionary component is an optional component that is not loaded by default, it will be loaded only when connector component is configured to enable "useDict" option. This component will traverse all handler route strings that current server provides and routes strings from file config/dictionary.json that are used at client-side, and then assign each route to a unique small integer to compress route when encoding/decoding messages. Client will negotiate the dictionary during handshaking when establishing connection, and after that, it will use small integer rather than the original route string to communicate for information compression.
 
-***Configuration Options** :
-    - dict, the file that holds client route strings, default is config/dictionary.json.
+**Configuration Options** :
+* dict, the file that holds client route strings, default is config/dictionary.json.
 
 Configure dictionary component by:
 
@@ -140,7 +140,7 @@ Protobuf component is an optional component that is not loaded by default, it wi
 Channel component maintains the channel information that is loaded by all the servers except master server, it is a component wrapper for channelService, you can get channelService by "app.get ('channelService')" after loading channel component. Channel can be treated as a collection of users that have logined in, each user is corresponding to one or more sessions in frontend servers, developers can push message to a channel by channel component, which will push messages to all users contained by the channel. 
 
 **Configuration Options** :
-    - broadcastFilter, filter for broadcast. when broadcasting, it will filter the messages before sending messages to client in frontend servers. Its function signature is:
+* broadcastFilter, filter for broadcast. when broadcasting, it will filter the messages before sending messages to client in frontend servers. Its function signature is:
 
     broadcastFilter(session, msg, filterParam);
 
