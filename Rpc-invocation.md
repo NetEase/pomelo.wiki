@@ -49,7 +49,7 @@ When there are multiple time servers, we should configure the routing strategy f
 // app.js
 var router = function(routeParam, msg, context, cb) {
   var timeServers = app.getServersByType('time');
-  var id = timeServers[routeParam% timeServers.length];
+  var id = timeServers[routeParam% timeServers.length].id;
   cb(null, id);
 }
 
