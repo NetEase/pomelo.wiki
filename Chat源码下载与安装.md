@@ -180,6 +180,7 @@ ChatRemote.prototype.kick = function(uid, sid, name) {
   // ...
 };
 ```
+* **注意** 在实现具体的Handler的时候，最后需要调用next，其中next的签名为 next(err, resp).如果没有出现错误，那么err为空即可；如果不是request请求，而是notify的话，则一样需要调用next，此时resp参数是不需要的，一般情况下，如果没有错误的话，就直接使用``next(null)``即可。
 
 服务器配置信息在config目录下，现在我们只关注servers.json, master.json。master.json配置是master服务器的配置信息，包括地址端口号，servers.json配置具体的应用服务器信息。在配置文件中，分为development和production两种模式，表示开发模式和产品模式，我们在`pomelo start`后面可以加上这两个参数中的一个，如果不指定的话，默认使用development模式的配置信息。
 
