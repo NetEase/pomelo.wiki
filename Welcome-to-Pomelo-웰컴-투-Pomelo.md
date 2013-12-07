@@ -58,8 +58,14 @@ Pomelo는 node.js를 바탕으로 매우 lightweight 하다. 그리고 그것의
 * #### Loosely coupled and High-extensibility 
 Following micro module principle of node.js, pomelo itself is a small core, all the components, libraries, tools can be a npm module that can be used to extend the framework, and they are all loosely coupled to others. Any third-party can develop customized module according to their own demands, and integrate it into pomelo.
 
+느슨한 결합과 높은 확장성
+Node.js의 마이크로 단위의 원리에 따라, Pomelo 자체가 작은 코어, 모든 컴포넌트, 라이브러리, 도구가 NPM 모듈일 수 있으며 프레임워크를 확장하는데 사용될 수 있고, 그것들 모두 느슨한 결합으로 다른것들에 연결한다. third-party들은 그들의 요구에 따라 사용자정의 할 수 있고, Pomelo에 통합 할 수 있다.
+
 * #### Complete Demo and Documentation
 Pomelo provides all its documentation and a complete and powerful open source MMO game demo - [Lordofpomelo] (http://pomelo.netease.com/lordofpomelo/ "Lord of pomelo online") ([Source Code](https://github.com/NetEase/lordofpomelo "Lordofpomelo source " )), which is implemented by more than 10,000 lines source code written in javascript, so developers can always learn its design and development ideas from the demo.
+
+완료된 데모와 문서
+Pomelo는 그것들의 모든 문서와 10,000줄 이상의 자바스크립트 소스코드로 작성한 완성된 파워풀한 오픈 소스 MMO game 데모를 제공한다. - [Lordofpomelo] (http://pomelo.netease.com/lordofpomelo/ "Lord of pomelo online") ([Source Code](https://github.com/NetEase/lordofpomelo "Lordofpomelo source " )). 그래서 개발자는 언제나 그 데모로부터 디자인과 개발 아이디어를 배울 수 있다. 
 
 Pomelo Positioning
 =====================
@@ -69,3 +75,11 @@ Pomelo is a lightweight server framework, the most suitable fields of pomelo are
 It is not recommended to use pomelo when developing large-scale MMORPG game server, especially large-scale 3D games, the commercial engine such as Bigworld may be a better choice.
 
 Well, let's [Install pomelo] (Installation "pomelo Installation") and try it .
+
+Pomelo의 위치
+
+Pomelo는 가벼운 서버 프레임워크이다, Pomelo는 웹 게임, 소셜 게임, 모바일 게임 등을 개발하기 위한 최적의 서버사이드 어플리케이션이다. 개발자는 매우 적은코드로 작성된 높은 확장성과 높은 유연성을 달성할 수 있음을 발견할 것이다. 물론, Pomelo 역시 높은 리얼타임 웹 어플리케이션에 적합하고, 그것은 그 어플리케이션을 다른 프레임워크들 보다 좀더 확장성 있게 만든다.
+
+그것은 대규모 MMORPG 게임 서버, 특히 대규모 3D 게임을 개발할 때 포멜로를 사용하지 않는 것이 좋습니다, ​​같은 Bigworld 같은 상용 엔진은 더 나은 선택이 될 수 있습니다.
+
+음, 자  [Pomelo 설치] (Pomelo의 설치)와 시도 해봅시다.
