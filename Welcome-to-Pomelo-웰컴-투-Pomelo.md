@@ -67,7 +67,7 @@ Pomelo provides all its documentation and a complete and powerful open source MM
 완료된 데모와 문서
 Pomelo는 그것들의 모든 문서와 10,000줄 이상의 자바스크립트 소스코드로 작성한 완성된 파워풀한 오픈 소스 MMO game 데모를 제공한다. - [Lordofpomelo] (http://pomelo.netease.com/lordofpomelo/ "Lord of pomelo online") ([Source Code](https://github.com/NetEase/lordofpomelo "Lordofpomelo source " )). 그래서 개발자는 언제나 그 데모로부터 디자인과 개발 아이디어를 배울 수 있다. 
 
-Pomelo Positioning
+Pomelo Positioning Pomelo의 위치
 =====================
 
 Pomelo is a lightweight server framework, the most suitable fields of pomelo are the server-side application for web games, social games, mobile games, etc.. Developers will find that it is possible to achieve high-scalability and high-flexibility by only writing so little code. Of course, pomelo is also suitable to high real-time web applications, and it makes the application be more scalable than other frameworks.
@@ -75,8 +75,6 @@ Pomelo is a lightweight server framework, the most suitable fields of pomelo are
 It is not recommended to use pomelo when developing large-scale MMORPG game server, especially large-scale 3D games, the commercial engine such as Bigworld may be a better choice.
 
 Well, let's [Install pomelo] (Installation "pomelo Installation") and try it .
-
-Pomelo의 위치
 
 Pomelo는 가벼운 서버 프레임워크이다, Pomelo는 웹 게임, 소셜 게임, 모바일 게임 등을 개발하기 위한 최적의 서버사이드 어플리케이션이다. 개발자는 매우 적은코드로 작성된 높은 확장성과 높은 유연성을 달성할 수 있음을 발견할 것이다. 물론, Pomelo 역시 높은 리얼타임 웹 어플리케이션에 적합하고, 그것은 그 어플리케이션을 다른 프레임워크들 보다 좀더 확장성 있게 만든다.
 
