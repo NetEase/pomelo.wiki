@@ -1,14 +1,21 @@
 Let's start our pomelo tour with example "HelloWorld".
 
+우리의 "HelloWorld" 예제로 우리의 Pomelo여행을 해봅시다.
 
-New a Project
+
+New a Project 새로운 프로젝트
 ===========
 
 Use pomelo command line tool to create a project quickly, the command is shown as follows:
 
+Pomelo 커맨드 라인 툴을 사용하여 프로젝트를 빠르게 생성합니다, 다음과 같이 명령이 표시됩니다.
+
     $ pomelo init ./HelloWorld
 
 Or you can use the three commands below:
+
+또는 당신은 3개의 명령을 사용할 수 있습니다:jsdp
+ 
 
     $ mkdir HelloWorld
     $ cd HelloWorld
