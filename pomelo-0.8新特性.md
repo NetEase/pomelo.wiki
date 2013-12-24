@@ -1,5 +1,5 @@
 ## pomelo-cocos2d-jsb
-对 cocos2d-x javaScript binding 环境有了支持，开发者可以很方便的使用 javaScript 来完成前后端的开发，并发布到ios,android,web平台上  
+对 cocos2d-x javaScript binding 环境有了支持，开发者可以很方便的使用 javaScript 来完成前后端的开发，并发布到   ios,android,web平台上    
 详细请看 [pomelo-cocos2d-jsb](https://github.com/NetEase/pomelo-cocos2d-jsb)
 ## pomelo命令行重构
 
