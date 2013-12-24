@@ -144,21 +144,19 @@ app.configure('connector-1', function() {
 
 ## rpc调用方式改进
 
- 当进行rpc调用的时候，增加了跳过路由计算而直接将调用发送到一个具体的服务器或者广播到一类服务器的调用方式，代码实例如下：
+ 当进行rpc调用的时候，增加了跳过路由计算而直接将调用发送到一个具体的服务器或者广播到一类服务器的调用方式，代码示例如下：
 
 ```
 
 // route
+var routeParam = session;
+app.rpc.area.playerRemote.leaveTeam(routeParam, args..., cb);
 
-app.rpc.<ServerType>.<Remote>.<Method>(routeParam, args..., cb);
+// to specified server 'area-server-1'
+app.rpc.area.playerRemote.leaveTeam.toServer('area-server-1', args..., cb);
 
-// to specified server.
-
-app.rpc.<ServerType>.<Remote>.<Method>.toServer('server-id', args..., cb);
-
-// to all the servers whose type is <ServerType>
-
-app.rpc.<ServerType>.<Remote>.<Method>.toServer('*', args..., cb);
+// broadcast to all the area servers
+app.rpc.area.playerRemote.leaveTeam.toServer('*', args..., cb);
 
 ```
 
