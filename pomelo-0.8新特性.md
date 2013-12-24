@@ -17,7 +17,7 @@
     },
     {
       "type": "file",
-      "filename": "${opts:base}/logs/con-log-${opts:serverId}.log",
+      "filename": "\${opts:base}/logs/con-log-\${opts:serverId}.log",
       "pattern": "connector",
       "maxLogSize": 1048576,
       "layout": {
@@ -29,7 +29,7 @@
    
     {
       "type": "file",
-      "filename": "${opts:base}/logs/crash.log",
+      "filename": "\${opts:base}/logs/crash.log",
       "maxLogSize": 1048576,
       "layout": {
         "type": "basic"
@@ -153,7 +153,7 @@ var routeParam = session;
 app.rpc.area.playerRemote.leaveTeam(routeParam, args..., cb);
 
 // to specified server 'area-server-1'
-app.rpc.area.playerRemote.leaveTeam.toServer('area-server-1', args..., cb);
+app.rpc.area.playerRemote.leaveTeam.toServer('area-server\-1', args..., cb);
 
 // broadcast to all the area servers
 app.rpc.area.playerRemote.leaveTeam.toServer('*', args..., cb);
