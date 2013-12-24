@@ -65,7 +65,7 @@
 
 在Handler中，可以传入一个userOption参数，如下：
 
-```javascript
+```
 
 Handler.prototype.handle = function(msg, session, next) {
     // do handling
@@ -77,7 +77,7 @@ Handler.prototype.handle = function(msg, session, next) {
 
 对于push操作，示例如下:
 
-```javascript
+```
 
 var aChannel = channelService.getChannel('aChannel');
 // var userOptions = ...
@@ -91,7 +91,7 @@ aChannel.pushMessage(route, msg, userOptions, cb);
 在新版中，一个connector可以配置多个pushScheduler，并根据自定义规则selector来进行选择，response以及push新增加的可选参数userOptions可以用于selector的选择计算。下面的示例中就定义了三个不同的pushScheduler，并应用于不同的情况：
 
 
-```javascript
+```
 
 app.configure('connector-1', function() {
 
@@ -438,4 +438,4 @@ var npcTalkConf = app.get('dataService').get('npc_talk');
 
 上面代码中的`dir`即为需要监控的配置文件夹; `idx`为`所有`csv配置文件的主键列名(如:`team.csv`所示的`id`); `interval`为`fs.watchFile`函数测试其所监控文件改变的时间间隔, 单位为毫秒. 
 
-* 具体请参考[pomelo-data-plugin](https://github.com/palmtoy/pomelo-data-plugin)和[pomelo-data-plugin-demo](https://github.com/palmtoy/pomelo-data-plugin-demo)
+* 具体请参考[pomelo-data-plugin](https://github.com/NetEase/pomelo-data-plugin)和[pomelo-data-plugin-demo](https://github.com/NetEase/pomelo-data-plugin-demo)
