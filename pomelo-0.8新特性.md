@@ -91,6 +91,23 @@ aChannel.pushMessage(route, msg, userOptions, cb);
 
 对于broadcast操作，以前的版本已经支持了option配置，具体的配置项仅仅支持了binded和filterParam，新版本中对此进行了扩展，这两个选项继续有效，而且用户可以自定义更多新的选项，使用方式不变。
 
+对于errorHandler， 以前版本的errorHandler为：
+
+```
+var errorHandler = function (err, msg, resp, session, cb) {
+  // ...
+}
+```
+
+由于增加了userOption选项，故相应的errorHandler也多了一个参数，如下：
+
+```
+var errorHandler = function (err, msg, resp, session, opts, cb) {
+  // ...
+}
+```
+这个修改对以前的版本包持兼容。
+
 ### 多个pushScheduler的配置及选择
 在新版中，一个connector可以配置多个pushScheduler，并根据自定义规则selector来进行选择，response以及push新增加的可选参数userOptions可以用于selector的选择计算。下面的示例中就定义了三个不同的pushScheduler，并应用于不同的情况：
 
