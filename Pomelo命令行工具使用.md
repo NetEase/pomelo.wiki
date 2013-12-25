@@ -72,7 +72,7 @@ stop用来停止当前应用，优雅地关闭应用。和kill命令不同，这
     
      pomelo stop [-u,--username <username>] [-p,--password <password>]
                  [-h,--host <master-host>] [-P,--port <master-port>]
-		 [serverId ...]
+                 [serverId ...]
 
 * kill 
 
@@ -82,7 +82,7 @@ stop用来停止当前应用，优雅地关闭应用。和kill命令不同，这
 
      pomelo kill [-u,--username <username>] [-p,--password <password>]
                  [-h,--host <master-host>] [-P,--port <master-port>]
-		 [-f,--force]
+                 [-f,--force]
 
 * add
 
@@ -90,7 +90,7 @@ stop用来停止当前应用，优雅地关闭应用。和kill命令不同，这
 
      pomelo add [-u,--username <username>] [-p,--password <password>]
                 [-h,--host <master-host>] [-P,--port <master-port>]
-		[args ...]
+                [args ...]
 
 args参数是用来指定新增服务器的参数的，包括服务器类型，服务器id等， 支持一次增加一台或多台同类型的服务器，例子如下：
 
