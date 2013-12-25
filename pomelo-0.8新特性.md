@@ -106,7 +106,7 @@ var errorHandler = function (err, msg, resp, session, opts, cb) {
   // ...
 }
 ```
-这个修改对以前的版本包持兼容。
+这个修改对以前的版本包持兼容，建议使用新的函数签名。
 
 ### 多个pushScheduler的配置及选择
 在新版中，一个connector可以配置多个pushScheduler，并根据自定义规则selector来进行选择，response以及push新增加的可选参数userOptions可以用于selector的选择计算。下面的示例中就定义了三个不同的pushScheduler，并应用于不同的情况：
