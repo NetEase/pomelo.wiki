@@ -145,3 +145,8 @@ API参考
 * **cocos2dx**
 
   * c++: [NetEase / pomelo-cocos2dchat](https://github.com/NetEase/pomelo-cocos2dchat)
+
+成功案例
+--------------
+
+* [pomelo成功案例](https://github.com/NetEase/pomelo/wiki/Pomelo%E6%88%90%E5%8A%9F%E6%A1%88%E4%BE%8B)
