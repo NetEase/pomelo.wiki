@@ -136,3 +136,7 @@ Clients
 * **Cocos2dx**
 
    * C++: [NetEase / pomelo-cocos2dchat] (https://github.com/NetEase/pomelo-cocos2dchat)
+
+Successful cases
+--------------
+  * [pomelo successful cases](https://github.com/NetEase/pomelo/wiki/Pomelo%E6%88%90%E5%8A%9F%E6%A1%88%E4%BE%8B)
