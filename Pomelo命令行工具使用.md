@@ -72,7 +72,7 @@ stop用来停止当前应用，优雅地关闭应用。和kill命令不同，这
     
      pomelo stop [-u,--username <username>] [-p,--password <password>]
                  [-h,--host <master-host>] [-P,--port <master-port>]
-                 [<serverId>...]
+                 [<serverIds>...]
 
 * kill 
 
