@@ -122,9 +122,14 @@ View Server Status 서버 상태 보기
 
 You can use `pomelo list` to view the status of servers that have been started, as shown below:
 
+당신은 아래 그림과 같이, 시작된 서버 상태를 보기 위해 'pomelo list'를 사용할 수 있습니다.
+
 ![test](images/list_snapshot.png)
 
 The status of a server includes:
+
+서버의 상태는 다음을 포함한다:
+
 
 * serverId: identify the server, it's configured by user via servers.json.
 * serverType: serverType, it's configured by user via servers.json too.
@@ -132,10 +137,18 @@ The status of a server includes:
 * headUsed: The size of heap the server has been used(MB).
 * uptime: The running time of the server(minutes).
 
-Stop Project
+* serverId: 서버를 식별하고, 그것은 사용자의 servers.json에 의해 구성된다.
+* serverType: serverType, 이것 역시 사용자의 servers.json에 의해 구성된다.
+* pid: 서버의 프로세스 pid.
+* headUsed: 서버는 heap size를 사용한다.(단위: MB).
+* uptime: 서버의 실행시간(분).
+
+Stop Project 프로젝트 중지
 ==============
 
 You can stop the project by using the following two ways :
+
+당신은 다음과 같은 두 가지 방법을 이용하여 프로젝트를 중지 할 수 있다.
 
     $ cd game-server
     $ pomelo stop
@@ -145,9 +158,15 @@ or
 
 Where the `pomelo stop` is more elegant, while `pomelo kill` is relatively crude and low security. it can be used in development environment and if you use `pomelo kill` in production environment, you have to be very cautious.
 
+'pomelo kill'은 비교적 조잡하고 보안에 취약한 반면 'pomelo stop'은 좀 더 품격이 있다. 그것은 개발 환경에서 사용할 수 있으며 만약 당신이 제작 환경에서 'pomelo kill'을 사용할 경우 당신은 매우 신중해야한다.
+
 Then, stop the web-server, just using `Ctrl-C` is ok.
 
-Summary
+그런 다음, 웹 서버를 중지한다. 'Ctrl-C'만 클릭하면 된다.
+
+Summary 개요
 ==========
 
 Now, we have installed the pomelo and run the HelloWorld example successfully. Next, I suggest you look at a more detailed overview of pomelo. If you can not wait to write code, you can go to pomelo tutorial, where a chat application is illustrated and show you how to use the pomelo to develop a  practical application step by step.
+
+이제, 우리는 pomelo를 설치하고 HelloWorld example 실행하였습니다. 다음, 저는 당신에게 pomelo의 자세한 overview를 살필 것을 제안합니다. 만약 당신이 코드 작성을 기다릴 수 없을 경우, 당신은, 채팅 어플리케이션이 설명되어져 있고 단계별로 실제 어플리케이션을 개발하기 위해 pomelo를 어떻게 사용하는지 보여주는 pomelo 튜토리얼로 갈 수 있습니다.
