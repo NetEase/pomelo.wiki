@@ -120,3 +120,5 @@ To view the current version of pomelo:
 Help info:
     
     pomelo --help
+    pomelo add --help
+    pomelo kill --help
