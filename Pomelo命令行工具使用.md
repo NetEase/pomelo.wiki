@@ -39,7 +39,7 @@
 
 * start
 
-该命令需要在game-server目录下使用，用来启动Pomelo应用，命令格式如下:
+该命令用来启动Pomelo应用，命令格式如下:
 
     pomelo start [-e,--env <env>] [-d,--directory <code directory>]
                  [-D,--daemon]
