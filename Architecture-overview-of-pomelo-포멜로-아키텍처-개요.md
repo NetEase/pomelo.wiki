@@ -34,7 +34,7 @@ A scalable game server runtime architecture must be multi-process, single proces
 
 ### A typical multi-process MMO runtime is following:
 
-### 전형적인 멀티-프로세스 MMO 런타임 이렇습니다:
+### 전형적인 멀티-프로세스 MMO 런타임은 다음과 같습니다:
 
  ![runtime architecture of MMO](http://pomelo.netease.com/resource/documentImage/mmoArchitecture.png)
 
