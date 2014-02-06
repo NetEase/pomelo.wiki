@@ -12,7 +12,7 @@ What's Game Server
 
 People who have not worked on game server may think game server is very mysterious. But in fact it is not more complicated than the web server, it is nothing but provides services for the network requests from the clients. Essentially, it's just a socket server based on long connection. Of course, it demands more than web server on the aspect of logical complexity, message volume, real-time performance, etc. Now, we will introduce you some features of game server by making a contrast between web server and game server:
 
-게임 서버란 무엇인가?
+#게임 서버란 무엇인가?
 
 게임 서버를 개발하거나 운영해보지 못한 사람은 게임서버를 매우 신비롭게 생각한다. 그러나 실제로 웹 서버보다 복잡하지 않다. 단지 클라이언트의 네트워크 요청에 대한 서비스를 제공할뿐이다. 본질적으로 장기접속(long connection)기반 소켓 서버라는 것이다. 물론 로직의 복잡성, 메시지 볼륨, 실기간 성능 측면에서 웹 서버보다 더 많은 요구에 부합되여야 한다. 자 그럼 웹서버와 비교하면서 게임서버의 일부 기능을 보기로 하자:
 
