@@ -9,9 +9,11 @@ Initially, pomelo was designed for game server, but after completion of the desi
 처음 포멜로는 게임 서버를 위해 설계되었지만, 설계 및 개발의 종료 후, 그것이 포멜로는 범용 분산 실시간 애플리케이션 개발 프레임 워크 될 수 있다는 것을 발견 하였다. 여기서는의 요구를 분석하여 포멜로의 디자인 의욕을 설명하겠다 을 개발할 때 게임 서버 및 문제에 직면했다.
 
 What's Game Server
+
 People who have not worked on game server may think game server is very mysterious. But in fact it is not more complicated than the web server, it is nothing but provides services for the network requests from the clients. Essentially, it's just a socket server based on long connection. Of course, it demands more than web server on the aspect of logical complexity, message volume, real-time performance, etc. Now, we will introduce you some features of game server by making a contrast between web server and game server:
 
 게임 서버란 무엇인가?
+
 게임 서버를 개발하거나 운영해보지 못한 사람은 게임서버를 매우 신비롭게 생각한다. 그러나 실제로 웹 서버보다 복잡하지 않다. 단지 클라이언트의 네트워크 요청에 대한 서비스를 제공할뿐이다. 본질적으로 장기접속(long connection)기반 소켓 서버라는 것이다. 물론 로직의 복잡성, 메시지 볼륨, 실기간 성능 측면에서 웹 서버보다 더 많은 요구에 부합되여야 한다. 자 그럼 웹서버 비교하면서 게임서버의 일부 기능을 보기로 하자:
 
 
