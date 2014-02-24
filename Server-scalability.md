@@ -4,6 +4,8 @@ Multi-server version of the chat application is on the branch `multi-server`, yo
 
     $ git checkout multi-server
 
+The multi-server branch is (for some reason) located in cynron's chatofpomelo repository instead of NetEase's [Someone with more knowledge of both repositories please clarify and elaborate]. It may be located here: https://github.com/cynron/chatofpomelo-websocket/tree/multi-server
+
 Modifying Configuration 
 ======================
 
