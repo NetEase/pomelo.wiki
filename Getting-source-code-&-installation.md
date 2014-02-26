@@ -193,6 +193,17 @@ chatRemote.prototype.kick = function(uid, sid, name) {
 
 All the configuration information is in game-server/config directory. Here, we only concern on servers.json, master.json. master.js is used to configure the master server, including host and port, while servers.json is used to configure the application servers.
 
+### iOS development
+
+For iOS development, you need to use the chatofpomelo without the websocket:
+
+    $ git clone https://github.com/NetEase/chatofpomelo.git
+
+and this client will work with this server. It won't work with the chatofpomelo-websocket server.
+
+    $ git clone https://github.com/NetEase/chatofpomelo.git
+
+
 Summary
 ========
 
