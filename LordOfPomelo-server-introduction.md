@@ -30,7 +30,7 @@ Pathfinding service is one of the basic game server service. Player movement, mo
  
 Chat service is one of the basic services of online game. In LordOfPomelo, chat service is separated from area services. We start an independent chat server. Chat server maintains a list of all online users. Chat server communicates with connector-server by the list, so as to achieve instant communication between players. 
  
-### team server 
+### Team server 
  
 Team server is one of the back-end server cluster members. It is responsible for managing the whole life cycle of copies and team related operations globally. The specific reference [lordofpomelo 0.3 new features](https://github.com/NetEase/pomelo/wiki/lordofpomelo-0.3%E6%96%B0%E7%89%B9%E6%80%A7)
  
