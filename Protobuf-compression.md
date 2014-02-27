@@ -71,7 +71,7 @@ app.configure ('production|development', 'gate', function() {
   app.set ('connectorConfig', {
     connector: pomelo.connectors.hybridconnector,
     useDict: true,
-    useProtobuf: true / / enable useProtobuf
+    useProtobuf: true // enable useProtobuf
   });
 });
 
