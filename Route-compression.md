@@ -26,7 +26,7 @@ Now, we enable the route compression for our chat example. The sample code is sp
 
      $ git checkout dict-route
 
-First, extract all the route from client sideand list it in config/dictionary.json:
+First, extract all the route from client side and list it in config/dictionary.json:
 
 ```javascript
 
