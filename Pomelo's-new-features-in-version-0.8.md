@@ -120,8 +120,8 @@ In 0.8, a `connector` can be configured to use more than one pushScheduler, for 
 
 ```
 
-app.configure('connector-1', function() {
-  app.set('pushScheduler', {
+app.configure('development', 'connector', function() {
+  app.set('pushSchedulerConfig', {
     scheduler: [ 
       {
         id: 'direct',
