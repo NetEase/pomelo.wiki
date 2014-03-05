@@ -114,9 +114,9 @@ var errorHandler = function (err, msg, resp, session, opts, cb) {
 
 ```
 
-app.configure('connector-1', function() {
+app.configure('development', 'connector', function() {
 
-  app.set('pushScheduler', {
+  app.set('pushSchedulerConfig', {
 
     scheduler: [ 
       {
