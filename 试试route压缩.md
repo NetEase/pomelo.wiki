@@ -21,9 +21,9 @@ pomelo.request('chat.chatHandler.send',
 chat中使用
 ===========
 
-下面我们就将route压缩用到我们的chat示例中，具体的代码在分支`dict-route`中，使用下面命令切换分支：
+下面我们就将route压缩用到我们的chat示例中，具体的代码在分支`tutorial-dict`中，使用下面命令切换分支：
 
-    $ git checkout dict-route
+    $ git checkout tutorial-dict
 
 首先看看客户端有哪些路由信息，我们把它放到config/dictionary.json里:
 

@@ -13,9 +13,9 @@ To demonstrate how to customize and use admin module, we will implement a admin 
 Using in Chat
 =============
 
-The sample code is in the branch `add-admin-module`, use the following command to switch:
+The sample code is in the branch `tutorial-admin-module`, use the following command to switch:
 
-    $ git checkout add-admin-module
+    $ git checkout tutorial-admin-module
 
 * First, we create a file modules/timeReport.js in the game-server/app directory, in which defining monitorHandler, masterHandler and clientHandler(start ommited), the code is shown as follows:
 

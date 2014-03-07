@@ -13,9 +13,9 @@ master负责收集所有服务器的信息，下发对服务器的操作指令�
 chat中使用
 =============
 
-下面我们将给我们的聊天应用增加一个监控管理模块，具体的代码在分支`add-admin-module`上，使用如下命令切换分支：
+下面我们将给我们的聊天应用增加一个监控管理模块，具体的代码在分支`tutorial-admin-module`上，使用如下命令切换分支：
   
-    $ git checkout add-admin-module
+    $ git checkout tutorial-admin-module
 
 * 首先，我们在app目录下建立文件modules/timeReport.js, 在其中定义monitorHandler，masterHandler和clientHandler，代码如下：
 ```javascript

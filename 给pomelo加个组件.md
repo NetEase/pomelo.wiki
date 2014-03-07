@@ -3,9 +3,9 @@ pomelo的核心是由一系列松耦合的component组成，同时我们也可�
 chat中应用
 =============
 
-具体的代码在分支`add-component`上，使用如下命令切换分支：
+具体的代码在分支`tutorial-component`上，使用如下命令切换分支：
 
-    $ git checkout add-component
+    $ git checkout tutorial-component
 
 * 首先，在app下建立components/HelloWorld.js文件, 大致代码如下：
 

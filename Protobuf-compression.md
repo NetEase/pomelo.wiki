@@ -7,9 +7,9 @@
 Using in Chat
 ============
 
-Now, we will apply protobuf-based encoding/decoding to our example application chat. The code is in the branch `protobuf`, use the following command to switch:
+Now, we will apply protobuf-based encoding/decoding to our example application chat. The code is in the branch `tutorial-protobuf`, use the following command to switch:
 
-    $ git checkout protobuf
+    $ git checkout tutorial-protobuf
 
 * First, extract all the message types used in our chat appliction, including server-side's and client-side's, and write them to clientProtos.json and serverProtos.json, as below:
 

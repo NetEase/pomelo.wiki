@@ -5,9 +5,9 @@ In fact, there is already RPC invocations used in our chat application before, t
 Using in Chat
 ==============
 
-we will add our example chat an RPC invocation and a time server type, the code in the branch `add-rpc` , use the following command to switch:
+we will add our example chat an RPC invocation and a time server type, the code in the branch `tutorial-rpc` , use the following command to switch:
 
-     $ git checkout add-rpc
+     $ git checkout tutorial-rpc
 
 * First, we create a time server type, it has a service named timeHandler and the time method is getCurrentTime (arg1, arg2, cb), where arg1, arg2 has no actual meaning, just for demonstrating how to pass arguments while RPC invoking. the file services/time/remote/timeRemote.js is shown as follows:
 

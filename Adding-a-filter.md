@@ -1,8 +1,8 @@
 In practice, we often need to do some pre-work on the request and after the request being handled, we also need to do some post-work to clean up. It is a very common requirement, which is provided in pomelo namely filter. In pomelo, filter is divided into before filter and after filter， before filter does pre-work while after filter does post-work. Before a request is handled by a certain handler, it will be processed by a before filter-chain.  And after the request is handled by a certain handler, an after-chain will be executed to do some clean up. It should be noted that in the after filter chain, it only does some cleanup and should not modify the content of the response to the client as the response is sent to client at this time. 
 
-Our example is a chat application, in a chat room, when someone abusing, they often need to be shielded. Here, we will add a abusing filter to shield abuses to show how to use filter in pomelo. The code is in the branch `abuse-filter`, you can use the following command to switch: 
+Our example is a chat application, in a chat room, when someone abusing, they often need to be shielded. Here, we will add a abusing filter to shield abuses to show how to use filter in pomelo. The code is in the branch `tutorial-abuse-filter`, you can use the following command to switch: 
 
-    $ git checkout abuse-filter
+    $ git checkout tutorial-abuse-filter
 
 Filter in Pomelo 
 ================

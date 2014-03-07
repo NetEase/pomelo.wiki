@@ -7,9 +7,9 @@
 chat中使用
 ============
 
-下面将pomelo-protobuf应用到我们的聊天应用中，具体的代码在分支`protobuf`中，使用下面命令切换分支：
+下面将pomelo-protobuf应用到我们的聊天应用中，具体的代码在分支`tutorial-protobuf`中，使用下面命令切换分支：
 
-    $ git checkout protobuf
+    $ git checkout tutorial-protobuf
 
 * 首先提取所有的数据格式，分为客户端使用的数据格式以及服务器端使用的数据格式，如下：
 

@@ -5,9 +5,9 @@
 chat中增加rpc
 ==============
 
-下面将给我们的聊天应用增加一个rpc调用和一个time类型的服务器，具体的代码在分支 `add-rpc` 上，使用如下命令切换分支:
+下面将给我们的聊天应用增加一个rpc调用和一个time类型的服务器，具体的代码在分支 `tutorial-rpc` 上，使用如下命令切换分支:
 
-    $ git checkout add-rpc
+    $ git checkout tutorial-rpc
 
 首先，我们在servers下建立时间服务器类型time，建立服务名称timeHandler,获取时间方法getCurrentTime(arg1, arg2, cb)，其中arg1, arg2没有实际意义，纯属于示例的目的，在servers/time/remote/timeRemote.js 里面，定义方法：
 

@@ -1,8 +1,8 @@
 If there are only a few users to use our application simultaneously, only a single server is enough to support it. But as users increase, a single server may not be able to bear it, it requires us to scale the server out and use mutli-server to provide service.
 
-Multi-server version of the chat application is on the branch `multi-server`, you can use the following command to switch to `multi-server` branch:
+Multi-server version of the chat application is on the branch `tutorial-multi-server`, you can use the following command to switch to `tutorial-multi-server` branch:
 
-    $ git checkout multi-server
+    $ git checkout tutorial-multi-server
 
 The multi-server branch is (for some reason) located in cynron's chatofpomelo repository instead of NetEase's [Someone with more knowledge of both repositories please clarify and elaborate]. It may be located here: https://github.com/cynron/chatofpomelo-websocket/tree/multi-server
 

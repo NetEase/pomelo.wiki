@@ -22,9 +22,9 @@ Then, pomelo would get all the routes of client side and server side and then ma
 Using in Chat
 ===========
 
-Now, we enable the route compression for our chat example. The sample code is specific in the branch `dict-route`, use the following command to switch branch:
+Now, we enable the route compression for our chat example. The sample code is specific in the branch `tutorial-dict`, use the following command to switch branch:
 
-     $ git checkout dict-route
+     $ git checkout tutorial-dict
 
 First, extract all the route from client side and list it in config/dictionary.json:
 

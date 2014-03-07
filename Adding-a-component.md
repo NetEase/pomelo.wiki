@@ -1,11 +1,11 @@
-The for of pomelo is composed by a series of loosely-coupled component, and we can also implement our own components to support our specific functionality. For our example application chat, we try to add an additional component to it, aiming to demonstrate how to add a component to  pomelo without concerning about the actual functionality of this component. Well, we will add a component `HelloWorld` to pomelo, which will periodically print "HelloWord" to console, and make this component be loaded only on the master server.
+Pomelo is composed by a series of loosely-coupled component, and we can also implement our own components to support our specific functionality. For our example application chat, we try to add an additional component to it, aiming to demonstrate how to add a component to  pomelo without concerning about the actual functionality of this component. Well, we will add a component `HelloWorld` to pomelo, which will periodically print "HelloWord" to console, and make this component be loaded only on the master server.
 
 Using in Chat 
 =============
 
-The code is in branch `add-component`, use the following command to switch:
+The code is in branch `tutorial-component`, use the following command to switch:
 
-    $ git checkout add-component
+    $ git checkout tutorial-component
 
 * First, create file component/HelloWorld.js in the directory game-server/app, the content of HelloWorld.js is shown below:
 
