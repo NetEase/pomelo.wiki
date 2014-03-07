@@ -13,6 +13,15 @@ Prerequisites
     - [Python] (http://python.org/) (2.5 <version <3.0).
     - VC++ compiler, included in the [Visual Studio 2010] (http://msdn.microsoft.com/en-us/vstudio/hh388567)(VC++ 2010 Express also be ok).
 
+Additionally, for Windows 8 & 8.1:
+* REMOVE Visual Studio C++ 2010, or Visual Studio C++ 2010 Express if installed (In Control Panel > Programs & Features).
+* Install Microsoft Visual Studio C++ 2012 for Windows Desktop (The free Express version works well). Be sure to use the "2012" version specifically. This supports both 32-bit and 64-bit processors (x32 and x64).
+
+Additionally, for Windows XP/Vista/7:
+* Install Microsoft Visual Studio C++ 2010 (The free Express version works well). NOTE: Windows 8 and 8.1 users, DO NOT install Visual Studio C++ 2010.
+* If your processor is x64 (most newer Intel and AMD processors), install the Windows 7 64-bit SDK too.
+* Also, if you still get errors that the 64-bit compilers are not installed you may also need the compiler update for the Windows SDK 7.1
+
 * for **Mac**, you should install [Xcode Command Line Tools](https://developer.apple.com/downloads/index.action?q=xcode) or full [Xcode] (https://developer.apple.com/xcode/) and **make** firstly.
 
 
