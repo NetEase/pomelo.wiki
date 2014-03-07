@@ -31,5 +31,6 @@ pomelo是基于Node.js的，目前pomelo已经完全支持Windows、Linux、Mac�
 
 其中-g表示全局安装，关于npm的使用问题，可以参考[npm的文档](https://npmjs.org/doc/ "npm的文档")，里面有详细的npm使用的介绍。如果安装过程中没有报错误，说明安装成功。
 
+ps: windows用户如果在命令行界面安装pomelo失败，可以在Visual Studio的命令行界面安装。
 
 下面我们将通过一个[HelloWorld项目](pomelo的HelloWorld "HelloWorld")来检验我们的安装是否成功。
