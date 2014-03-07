@@ -1,7 +1,6 @@
 If there are only a few users to use our application simultaneously, only a single server is enough to support it. But as users increase, a single server may not be able to bear it, it requires us to scale the server out and use mutli-server to provide service.
 
 Multi-server version of the chat application is on the branch `tutorial-multi-server`, you can use the following command to switch to `tutorial-multi-server` branch:
-=======
 
     $ git checkout tutorial-multi-server
 
