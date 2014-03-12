@@ -31,6 +31,12 @@ pomelo是基于Node.js的，目前pomelo已经完全支持Windows、Linux、Mac�
 
 其中-g表示全局安装，关于npm的使用问题，可以参考[npm的文档](https://npmjs.org/doc/ "npm的文档")，里面有详细的npm使用的介绍。如果安装过程中没有报错误，说明安装成功。
 
-ps: windows用户如果在命令行界面安装pomelo失败，可以在Visual Studio的命令行界面安装。
+windows下安装经验：
+
+    1. node 和 python(2.5<v<3) 都是32位或者都是64位的。
+    2. 配置  PYTHON=d:\Python27\python.exe。注意不是path里面，直接在全局或者当前用户下配置。
+    3. 保证环境变量path里面有 %SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem;
+      注： 这三个环境变量中貌似只有%SystemRoot%\system32这个环境变量有用，没具体试（没有他会报CreateProcessW找不到的错误)。
+    4. 如果在命令行界面安装pomelo失败，可以在Visual Studio的命令行界面安装。
 
 下面我们将通过一个[HelloWorld项目](pomelo的HelloWorld "HelloWorld")来检验我们的安装是否成功。
