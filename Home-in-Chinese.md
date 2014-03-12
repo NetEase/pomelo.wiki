@@ -43,7 +43,6 @@
 * [应用程序配置](应用程序配置 "应用程序配置")
 * [pomelo插件](https://github.com/NetEase/pomelo/wiki/plugin%E6%96%87%E6%A1%A3)
 * [pomelo客户端开发](pomelo客户端开发 "pomelo客户端应用")
-* [pomelo性能分析](Pomelo-性能测试 "pomelo性能分析")
 * [Pomelo的分布式部署方法(以LordOfPomelo为例)](Pomelo的分布式部署方法)
 * [Pomelo的master服务器高可用(以LordOfPomelo为例)](Pomelo的master服务器高可用)
 * 工具和库的使用
@@ -67,6 +66,12 @@
   - [lordofpomelo启动流程](LordOfPomelo-启动流程)
   - [lordofpomelo运行截图](http://pomelo.netease.com/demo.html)
   - [线上体验lordofpomelo](http://pomelo.netease.com/lordofpomelo/)
+
+性能测试报告
+----------------
+* [pomelo性能分析](Pomelo-性能测试 "pomelo性能分析")
+* [pomelo rpc性能测试报告](https://github.com/NetEase/pomelo/wiki/pomelo-rpc%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A)
+* [pomelo-rpz-zeromq性能测试报告](https://github.com/NetEase/pomelo/wiki/pomelo-rpc-zeromq%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A)
 
 版本发布说明
 ------------------
