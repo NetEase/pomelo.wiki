@@ -98,6 +98,18 @@ module.exports.getCurrentTime(arg1, arg2, cb) {
 
 * rpc调用的返回值是通过回调的形式获得的，回调函数也就是我们上面看到的rpc调用的最后一个参数。这个回调函数可以有多个参数，表示远程调用可以返回多个值，在我们这个例子中，返回了时分秒三个值。
 
+* 当进行rpc调用的时候，可以跳过路由计算而直接将调用发送到一个具体的服务器或者广播到一类服务器的调用方式，代码示例如下：
+```javascript
+// route
+var routeParam = session;
+app.rpc.area.playerRemote.leaveTeam(routeParam, args..., cb);
+
+// to specified server 'area-server-1'
+app.rpc.area.playerRemote.leaveTeam.toServer('area-server-1', args..., cb);
+
+// broadcast to all the area servers
+app.rpc.area.playerRemote.leaveTeam.toServer('*', args..., cb);
+```
 小结
 ==========
 
