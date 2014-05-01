@@ -1,7 +1,7 @@
 Let's start our pomelo tour with example "HelloWorld".
 
 
-New a Project
+Create a New Project
 ===========
 
 Use pomelo command line tool to create a project quickly, the command is shown as follows:
