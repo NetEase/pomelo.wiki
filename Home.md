@@ -76,7 +76,7 @@ Practices
 
 Release Notes 
 ------------------
-
+* [Pomelo 0.9 version] (wiki/Pomelo's-new-features-in-version-0.9)
 * [Pomelo 0.8 version] (wiki/Pomelo's-new-features-in-version-0.8)
 * [Pomelo 0.7 version] (wiki/Pomelo's-new-features-in-version-0.7)
 * [Pomelo 0.6 version] (wiki/Pomelo's-new-features-in-version-0.6)
