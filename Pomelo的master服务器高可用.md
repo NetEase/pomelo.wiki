@@ -50,7 +50,7 @@ var masterhaPlugin = require('pomelo-masterha-plugin');
 
 #### 3. 启动master高可用服务
 
-* 在目录`lordofpomelo/game-server`下执行`pomelo start`启动`game-server`服务器集群; 在目录`lordofpomelo/game-server`下执行`./scripts/startMasterhaNode.sh`启动`master高可用`热备节点. 可以使用`$ zkCli.sh`和`[zk: localhost:2181(CONNECTED) 2] ls /pomelo/master/lock`来查看, 当前应有的3个master节点. 在目录`lordofpomelo/web-server`下执行`node app.js`启动`web-server`, 这时应可以正常登录并进行游戏.
+* 在目录`lordofpomelo/game-server`下执行`pomelo start -e production`启动`game-server`服务器集群; 在目录`lordofpomelo/game-server`下执行`./scripts/startMasterhaNode.sh`启动`master高可用`热备节点. 可以使用`$ zkCli.sh`和`[zk: localhost:2181(CONNECTED) 2] ls /pomelo/master/lock`来查看, 当前应有的3个master节点. 在目录`lordofpomelo/web-server`下执行`node app.js`启动`web-server`, 这时应可以正常登录并进行游戏.
 
 注: `./scripts/startMasterhaNode.sh`文件的内容如下:
 
