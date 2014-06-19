@@ -447,6 +447,107 @@ run app.get("sessionService").getSessionsCount()  //执行相应的命令
 
 ps: 脚本默认app为每个服务器的application对象，考虑到通过application对象可以获取到这个服务器的所有信息，所以在这个执行脚本中只提供application对象。
 
+## sioconnector支持低版本的IE浏览器
+
+之前有很多网友提出希望sioconnector支持低版本的IE浏览器，因为之前sioconnector的通信方法使用了pomelo-protocol,在encode/decode过程中使用了一些低版本IE浏览器不支持的数据结构，在1.0正式版本的pomelo中提供了新的js客户端对IE低版本的客户端支持。客户端代码地址：[pomeloclient.js](https://github.com/pomelonode/pomeloclient)
+
+使用方法：
+
+在web-server中将之前的pomeloclient.js替换为pomeloclient_ie.js，在game-server中进行对app.js进行配置如下：
+
+```
+
+var encode = function(reqId, route, msg) {
+
+    if (!!reqId) {
+        return{
+            id: reqId,
+            body: msg
+        };
+    } else {
+        var m = {
+            route: route,
+            body: msg
+        };
+        return JSON.stringify(m);
+    }
+};
+
+var decode = function(data) {
+
+    data = JSON.parse(data);
+    return {
+        id: data.id,
+        route: data.route,
+        body: data.msg
+    };
+};
+
+//将对应的前端服务器进行配置
+app.configure('production|development', 'connector|gate', function() {
+
+        app.set('connectorConfig', {
+        connector: pomelo.connectors.sioconnector,
+        encode: encode,
+        decode: decode
+    });
+});
+
+
+```
+
+
+## mqtt connector 支持
+
+在1.0正式版本的pomelo中，发布了mqtt connector.考虑到pomelo本身的体系的兼容，mqtt connector实际上并未采用publish/subscribe的模式。因为mqtt本身协议具有精简、灵活等优势，比较适合移动设备使用，所以pomelo引入mqtt connector主要是使用其协议。
+
+
+使用方法：
+
+```
+
+app.configure('production|development', 'connector', function() {
+
+ app.set('connectorConfig', {
+
+    connector: mqttconnector,
+    publishRoute: 'connector.mqttHandler.publish',
+    subscribeRoute: 'connector.mqttHandler.subscribe'
+  });
+
+});
+
+
+```
+
+其中publishRoute指的是客户端通过publish方法发到服务端的消息所导向的handler具体方法，例如publishRoute: 'connector.mqttHandler.publish'表示客户端的publish消息将导入connector的mqttHandler文件的publish方法，subscribeRoute与publishRoute类似。
+
+
+
+## handler及remote的部分热更新支持
+
+在1.0正式版本中，提供了handler和remote的热更新的部分支持。在pomelo1.0正式版中，提供对handler和remote两个目录中的文件进行监控，当有文件更新时，系统会重新load对应的handler和remote服务，这时当有新的handler请求和rpc请求进入时，系统就会自动执行更新后的服务。但是对于在非handler和remote目录的文件就不支持热更新。热更新开关默认是关闭状态，用户可以通过配置打开热更新服务。
+
+使用方法：
+
+```
+
+  // handler 热更新开关 
+
+	app.set('serverConfig',
+	{
+		reloadHandlers: true
+	});
+
+
+ // remote 热更新开关 
+	app.set('remoteConfig',
+	{
+		reloadRemotes: true
+	});
+
+
+```
 
 ## 其它
 
