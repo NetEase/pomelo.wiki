@@ -126,7 +126,7 @@ Although we use long connection in game, but the request/response API is similar
 ![Request Sample] (images/req-resp.png)
 </center>
 
-The API of request/response looks much like "Ajax", although it uses a long connection actually. Based on the principle "convention over configuration", there is no need to config anything. As shown above, the request route string: "chat.chatHandler.send" is composed by serverTpe, handler, and request Method.
+The API of request/response looks much like "Ajax", although it uses a long connection actually. Based on the principle "convention over configuration", there is no need to config anything. As shown above, the request route string: "chat.chatHandler.send" is composed by server type, handler, and request Method.
 
 pomelo also provides filter, broadcast/multicast mechanism, and channel support, etc.
 
