@@ -104,7 +104,7 @@ Similar meanings to the _before filter_ parameters. Handler processing is comple
 
 ### error handler
 
-Error handler is is used to handle the exceptions generated from handling requests from clients. In error handler, it can record the exception log, respond error message to clients and so on. Error handler is optional, and it can be registered to pomelo framework using following if necessary:
+Error handler is used to handle the exceptions generated from handling requests from clients. In error handler, it can record the exception log, respond error message to clients and so on. Error handler is optional, and it can be registered to pomelo framework using following if necessary:
 ```javascript
 app.set ('errorHandler', handleFunc);
 ```
