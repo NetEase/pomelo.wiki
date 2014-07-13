@@ -10,7 +10,6 @@ Pomelo is a combination of a number of parts, and every part is loosely coupled 
 Framework is the core of pomelo.
 
 * #### Libraries
-
 Pomelo provides a lot of libraries, some of them are perfectly related with game logic, such as AI, AOI, path-finding, etc. Some have nothing to do with game logic but are general functionalities to application, such as timing task execution, data synchronization, etc.
 
 * #### Tools
