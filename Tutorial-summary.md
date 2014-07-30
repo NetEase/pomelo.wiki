@@ -3,7 +3,7 @@ Now, the basic core features of pomelo have been presented before by examples. T
 Not Covered
 =============
 
-### Monitoring and Management of Servers
+### Servers Administration
 
 Pomelo provides a command-line tool to help developers develop more conviently and easily. Since pomelo 0.6.0, Username/password is required for authentication while using this tool, its command line format is as follows:
   
