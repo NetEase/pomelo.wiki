@@ -37,7 +37,7 @@
 
 `Name`栏名字可以随意起，但最好选择明确易懂的。然后选中`Single instance only`，这样只会启动一个调试器。而不会有很多相同的调试器都连到后面指定的调试端口。
 
-下面的`Host`写<b>本地`127.0.0.1`</b>，`Debug Port`填入刚刚上面指定的端口号，我这里用`32312`，与前面配置文件中的完全一致。`Local directory`指定当前的`game-server/app.js`目录所在目录。
+下面的`Host`写<b>本地`127.0.0.1`</b>，`Debug Port`填入刚刚上面指定的端口号，我这里用`32312`，与前面配置文件中的完全一致。`Local directory`指定当前的`game-server/app.js`目录所在目录。[**补充：在webstorm 8 里面 没有 local directory 选项了，不设置页可以调试**]
 
 ### 附：运行配置
 当然你可能已经注意到了，这里的`Configurations`不仅包含调试，还包括运行配置。运行配置方法跟一般的NodeJS程序配置方法相同。NodeJS新人可以参考图片中配置。注意被框的内容。
