@@ -53,6 +53,10 @@
   -  [pomelo-robot](PomeloRobot-使用文档 "pomelo-robot使用")
   -  [pomelo-sync](PomeloSync-使用文档 "pomelo-sync使用")
 
+pomelo使用参考手册
+----------------
+* [pomelo使用参考手册](https://github.com/NetEase/pomelo/wiki/Pomelo%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83%E6%89%8B%E5%86%8C)
+
 实战
 ----------------
 
