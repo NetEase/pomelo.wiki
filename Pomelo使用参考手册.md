@@ -56,6 +56,7 @@
 ## libpomelo客户端
 ## cocos2d-js客户端
 ## android-socket.io客户端
+## unity3d客户端
 # 命令行
 ## 普通命令行
 ## 交互式命令行
