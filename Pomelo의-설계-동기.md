@@ -4,9 +4,7 @@ Pomelo의 설계 동기
 
 Initially, pomelo was designed for game server, but after completion of the design and development, it was found that pomelo can be a general-purpose distributed real-time application development framework. Here, we will illustrate pomelo's design motivation by analyzing demands of a game server and problems faced when developing it.
 
-처음에는, pomelo는 게임서버를 위해 설계 되었지만, 설계 및 개발의 종료 후, 포멜로가 범용 분산 실시간 애플리케이션 개발 프레임워크가 될 수 있다는 것을 발견 하였다. 여기서는 게임 서버 요구 분석과 개발할 시 직면하는 문제에 대해서 설명하겠다.
-
-처음 포멜로는 게임 서버를 위해 설계되었지만, 설계 및 개발의 종료 후, 그것이 포멜로는 범용 분산 실시간 애플리케이션 개발 프레임 워크 될 수 있다는 것을 발견 하였다. 여기서는의 요구를 분석하여 포멜로의 디자인 의욕을 설명하겠다 을 개발할 때 게임 서버 및 문제에 직면했다.
+처음에는, pomelo는 게임서버를 위해 설계 되었지만, 설계 및 개발의 종료 후, 포멜로가 범용 분산 실시간 애플리케이션 개발 프레임워크가 될 수 있다는 것을 발견하였다. 여기서는 게임 서버 요구 분석과 개발할 시 직면하는 문제에 대해서 설명하겠다.
 
 What's Game Server
 
