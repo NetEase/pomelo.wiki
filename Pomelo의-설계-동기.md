@@ -21,8 +21,6 @@ Complicated Socket Server
 
 In fact, we can treat a web server as a http server, while we treat a game server as a raw socket server . It is implemented to handle interactions between server-side and client-side by using socket communication. Therefore, there are a lot of game servers are implemented based on the native socket (aka TCP) directly. Compared with simple socket server, the game server does more onerous tasks:
 
-사실In fact, we can treat a web server as a http server, while we treat a game server as a raw socket server . It is implemented to handle interactions between server-side and client-side by using socket communication. Therefore, there are a lot of game servers are implemented based on the native socket (aka TCP) directly. Compared with simple socket server, the game server does more onerous tasks:
-
 Extremely complicated game logics that the backend servers must handle.
 A huge amount of network traffic, and real-time requirement.
 In general, a single socket server can not stand it, so it tends to use a cluster of servers to provide services.
