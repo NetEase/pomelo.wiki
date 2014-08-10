@@ -109,7 +109,7 @@
   ```
 <**>IE5 6 7不支持JSON.stringify()方法，可以引入json2.js这个文件，json2.js提供了json的序列化和反序列化方法，可以将一个  json对象转换成json字符串，也可以将一个json字符串转换成一个json对象。json2.js下载可以查找一下百度，不太会上传，呵呵。
 
-还有一个问题没解决，就是IE7和以下客户端pomelo.init初始化的时候值为‘undefined’，看到群里有人的解决办法是把代码放到pomelo-client-ie.js文件里的最下方，经测试可行。水平太差，解决不了这个，希望能有人解决一下！
+还有一个问题没解决，就是IE8和以下客户端pomelo.init初始化的时候值为‘undefined’，看到群里有人的解决办法是把代码放到pomelo-client-ie.js文件里的最下方，经测试可行。水平太差，解决不了这个，希望能有人解决一下！
 
 #### websocket的客户端开发库
 
