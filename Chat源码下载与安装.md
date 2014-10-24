@@ -77,7 +77,7 @@ chat分析
 客户端首先要给gate服务器查询一个connector服务器，gate给其回复一个connector的地址及端口号，这里没有列出完整的代码，具体的代码在路径web-server/public/js/client.js中,详细代码略去，见client.js:
 
 ```javascript
-fuction queryEntry(uid, callback) {
+function queryEntry(uid, callback) {
   var route = 'gate.gateHandler.queryEntry';
   // ...
 }
