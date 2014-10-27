@@ -5,26 +5,6 @@ Pomelo includes various shell-like commands that support application operations 
 
     npm install pomelo -g
 
-## Pomelo Command Overview
- 
-    pomelo <command>
-
-* `init`: 
-
-* `start`:  Options include `–debug`, `--trace`, `--profile`, and `--daemon`.
-
-* `list`: lists running servers, including server id, server type, pid, heapUsed, and uptime.
-
-* `stop`: stops the application in all servers. Safely shuts down servers in an appropriate order.
-
-* `kill`: kills the application immediately. Unsafe for production but might be useful if a server is hanging.
-
-* `--version`: lists the current version of pomelo.
-
-* `--help`: lists all the commands currently supported by Pomelo.
-
-## Command Usage
-
 ### `init`
 
     pomelo init <dirname>
