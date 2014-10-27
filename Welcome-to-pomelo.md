@@ -36,7 +36,7 @@ Pomelo offers several demos to help with developer ramp-up:
 Why Pomelo?
 ===========
 
-Developing a high concurrency real-time game server is a complex task. Up until recently, there were few  suitable open source solutions in the field of game server development. Pomelo aims fill that need by providing:
+Developing a high concurrency real-time game server is a complex task. Up until recently, there were few  suitable open source solutions in the field of game server development. Pomelo aims to fill that need by providing:
 
 * #### High Scalability
 Pomelo introduces a single-threaded multiprocess architecture. Each server is its own node-based process. It is easy to add or remove servers to an existing cluster by modifying the configuration file, without requiring any changes to the source code of the application.
