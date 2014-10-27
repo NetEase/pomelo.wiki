@@ -5,15 +5,11 @@ Pomelo includes various shell-like commands that support application operations 
 
     npm install pomelo -g
 
-### `init`
-
-    pomelo init <dirname>
+### `pomelo init <dirname>`
 
 Create a new project under the path you give. If the path is not provided, the default path is current path, the default project name is current directory name; relative path is also supported.
 
-### `start`
-
-    pomelo start [-e <environment>] [-debug] [--trace] [--profile] [--daemon]
+### `pomelo start [-e <environment>] [-debug] [--trace] [--profile] [--daemon]`
 
 Launches the application and servers. Can be run in `game-server` or `web-server`.
 
@@ -37,40 +33,28 @@ Launches the application and servers. Can be run in `game-server` or `web-server
       ]
     }
 
-### `add`
-
-    pomelo add host=[host] port=[port] id=[id] serverType=[serverType]
+### `pomelo add host=[host] port=[port] id=[id] serverType=[serverType]`
 
 Add a server at runtime. The command must be used from the master server.    
 
-### `list`
-
-    pomelo list [-P <port>]
+### `pomelo list [-P <port>]`
 
 List all servers' information during runtime. The command must be used in root directory of the application. If your master server is running on a port other than the default, use the `-P` option to specify listing all servers running off the master server on the provided port.
 
-### `stop`
-
-    pomelo stop [-P <port>]
+### `pomelo stop [-P <port>]`
 
 Close all servers and stop the application gracefully. Unlike the kill command, it will first close the connection between clients and the server, and then terminal all servers. The command must be used in root directory of the application. Like the `list` command, you can specify a different master server port if necessary.
 
-### `kill`
-
-    pomelo kill [--force] [-P <port>]
+### `pomelo kill [--force] [-P <port>]`
 
 Close the application forcefully.If happens that there left application processes after killing when you develop in local, you can use the command `pomelo kill --force` to kill all application processes. It may lead to bad influences like data loss, so we do not recommend using this command in production mode. The command must be used in root directory of the application.
 
 Like the `list` command, you can specify a different master server port if necessary.
 
-### `version`
-
-    pomelo --version
+### `pomelo --version`
 
 List the current version of pomelo. The command can be used in the global.
 
-### `help`
-
-    pomelo --help
+### `pomelo --help`
 
 List all the commands currently supported by pomelo. The command can be used in the global.
