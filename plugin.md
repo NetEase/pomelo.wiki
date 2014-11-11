@@ -1,11 +1,12 @@
-In pomelo 0.6, we created the plugin mechanism for convenience of developers to extend pomelo as their own demands. 
+Starting in Pomelo 0.6, anyone can build custom plugins for Pomelo.
 
 ## Structure
-The plugin mainly contains two parts: components and events. The components is necessary while the events is optional according to self demands. The structure is as follow diagram:
+
+Pomelo plugins are divided into two sections: components and events. Components are necessary while events are optional:
 
 ![plugin](http://pomelo.netease.com/resource/documentImage/plugin.png)
 
-Components is the origin components in pomelo, which can refer to [pomelo component](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework-Reference).In Pomelo, a component is a resusable service unit. A component instance provides some kind of service. A plugin can have several components, and developers can implement different life cycle callbacks, including start, afterStart, stop.
+For more information on component architecture, see 'What is a component' [here](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework-Reference). In Pomelo, a component is a reusable factory where each instance provides a service. A plugin can have several components, and developers can implement different life cycle callbacks (e.g. `start`, `afterStart`, `stop`, etc.).
 
 Developers can deal with events in pomelo using events in plugin. The events include add_servers, remove_servers, replace_servers, bind_session, close_session.
 
