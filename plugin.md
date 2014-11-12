@@ -1,111 +1,107 @@
-Starting in Pomelo 0.6, anyone can build custom plugins for Pomelo.
+## Compatibility
 
-## Structure
+Pomelo plugins were introduced in version `0.6`.
 
-Pomelo plugins are divided into two sections: components and events. Components are necessary while events are optional:
+## Plugin Structure
+
+Pomelo plugins are divided into two sections: **components** (required) and **events** (optional):
 
 ![plugin](http://pomelo.netease.com/resource/documentImage/plugin.png)
 
-For more information on component architecture, see 'What is a component' [here](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework-Reference). In Pomelo, a component is a reusable factory where each instance provides a service. A plugin can have several components, and developers can implement different life cycle callbacks (e.g. `start`, `afterStart`, `stop`, etc.).
+In Pomelo, a component is a reusable factory where each instance provides a service. For more in-depth information on Pomelo component architecture, see [What is a component](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework-Reference).
 
-Developers can deal with events in pomelo using events in plugin. The events include add_servers, remove_servers, replace_servers, bind_session, close_session.
+Each plugin can have several components, and for each component developers can implement different life-cycle callbacks (e.g. `start`, `afterStart`, `stop`, etc.).
 
-+ add_servers：add server event，parameter is server information, parameter type is array.
-+ remove_servers: remove server event，parameter is server information，parameter type is array.
-+ replace_servers: servers disconnect from intranet(not master) and reconnect event, parameter is servers information which do not disconnect from intranet, parameter type is array.
-+ bind_session: bind session event, parameter is session object.
-+ close_session: close session event(including connection close and error), parameter is session object.
+Each plugin dispatches the following events:
 
-## How to use
+- `'add_servers'`： event parameter is an Array of server information.
+- `'remove_servers'`: event parameter is an Array of server information.
+- `'replace_servers'`: internal server disconnect and reconnect event. Parameter is an Array of server information which have not disconnected.
+- `'bind_session'`: session has been bound. Parameter is the session object.
+- `'close_session'`: close session event (including connection error). Parameter is the session object.
 
-###API
+## Using a Plugin
 
-####app.use(plugin, opts)
-use plugin in pomelo
-####Arguments
-+ plugin - plugin that uses in pomelo
-+ opts - attach parameters
+Most plugin configuration will occur in your `app.js` file.
 
-In pomelo only need to configure in app.js, the example code is as follow:
+####`app.use(plugin, options);`
 
-```javascript```
-var statusPlugin = require('pomelo-status-plugin');
+- `'plugin'`: plugin definition
+- `'options'`: plugin options
 
-app.use(statusPlugin, {
- status:{
-  host: '127.0.0.1',
-  port: 6379
- }
-});
-```
+Example:
 
-##How to build
+    var statusPlugin = require('pomelo-status-plugin');
+    ...
+    app.use(statusPlugin, {
+      status: {
+        host: '127.0.0.1',
+        port: 6379
+      }
+    });
+    ...
 
-First, you need to create a plugin project, the directories is as follow diagram:
+##Building a Plugin
+
+First, create a plugin project with directory structure like so:
 
 ![plugin-dir](http://pomelo.netease.com/resource/documentImage/plugin-dir.png)
 
-Second, you need to configure the components and events in index.js, and the example code is as follow:
+Second, you need to configure the components and events in `index.js`:
 
-```javascript```
-module.exports = {
- components: __dirname + '/lib/components/',
- events: __dirname + '/lib/events/'
-};
-```
+    module.exports = {
+      components: __dirname + '/lib/components/',
+      events: __dirname + '/lib/events/'
+    };
 
-At last, you can add your components and events in plugin. For components, you need to export its constructor, the example code is as follow:
+Finally, you can add your components and events. For components, you need to export its constructor, the example code is as follow:
 
-```javascript```
-module.exports = function(app, opts) {
- return new Component(app, opts);
-};
+    module.exports = function(app, opts) {
+      return new Component(app, opts);
+    };
 
-var Component = function(app, opts) {
- //do construction
-};
+    var Component = function(app, opts) {
+      //do construction
+    };
 
-Component.prototype.start = function(cb) {
-// do something application start
-};
+    Component.prototype.start = function(cb) {
+      // do something application start
+    };
 
-Component.prototype.afterStart = function(cb) {
-// do something after application started
-};
+    Component.prototype.afterStart = function(cb) {
+      // do something after application started
+    };
 
-Component.prototype.afterStart = function(cb) {
-// do something on application stop
-};
-```
+    Component.prototype.stop = function(cb) {
+      // do something on application stop
+    };
 
-For events, it is the same as components, the example code is as follow:
+Events are similar:
 
-```javascript```
-module.exports = function(app) {
- return new Event(app, opts);
-};
+    module.exports = function(app) {
+      return new Event(app, opts);
+    };
 
-var Event = function(app) {
- //do construction
-};
+    var Event = function(app) {
+      //do construction
+    };
 
-Event.prototype.add_servers = function(servers) {
- //do something when application add servers
-};
+    Event.prototype.add_servers = function(servers) {
+      //do something when application add servers
+    };
 
-Event.prototype.remove_servers = function(ids) {
- //do something when application remove servers
-};
+    Event.prototype.remove_servers = function(ids) {
+      //do something when application remove servers
+    };
 
-Event.prototype.replace_servers = function(servers) {
- //do something when server reconnected
-};
+    Event.prototype.replace_servers = function(servers) {
+      //do something when server reconnected
+    };
 
-Event.prototype.bind_session = function(session) {
- //do something when session binded
-};
+    Event.prototype.bind_session = function(session) {
+      //do something when session binded
+    };
 
-Event.prototype.close_session = function(session) {
- //do something when session closed
-};
-```
+    Event.prototype.close_session = function(session) {
+      //do something when session closed
+    };
