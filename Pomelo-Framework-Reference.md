@@ -1,203 +1,170 @@
-Pomelo is a game server framework that help game developers to develp their game easily and quickly. The following is the main design ideas of pomelo framework.
+#Framework Overview
 
-#Overview
+There are all kinds of task in a game server, such as managing client connections, managing status of the game world, and executing game logic. Each task requires different resources like IO and CPU that is difficult to manage with one process. So generally, game servers break the server into some multiple processes. For example, a game could have a chat process, connection process, and a scene transition process synchronized by a single master process.
 
-In this section, we will show how Pomelo servers look like.
+Building this from scratch requires a massive amount of time. While there are frameworks that attempt to abstract out these tasks, like BigWorld (quite expensive and complicated), Pomelo is the leading open-source solution!
 
-There are all kinds of task in game server usually, such as managing client connections, managing status of the game world and execute the game logic. Each task may require different resources, for example: IO or CPU. And it is hard to do all the jobs in one process obviously. So it is a trend to break the whole game server into some small and simple server processes each of which just focus on a single service such as connection service, scene service or chat service. All these service processes cooperate with each other to form the whole large game world.
+![Pomelo Architecture](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
 
-To develop a game server based on the model above from scratch, it would spend a lot of time and hard work to handle the miscellaneous jobs such as planning the server side resources, establishing and managing the network connections, sending and receiving the message between processes and so on. What is worse that all these jobs would be repeated when starting a new game. There should be a rescuer to cover up all these noicy and repeated jobs, such as BigWorld (well-known and powerful but also expensive and complicated). Now Pomelo provides another choice (open source, easy and quick) to achieve this goal.
+* _Server Manager Module_: responsible for defining the server types and creating and monitoring all the service processes.
+* _Network Module_: RPC and process-to-process communication.
+* _Application Module_: configuration and lifecycle management of the associated service processes.
 
-Pomelo framework includes following functional modules:
-<center>
-![server arch](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
-</center>
-<center>
-  Architecture of Pomelo
-</center>
+#Frontend vs. Backend Servers
 
-* Server manager module is reponsible to define the server types, create and monitor all the service processes.
-* Network module is the basic of communication between processes and provides RPC and channels to hide all the low level details.
-* Application module stands for a process context which takes care the configuration and lifecycle management of the associated service process.
+Pomelo classifies servers into two categories: frontend and backend.
 
-#Server Type
-Pomelo provides a flexible server type system based on which could customize all kinds server templates for game server cluster. Pomelo classifies server type into two categories: frontend server and backend server.
+![Server types in Pomelo](http://pomelo.netease.com/resource/documentImage/server-type.png)
 
-<center>
-![server type](http://pomelo.netease.com/resource/documentImage/server-type.png)
-</center>
-<center>
-  Server types in Pomelo
-</center>
+_Backend_: game logic.
 
-In one word, frontend server is responsible to communicate with clients and forward requests to the backend servers whie backend server is the place to implement the game logic.
+_Frontend_: communication between clients (e.g. browser or mobile device) and backend servers.
 
-In native, frontend and backend server are server containers. Base on the server container, developers could customize their own server types as they wish. Developer has the total rights to decide the server should provide which kind of service. For example, you would get a chat server if you deploy the chat service codes in the backend server and get a status server if deploy the status service codes in the backend server.
+As your game grows, you will need to figure out how to distribute your game code across the front and backend servers.
 
-So the developers on Pomelo just need to figure out how many frontend servers and how many backend servers for the game server and deploy their codes on the server nodes. And Pomelo would start and take care all the server processes.
-
-<center>
-![container](http://pomelo.netease.com/resource/documentImage/container.png)
-</center>
-<center>
-  Server containers
-</center>
-
-#Mechanism for client request
-
-In this section, we will talk about how the servers process the client request.
+#Processing Client Requests
 
 ##Request and response
 
-In Pomelo, the messages from client fall into two categories of request and notify. The differences between them is shown as below:
+Messages from clients fall into two categories: *request* and *notification*. The differences between them are:
 
-<center>
-![request and response](http://pomelo.netease.com/resource/documentImage/request-and-response.png)
-</center>
-<center>
-  Request and notify
-</center>
+![Request and notification messages](http://pomelo.netease.com/resource/documentImage/request-and-response.png)
 
-Request is a bidirectional message which means server would send back a response message when it receives a request message from client and Pomelo would fired the callback associated with the request. Client lauches a request is as below:
+Requests are bidirectional similar to an HTTP GET request:
 
-```javascript
-pomleo.request('connector.helloHandler.ask', {msg: 'What is your name?'}, function(resp) {
-  // We can get the name from response
-});
-```
+		pomleo.request('connector.helloHandler.ask', {msg: 'What is your name?'}, function (resp) {
+		  // We can get the name from response
+		});
 
-While notify is a unidirectional message which server would not give a response. Client lauches a notify is as below:
+Notifications are unidirectional:
 
-```javascript
-pomelo.notify('connector.helloHandler.sayHi', {msg: 'Hi'});
-```
+		pomelo.notify('connector.helloHandler.sayHi', {msg: 'Hi'});
 
-##How to process the client message
+##Client Message Processing
 
-Pomelo divides the process flow into to parts: handler and filters. The handler is responsible to provide the game logics while the filters should take care the pre and after jobs, such as logging and timeout handling. The division of work shown as below:
+Message processing is broken into two parts: *handlers* and *filters*.
 
-<center>
-![request flow](http://pomelo.netease.com/resource/documentImage/request-flow.png)
-</center>
-<center>
-  Process the client request
-</center>
+A handler is responsible for providing game logic. Filters take care of the pre and post jobs, like logging and timeout handling.
 
-###Before filter
+![Process the client request](http://pomelo.netease.com/resource/documentImage/request-flow.png)
 
-The message from client would pass through the before filter chain which do the pre processing, such as checking the login status of current player and logging. The before filter interface is as below:
+###Before Filter
 
-```javascript
-  filter.before = function(msg, session, next)
-```
+Use a before filter for pre-game-logic tasks, like checking the login status of the current player and logging.
 
-Msg is the message object from client; Session is the session object for current player; Next is the callback function to fire the following flow.
+Example:
 
-Before filter should invoke the next function then the message would go into the next before filter in the chain and come to the handler finally when it go through the before filter chain. If passing an error to the first parameter of the next function, it means some error has happened and have to stop the processing flow, for example current player has not logined yet. Then the message would be pass to a global error handler (introduced latter).
+		filter.before = function(msg, session, next) {
+			// Do something with msg and session
+			next();
+		}
+
+- `msg`: the message object from the client.
+- `session`: the session object for the client.
+- `next`: callback function to trigger the next object in the message process flow.
+
+If you pass an error to the first parameter of the `next()` function, it means some error has happened and we need to stop the message processing flow (e.g. the current player has not logged in yet).
 
 ###Handler
 
-Handler is the place to implement game logics. Handler interface is as below:
+Implement your game logic in a message handler.
 
-```javascript
-  handler.methodName = function(msg, session, next)
-```
+Example:
 
-The parameters are similar with before filter. To process a request message, handler should pass the response object which is a simple json object as the second parameter to the next callback function. And just leave the second parameter null for notify message.
+		handler.methodName = function(msg, session, next) {
+			// Perform some game logic, like send a message to all clients
+			next(200, {response: 'Some response'});
+		}
 
-If there is some error happened during handler processing, just pass an error object to the first parameter for the next function as before filter.
+To process a request message, the handler function can pass the response object which is a simple json object as the second parameter to the next callback function.
+
+- `msg`: the message object from the client.
+- `session`: the session object for the client.
+- `next`: callback function to trigger the next object in the message process flow.
+
+If an error occurs, just pass an error object to the first parameter for the next function.
 
 ###Error Handler
 
-Error handler is the optional place to process global error, such as unkown error processing and report error. Error handler is set as below:
+Use the `'errorHandler'` to process global errors:
 
-```javascript
-app.set('errorHandler', handleFunc);
-```
+		app.set('errorHandler', function (err, msg, resp, session, next) {
+			// Manage error here.
+			next();
+		});
 
-And the error handler interface is declare as below:
+- `err`: the error object passed to `next()` by before filter or handler.
+- `msg`: the message from a client that triggered the error.
+- `resp`: the response message passed by handler which would be sent to the client.
+- `session`: the client session object.
+- `next`: called to trigger processing of the next part of the message processing flow.
 
-```javascript
-  errorHandler = function(err, msg, resp, session, next)
-```
+###After Filter
 
-Err is the error object pass by before filter or handler; Resp is the response message pass by handler which would be send to client. And the rest parameters is the same as above.
+The after filter is the final processing point of a message and can be used for tasks like releasing the request resouces or recording the processing time of the request. Note that the response message has already been sent to the client by the time we reach an after filter.
 
-###After filter
+		filter.after = function(err, msg, session, resp, next) {
+			// Handle
+			next();
+		}
 
-All the flow above would come into after filter finally. After filter is responsible to do the after process, such as releasing the request context resouces or recording the usetime of the request. But it should not modify the response message for the message has been send to client before it entering the after filter chain.
-
-The after filter interface declared as below:
-
-```javascript
-  filter.after = function(err, msg, session, resp, next)
-```
-
-All parameters are the same with above.
+- `err`: the error object passed to `next()` by before filter or handler (if there is one)
+- `msg`: the message from a client that triggered the error.
+- `resp`: the response message passed by handler which would be sent to the client.
+- `session`: the client session object.
+- `next`: called to trigger processing of the next part of the message processing flow.
 
 ###Session
 
-Session is a object with key/value pairs to keep the player status, eg: current player id. There are two kinds of session in Pomelo: internal session and backendSession.
+Session is a JavaScript `Object` used to persist player status. There are two kinds of sessions in Pomelo: *internal session* and *backendSession*.
 
-Internal session is generated and located in the frontend server which the client connects with directly. It is the place to storage the player informations. It would clone a copy and forward to the backend server attached with the client message. Then the backend server would get a session copy which known as backendSession.
+Internal session is generated and located in the frontend server which the client connects with directly. It is the place to store player information. An internal session is cloned and forwarded to the backend server along with the client message. Once cloned, it is called a backend session.
 
-BackendSession should be a read-only object and is a local read/write object at lease. The modification on backendSession would not influence the global one. Anyone who want to sync the backendSession with internal session has to call the push methods of backendSession. More details reference the [API DOC](http://pomelo.netease.com/api.html) backendSessionService.
+Changes to the BackendSession are not propagated to the internal sessions. To propagate backendSession changes to the internal sessions, call the `push` methods of backendSession.
 
-#Channel and broadcast
+For more information, see the [API DOC](http://pomelo.netease.com/api.html) backendSessionService.
 
-In this section, we will figure out how the servers push messages to client.
+#Channels and Broadcasting
+
+In this section, we will show how servers push/broadcast messages to clients.
 
 ##Channel
 
-There are many messages to push in game server, for example: when a player move from A to B in a scene, the server has to push AOI messages to the other players around. And channel is a utility to push message.
+There are many messages to push in a game server. For example, we might need to communicate when a player moves from A to B in a scene. In this case the server has to push AOI messages to all other players. A channel is a utility to push these messages.
 
-Channel is a container of player id. You can add player id into channel or remove player id from channel. If you push a message by channel, all the members in the channel would receive the message. You can create any number of channel as you wish to customize the zone of message pushing and they are independent each other.
+Channels contain sets of player ids. You can add and remove player ids to a channel. When you push a message to a channel, all the players in the channel would receive the exact same message. You can create any number of channels, and customize each to handle different types of messages for various sections of your game.
 
-##Category of channel
+##Named vs. Anonymous Channels
 
-There are two kinds of channel in Pomelo: named channel and anonymous channel.
+There are two kinds of channel in Pomelo: *named* and *anonymous*.
 
-Named channel should be specified a name when it was created and it would return a channel instance. And named channel would not be release automatically and should call the ```channel.destroy``` method to release it explicitly. Named channel is used to keep a long time relationship of subscription, such as chat service.
+Named channel specify a name and are not released automatically. To destroy a named channel, you call `channel.destroy()`. Named channels are subscription based, like a chat service.
 
-Anonymous channel is used by ```channelService.pushMessageByUids```, no name and no instance returned. Anonymous is suitable for the situation that the members of channel are changed frequently or temporary message, such as AOI message.
+The anonymous channel is accessed via `channelService.pushMessageByUids(...)`. Anonymous channel is used when the members of channel are changed frequently or for temporary messages, such as AOI message.
 
-More details of the usage of channel please reference the [API DOC](http://pomelo.netease.com/api.html).
+For more information, see the [API DOC](http://pomelo.netease.com/api.html).
 
-Both of the two channel are the same in native, though they are much different in appearance. First, channel would group by the frontend server they connect with. And then channel would push the message with player ids to each frontend server by group and the later push the message to each client finally.
+Both channel types function similarly under the hood. Messages are grouped and sent to each frontend server and then the frontend servers send messages to their appropriate clients.
 
-<center>
-![channel](http://pomelo.netease.com/resource/documentImage/channel.png)
-</center>
-<center>
-  Broadcast by channel
-</center>
+![Broadcast by channel](http://pomelo.netease.com/resource/documentImage/channel.png)
 
-#RPC framework
+#RPC Framework
 
-In this section, we will sovle the problems of how the servers communicate with each other.
+In this section, we cover interserver communication.
 
 ###Usage of RPC
 
-The communication between processes is important and complicated since the processes would cooperate with each other. And the Pomelo RPC framework is a helpful utility to link the processes together.
+The Pomelo RPC framework is a helpful utility that links server processes together. The following are some points that the Pomelo RPC framework should consider:
 
-Followings are some points that the Pomelo RPC framework should consider.
+*Routing Rules*: decide which processes should receive a message. The rules will be different depending on the message type. These messages may also affect the status of game objects. Fox example, consider a simple move request from a client. This message should be forwarded to the process that manages the current scene. If the player teleports to a new scene, then all the move requests after that should be forward to the new scene process.
 
-Routing rules. The routing rules decide which process should the message be forwarded to. The rules would be different with the message type. But it may also be affected by the status of current player or something else. Fox example, a simple move request from client, it should be forwarded to the process that manages scene one when current player is in the scene one. And if the player teleports to scene two, then all the move requests after that should be forward to the scene two process. Further more, the rules would be different in each game. So there should be a open mechanism to customize the routing rules for the developers.
-
-Protocols. The requirement for the communication protocol between processes may be different in different games as well. For example, some server would like TCP while others would prefer UDP.
+*Protocols*: communication protocol (e.g. TCP vs. UDP) between processes may be different in different games as well.
 
 Pomelo RPC framework introduces abstract layers to simplify and resolve the problems above.
 
 ##RPC client
 
-The RPC client layers achitecture as below:
-
-<center>
-![rpc client](http://pomelo.netease.com/resource/documentImage/rpc-client.png)
-</center>
-<center>
-  Architecture of RPC client
-</center>
+![Architecture of RPC client](http://pomelo.netease.com/resource/documentImage/rpc-client.png)
 
 The RPC message in figure is a typed message that constains a description of the RPC request, including the RPC request type, arguments and so on. The session is a collection of status of the player who lauches the RPC request.
 
