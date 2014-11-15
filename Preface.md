@@ -36,4 +36,6 @@ In the previous sections, we have seen the HelloWorld project and we should have
 * Add an admin-module, to demonstrate how to use the admin-module to extend server management control framework of pomelo;
 * Finally, summary of pomelo.
 
-Upon completion of the above tutorial, we believe you have been able to skillfully use the various features provided pomelo to do some development, and this is to achieve the purpose of this tutorial. More in-depth discussion can be found in developer's Guide, or directly read the source code. Here enter the [Next] (Terminologies), we will explain some of the terminology in pomelo.
+Upon completion of the above tutorial, we believe you have been able to skillfully use the various features provided pomelo to do some development, and this is to achieve the purpose of this tutorial. More in-depth discussion can be found in developer's Guide, or directly read the source code. 
+
+[Next, we will explain some of the terminology in pomelo] (Terminologies).
