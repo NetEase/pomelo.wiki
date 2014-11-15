@@ -209,4 +209,6 @@ and this client will work with this server. It won't work with the chatofpomelo-
 Summary
 ========
 
-In this section, we obtain a simple chat application and make it run, and briefly analyze its source code. To keep simple, we only configure one server for each server type. [ Next ](Server-scalability "multiple servers"), we will configure multiple servers for each server type in order to demonstrate how to scale the application based on pomelo out. 
+In this section, we obtain a simple chat application and make it run, and briefly analyze its source code. To keep simple, we only configure one server for each server type. 
+
+[Next, we will configure multiple servers for each server type](Server-scalability "multiple servers") in order to demonstrate how to scale the application based on pomelo out.
