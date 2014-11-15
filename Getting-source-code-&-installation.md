@@ -9,6 +9,7 @@ Source Code Structure
 The source code of the distributed chat application is on github, using the following commands to clone:
 
     $ git clone https://github.com/NetEase/chatofpomelo-websocket.git
+    $ cd chatofpomelo-websocket/
     $ git checkout tutorial-starter
 
 This is a very simple application, and its source code structure is shown below:
