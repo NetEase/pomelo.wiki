@@ -144,4 +144,6 @@ Plugin is a new extension mechanism and it is added since pomelo 0.6. A plugin i
 Summary
 ============
 
-we have briefly described some terms used in pomelo, and theses terms will be invoked in the folowing example. Next, we will go to our example distributed chat application, and we will [get its source code and install it](Getting-source-code-&-installation) first.
+We have briefly described some terms used in pomelo, and these terms will be invoked in the following example. 
+
+Next, we will go to our example distributed chat application. We will [get its source code and install it](Getting-source-code-&-installation) first.
