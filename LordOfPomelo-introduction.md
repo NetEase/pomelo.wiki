@@ -21,10 +21,13 @@ As shown above, game-server cluster is divided into two categories: frontend and
  
 ## LordOfPomelo analysis 
 
-In the following chapter, we will dig deep into LordOfPomelo architecture.
+In the following chapters, we will dig deep into LordOfPomelo architecture.
 
-* [LordOfPomelo server introduction] (LordOfPomelo-server-introduction)
-* [LordOfPomelo data compression] (Message-compression)
-* [LordOfPomelo code organization] (LordOfPomelo-code-organization)
-* [LordOfPomelo startup process] (LordOfPomelo-startup-process)
-
+* [Lordofpomelo Installation Guide] (wiki/LordOfPomelo-installation-guide)
+* [Lordofpomelo Server Introduction] (wiki/LordOfPomelo-server-introduction)
+* [Lordofpomelo Code Organization] (wiki/LordOfPomelo-code-organization)
+* [Lordofpomelo Startup Process] (wiki/LordOfPomelo-startup-Process)
+* [Install Lordofpomelo on amazon EC2] (wiki/LordofPomelo-install-amazon-ec2)
+* Message [Data compression] (Message-compression)
+* [Lordofpomelo Snapshots] (http://pomelo.netease.com/demo.html)
+* [Play LordOfPomelo online](http://pomelo.netease.com/lordofpomelo/)
