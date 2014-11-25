@@ -26,4 +26,4 @@ pomelo-sync is a module that used to manage synchronization for the data that sh
 
 ### Pomelo-protobuf
 
-pomelo-protobuf is a variant implementation for [google protobuf](http://code.google.com/p/protobuf/) written in javascript language, and using a json file to substitute .proto file. It parses the json file at runtime dynamicly, avoiding compiling .proto file. It is used to pack the communicate message in pomelo framework more compactly. Please refer to [pomelo-protobuf] (https://github.com/pomelonode/pomelo-protobuf) for more detail.
+pomelo-protobuf is a variant implementation for [google protobuf](http://code.google.com/p/protobuf/) written in javascript language, and using a json file to substitute ".proto" file. It parses the json file at runtime dynamicly, avoiding compiling .proto file. It is used to pack the communicate message in pomelo framework more compactly. Please refer to [pomelo-protobuf] (https://github.com/pomelonode/pomelo-protobuf) for more detail.
