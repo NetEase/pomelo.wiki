@@ -147,7 +147,7 @@ There are countless web server frameworks in open source community, so is the ga
 
 * Sun RedDwarf
 
-RedDwarf is only one that we have found, which is a open source game server framework produced by Sun Inc. Unfortunately, it has be stopped since Sun was merged into Oracle. RedDwarf uses distributed architecture, and it invests too many efforts into distributed data storage and task management, it is so idealistic that it is very complex, for example, its implementation of dynamic task migration is very complex, but it acts a rare role in practical applications. Scalability and performance is not good too, so  RedDwarf died.
+RedDwarf is only one that we have found, which is a open source game server framework produced by Sun Inc. Unfortunately, it has been stopped since Sun was merged into Oracle. RedDwarf uses distributed architecture, and it invests too many efforts into distributed data storage and task management, it is so idealistic that it is very complex, for example, its implementation of dynamic task migration is very complex, but it acts a rare role in practical applications. Scalability and performance was not good too, so RedDwarf died.
 
 * SmartfoxServer
 
