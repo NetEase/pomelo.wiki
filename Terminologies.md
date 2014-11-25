@@ -59,7 +59,7 @@ Session is an abstraction of client connection , its fields are as follow:
 
 From the above analysis, once a session is established, the field id, frontendId, \_\_socket\_\_,\_\_state\_\_, uid are identified, and they should be readonly. The settings should not be freely modified.
 
-Therefore, in the frontend server, we introduce the FrondendSession, which can be seen as a puppet of real session in frontend server, FrontendSession fields as follows:
+Therefore, in the frontend server, we introduce the FrontendSession, which can be seen as a puppet of real session in frontend server, FrontendSession fields as follows:
 
 ```javascript
 {
