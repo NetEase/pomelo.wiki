@@ -97,12 +97,15 @@ Stop Project
 ==============
 
 You can stop the project by using the following two ways :
-
+```
     $ cd game-server
     $ pomelo stop
+```
 or
+```
     $ cd game-server
     $ pomelo kill
+```
 
 Where the `pomelo stop` is more elegant, while `pomelo kill` is relatively crude and low security. it can be used in development environment and if you use `pomelo kill` in production environment, you have to be very cautious.
 
