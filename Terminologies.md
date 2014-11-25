@@ -27,12 +27,11 @@ Pomelo uses RPC invocation for interprocess communication, the rpc call in pomel
 * Frontend servers forward client requests to backend servers
 In addition to system rpc call, the rest belong to user-defined rpc call, and this kind of rpc require users to complete the rpc server code.
 
-### route,router
+### Route, Router
 
-Route is used to identify a specific service or the position where clients accept messages from servers. For server side, its form is generally <ServerType>. <HandlerName>. <MethodName>, such as "chat.chatHandler.send", chat is the server type , chatHandler is a Handler defined in chat server, send is  a method in Handler.For the client side, its general form is onXXX, when servers push messages, the client side would have the corresponding callback.
-Generally speaking the same type application server is not singular, when a client request arrives, the frontend server will dispatch the client requests to a specific backend server, which requires a distributed routing function router. The router that can use user's session as well as the contents of its request , does some calculations, it will map it to a specific application server id. The route can be invoked through the application of a type of server to configure their router. If you do not configure it, pomelo will use a default router which uses session routing function inside the uid fields, calculates fields crc32 checksums uid. Note that there is a trap: If the session is not bound with uid, at this time the uid field is undefined, and this may cause all requests to be routed to the same server. So in the actual development developers still need to configure their own router.
+Route is used to identify a specific service or the position where clients accept messages from servers. For server side, its form is generally <ServerType>. <HandlerName>. <MethodName>, such as "chat.chatHandler.send", chat is the server type , chatHandler is a Handler defined in chat server, send is  a method in Handler. For the client side, its general form is onXXX, when servers push messages, the client side would have the corresponding callback.Generally speaking the same type application server is not singular, when a client request arrives, the frontend server will dispatch the client requests to a specific backend server, which requires a distributed routing function router. The router that can use user's session as well as the contents of its request , does some calculations, it will map it to a specific application server id. The route can be invoked through the application of a type of server to configure their router. If you do not configure it, pomelo will use a default router which uses session routing function inside the uid fields, calculates fields crc32 checksums uid. Note that there is a trap: If the session is not bound with uid, at this time the uid field is undefined, and this may cause all requests to be routed to the same server. So in the actual development developers still need to configure their own router.
 
-### Session, FrontendSession, BackendSession， SessionService， BackendSessionService
+### Session, FrontendSession, BackendSession，SessionService，BackendSessionService
 
 In pomelo, one of the most confusing issues is the concept of these three kinds of session and two kinds of service: `SessionService` and `BackendSessionService`. Here is some explanation, which will hopefully make this a lot clearer to you.
 Session is an abstraction of client connection , its fields are as follow:
@@ -57,7 +56,7 @@ Session is an abstraction of client connection , its fields are as follow:
 * \_\_state\_\_ is used to indicate the current state of session.
 * Settings is a key-value map, which is used to keep some custom attributes of session.
 
-From the above analysis, once a session is established, the field id, frontendId, \_\_socket\_\_,\_\_state\_\_, uid are identified, and they should be readonly. The settings should not be freely modified.
+From the above analysis, once a session is established, the field id, frontendId, \_\_socket\_\_, \_\_state\_\_, uid are identified, and they should be readonly. The settings should not be freely modified.
 
 Therefore, in the frontend server, we introduce the FrontendSession, which can be seen as a puppet of real session in frontend server, FrontendSession fields as follows:
 
@@ -90,7 +89,7 @@ There are four types of messages in pomelo: _request_, _response_, _notify_ and 
 
 Filter can be divided into two categories: _before filter_ and _after filter_. Before filter would do some pre-handling on the request such as recording log for user "login"ing. After filter would do some post-handling on the request, it always does some cleaning up. In after filter, it should not modify the content of the response, because the response has been sent to client before entering into after filters.
 
-### handler
+### Handler
 
 Handler is used to do business logic, which is located between the before filter and after filter in the request-handling-chain, its signature is declared as follows:
 
@@ -102,7 +101,7 @@ handler.methodName = function(msg, session, next) {
 
 Similar meanings to the _before filter_ parameters. Handler processing is complete, if necessary, in the response back to the client, you can return the result packaged as js object passed to the back through the next process.
 
-### error handler
+### Error handler
 
 Error handler is used to handle the exceptions generated from handling requests from clients. In error handler, it can record the exception log, respond error message to clients and so on. Error handler is optional, and it can be registered to pomelo framework using following if necessary:
 ```javascript
@@ -115,11 +114,11 @@ errorHandler = function(err, msg, resp, session, next) {
   // ...
 }
 ```
-### component
+### Component
 
 The pomelo framework is composed of a number of loosely coupled components and the pomelo framework can be regarded as a container of component. Each component defines callbacks: start, afterStart, stop.
 
-### admin client, monitor, master
+### Admin client, Monitor, Master
 
 In pomelo administration framework, there are three roles that servers will act as: admin client, monitor, master.
 
@@ -129,15 +128,15 @@ In pomelo administration framework, there are three roles that servers will act 
 
 * Admin Client, is a third-party administration client. It will connect and register to the master and then request the information about the server cluster or send instructions to the server cluster through the master.
 
-### admin module
+### Admin module
 
 Admin module is used for server administration. Each module defines four callbacks and all of them are optional :
-* masterHandler(agnet, msg, cb) , it will be callbacked by master once receiving a request/notify from monitor;
+* masterHandler(agnet, msg, cb), it will be callbacked by master once receiving a request/notify from monitor;
 * monitorHandler(agent, msg, cb), it will be callbacked by monitor once receiving a request/notify from master;
 * clientHandler(agent, msg, cb), it will be callbacked by master once receiving a request/notify from a third-party client;
 * start(cb), it will be callbacked to do some initialization after being loaded by the administration framework.
 
-### plugin
+### Plugin
 
 Plugin is a new extension mechanism and it is added since pomelo 0.6. A plugin is composed of several components and some event handlers to handle the event emitted by the framework. It provides a very flexible mechanism to extend pomelo.
 
