@@ -14,7 +14,7 @@ The following lists these SDKs:
 
     * Socket vesion: [NetEase / libpomelo] (https://github.com/NetEase/libpomelo/)
 
-* **IOS**
+* **iOS**
 
     * Socket.io version: [NetEase / pomelo-iosclient] (https://github.com/NetEase/pomelo-iosclient)
 
