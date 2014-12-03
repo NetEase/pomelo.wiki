@@ -93,7 +93,7 @@ This command can teminate the application forcefully. If the application is runn
 
 This command can add server dynamicly at runtime. Being similar to `pomelo list`, it also requires authentication and master server host:port specified.
 
-    pomelo kill [-u, --username <username>] [-p, --password <password>]
+    pomelo add [-u, --username <username>] [-p, --password <password>]
                 [-h, --host <master-host>] [-P, --port <master-port>]
                 [<server-args>...]
 Example:
