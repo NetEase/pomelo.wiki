@@ -62,6 +62,7 @@ pomelo使用参考手册
 
 *  treasures
   - [treasures实战](Treasures-介绍)
+  - [pomelo 与 bearcat 实战](https://github.com/bearcatnode/treasures)
 *  lordofpomelo
   - [lordofpomelo介绍](LordOfPomelo-介绍) 
   - [lordofpomelo安装指南](LordOfPomelo-安装指南)
