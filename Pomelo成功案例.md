@@ -1,3 +1,4 @@
+## [ArmorBlade](https://itunes.apple.com/us/app/armor-blade/id782759884)
 ## [美女炸金花](http://app.xiaomi.com/detail/41461)
 ## [魔卡猎手](https://itunes.apple.com/cn/app/id664964068?mt=8)
 ## [达洛克战记](http://qqapp.qq.com/app/100679316.html#jump=http%3a%2f%2frc.qzone.qq.com%2f100679316)
