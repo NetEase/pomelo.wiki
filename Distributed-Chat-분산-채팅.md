@@ -22,7 +22,7 @@ A native chat room application based socket.io, take [uberchat] (http://github.c
 
 Its application architecture diagram is as below:
 
-## 싱글 프로세스에서 멀티 프로세스로, socket.io에서 pomlo로
+## 싱글 프로세스에서 멀티 프로세스로, socket.io에서 pomelo로
 기존 채팅룸 애플리케이션은 socket.io를 기본으로 합니다. 예를 들어 uberchat 입니다.
 
 이 애플리케이션 아키텍처 다이어그램은 다음과 같습니다:
