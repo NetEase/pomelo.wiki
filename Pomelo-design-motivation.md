@@ -7,7 +7,7 @@ People who have not worked on game server may think game server is very mysterio
 
 ### Complicated Socket Server 
 
-In fact, we can treat a web server as a http server, while we treat a game server as a raw socket server . It is implemented to handle interactions between server-side and client-side by using socket communication. Therefore, there are a lot of game servers are implemented based on the native socket (aka TCP) directly. Compared with simple socket server, the game server does more onerous tasks:
+In fact, we can treat a web server as a http server, while we treat a game server as a raw socket server . It is implemented to handle interactions between server-side and client-side by using socket communication. Therefore, there are a lot of game servers implemented based on the native socket (aka TCP) directly. Compared with simple socket server, the game server does more onerous tasks:
 
 * Extremely complicated game logics that the backend servers must handle.
 * A huge amount of network traffic, and real-time requirement.
@@ -15,19 +15,19 @@ In fact, we can treat a web server as a http server, while we treat a game serve
 
 ### Long Connection and Real-time 
 
-Web application is based on request/response pattern of short connection, so resources holded by the web server is much less than game server because game server uses long connection. Thus, maximum scalability can be achieved for web server by using http-based application to handle short connection. The reasons why web server can use short connection are presented as follows:
+Web application is based on request/response pattern of short connection, so resources held by the web server is much less than game server because game server uses long connection. Thus, maximum scalability can be achieved for web server by using http-based application to handle short connection. The reasons why web server can use short connection are presented as follows:
 
 * One-way communication, typical web application only supports pull mode;
 * Low demand on real-time, generally, it can be considered timely if web server can respond within 3 seconds. 
 
 But game application can only use long connection for the following reasons :
 
-* Two-way communication, game application should support both pull mode and push mode, and what's more is that the amount of data server pushes is far greater than the data client pulls initiatively.
+* Two-way communication, game application should support both pull mode and push mode, and what's more is that the amount of data server pushes is far greater than the data client pulls initially.
 * Extremely high demand on real-time, the server should push message to client real-timely, and maximum response time should be less than 100ms.
 
 ### Partitioning Strategy and Load Balancing
 
-There is no adjacent concept on interaction between web applications in general, the interaction between all users are equal. The interactive frequency is irrelevant to user's geography in web application, but it is opposite in game application. The interactive frequency with other players in the game is related largely with where the player is located(area). For example, two players who is adjacent to each other can attack each other or make a team to attack monsters, so the interaction between them will be very frequent, and the real-time requirement is very high too, that means it must be required that these two players should be located in the same area server process to reduce cross-process cost. So there will be a partition strategy according to area for game application, that is different from web application, as shown below:
+There is no adjacent concept on interaction between web applications in general, the interaction between all users are equal. The interactive frequency is irrelevant to user's geography in web application, but it is opposite in game application. The interactive frequency with other players in the game is closely related to the location (area) of the player. For example, two players who is adjacent to each other can attack each other or make a team to attack monsters. So the interaction between them will be very frequent, and the real-time requirement is very high too. This means it must be required that these two players should be located in the same area server process to reduce cross-process cost. So there will be a partitioning strategy according to area for game application, and that is different from web application as shown below:
 
 ![area](images/processArea.png)
 
@@ -37,9 +37,9 @@ Web application's partitioning can be determined based on regular load balancing
 
 ### Scalability and Distributed 
 
-Whether a web application or game application, scalability is always the most important indicator to evaluate it, and it is also the most difficult problem, which involves the running architecture and various optimization strategies. It is assured on the scale of the game, the number of online player at the same time and response time to players only if you have a scalable design. The running architecture of most previous game servers uses a single process model where all the logic is handled, and it is available when there are not many enough players online at the same time. Due to the increasing number of online player at the same time, it brings big challenges to scalability of the single process server inevitably. Therefore, distributed and multi-process game server becomes an inevitable choice. 
+Whether a web application or game application, scalability is always one of the most important indicators for evaluation. It is also the most difficult problem, which involves the running architecture and various optimization strategies. It is possible to ensure the number of simultaneous online players and response time to them only with a scalable design. The running architecture of traditional game servers uses a single process model where all the logic is handled, and it is available when there are not many players online at the same time. The increasing number of simultaneous online players brings big challenges to scalability of the single process server inevitably. Therefore, distributed and multi-process game server becomes an inevitable choice. 
 
-Here is figure showing differents between architectures of web server and game server:
+Here is a figure showing the differences between the architectures of web server and game server:
 
 ![game_server_arch](images/webGameComp.png)
 
@@ -67,29 +67,29 @@ Because the time limitation is 100ms, so these tasks must be executed in far les
 
 ##### Broadcast 
 
-Since a player's action in the game must be notified to other players in the same area real-timely, so broadcast is required to do so, that also makes network traffic of game application is much higher than web application.
+Since a player's actions in the game must be notified to other players in the same area real-timely, broadcast is required, making network traffic of game application much higher than that of web application.
 
 Broadcast in the game is expensive. Player's input and output are asymmetrical, for example, a player just makes a little moving, then the server needs to deliver this action to all other players who can see this player in the same area. If there are fewer players inside an area, the number of broadcast messages are not too many, but if the number of players reaches a high level, the number of broadcast messages will increase exponentially. As shown below:
 
 ![broadcast](images/broadcast.png)
 
-Assuming there are 1000 players in an area, and each one does an action, if server need notify these actions to each others in the area, that means all the player can see each other in the area, then the number of broadcast messages will up to 1,000,000, it is enough to down anything.
+Assuming there are 1000 players in an area, and each one does an action, if server need to notify these actions to every player in the area so that all the players can see each other in the same area, the number of broadcast messages will up to 1,000,000, which is high enough to down anything.
 
 ### Distributed 
 
-Almost in many books, lectures and articles can be seen this point: distributed development is difficult. Its difficulties includes:
+Almost in many books, lectures and articles can be seen from this point: distributed development is difficult. Its difficulties includes:
 
 ##### Multi-process(server) Management
 
 The game server usually use multi-process model. As these processes are intertwined with each other, it becomes difficult to manage these processes.
 
-Without a unified abstraction and management of the servers(processes), it is a very complicated task to start theses servers up in development environment, the operations of starting and restarting servers will seriously affect the development efficiency. What's more, heavyweight processes consume a lot of machine resources, a regular machine used for development may not stand so many processes, it is possible that a developer requires multiple machines, that will bring us inter-process debugging which is difficult as we know.
+Without a unified abstraction and management of the servers(processes), it is a very complicated task to start theses servers up in development environment, the operations of starting and restarting servers will seriously affect the development efficiency. What's more, heavyweight processes consume a lot of machine resources. A regular machine used for development may not withstand so many processes. It is possible that a developer requires multiple machines, that will bring us inter-process debugging which is difficult as we know.
 
 ##### RPC Invocation 
 
 The solution for RPC invocation has existed for many years, but development efficiency is still not improved significantly.
 
-Here, we use the most popular rpc framework `thrift` as an example to show how to use a rpc framework traditionally. It needs to go through the following steps before writting the invoking code:
+Here, we use the most popular rpc framework `thrift` as an example to show how to use a rpc framework traditionally. It needs to go through the following steps before writing the invoking code:
 
 * Write a .thrift file
 * Generate some source code from .thrift file by using its compiler: 
@@ -100,7 +100,7 @@ thrift - gen <language> <thrift_filename>
 
 * Use generated source code in application development.
 
-And if interfaces defined change, we need to modify the .thrift file and redo all the steps above. For development environment in which the interfaces are unstable, it will impact on development efficiency heavily if you do rpc in this way. To make development of the RPC be easier, we need a flxible way without writing interface description file and generating stub interfaces.
+And if interfaces defined change, we need to modify the .thrift file and redo all the steps above. For development environment in which the interfaces are unstable, it will impact on development efficiency heavily if you do rpc in this way. To make development of the RPC be easier, we need a flexible way without writing interface description file and generating stub interfaces.
 
 ##### Distributed Transaction & Asynchronous Operation 
 
@@ -112,7 +112,7 @@ Since game server is stateful, requests from a particular player need to be rout
 
 * Store states to external storage 
 
-For example, we can use redis or something like to store all the players' states, so that the server does not have to hold any states, it becomes stateless. But because all operations my be through redis, that will leads to performance loss. And in some cases, performance loss can not be beared.
+For example, we can use redis or something like to store all the players' states, so that the server does not have to hold any states, it becomes stateless. But because all operations may be through redis, that will leads to performance loss. And in some cases, performance loss can be unbearable.
 
 * Server Redundancy 
 
@@ -126,7 +126,7 @@ In addition to the above, the development on native socket has lots of issues to
 
 * Low Level Abstraction
 
-Abstraction level of native socket is too low to use, many mechanisms need to be implemeted by the developer, such as session, filter, request, broadcast and so on. it is a heavy work and error-prone, and in fact it will do a lot of duplication of effort that every server will do.
+Abstraction level of native socket is too low to use, many mechanisms need to be implemented by the developer, such as session, filter, request, broadcast and so on. it is a heavy work and error-prone, and in fact it will do a lot of duplication of effort that every server will do.
 
 * Scalability
 
