@@ -25,7 +25,7 @@
 而该服务器的进程，会监听`32312`端口，以便调试器连接。将端口设置的偏高是为了减少端口冲突的可能性。开发过程中，如果启动后发现有报`ADDRINUSE`（端口已被占用）的错误，请使用`pomelo kill --force`杀光Pomelo程序，并调整此处的端口值。
 
 ## 配置IDE的调试器
-### 一、打开`Edit Configurations...`对话框
+### 一、打开`Edit Configurations...`对话框。
 可以从运行、调试按钮前面的小三角进入，或者从工具栏中选择`Run` - `Edit Configurations...`。
 
 ![打开Edit Configurations对话框](https://f.cloud.github.com/assets/1926860/306059/748e320c-966c-11e2-848e-fbbe6e04532d.png)
