@@ -148,9 +148,8 @@ app.configure('production|development', 'connector', function() {
       useDict : true,
       useProtobuf : true,
       ssl: {
-        type: 'tls',
       	key: fs.readFileSync('./keys/server.key'),
-  	    cert: fs.readFileSync('./keys/server.crt'),
+  	cert: fs.readFileSync('./keys/server.crt'),
       }
     });
 });
@@ -171,9 +170,8 @@ app.configure('production|development', 'connector', function() {
       useDict : true,
       useProtobuf : true,
       ssl: {
-        type: 'wss',
       	key: fs.readFileSync('./keys/server.key'),
-  	    cert: fs.readFileSync('./keys/server.crt'),
+  	cert: fs.readFileSync('./keys/server.crt'),
       }
     });
 });
