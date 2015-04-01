@@ -104,12 +104,56 @@ function blacklistFun (cb) {
 * Type: Boolean.
 * Default value: Not set, which will be evaluated as false.
 
+### useDict
+* Desc: Enable route compress or not. If true, pomelo will try to read dictionary from $APPBASE/config/dictionary.json. You can override this by provide dictionaryConfig. See below.
+* Type: Boolean.
+* Default value: Not set, which will be evaluated as false.
+
+### useProtobuf
+* Desc: Enable protobuf or not. If true, pomelo will try to read config from $APPBASE/config/clientProtos.json and $APPBASE/config/serverProtos.json. You can override this by provide protobufConfig. See below.
+* Type: Boolean.
+* Default value: Not set, which will be evaluated as false.
+
+### connector
+* Desc: The type of connector.
+* Type: Object.
+* Default value: sioconnector.
+
+### heartbeat
+* Desc: The interval to send heartbeat packet. Unit is **second**.
+* Type: Number.
+* Default value: Not set.
+
+### disconnectOnTimeout
+* Desc: Disconnect the socket if not receive the heartbeat in time.
+* Type: Boolean.
+* Default value: Not set.
+
+### timeout
+* Desc: Seconds to receive heartbeat. Used when disconnectOnTimeout is true. Unit is **second**.
+* Type: Number.
+* Default value: Not set.
+
+### checkClient
+* Desc: Function will be called at handshake.
+* Type: Function.
+* Default value: Not set.
+
+### handshake
+* Desc: Handshake function.
+* Type: Function.
+* Default value: Not set.
+
 ### Example
 ``` javascript
-app.configure('production|development', function(){
-  app.set('remoteConfig', {
-    bufferMsg: true,
-    interval: 20
+app.configure('production|development', 'gate|connector', function(){
+  app.set('connectorConfig', {
+    connector : pomelo.connectors.hybridconnector,
+    heartbeat : 45, // Seconds                                                                                                                                                                            
+    timeout: 55,    // Seconds, heartbeat timer + timeout timer                                                                                                                                           
+    disconnectOnTimeout : true,
+    useDict: true,
+    useProtobuf: true
   });
 });
 ```
