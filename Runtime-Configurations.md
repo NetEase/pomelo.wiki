@@ -100,7 +100,7 @@ function blacklistFun (cb) {
 ```
 
 ### useDict
-* Desc: Enable route compress or not. If true, pomelo will try to read dictionary from $APPBASE/config/dictionary.json. You can override this by provide dictionaryConfig. See below.
+* Desc: Enable route compression or not. If true, pomelo will try to read dictionary from $APPBASE/config/dictionary.json. You can override this by provide dictionaryConfig. See below.
 * Type: Boolean.
 * Default value: Not set, which will be evaluated as false.
 
