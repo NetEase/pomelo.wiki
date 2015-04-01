@@ -99,11 +99,6 @@ function blacklistFun (cb) {
 }
 ```
 
-### useCrypto
-* Desc: If true, pomelo will use RSA to verify the integrity of the message sent by clients.
-* Type: Boolean.
-* Default value: Not set, which will be evaluated as false.
-
 ### useDict
 * Desc: Enable route compress or not. If true, pomelo will try to read dictionary from $APPBASE/config/dictionary.json. You can override this by provide dictionaryConfig. See below.
 * Type: Boolean.
