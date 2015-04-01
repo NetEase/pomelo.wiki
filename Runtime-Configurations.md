@@ -66,7 +66,7 @@ app.configure('production|development', function(){
 ```
 
 # 4. connectionConfig
-This configration is not implemented.
+Not implemented.
 
 # 5. connectorConfig
 This config is for frontend servers.
