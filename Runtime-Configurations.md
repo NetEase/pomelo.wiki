@@ -156,3 +156,51 @@ app.configure('production|development', 'gate|connector', function(){
   });
 });
 ```
+
+# 6. dictionaryConfig
+Useful when connectorConfig.useDict is true.
+
+### dict
+* Desc: Absolute path of the dictionary file.
+* Type: String.
+* Default value: Not set.
+
+### Example
+``` javascript
+app.configure('production|development', 'gate|connector', function(){
+  app.set('connectorConfig', {
+    ...
+  });
+
+  app.set('dictionaryConfig', {
+    dict: '/home/foo/config/dictionary.json'
+  });
+});
+```
+
+# 7. protobufConfig
+Useful when connectorConfig.useProtobuf is true.
+
+### serverProtos
+* Desc: Absolute path of the server proto file.
+* Type: String.
+* Default value: Not set.
+
+### clientProtos
+* Desc: Absolute path of the client proto file.
+* Type: String.
+* Default value: Not set.
+
+### Example
+``` javascript
+app.configure('production|development', 'gate|connector', function(){
+  app.set('connectorConfig', {
+    ...
+  });
+
+  app.set('protobufConfig', {
+    serverProtos: '/home/foo/config/serverProtos.json',
+    clientProtos: '/home/foo/config/clientProtos.json'
+  });
+});
+```
