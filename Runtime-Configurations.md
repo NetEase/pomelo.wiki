@@ -64,3 +64,44 @@ app.configure('production|development', function(){
   });
 });
 ```
+
+# 4. connectionConfig
+This configration is not implemented.
+
+# 5. connectorConfig
+This config is for frontend servers.
+
+### encode
+* Desc: Function to encode data which will be sent over network.
+* Type: Function.
+* Default value: Provided by connector.
+
+### decode
+* Desc: Function to decode data received from network.
+* Type: Function.
+* Default value: Provided by connector.
+
+### useCrypto
+* Desc: If true, pomelo will use RSA to verify the integrity of the message sent by clients.
+* Type: Boolean.
+* Default value: Not set, which will be evaluated as false.
+
+### blacklistFun
+* Desc: Function to filter ipv4 address.
+* Type: Function.
+* Default value: Not set (Do not use this feature, use iptables to filter ips).
+
+### useCrypto
+* Desc: If true, pomelo will use RSA to verify the integrity of the message sent by clients.
+* Type: Boolean.
+* Default value: Not set, which will be evaluated as false.
+
+### Example
+``` javascript
+app.configure('production|development', function(){
+  app.set('remoteConfig', {
+    bufferMsg: true,
+    interval: 20
+  });
+});
+```
