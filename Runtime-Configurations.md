@@ -279,6 +279,6 @@ app.configure('production|development', 'connector', function(){
 Config for monitor.
 
 ### closeWatcher
-* Desc: Used enable/disable the watchdog function.
+* Desc: Used to enable/disable the watchdog function.
 * Type: Boolean.
 * Default value: Not set which will be evaluated as false.
