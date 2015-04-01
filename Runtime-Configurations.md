@@ -223,3 +223,67 @@ app.configure('production|development', 'connector', function(){
   });
 });
 ```
+
+# 9. schedulerConfig / pushSchedulerConfig
+Config for push scheduler.
+
+### flushInterval
+* Desc: Push message to clients every 'flushInterval' milliseconds.
+* Type: Number.
+* Default value: 20.
+
+### Example
+``` javascript
+app.configure('production|development', 'connector', function(){
+  // app.set('pushSchedulerConfig', {
+  app.set('schedulerConfig', { 
+    flushInterval: 10
+  });
+});
+```
+
+# 10. backendSessionConfig
+Not implemented.
+
+# 11. channelConfig
+Config for channelService.
+
+### prefix
+* Desc: A string will be used to create object key.
+* Type: String.
+* Default value: Not set which will be evaluated as ''.
+
+### store
+* Desc: An object to store channelService. Seems like redis or something else.
+* Type: Object.
+* Default value: Not set.
+
+### broadcastFilter
+* Desc: A function which will be called when push message to clients if set.
+* Type: Function.
+* Default value: Not set.
+
+# 12. serverConfig
+Config for server handlers.
+
+### reloadHandlers
+* Desc: This flag controls whether reload handlers when they are modified.
+* Type: Boolean.
+* Default value: Not set which will be evaluated as false.
+
+### Example
+``` javascript
+app.configure('production|development', 'connector', function(){
+  app.set('serverConfig', { 
+    serverConfig: true // Bad idea.
+  });
+});
+```
+
+# 13. monitorConfig
+Config for monitor.
+
+### closeWatcher
+* Desc: Used enable/disable the watchdog function.
+* Type: Boolean.
+* Default value: Not set which will be evaluated as false.
