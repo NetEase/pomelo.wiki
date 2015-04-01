@@ -1,6 +1,6 @@
 Here are the all runtime configurations of Pomelo.
 
-# masterConfig
+# 1. masterConfig
 This config can only be applied to master server.
 
 ### authUser
@@ -23,7 +23,7 @@ app.configure('production|development', 'master', function(){
 });
 ```
 
-# proxyConfig
+# 2. proxyConfig
 The config affects the client of 'pomeo-rpc'. It can be applied to all servers.
 
 ### bufferMsg
@@ -40,6 +40,25 @@ The config affects the client of 'pomeo-rpc'. It can be applied to all servers.
 ``` javascript
 app.configure('production|development', function(){
   app.set('proxyConfig', {
+    bufferMsg: true,
+    interval: 20
+  });
+});
+```
+
+# 3. remoteConfig
+The config affects the server of 'pomeo-rpc'. It can be applied to all servers.
+
+### bufferMsg
+* Same as proxyConfig.bufferMsg.
+
+### interval
+* Same as proxyConfig.interval.
+
+### Example
+``` javascript
+app.configure('production|development', function(){
+  app.set('remoteConfig', {
     bufferMsg: true,
     interval: 20
   });
