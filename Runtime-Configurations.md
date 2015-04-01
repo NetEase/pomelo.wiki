@@ -275,7 +275,7 @@ Config for server handlers.
 ``` javascript
 app.configure('production|development', 'connector', function(){
   app.set('serverConfig', { 
-    serverConfig: true // Bad idea.
+    reloadHandlers: true // Bad idea.
   });
 });
 ```
