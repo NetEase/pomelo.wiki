@@ -91,6 +91,14 @@ This config is for frontend servers.
 * Type: Function.
 * Default value: Not set (Do not use this feature, use iptables to filter ips).
 
+Here is one implementation:
+``` javascript
+function blacklistFun (cb) {
+  var badIpList = ['192.168.1.1', '192.168.1.2'];
+  cb(null, badIpList);
+}
+```
+
 ### useCrypto
 * Desc: If true, pomelo will use RSA to verify the integrity of the message sent by clients.
 * Type: Boolean.
