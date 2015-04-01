@@ -170,6 +170,7 @@ Useful when connectorConfig.useDict is true.
 app.configure('production|development', 'gate|connector', function(){
   app.set('connectorConfig', {
     ...
+    useDict: true 
   });
 
   app.set('dictionaryConfig', {
@@ -196,11 +197,29 @@ Useful when connectorConfig.useProtobuf is true.
 app.configure('production|development', 'gate|connector', function(){
   app.set('connectorConfig', {
     ...
+    useProtobuf: true
   });
 
   app.set('protobufConfig', {
     serverProtos: '/home/foo/config/serverProtos.json',
     clientProtos: '/home/foo/config/clientProtos.json'
+  });
+});
+```
+
+# 8. sessionConfig
+Config for frontend sessionService.
+
+### singleSession
+* Desc: [According to the doc](https://github.com/NetEase/pomelo/wiki/Backend-server), if set it to true, then it allows only one logged session for an user, when a new session is logging, the logged session will be kicked. **But from the codes, if set it to true, the logged session is kept, the new session is denied.**
+* Type: Boolean.
+* Default value: Not set which will be evaluated as false.
+
+### Example
+``` javascript
+app.configure('production|development', 'connector', function(){
+  app.set('sessionConfig', {
+    singleSession: true
   });
 });
 ```
