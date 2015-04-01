@@ -27,8 +27,8 @@ app.configure('production|development', 'master', function(){
 The config affects the client of 'pomeo-rpc'. It can be applied to all servers.
 
 ## bufferMsg
-* Desc: The function to auth user.
-* Type: Function.
+* Desc: This flag determines whether the pomelo-rpc sends the message directly or not. If true, it will send the message every 'interval' milliseconds. If false, it will send the directly.
+* Type: Boolean.
 * Default value: Not set, which will be evaluated as false.
 
 ## interval
