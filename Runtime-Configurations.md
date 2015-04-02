@@ -143,7 +143,7 @@ function blacklistFun (cb) {
 ``` javascript
 app.configure('production|development', 'gate|connector', function(){
   app.set('connectorConfig', {
-    connector : pomelo.connectors.hybridconnector,
+    connector: pomelo.connectors.hybridconnector,
     heartbeat: 45,
     timeout: 55,    // Seconds, heartbeat timer + timeout timer
     disconnectOnTimeout : true,
