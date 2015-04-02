@@ -82,7 +82,7 @@ This config is for connector. It can only be applied to frontend servers.
 * Default value: Provided by connector.
 
 ### useCrypto
-* Desc: If true, pomelo will use RSA to verify the integrity of the message sent by clients.
+* Desc: If true, pomelo will use RSA to verify the integrity of the message sent by client.
 * Type: Boolean.
 * Default value: Not set, which will be evaluated as false.
 
