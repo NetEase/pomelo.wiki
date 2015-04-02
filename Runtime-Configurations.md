@@ -60,6 +60,11 @@ The config affects the server of 'pomeo-rpc'. It can be applied to all servers e
 ### interval
 * Same as proxyConfig.interval.
 
+### whitelist
+* Desc: Function to provide valid IPs.
+* Type: Function.
+* Default value: Not set.
+
 ### Example
 ``` javascript
 app.configure('production|development', function(){
