@@ -34,6 +34,11 @@ The config affects the client of 'pomeo-rpc'. It can be applied to all servers e
 ### interval
 * Desc: See above. The unit is millisecond. Used when bufferMsg is true.
 * Type: Number.
+* Default value: 50.
+
+### timeout
+* Desc: The seconds that failure action will fire after rpc was called. Unit is second.
+* Type: Number.
 * Default value: 30.
 
 ### Example
