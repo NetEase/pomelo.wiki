@@ -87,11 +87,11 @@ This config is for connector. It can only be applied to frontend servers.
 * Default value: Not set, which will be evaluated as false.
 
 ### blacklistFun
-* Desc: Function to filter ipv4 address.
+* Desc: Function to filter IPv4 address.
 * Type: Function.
-* Default value: Not set (Do not use this feature, use iptables to filter ips).
+* Default value: Not set (Do **not** use this feature, use 'iptables' to filter IPs).
 
-Here is one implementation:
+If you insist to use this feature, Here is one implementation:
 ``` javascript
 function blacklistFun (cb) {
   var badIpList = ['192.168.1.1', '192.168.1.2'];
