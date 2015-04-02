@@ -207,7 +207,7 @@ app.configure('production|development', 'gate|connector', function(){
 Config for frontend sessionService. It can only be applied to frontend servers.
 
 ### singleSession
-* Desc: [According to the doc](https://github.com/NetEase/pomelo/wiki/Backend-server), if set it to true, then it allows only one logged session for an user, when a new session is logging, the logged session will be kicked. **But from the codes, if set it to true, the logged session is kept, the new session is denied.**
+* Desc: [According to the doc](https://github.com/NetEase/pomelo/wiki/Backend-server), if set it to true, then it allows only one logged session for an user, when a new session is logging, the logged session will be kicked. **But from the codes, if set it to true, the logged session is kept, and the new session is denied.**
 * Type: Boolean.
 * Default value: Not set which will be evaluated as false.
 
@@ -255,15 +255,15 @@ Config for channelService. It can be applied to all servers except master server
 * Default value: Not set.
 
 ### broadcastFilter
-* Desc: A function which will be called when push message to clients if set.
+* Desc: A function which will be called when push messages to clients if set.
 * Type: Function.
 * Default value: Not set.
 
 # 12. serverConfig
-Config for server handlers. It can be applied to all servers except master server.
+Config for servers. It can be applied to all servers except master server.
 
 ### reloadHandlers
-* Desc: This flag controls whether reload handlers when they are modified.
+* Desc: This flag controls whether pomelo will reload handlers when they are modified.
 * Type: Boolean.
 * Default value: Not set which will be evaluated as false.
 
@@ -277,7 +277,7 @@ app.configure('production|development', 'connector', function(){
 ```
 
 # 13. monitorConfig
-Config for monitor. It **should** be applied to all servers including master server.
+Config for monitor module. It **should** be applied to all servers including master server if you want to use this config.
 
 ### closeWatcher
 * Desc: Used to enable/disable the watchdog function.
