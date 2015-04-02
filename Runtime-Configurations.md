@@ -100,12 +100,12 @@ function blacklistFun (cb) {
 ```
 
 ### useDict
-* Desc: Enable route compression or not. If true, pomelo will try to read dictionary from $APPBASE/config/dictionary.json. You can override this by provide dictionaryConfig. See below.
+* Desc: Enable route compression or not. If true, pomelo will try to read dictionary from $APPBASE/config/dictionary.json. You can override this by providing dictionaryConfig. See below.
 * Type: Boolean.
 * Default value: Not set, which will be evaluated as false.
 
 ### useProtobuf
-* Desc: Enable protobuf or not. If true, pomelo will try to read config from $APPBASE/config/clientProtos.json and $APPBASE/config/serverProtos.json. You can override this by provide protobufConfig. See below.
+* Desc: Enable protobuf or not. If true, pomelo will try to read config from $APPBASE/config/clientProtos.json and $APPBASE/config/serverProtos.json. You can override this by providing protobufConfig. See below.
 * Type: Boolean.
 * Default value: Not set, which will be evaluated as false.
 
@@ -144,6 +144,7 @@ function blacklistFun (cb) {
 app.configure('production|development', 'gate|connector', function(){
   app.set('connectorConfig', {
     connector : pomelo.connectors.hybridconnector,
+    heartbeat: 45,
     timeout: 55,    // Seconds, heartbeat timer + timeout timer
     disconnectOnTimeout : true,
     useDict: true,
