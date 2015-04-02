@@ -24,7 +24,7 @@ app.configure('production|development', 'master', function(){
 ```
 
 # 2. proxyConfig
-The config affects the client of 'pomeo-rpc'. It can be applied to all servers.
+The config affects the client of 'pomeo-rpc'. It can be applied to all servers except master server.
 
 ### bufferMsg
 * Desc: This flag determines whether the pomelo-rpc sends the message directly or not. If true, it will send the message every 'interval (see below)' milliseconds. If false, it will send the directly.
@@ -47,7 +47,7 @@ app.configure('production|development', function(){
 ```
 
 # 3. remoteConfig
-The config affects the server of 'pomeo-rpc'. It can be applied to all servers.
+The config affects the server of 'pomeo-rpc'. It can be applied to all servers except master server..
 
 ### bufferMsg
 * Same as proxyConfig.bufferMsg.
@@ -69,7 +69,7 @@ app.configure('production|development', function(){
 Not implemented.
 
 # 5. connectorConfig
-This config is for frontend servers.
+This config is for connector. It can only be applied to frontend servers.
 
 ### encode
 * Desc: Function to encode data which will be sent over network.
@@ -154,7 +154,7 @@ app.configure('production|development', 'gate|connector', function(){
 ```
 
 # 6. dictionaryConfig
-Useful when connectorConfig.useDict is true.
+Useful when connectorConfig.useDict is true. It can only be applied to frontend servers.
 
 ### dict
 * Desc: Absolute path of the dictionary file.
@@ -176,7 +176,7 @@ app.configure('production|development', 'gate|connector', function(){
 ```
 
 # 7. protobufConfig
-Useful when connectorConfig.useProtobuf is true.
+Useful when connectorConfig.useProtobuf is true. It can only be applied to frontend servers.
 
 ### serverProtos
 * Desc: Absolute path of the server proto file.
@@ -204,7 +204,7 @@ app.configure('production|development', 'gate|connector', function(){
 ```
 
 # 8. sessionConfig
-Config for frontend sessionService.
+Config for frontend sessionService. It can only be applied to frontend servers.
 
 ### singleSession
 * Desc: [According to the doc](https://github.com/NetEase/pomelo/wiki/Backend-server), if set it to true, then it allows only one logged session for an user, when a new session is logging, the logged session will be kicked. **But from the codes, if set it to true, the logged session is kept, the new session is denied.**
@@ -221,7 +221,7 @@ app.configure('production|development', 'connector', function(){
 ```
 
 # 9. schedulerConfig / pushSchedulerConfig
-Config for push scheduler.
+Config for push scheduler. It can only be applied to frontend servers.
 
 ### flushInterval
 * Desc: Push message to clients every 'flushInterval' milliseconds.
@@ -242,7 +242,7 @@ app.configure('production|development', 'connector', function(){
 Not implemented.
 
 # 11. channelConfig
-Config for channelService.
+Config for channelService. It can be applied to all servers except master server.
 
 ### prefix
 * Desc: A string will be used to create object key.
@@ -260,7 +260,7 @@ Config for channelService.
 * Default value: Not set.
 
 # 12. serverConfig
-Config for server handlers.
+Config for server handlers. It can be applied to all servers except master server.
 
 ### reloadHandlers
 * Desc: This flag controls whether reload handlers when they are modified.
@@ -277,7 +277,7 @@ app.configure('production|development', 'connector', function(){
 ```
 
 # 13. monitorConfig
-Config for monitor.
+Config for monitor. It **should** be applied to all servers including master server.
 
 ### closeWatcher
 * Desc: Used to enable/disable the watchdog function.
