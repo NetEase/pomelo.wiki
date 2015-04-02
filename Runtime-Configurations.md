@@ -271,7 +271,7 @@ Config for server handlers.
 ``` javascript
 app.configure('production|development', 'connector', function(){
   app.set('serverConfig', { 
-    reloadHandlers: true // Bad idea.
+    reloadHandlers: true
   });
 });
 ```
@@ -283,3 +283,12 @@ Config for monitor.
 * Desc: Used to enable/disable the watchdog function.
 * Type: Boolean.
 * Default value: Not set which will be evaluated as false.
+
+### Example
+``` javascript
+app.configure('production|development', function(){
+  app.set('monitorConfig', { 
+    closeWatcher: true
+  });
+});
+```
