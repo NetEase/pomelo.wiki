@@ -173,7 +173,7 @@ Useful when connectorConfig.useDict is true. It can only be applied to frontend 
 
 ### Example
 ``` javascript
-app.configure('production|development', 'gate|connector', function(){
+app.configure('production|development', 'connector', function(){
   app.set('connectorConfig', {
     ...
     useDict: true 
@@ -200,7 +200,7 @@ Useful when connectorConfig.useProtobuf is true. It can only be applied to front
 
 ### Example
 ``` javascript
-app.configure('production|development', 'gate|connector', function(){
+app.configure('production|development', 'connector', function(){
   app.set('connectorConfig', {
     ...
     useProtobuf: true
