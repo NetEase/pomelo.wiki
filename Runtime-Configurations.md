@@ -149,6 +149,11 @@ function blacklistFun (cb) {
 * Type: Function.
 * Default value: Not set.
 
+### setNoDelay
+* Desc: Disable nagle's algorithm.
+* Type: Boolean
+* Default value: Not set.
+
 ### Example
 ``` javascript
 app.configure('production|development', 'gate|connector', function(){
