@@ -25,6 +25,7 @@ Pomelo uses RPC invocation for interprocess communication, the rpc call in pomel
 * Backend servers push session information request to frontend servers
 * Backend servers push messages to frontend servers through channel
 * Frontend servers forward client requests to backend servers
+
 In addition to system rpc call, the rest belong to user-defined rpc call, and this kind of rpc require users to complete the rpc server code.
 
 ### Route, Router
