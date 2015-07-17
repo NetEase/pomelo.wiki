@@ -22,7 +22,7 @@ The following sequence-like diagram shows typical behavior of handling a request
 
 #### Initialization
 
-* In afterStart callback of connector component, it will start to listen on clientPort that is configured within server configuration, then it can accept the user's connection, and bind the connctor event to corresponding event handler.
+* In afterStart callback of connector component, it will start to listen on clientPort that is configured within server configuration, then it can accept the user's connection, and bind the connector event to corresponding event handler.
 
 * In start callback of server component, it will scan Handlers and HandlerFilters that should be loaded and HandlerFilter and load them. At this time, server component is ready to accept incoming client connections and requests.
 
