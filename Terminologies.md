@@ -23,16 +23,24 @@ The Master server is responsible for loading configuration files, starting the s
 
 ### RPC invocation 
 
-Pomelo uses RPC invocation for interprocess communication, the rpc call in pomelo can be divided into two categories by the namespace, the sys rpc call for the system, which is transparent to users, the system rpc call are:
-* Backend servers push session information request to frontend servers
-* Backend servers push messages to frontend servers through channel
-* Frontend servers forward client requests to backend servers
+Pomelo invokes RPC calls for interprocess communications. These internal RPC calls can be divided into three types:
 
-In addition to system rpc call, the rest belong to user-defined rpc call, and this kind of rpc require users to complete the rpc server code.
+* Frontend servers forwarding client requests to backend servers
+* Backend servers pushing session information requests to frontend servers
+* Backend servers pushing messages to frontend servers through channels
+
+In addition to the system RPC calls are your user defined RPC calls. These kind of calls require you to complete the RPC server code.
 
 ### Route, Router
 
-Route is used to identify a specific service or the position where clients accept messages from servers. For server side, its form is generally <ServerType>. <HandlerName>. <MethodName>, such as "chat.chatHandler.send", chat is the server type , chatHandler is a Handler defined in chat server, send is  a method in Handler. For the client side, its general form is onXXX, when servers push messages, the client side would have the corresponding callback.Generally speaking the same type application server is not singular, when a client request arrives, the frontend server will dispatch the client requests to a specific backend server, which requires a distributed routing function router. The router that can use user's session as well as the contents of its request , does some calculations, it will map it to a specific application server id. The route can be invoked through the application of a type of server to configure their router. If you do not configure it, pomelo will use a default router which uses session routing function inside the uid fields, calculates fields crc32 checksums uid. Note that there is a trap: If the session is not bound with uid, at this time the uid field is undefined, and this may cause all requests to be routed to the same server. So in the actual development developers still need to configure their own router.
+A "route" is a unique identifier to a specific service endpoint where clients push messages to your servers, or where clients handle data received from servers. For servers, routes are usually reached with the following route naming convention: <ServerName>.<HandlerName>.<MethodName>, such as "chat.chatHandler.send". In our example, chat is the server name, chatHandler is the handler defined in the chat server and send is a method within the chatHandler.
+
+For the client, its general form will be on[ExpectedEventName] (for our example, onChat). When servers push messages, the client will assign a function to handle the incoming data from the server for display or processing (commonly referred to as a callback). 
+
+Generally speaking, there will be multiple instances of any given application servers running at any given point in time. When a client request arrives a frontend server will dispatch the client's requests to a specific backend server. This is possible due to a distributed routing function router.
+
+The router that can use user's session as well as the contents of its request , does some calculations, it will map it to a specific application server id. The route can be invoked through the application of a type of server to configure their router. If you do not configure it, pomelo will use a default router which uses session routing function inside the uid fields, calculates fields crc32 checksums uid. Note that there is a trap: If the session is not bound with uid, at this time the uid field is undefined, and this may cause all requests to be routed to the same server. So in the actual development developers still need to configure their own router.
+
 
 ### Session, FrontendSession, BackendSession，SessionService，BackendSessionService
 
