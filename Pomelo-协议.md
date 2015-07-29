@@ -126,7 +126,7 @@ Flag占用Message头的第一个byte，其内容如下
 ![flag](http://pomelo.netease.com/resource/documentImage/protocol/MessageFlag.png)
 </center>
 
-现在只用到了其中的4个bit，这四个bit包括两部分，占用4个字节的message type字段和占用1个字节的route标识，其中：
+现在只用到了其中的4个bit，这四个bit包括两部分，占用3个bit的message type字段和占用1个bit的route标识，其中：
 * message type用来标识消息类型,范围为0～7，现在消息共有四类，request，notify，response，push，值的范围是0～3。不同的消息类型有着不同的消息内容，下面会有详细分析。
 * 最后一位的route表示route是否压缩，影响route字段的长度。
 这两部分之间相互独立，互不影响。
