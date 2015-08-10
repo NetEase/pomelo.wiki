@@ -4,27 +4,29 @@ Pomelo comes with a command line utility which provides a range of commands to s
 
 ## Installing Pomelo
 
-This guide assumes you have already installed `node` & `npm`.
+Refer to this page instead. [Installation](https://github.com/NetEase/pomelo/wiki/Installation)
 
-**Linux / OSX**:
-```bash
-$ npm install pomelo -g
-```
+> This guide assumes you have already installed `node` & `npm`.
 
-**Windows**:
+> **Linux / OSX / Windows**:
+> ```bash
+> $ npm install pomelo -g
+> ```
 
-Make sure you have installed `node.js source code compiling tools`.
+> **Windows**:
 
-node.js uses [gyp](http://code.google.com/p/gyp/) to generate the Visual Studio Solution file, which is compiled to a binary file by the VC++ compiler.
+>Make sure you have installed `node.js source code compiling tools`.
 
-Minimum requirements for installing Pomelo on windows:
-* [Python](http://python.org/) ( 2.5 < version < 3.0 ).
-* VC++ compiler, included in [Visual Studio 2010](http://msdn.microsoft.com/en-us/vstudio/hh388567) or VC++ 2010 Express.
+>node.js uses [gyp](http://code.google.com/p/gyp/) to generate the Visual Studio Solution file, which is compiled to a binary file by the VC++ compiler.
 
-Then install the Pomelo command line utility.
-```bash
-> npm install pomelo-cli -g
-```
+>Minimum requirements for installing Pomelo on windows:
+> * [Python](http://python.org/) ( 2.5 < version < 3.0 ).
+> * VC++ compiler, included in [Visual Studio 2010](http://msdn.microsoft.com/en-us/vstudio/hh388567) or VC++ 2010 Express.
+
+> Then install the Pomelo command line utility.
+> ```bash
+> > npm install pomelo-cli -g
+> ```
 
 
 ## Usage
