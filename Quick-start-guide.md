@@ -4,7 +4,7 @@ Pomelo comes with a command line utility which provides a range of commands to s
 
 ## Installing Pomelo
 
-Refer to this page instead. [Installation](https://github.com/NetEase/pomelo/wiki/Installation)
+The following process is somewhat misleading, refer to this page instead. [Installation](https://github.com/NetEase/pomelo/wiki/Installation)
 
 > This guide assumes you have already installed `node` & `npm`.
 
