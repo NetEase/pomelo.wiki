@@ -23,6 +23,9 @@ Additionally, for Windows XP/Vista/7:
 * Also, if you still get errors that the 64-bit compilers are not installed you may also need the compiler update for the Windows SDK 7.1
 * For **Mac**, you should install [Xcode Command Line Tools](https://developer.apple.com/downloads/index.action?q=xcode) or full [Xcode] (https://developer.apple.com/xcode/) and **make** firstly.
 
+Additionally, for Windows 10:
+* Make sure Microsoft Visual Studio C++ 2010 or 2012 (or Express version) is installed, even if VS2015 is installed which it's not supported yet.
+
 
 Installation 
 ================
