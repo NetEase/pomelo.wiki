@@ -45,6 +45,10 @@ Open `Edit Configurations...` in one of two ways:
 
 `Host`, fill `127.0.0.1`, `Debug Port` use the value after the `--debug=` argument. I will fill `32312` here. `Local directory` use where the `game-server/app.js` is.
 
+**For Webstorm 10+**
+There is nowhere to set `Local directory`. Instead, you need to mark game-server as Resource Root if you encounter "unknown" in call stack panel, as illustrated in the following.
+![Mark As Resource Root in webstorm](https://github.com/wayne5ning/wiki-resources/blob/master/pomelo-debug-with-webstorm-10.png)
+
 ### Attach: Run Configurations
 You may have noticed, `Configurations` not only have `Debug Config`, but also have `Run Config`. `Run Config` is mostly like other NodeJS Apps. Noobs can refer to this figure (click for larger one):
 
