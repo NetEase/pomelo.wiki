@@ -44,10 +44,14 @@ example: kill
 
 #### exec
 执行脚本文件  
+在这之前, 需要设置app的一个选项 : app.enable('systemMonitor');
+
 exec {filepath}  
 filepath 可以是相对于pomelo-cli命令执行的路径  
 ```
-example : exec xxx.js 
+example : 
+use chat-server-1 [use all 不可以] //必须要制定服务器Id
+exec xxx.js 
 ```
 等价于 exec pwd/xxx.js  
 
