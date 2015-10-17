@@ -50,7 +50,7 @@ exec {filepath}
 filepath 可以是相对于pomelo-cli命令执行的路径  
 ```
 example : 
-use chat-server-1 [use all 不可以] //必须要制定服务器Id
+use chat-server-1 [use all 不可以] //必须要指定服务器Id
 exec xxx.js 
 ```
 等价于 exec pwd/xxx.js  
