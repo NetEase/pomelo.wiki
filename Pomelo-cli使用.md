@@ -44,7 +44,8 @@ example: kill
 
 #### exec
 执行脚本文件  
-在这之前, 需要设置app的一个选项 : app.enable('systemMonitor');
+在这之前, 需要设置app的一个选项 : app.enable('systemMonitor'); 
+例如如果是在chat-server里用, 就在配置chat服务器是, enable.
 
 exec {filepath}  
 filepath 可以是相对于pomelo-cli命令执行的路径  
@@ -61,7 +62,7 @@ example : exec /home/user/xxx.js
 ```
 
 脚本文件的执行是通过 [vm](http://nodejs.org/api/vm.html) 模块  
-vm context 是  
+vm context 是  [ pomelo-admin/lib/modules/scripts.js文件 ]
 ```
 var context = {
   app: this.app,
