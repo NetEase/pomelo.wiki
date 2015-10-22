@@ -44,7 +44,10 @@ example: kill
 
 #### exec
 执行脚本文件  
-在这之前, 需要设置app的一个选项 master服务器配置: app.enable('systemMonitor'); 
+在这之前, 需要设置app ****master****服务器配置: 
+app.configure('production|development', 'master', function() {
+        app.enable('systemMonitor');
+}
 
 exec {filepath}  
 filepath 可以是相对于pomelo-cli命令执行的路径  
@@ -72,7 +75,8 @@ var context = {
   util: util
 };
 ```
-只能使用context里引用的模块, 其他模块都不可用, console.log() 也会报undefined
+只能使用context里引用的模块, 其他模块都不可用;例如 console.log() 也会报undefined.
+
 执行结果是通过 **result** 参数  
 因此，你在脚本文件里，你需要使用**result**来得到返回结果  
 getCPUs.js
