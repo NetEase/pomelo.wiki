@@ -2,9 +2,12 @@
 
 master server 设置 : app.enable('systemMonitor'); //设置后 pomelo-cli 才可以使用
 
+`
 app.configure('production|development', 'master', function() {
      app.enable('systemMonitor');
 }
+
+`
 
 使用命令
 pomelo-cli -h host -P port -u username -p password  
@@ -12,9 +15,10 @@ pomelo-cli -h host -P port -u username -p password
 [ username 和 password 是adminUser.json配置文件里的用户名和密码]
 默认的pomelo-cli登录参数
 
+`
 pomelo-cli -h 127.0.0.1 -P 3005 -u monitor -p monitor
+`
 
-currently add, stop, kill will require level 1 permission [ level : 1 ]
 
 exec 命令
 
@@ -26,7 +30,9 @@ show servers 查看服务器列表
 
 game-server/pomelo/node_modules/pomelo-admin/lib/modules/scripts.js
 
+
 //最终执行入口
+`
 Module.prototype.monitorHandler = function(agent, msg, cb) {
     //你的脚本里 可以用这些npm module 
     var context = {
@@ -55,9 +61,10 @@ Module.prototype.monitorHandler = function(agent, msg, cb) {
 
     //cb(null, vm.runInContext(msg.script, context));
 };
-
+`
 
 //举例 : 修改数据库和内存
+`
 /**
  * pomelo app 对象要挂上bearcat, 才可以像下面那样引用bearcat. 其他模块也如此.
  */
@@ -129,3 +136,4 @@ connection.query(sql,dbData,function(err){ //执行sql
 connection.end(); //关闭连接
 
 result = obj; //赋值给result 输出obj
+`
