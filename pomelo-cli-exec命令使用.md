@@ -2,22 +2,24 @@
 
 master server 设置 : app.enable('systemMonitor'); //设置后 pomelo-cli 才可以使用
 
-
+```
 app.configure('production|development', 'master', function() {
      app.enable('systemMonitor');
 }
-
+```
 
 使用命令
+```
 pomelo-cli -h host -P port -u username -p password  
+```
 [ host 和 port 是 master.json配置文件中的值 ]
 [ username 和 password 是adminUser.json配置文件里的用户名和密码]
 默认的pomelo-cli登录参数
 
-`
+```
 pomelo-cli -h 127.0.0.1 -P 3005 -u monitor -p monitor
 
-`
+```
 
 
 exec 命令
@@ -27,15 +29,12 @@ show servers 查看服务器列表
 例如 : 我要设置data-server-1 的数据, 就 执行 use data-server-1  [use all 不行]
 
 
-`
+```
 game-server/pomelo/node_modules/pomelo-admin/lib/modules/scripts.js_
 
-`
+```
 
-
-
-`
-
+```
 //最终执行入口
 Module.prototype.monitorHandler = function(agent, msg, cb) {
     //你的脚本里 可以用这些npm module 
@@ -66,10 +65,10 @@ Module.prototype.monitorHandler = function(agent, msg, cb) {
     //cb(null, vm.runInContext(msg.script, context));
 };
 
-`
+```
 
 
-`
+```
 
 /**
  * //举例 : 修改数据库和内存
@@ -144,4 +143,4 @@ connection.end(); //关闭连接
 
 result = obj; //赋值给result 输出obj
 
-`
+```
