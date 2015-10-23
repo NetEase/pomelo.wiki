@@ -1,13 +1,12 @@
-安装： sudo npm install -g pomelo-cli
+**安装**： sudo npm install -g pomelo-cli
 
 master server 设置 : app.enable('systemMonitor'); //设置后 pomelo-cli 才可以使用
 
-`
+
 app.configure('production|development', 'master', function() {
      app.enable('systemMonitor');
 }
 
-`
 
 使用命令
 pomelo-cli -h host -P port -u username -p password  
@@ -17,6 +16,7 @@ pomelo-cli -h host -P port -u username -p password
 
 `
 pomelo-cli -h 127.0.0.1 -P 3005 -u monitor -p monitor
+
 `
 
 
@@ -27,8 +27,10 @@ show servers 查看服务器列表
 例如 : 我要设置data-server-1 的数据, 就 执行 use data-server-1  [use all 不行]
 
 
+`
+game-server/pomelo/node_modules/pomelo-admin/lib/modules/scripts.js_
 
-game-server/pomelo/node_modules/pomelo-admin/lib/modules/scripts.js
+`
 
 
 
