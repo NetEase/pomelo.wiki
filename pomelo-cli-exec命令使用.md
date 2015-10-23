@@ -31,8 +31,10 @@ show servers 查看服务器列表
 game-server/pomelo/node_modules/pomelo-admin/lib/modules/scripts.js
 
 
-//最终执行入口
+
 `
+
+//最终执行入口
 Module.prototype.monitorHandler = function(agent, msg, cb) {
     //你的脚本里 可以用这些npm module 
     var context = {
@@ -61,11 +63,14 @@ Module.prototype.monitorHandler = function(agent, msg, cb) {
 
     //cb(null, vm.runInContext(msg.script, context));
 };
+
 `
 
-//举例 : 修改数据库和内存
+
 `
+
 /**
+ * //举例 : 修改数据库和内存
  * pomelo app 对象要挂上bearcat, 才可以像下面那样引用bearcat. 其他模块也如此.
  */
 var bearcat = app.bearcat; // bearcat 介绍请看: https://github.com/bearcatjs/bearcat 管理自定义module.
@@ -96,8 +101,8 @@ function updateById (tName,obj){
 
 var tName = 'character';
 
-//要修改的信息对象
-var obj = {
+
+var obj = {//要修改的信息对象
     id : charId,
     name : "Pomelo",
     gold : 888888
@@ -136,4 +141,5 @@ connection.query(sql,dbData,function(err){ //执行sql
 connection.end(); //关闭连接
 
 result = obj; //赋值给result 输出obj
+
 `
