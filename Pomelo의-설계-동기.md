@@ -58,6 +58,7 @@ There is no adjacent concept on interaction between web applications in general,
 대개의 웹애플리케이션에는 '인접 위치' 라는 개념이 없고 모든 유저에 대한 인터랙션이 동등하다. 유저의 상호작용 빈도가 웹애플리케이션에서의 유저의 위치정보와 상관이 없지만, 게임에서는 그렇지 않다. 다른 플레이어와의 상호작용 빈도는 해당 플레이어의 위치와 큰 상관관계가 있다. 예를 들어, 인접한 두 플레이어가 서로 공격을 하거나, 몬스터를 함께 공격할 수 있는 것 처럼 플레이어들 사이의 상호작용이 굉장히 자주 일어나고 실시간 처리가 많은 경우 요구되기 때문에, 이 두 플레이어는 서버간 처리 코스트를 없애기  위해 같은 지역(area) 서버에 위치해야만 한다. 따라서, 게임에서의 지역에 따른 파티셔닝 전략이 있어야 하고, 다음과 같이 웹 애플리케이션과 차이가 있다.
 
 area
+
 지역
 
 A server process can stand one area or multiple areas, so scalability of the game server is limited by area processes. If an area is too busy, out of its capacity, then the whole game server will be blocked and down. Area server is stateful, requests from a particular player must be sent to the same area server. As we know, stateful server brings us many problems, that leads to the area server is not as good as web server on the aspects of high scalablity and high availability. Typically, we had to alleviate these problems by isolating game servers from each others.
@@ -66,7 +67,11 @@ A server process can stand one area or multiple areas, so scalability of the gam
 
 Web application's partitioning can be determined based on regular load balancing, while the game application's is based on the area partitioning strategy, which enables players within a same area to run in the same area server process, in order to reduce cross-process cost.
 
+웹 애플리케이션의 파티셔닝은 범용적인 로드 밸런싱이 가능하지만, 게임 애플리케이션은 지역 파티셔닝 전략에 좌우된다. 이는 같은 지역에 있는 플레이어들이 같은 지역 서버 프로세스에서 실행되도록 하여 프로세스간 코스트를 없애는 것을 말한다.
+
 Scalability and Distributed
+
+확장성(Scalability)과 분산(Distributed)
 
 Whether a web application or game application, scalability is always the most important indicator to evaluate it, and it is also the most difficult problem, which involves the running architecture and various optimization strategies. It is assured on the scale of the game, the number of online player at the same time and response time to players only if you have a scalable design. The running architecture of most previous game servers uses a single process model where all the logic is handled, and it is available when there are not many enough players online at the same time. Due to the increasing number of online player at the same time, it brings big challenges to scalability of the single process server inevitably. Therefore, distributed and multi-process game server becomes an inevitable choice.
 
