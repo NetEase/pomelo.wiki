@@ -21,26 +21,48 @@ Complicated Socket Server
 
 In fact, we can treat a web server as a http server, while we treat a game server as a raw socket server . It is implemented to handle interactions between server-side and client-side by using socket communication. Therefore, there are a lot of game servers are implemented based on the native socket (aka TCP) directly. Compared with simple socket server, the game server does more onerous tasks:
 
+사실, 게임 서버를 raw socket 서버로 대할 수 있는 것에 비해 우리는 웹서버를 http 서버로 대할 수 있다. 서버 사이드와 클라이언트 사이드 사이에서 소켓 통신을 이용한 상호작용을 다루기 위해 구현된다. 따라서, 많은 게임 서버들이 네이티브 소켓(aka TCP)을 직접 구현하는 것에 기반하고 있다. 간단한 소켓 서버와 비교하면, 게임 서버는 더 힘겨운 작업들을 한다:
+
 Extremely complicated game logics that the backend servers must handle.
 A huge amount of network traffic, and real-time requirement.
 In general, a single socket server can not stand it, so it tends to use a cluster of servers to provide services.
 Long Connection and Real-time
 
+백엔드 서버가 다뤄야 할 매우 복잡한 게임 로직들.
+방대한 네트웍 트래픽과 실시간 요구사항.
+일반적으로 소켓 서버 하나로는 이것을 감당할 수 없으므로, 서비스들을 제공하기 위한 서버군을 사용하는 경향이 있다.
+장기접속(long connection)과 실시간.
+
 Web application is based on request/response pattern of short connection, so resources holded by the web server is much less than game server because game server uses long connection. Thus, maximum scalability can be achieved for web server by using http-based application to handle short connection. The reasons why web server can use short connection are presented as follows:
+
+웹 애플리케이션은 짧은 연결의 request/response 패턴에 기반하고 있으므로, 웹서버가 사용하는 리소스는 장기 접속을 하는 게임서버에 비해 훨씬 가볍다. 따라서 짧은 연결 주기를 다루는 http 기반 애플리케이션을 사용하는 것으로 웹서버는 최대의 확장성(scalability)을 달성할 수 있다. 웹서버가 짧은 연결을 사용할 수 있는 이유는 다음과 같다:
 
 One-way communication, typical web application only supports pull mode;
 Low demand on real-time, generally, it can be considered timely if web server can respond within 3 seconds.
 But game application can only use long connection for the following reasons :
 
+일방 통신, 일반적인 웹 애플리케이션은 받아오는 모드만 지원한다;
+실시간 요구가 적다. 일반적으로, 웹서버가 3초 이내에 답을 주면 늦지 않다고 간주한다.
+하지만, 게임 애플리케이션이 장기접속만 사용하는 이유는 다음과 같다 :
+
 Two-way communication, game application should support both pull mode and push mode, and what's more is that the amount of data server pushes is far greater than the data client pulls initiatively.
 Extremely high demand on real-time, the server should push message to client real-timely, and maximum response time should be less than 100ms.
 Partitioning Strategy and Load Balancing
 
+양방향 통신, 게임 애플리케이션은 pull mode와 push mode 둘 다를 지원해야 하는 데다가, 데이터 서버에 대한 push가 클라이언트가 처음에 받아오는(pull) 양보다 훨씬 많다.
+실시간에 대한 요구 조건이 훨씬 까다롭다. 서버는 클라이언트에 늦어도 100ms 이내에 실시간으로 답을 해줘야 한다.
+(유저) 파티셔닝 전략과 로드 밸런싱.
+
 There is no adjacent concept on interaction between web applications in general, the interaction between all users are equal. The interactive frequency is irrelevant to user's geography in web application, but it is opposite in game application. The interactive frequency with other players in the game is related largely with where the player is located(area). For example, two players who is adjacent to each other can attack each other or make a team to attack monsters, so the interaction between them will be very frequent, and the real-time requirement is very high too, that means it must be required that these two players should be located in the same area server process to reduce cross-process cost. So there will be a partition strategy according to area for game application, that is different from web application, as shown below:
 
+대개의 웹애플리케이션에는 '인접 위치' 라는 개념이 없고 모든 유저에 대한 인터랙션이 동등하다. 유저의 상호작용 빈도가 웹애플리케이션에서의 유저의 위치정보와 상관이 없지만, 게임에서는 그렇지 않다. 다른 플레이어와의 상호작용 빈도는 해당 플레이어의 위치와 큰 상관관계가 있다. 예를 들어, 인접한 두 플레이어가 서로 공격을 하거나, 몬스터를 함께 공격할 수 있는 것 처럼 플레이어들 사이의 상호작용이 굉장히 자주 일어나고 실시간 처리가 많은 경우 요구되기 때문에, 이 두 플레이어는 서버간 처리 코스트를 없애기  위해 같은 지역(area) 서버에 위치해야만 한다. 따라서, 게임에서의 지역에 따른 파티셔닝 전략이 있어야 하고, 다음과 같이 웹 애플리케이션과 차이가 있다.
+
 area
+지역
 
 A server process can stand one area or multiple areas, so scalability of the game server is limited by area processes. If an area is too busy, out of its capacity, then the whole game server will be blocked and down. Area server is stateful, requests from a particular player must be sent to the same area server. As we know, stateful server brings us many problems, that leads to the area server is not as good as web server on the aspects of high scalablity and high availability. Typically, we had to alleviate these problems by isolating game servers from each others.
+
+서버 프로세스는 하나 혹은 복수의 지역들을 처리할 수 있으므로, 그 게임 서버의 확장성은 지역 프로세스들에 의해 제약을 받는다. 만약 한 지역의 부하가 너무 커서 허용량을 초과하면 전체 게임 서버가 블럭되거나 다운된다. 지역 서버는 상태를 가지며 (stateful), 특정 플레이어의 request들은 같은 지역 서버에 전달되어야 한다. 알다시피 상태를 가진(stateful) 서버는 많은 문제가 일어날 수 있어서, 지역 서버가 웹 서버 같은 높은 확장성(scalability)이나 가용성(availability)를 가지기 힘들게 만든다. 일반적으로는 게임 서버들을 서로 분리하는 것으로 이런 문제들을 완화한다.
 
 Web application's partitioning can be determined based on regular load balancing, while the game application's is based on the area partitioning strategy, which enables players within a same area to run in the same area server process, in order to reduce cross-process cost.
 
