@@ -72,7 +72,7 @@ Filter.prototype.after = function (err, msg, session, resp, next) {
 var abuseFilter = require('./app/servers/chat/filter/abuseFilter');
 app.configure('production|development', 'chat', function() {
 	app.filter(abuseFilter());
-}
+});
 
 ```
 
