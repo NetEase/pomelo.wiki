@@ -34,7 +34,7 @@ Filter.prototype.after = function(err, msg, session, resp, next) {
 定义我们自己的Filter
 =========================
 
-我们这里需要的一个脏话过滤Filter，为了简单期间我们只对`fuck`进行过滤。在before filter里，如果用户发言里有`fuck`字眼，那么就将其替换为`****`,并在其session里增加一个标记。在after filter里，我们检查session的这个标记，如果是脏话，那么就将这个用户的名字记录下来，同样为了简单起见，我们将其记录的方式仅仅是打到console中。我们的abuseFilter 代码如下:
+我们这里需要的一个脏话过滤Filter，为了简单起见我们只对`fuck`进行过滤。在before filter里，如果用户发言里有`fuck`字眼，那么就将其替换为`****`,并在其session里增加一个标记。在after filter里，我们检查session的这个标记，如果是脏话，那么就将这个用户的名字记录下来，同样为了简单起见，我们将其记录的方式仅仅是打到console中。我们的abuseFilter 代码如下:
 
 ```javascript
 // abuseFilter.js
