@@ -20,7 +20,7 @@ var DEFAULT_INTERVAL = 3000;
 
 var HelloWorld = function(app, opts) {
   this.app = app;
-  this.interval = opts.interval | DEFAULT_INTERVAL;
+  this.interval = opts.interval || DEFAULT_INTERVAL;
   this.timerId = null;
 };
 
