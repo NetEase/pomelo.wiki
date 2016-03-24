@@ -9,7 +9,7 @@ chat中增加rpc
 
     $ git checkout tutorial-rpc
 
-首先，我们在servers下建立时间服务器类型time，建立服务名称timeHandler,获取时间方法getCurrentTime(arg1, arg2, cb)，其中arg1, arg2没有实际意义，纯属于示例的目的，在servers/time/remote/timeRemote.js 里面，定义方法：
+首先，我们在servers下建立时间服务器类型time，建立服务名称timeRemote,获取时间方法getCurrentTime(arg1, arg2, cb)，其中arg1, arg2没有实际意义，纯属于示例的目的，在servers/time/remote/timeRemote.js 里面，定义方法：
 
 ```javascript
 
