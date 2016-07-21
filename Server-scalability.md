@@ -18,9 +18,9 @@ In pomelo, it is very easy to scale server out, it is not required to modify the
       {"id": "connector-server-3", "host": "127.0.0.1", "port": 4052, "clientPort": 3052, "frontend": true}
     ],
     "chat": [
-      {"id": "chat-server-1", "host": "127.0.0.1", "port": 6050},
-      {"id": "chat-server-2", "host": "127.0.0.1", "port": 6051},
-      {"id": "chat-server-3", "host": "127.0.0.1", "port": 6052}
+      {"id": "chat-server-1", "host": "127.0.0.1", "port": 6050},
+      {"id": "chat-server-2", "host": "127.0.0.1", "port": 6051},
+      {"id": "chat-server-3", "host": "127.0.0.1", "port": 6052}
     ],
     "gate": [
       {"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true}
@@ -33,13 +33,13 @@ In pomelo, it is very easy to scale server out, it is not required to modify the
       {"id": "connector-server-3", "host": "127.0.0.1", "port": 4052, "clientPort": 3052, "frontend": true}
     ],
     "chat": [
-      {"id": "chat-server-1", "host": "127.0.0.1", "port": 6050},
-      {"id": "chat-server-2", "host": "127.0.0.1", "port": 6051},
+      {"id": "chat-server-1", "host": "127.0.0.1", "port": 6050},
+      {"id": "chat-server-2", "host": "127.0.0.1", "port": 6051},
       {"id": "chat-server-3", "host": "127.0.0.1", "port": 6052}
     ],
     "gate": [
       {"id": "gate-server-1", "host": "127.0.0.1", "clientPort": 3014, "frontend": true}
-    ]
+    ]
   }
 }
 
