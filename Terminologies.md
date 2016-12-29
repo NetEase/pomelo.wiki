@@ -142,7 +142,7 @@ In pomelo administration framework, there are three roles that servers will act 
 ### Admin module
 
 Admin module is used for server administration. Each module defines four callbacks and all of them are optional :
-* masterHandler(agnet, msg, cb), it will be callbacked by master once receiving a request/notify from monitor;
+* masterHandler(agent, msg, cb), it will be callbacked by master once receiving a request/notify from monitor;
 * monitorHandler(agent, msg, cb), it will be callbacked by monitor once receiving a request/notify from master;
 * clientHandler(agent, msg, cb), it will be callbacked by master once receiving a request/notify from a third-party client;
 * start(cb), it will be callbacked to do some initialization after being loaded by the administration framework.
