@@ -52,7 +52,7 @@ app.configure('production|development', function(){
 ```
 
 # 3. remoteConfig
-The config affects the server of 'pomeo-rpc'. It can be applied to all servers except master server..
+The config affects the server of 'pomelo-rpc'. It can be applied to all servers except master server..
 
 ### bufferMsg
 * Same as proxyConfig.bufferMsg.
