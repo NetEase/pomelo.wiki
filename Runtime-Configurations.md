@@ -24,7 +24,7 @@ app.configure('production|development', 'master', function(){
 ```
 
 # 2. proxyConfig
-The config affects the client of 'pomeo-rpc'. It can be applied to all servers except master server.
+The config affects the client of 'pomelo-rpc'. It can be applied to all servers except master server.
 
 ### bufferMsg
 * Desc: This flag determines whether the pomelo-rpc sends the message directly or not. If true, it will send the message every 'interval (see below)' milliseconds. If false, it will send the directly.
