@@ -13,9 +13,9 @@ node.js自身特点与游戏服务器的特性惊人的吻合。 在node.js的�
 
 ### 一个典型的多进程MMO运行架构， 如下图所示：
 
-<center>
+
  ![MMO运行架构](http://pomelo.netease.com/resource/documentImage/mmoArchitecture.png)
-</center>
+
 
 说明： 上图中的方块表示进程， 定义上等同于“服务器“
 
@@ -41,9 +41,9 @@ pomelo正是这样一个框架，它使我们用最少的代码， 最清晰的�
 
 pomelo framework的组成架构如图所示：
 
-<center>
+
  ![pomelo框架](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
-</center>
+
 
 * server management, pomelo是个真正多进程、分布式的游戏服务器。因此各游戏server(进程)的管理是pomelo很重要的部分，框架通过抽象使服务器的管理非常容易。
 * network, 请求、响应、广播、RPC、session管理等构成了整个游戏框架的脉络，所有游戏流程都构建在这个脉络上。
@@ -76,9 +76,9 @@ pomelo framework的组成架构如图所示：
 #### 服务器的抽象与分类
 该架构把游戏服务器做了抽象， 抽象成为两类：前端服务器和后端服务器， 如图：
 
-<center>
+
 ![服务器抽象](http://pomelo.netease.com/resource/documentImage/serverAbstraction.png)
-</center>
+
  
 前端服务器(frontend)的职责：
  * 负责承载客户端请求的连接
@@ -129,9 +129,9 @@ pomelo framework的组成架构如图所示：
 所有的web应用框架都实现了请求与响应的抽象。尽管游戏应用是基于长连接的， 但请求与响应的抽象跟web应用很类似。
 下图的代码是一个request请求示例：
  
-<center>
+
 ![请求示例](http://pomelo.netease.com/resource/documentImage/request.png)
-</center>
+
 
 请求的api与web应用的ajax请求很象，基于Convention over configuration的原则， 请求不需要任何配置。 如下图所示，请求的route字符串：chat.chatHandler.send， 它可以将请求分发到chat服务器上chatHandler文件定义的send方法。
  
@@ -141,9 +141,9 @@ Pomelo的框架里还实现了request的filter机制，广播/组播机制，详
 架构中各服务器之间的通讯主要是通过底层RPC框架来完成的，该RPC框架主要解决了进程间消息的路由和RPC底层通讯协议的选择两个问题。
 服务器间的RPC调用也实现了零配置。实例如下图所示：
  
-<center>
+
 ![rpc调用](http://pomelo.netease.com/resource/documentImage/rpcInterface.png)
-</center>
+
 
 上图的remote目录里定义了一个RPC接口： chatRemote.js，它的接口定义如下：
 ```
@@ -162,9 +162,9 @@ RPC框架目前在底层采用socket.io作为通讯协议，但协议对上层�
 component是pomelo自定义组件，开发者可自加载自定义的component。
 component在[pomelo框架参考](https://github.com/NetEase/pomelo/wiki/Pomelo-Framework)将有更深入的讨论。
 以下是component的生命周期图：
-<center>
+
 ![components](http://pomelo.netease.com/resource/documentImage/components.png)
-</center>
+
 
 用户只要实现component相关的接口： start, afterStart, stop, 就可以加载自定义的组件：
 
