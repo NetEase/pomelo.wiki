@@ -30,7 +30,7 @@ Pomelo provides client SDKs for all major platforms, including JavaScript, C, C#
 Pomelo offers several demos to help with developer ramp-up:
 - [Chat of Pomelo](https://github.com/NetEase/chatofpomelo): a chat demo that can run on all the major platforms and includes channels, multiple connector servers, etc.
 - [Treasures](https://github.com/NetEase/treasures): a simple game demo and a HTML5 client.
-- [Lord of Pomelo] (http://pomelo.netease.com/lordofpomelo/ "Lordofpomelo"): a full HTML5-based MMO game demo  ([source code] (https://github.com/NetEase/lordofpomelo "Lordofpomelo source")) .
+- [Lord of Pomelo](http://pomelo.netease.com/lordofpomelo/ "Lordofpomelo"): a full HTML5-based MMO game demo  ([source code](https://github.com/NetEase/lordofpomelo "Lordofpomelo source")) .
 
 Why Pomelo?
 ===========
@@ -59,4 +59,4 @@ Pomelo was designed for server-side applications like real-time games, social ga
 
 Pomelo is not recommended for use when developing large-scale MMORPG game servers, especially large-scale 3D games. For applications like that, the commercial engine such as [Bigworld](http://bigworldtech.com/en/) may be a better choice.
 
-Well, let's [Install pomelo] (Installation "pomelo Installation") and try it .
+Well, let's [Install pomelo](Installation "pomelo Installation") and try it .
