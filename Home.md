@@ -1,5 +1,5 @@
 <br/>
-<br>
+
 **[中文文档](wiki/Home-in-Chinese)**
 
 Getting Started
