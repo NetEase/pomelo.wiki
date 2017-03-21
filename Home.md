@@ -1,9 +1,9 @@
 <br/>
-
+<br>
 **[中文文档](wiki/Home-in-Chinese)**
 
 Getting Started
-----------------
+-----------
 
 * [Welcome to Pomelo](wiki/Welcome-to-Pomelo "Welcome-to-Pomelo")
 * [Installation](wiki/Installation "Installation")
