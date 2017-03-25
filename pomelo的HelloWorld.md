@@ -88,7 +88,7 @@ web-server是用[express 3.x](http://expressjs.com)框架搭建的web服务器�
 * serverId：服务器的serverId，同config配置表中的id。
 * serverType：服务器的serverType，同config配置表中的type。
 * pid：服务器对应的进程pid。
-* headUsed：该服务器已经使用的堆大小（单位：兆）。
+* heapUsed：该服务器已经使用的堆大小（单位：兆）。
 * uptime：该服务器启动时长（单位：分钟）。
 
 关闭项目
