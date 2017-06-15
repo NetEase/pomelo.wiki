@@ -74,7 +74,7 @@ var mysqlManager = function() {
 
 为了更加充分的利用服务器的CPU，Pomelo在0.5版本中增加了服务器进程与指定CPU进行绑定，该功能限于linux系统的多核服务器，如果需要将服务器与具体CPU进行绑定，只需要在servers.json中进行配置，具体配置如下：
 
-```json```
+```
 {
     "development":{
         "connector":[
