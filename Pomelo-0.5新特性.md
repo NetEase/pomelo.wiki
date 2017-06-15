@@ -9,7 +9,7 @@ Master高可用是通过Zookeepr 实现的，因此如果要使用这一功能�
 master高可用采用多机热备技术，采用主Master+多个备份Master节点的方式实现高可用。当主master宕机时，某一个从master会自动接管主master的工作，并与其他服务器建立连接，继续提供服务，这一过程全部是自动进行的。
 ### 使用说明
 要开启Master高可用，只需要在app.js中加入以下配置：
-```javascript```
+```
 app.configure('production|development', function(){
 	app.enable('masterHA');
 	app.set('masterHAConfig',
@@ -33,7 +33,7 @@ globalChannel是提供全局的channel服务，其默认实现是通过redis将�
 
 globalChannel默认不加载，需要使用只需要在app.js中进行配置即可,参考配置如下(开启redis-server)。
 
-```javascript```
+```
 app.configure('production|development', function(){
 	app.set('globalChannelConfig',
 		{
