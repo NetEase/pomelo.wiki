@@ -34,9 +34,7 @@ remote组件在启动时会创建一个rpc server，同时加载系统中所有�
 ### RPC server
 对于rpc server，其整体架构图如下所示：
 
-<center>
 ![rpc server](http://pomelo.netease.com/resource/documentImage/rpc-server.png)
-</center>
  
 最底下的是acceptor层，主要负责网络监听，消息的接收和解析。Acceptor层与mail box层相对应，可以看成是网络协议栈上同一层上的两端，即从mail box层传入的消息与acceptor层上传出的消息应该是同样的内容。所以这两端的实例必须一致，使用同样的底层传输协议，对传输的数据使用同样格式进行封装。在客户端替换了mail box的实现，则在服务提供端也必须替换成对应的acceptor实现。同mail box一样，pomelo提供基于socket.io的acceptor和基于原生socket的acceptor。
 
