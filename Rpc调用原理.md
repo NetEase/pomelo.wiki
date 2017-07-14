@@ -14,9 +14,7 @@ app.rpc.chat.chatRemote.add(session, uid, serverId, param, cb);
 ### RPC client
 对于rpc client，其整体架构图如下所示：
 
-<center>
 ![rpc client](http://pomelo.netease.com/resource/documentImage/rpc-client.png)
-</center>
 
 在最底层，使用mail box的抽象隐藏了底层通讯协议的细节。一个mail box对应一个远程服务器的连接。Mail box对上提供了统一的接口，如：连接，发送，关闭等。Mail box内部则可以提供不同的实现，包括底层的传输协议，消息缓冲队列，传输数据的包装等。开发者可以根据实际需要，实现不同的mail box，来满足不同的底层协议的需求。现在pomelo提供基于socket.io的mail box和基于原生socket的mail box，默认使用socket.io。
 
