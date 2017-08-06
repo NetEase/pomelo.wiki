@@ -26,7 +26,7 @@ Introduction of Pomelo Framework
 Pomelo framework's components is as below:
 
 <center>
-![pomelo framework] (images/pomelo-arch.png)
+![pomelo framework] (https://raw.githubusercontent.com/wiki/NetEase/pomelo/images/pomelo-arch.png)
 </center>
 
 * Server Management
