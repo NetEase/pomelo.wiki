@@ -1,3 +1,4 @@
+## [军团对决](http://www.duelofking.com/)
 ## [ArmorBlade](https://itunes.apple.com/us/app/armor-blade/id782759884)
 ## [美女炸金花](http://app.xiaomi.com/detail/41461)
 ## [魔卡猎手](https://itunes.apple.com/cn/app/id664964068?mt=8)
