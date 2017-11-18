@@ -26,7 +26,7 @@ pomelo的框架介绍
 pomelo框架的组成如图所示：
 
 <center>
- ![pomelo框架](images/pomelo-arch.png)
+ ![pomelo framework](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
 </center>
 
 下面对架构图的一些说明:
