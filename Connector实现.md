@@ -26,7 +26,7 @@ pomelo内建的connector包括sioconnector和hybridconnector，这里以sioconne
 
 * 如果是推送消息的话，reqId为空值，route为客户端的route，也就是"on<XXX>"这种格式。其返回值应该是能被socket发送的缓冲区。
 
-* decode/endcode函数还可以通过配置选项opts来进行配置，如果在opts里指定了encode/decode，那么将会优先使用opts中指定的encode/decode。
+* decode/encode函数还可以通过配置选项opts来进行配置，如果在opts里指定了encode/decode，那么将会优先使用opts中指定的encode/decode。
 
 * connector还应实现stop方法，对于sioconnector来说，其stop方法里面关闭了监听socket连接。
 
