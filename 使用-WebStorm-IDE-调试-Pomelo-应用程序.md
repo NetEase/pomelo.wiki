@@ -108,6 +108,6 @@ Web服务器启动成功后我们可以看到它提示说可以访问`http://127
 
 就是说，不借助一个代理工具，是没办法连接到除了`127.0.0.1`地址的调试端口的。
 
-你可以借助NodeJS官方 [Wiki](https://github.com/joyent/node/wiki/using-eclipse-as-node-applications-debugger) 文章结尾（Ctrl-F后，搜索"You probably noticed"）的方法及代码，来完成一个代理工具。以便调试部署在远端服务器上运行的代码。
+你可以借助NodeJS官方 [Wiki](https://github.com/nodejs/node/wiki/Using-Eclipse-as-Node-Applications-Debugger) 文章结尾（Ctrl-F后，搜索"You probably noticed"）的方法及代码，来完成一个代理工具。以便调试部署在远端服务器上运行的代码。
 
 同时这篇文章也是 Eclipse 的调试指导文章。
