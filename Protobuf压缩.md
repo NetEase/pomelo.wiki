@@ -1,4 +1,4 @@
-* 上面我们使用了dictionary的方式对聊天应用中的路由信息进行了压缩，减少了很多通信中的额外开销。在这里，我们将使用pomelo提供的protobuf实现完成通信消息的基于protobuf的压缩。protobuf是google提出的数据交换格式，关于protobuf的更多信息请参阅[这里](https://code.google.com/p/protobuf/)。
+* 上面我们使用了dictionary的方式对聊天应用中的路由信息进行了压缩，减少了很多通信中的额外开销。在这里，我们将使用pomelo提供的protobuf实现完成通信消息的基于protobuf的压缩。protobuf是google提出的数据交换格式，关于protobuf的更多信息请参阅[这里](https://github.com/google/protobuf)。
 
 * 原始的protobuf，首先需要定义一个.proto文件，然后调用protoc进行编译，根据不同的宿主语言，生成源码，然后将生成的源码应用到具体使用protobuf的应用中。这种使用方式比较笨重，因为涉及到了静态编译，应用程序无法在运行时动态地使用，一旦数据格式有变，就需要修改proto，编译，重新生成源码。
 
