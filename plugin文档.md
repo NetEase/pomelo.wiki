@@ -1,5 +1,6 @@
 为了方便开发者根据自身的需求对pomelo原有的功能进行有效的扩展，pomelo在0.6版本提供了一种灵活的插件机制。
-##Plugins
+
+## Plugins
 在pomelo 0.6版中，已开发完成组件包括：[pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)，[pomelo-globalchannel-plugin](https://github.com/NetEase/pomelo-globalchannel-plugin)，[pomelo-status-plugin](https://github.com/NetEase/pomelo-status-plugin)，[pomelo-masterha-plugin](https://github.com/NetEase/pomelo-masterha-plugin)；另外可以参考使用插件机制完成的 [chatofpomelo-plugins](https://github.com/py8765/chatofpomelo-plugins)。
 
 + [pomelo-sync-plugin](https://github.com/NetEase/pomelo-sync-plugin)：提供数据同步服务，将[pomelo-sync](https://github.com/NetEase/pomelo-sync)以plugin形式提供使用。
@@ -7,7 +8,7 @@
 + [pomelo-status-plugin](https://github.com/NetEase/pomelo-status-plugin)：提供用户状态服务，同时提供对指定用户进行消息推送服务。
 + [pomelo-masterha-plugin](https://github.com/NetEase/pomelo-masterha-plugin)：提供master节点高可用服务。
 
-##结构
+## 结构
 插件的结构主要包括两个部分：components和events，其中components是必要的，events则可以根据插件自身所需功能进行配置。如下图所示：
 
 ![plugin](http://pomelo.netease.com/resource/documentImage/plugin.png)
@@ -22,15 +23,15 @@ events是为了开发者可以对pomelo中基本事件进行处理，开发者�
 + bind_session: 系统中有用户进行session绑定操作事件，参数为session对象。
 + close_session: 系统中有用户session关闭事件（包括连接断开和连接异常），参数为session对象。
 
-##使用方法
+## 使用方法
 
 pomelo中使用plugin的相应API如下：
 
-###API
+### API
 
-####app.use(plugin, opts)
+#### app.use(plugin, opts)
 使用相应的pomelo插件
-####Arguments
+#### Arguments
 + plugin - plugin that uses in pomelo
 + opts - attach parameters
 
@@ -48,7 +49,7 @@ app.use(statusPlugin, {
 ```
 ps: 由于plugin中可以有多个component，所以相应的配置参数也可能为多个，为了区分不同组件的配置参数，在use方法的第二个参数中可以配置多个组件的配置参数，key为相应组件的文件名，value为配置参数。
 
-##构建方法
+## 构建方法
 
 首先，需要创建一个符合plugin规范的空项目，具体的项目目录结构如下图所示：
 
