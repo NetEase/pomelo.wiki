@@ -37,7 +37,7 @@ pomelo中使用plugin的相应API如下：
 
 pomelo中使用组件只需要在app.js中进行相应配置即可，具体可以参考如下代码：
 
-```javascript```
+```javascript
 var statusPlugin = require('pomelo-status-plugin');
 
 app.use(statusPlugin, {
@@ -57,7 +57,7 @@ ps: 由于plugin中可以有多个component，所以相应的配置参数也可�
 
 其次，需要在index.js中进行相关配置，由于在plugin中components是必要的，所以必须在index.js中指明components的路径信息，events如果有用到可以进行配置，具体配置参考如下代码：
 
-```javascript```
+```javascript
 module.exports = {
  components: __dirname + '/lib/components/',
  events: __dirname + '/lib/events/'
@@ -65,7 +65,7 @@ module.exports = {
 ```
 最后，就可以进行components和events中相关代码的编写。对于component，需要对外提供相应的构造函数，pomelo在加载过程中会将相应的服务器上下文信息和配置参数进行注入，具体可参考如下代码：
 
-```javascript```
+```javascript
 module.exports = function(app, opts) {
  return new Component(app, opts);
 };
@@ -89,7 +89,7 @@ Component.prototype.stop = function(force, cb) {
 
 对于event, 同样需要对外提供其构造函数，pomelo会在加载过程中将相应服务器的上下文信息注入，开发者只需根据自身需要编写相应的回调函数即可，具体可参考如下代码：
 
-```javascript```
+```javascript
 module.exports = function(app) {
  return new Event(app, opts);
 };
