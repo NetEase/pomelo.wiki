@@ -1,10 +1,10 @@
-#Treasures介绍
-##描述
+# Treasures介绍
+## 描述
 [Treasures](https://github.com/NetEase/treasures) 游戏是从 [LordOfPomelo](https://github.com/NetEase/lordofpomelo) 中抽取出来的, 去掉了大量的游戏逻辑, 用以更好的展示 [Pomelo](https://github.com/NetEase/pomelo) 框架的用法以及运作机制. 
 
 Treasures 很简单, 输入一个用户名后, 会随机得到一个游戏角色并进入游戏场景. 在游戏场景中地上会散落一些宝物, 每个宝物都有分数, 玩家操作游戏角色去捡起地上的宝物, 然后得到相应的分数. 
 
-##安装和运行
+## 安装和运行
 安装 `pomelo`
 
 ```bash
@@ -32,7 +32,7 @@ pomelo start
 
 也可以参照 [tutorial1 分布式聊天](https://github.com/NetEase/pomelo/wiki/tutorial1--%E5%88%86%E5%B8%83%E5%BC%8F%E8%81%8A%E5%A4%A9)
 
-##架构
+## 架构
 Treasures 分为 web-Server 和 game-Server 两部分. 
 
 * `web-server` 是用 Express 建立的最一个基础的 http 服务器, 用来为浏览器页面的访问提供服务. 
@@ -66,10 +66,10 @@ Treasures 分为 web-Server 和 game-Server 两部分.
 
 ![treasure-arch](http://pomelo.netease.com/resource/documentImage/treasure-arch.png)
 
-##源码分析
-#####通过游戏流程来分析代码:
+## 源码分析
+##### 通过游戏流程来分析代码:
 
-###1. 连接服务器
+### 1. 连接服务器
 客户端 `web-server/public/js/main.js` 的 `entry` 方法中:
 
 ```javascript
@@ -91,7 +91,7 @@ Handler.prototype.queryEntry = function(msg, session, next) {
 
 这样客户端就能连接到所分配的 `connector` 服务器上了. 
 
-###2. 进入游戏
+### 2. 进入游戏
 在与 `connector` 服务器建立连接之后, 就可以进入游戏了:
 
 ```javascript
@@ -146,7 +146,7 @@ pomelo.on('addEntities', function(data) {
 });
 ```
 
-###3. Area 服务器
+### 3. Area 服务器
 `area` 服务器是一个由 `tick` 来驱动的游戏场景. 每个tick(100ms)都会对场景中 `entity` 的状态进行更新. 如果 `entities` 的状态发生了改变, 那么新的状态会被推送到所有相关客户端.
 ```javascript
 function tick() {
@@ -183,7 +183,7 @@ handler.move = function(msg, session, next) {
 ```
 然后这个 `action` 会在下个 `tick` 中更新. 
 
-###4. 客户端发送和接受消息
+### 4. 客户端发送和接受消息
 客户端和服务端的通讯有以下几种方式：
 
 * Request - Response 方式
@@ -212,7 +212,7 @@ pomelo.on('addEntities', function(data) {
 });
 ```
 
-###5. 离开游戏
+### 5. 离开游戏
 
 当玩家离开游戏时, `connector` 服务器会先收到断开的消息. 然后需要在 `area` 服务器中将用户剔除, 并广播消息给其他在线玩家.
  
@@ -245,6 +245,6 @@ exp.playerLeave = function(args, cb) {
 这样就轻松的完成了一个跨进程的调用.
 
 
-###6. 总结
+### 6. 总结
 通过上述对游戏流程相关源代码的分析, 我们对Treasures的代码结构已经有了比较深入的认识. 上述流程也已基本涵盖使用Pomelo框架进行游戏客户端/服务器端开发的相关方法, 如需继续深入了解此方面的内容请参考[LordOfPomelo-介绍](https://github.com/NetEase/pomelo/wiki/LordOfPomelo-%E4%BB%8B%E7%BB%8D).
 
