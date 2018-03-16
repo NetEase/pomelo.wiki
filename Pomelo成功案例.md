@@ -1,4 +1,4 @@
-## <img src="https://img.taptapdada.com/market/icons/28c21b72f27344ed975990cf7aefc0b7_360.png?imageMogr2/auto-orient/strip" width = "40" height = "40" alt="军团对决" align=top />[军团对决](http://www.duelofking.com/)
+## <img src="https://img.taptapdada.com/market/icons/28c21b72f27344ed975990cf7aefc0b7_360.png?imageMogr2/auto-orient/strip" width = "40" height = "40" alt="军团对决" align=top />[军团对决](http://www.duelofking.com/)：[taptap 链接:](https://www.taptap.com/app/46659)
 
 ## [ArmorBlade](https://itunes.apple.com/us/app/armor-blade/id782759884)
 ## [美女炸金花](http://app.xiaomi.com/detail/41461)
