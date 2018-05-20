@@ -41,3 +41,7 @@ The following lists these SDKs:
 * **Cocos2dx**
 
     * C++: [NetEase / pomelo-cocos2dchat] (https://github.com/NetEase/pomelo-cocos2dchat)
+
+* **Weixin**
+
+    * MiniProgram: [wangsijie / pomelo-weixin-client] (https://github.com/wangsijie/pomelo-weixin-client)
