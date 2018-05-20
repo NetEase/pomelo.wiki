@@ -155,6 +155,10 @@ API参考
 
   * c++: [NetEase / pomelo-cocos2dchat](https://github.com/NetEase/pomelo-cocos2dchat)
 
+* **Weixin**
+
+  * MiniProgram: [wangsijie / pomelo-weixin-client](https://github.com/wangsijie/pomelo-weixin-client)
+
 成功案例
 --------------
 
