@@ -36,7 +36,7 @@ The lordofpomelo scene services are used to manage all the entities in the scene
 
 In lordofpomelo, each game scene corresponding to a separate area server, all the business logics in a scene are running on the server. Cross-scene operations are supported by a global server. The following picture is the functionality inside an area server:
 
-![Area] (http://pomelo.netease.com/resource/documentImage/lordofpomelo/area.png)
+![Area](http://pomelo.netease.com/resource/documentImage/lordofpomelo/area.png)
 
 #### Entity management
 
