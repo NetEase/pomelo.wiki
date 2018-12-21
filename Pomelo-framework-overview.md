@@ -25,9 +25,9 @@ Introduction of Pomelo Framework
 
 Pomelo framework's components is as below:
 
-<center>
+
 ![pomelo framework](images/pomelo-arch.png)
-</center>
+
 
 * Server Management
 
@@ -66,9 +66,9 @@ Application exptension is very important, pomelo framework supports extension, y
 
 Pomelo divides servers into two categories: frontend server and backend server, as shown below:
 
-<center>
+
 ![Server abstract] (images/serverAbst.png)
-</center>
+
 
 The responsibilities of frontend servers:
 * Handle connection from clients 
@@ -90,9 +90,9 @@ So long as we define remote and handler for a server, we can determine type of t
 
 The simplest way is to make the orgnization of server code correspond with directory structure. Here is a example:
 
-<center>
+
 ![Directory structure] (images/serverAbsDir.png)
-</center>
+
 
 We just design a server called "area", the behavior of the server is determined by the code in "handler" and "remote".
 All we need to do is to fill code into handler and remote.
@@ -122,9 +122,9 @@ To make the server run, we need a small config file called servers.json. Here is
 
 Although we use long connection in game, but the request/response API is similar to web. Here is a example:
  
-<center>
+
 ![Request Sample] (images/req-resp.png)
-</center>
+
 
 The API of request/response looks much like "Ajax", although it uses a long connection actually. Based on the principle "convention over configuration", there is no need to config anything. As shown above, the request route string: "chat.chatHandler.send" is composed by server type, handler, and request Method.
 
@@ -134,9 +134,9 @@ pomelo also provides filter, broadcast/multicast mechanism, and channel support,
 
 The rpc framework pomelo provides is really simple rpc framework. It can automatically choose route rules and route invocations to the target server without any configuration. Here is a example:
 
-<center>
+
 ![rpc call] (images/rpc.png)
-</center>
+
 
 There is a interface defined in the figure above: chatRemote.js, and is defined as follows :
 
@@ -157,9 +157,9 @@ Component is pluggable module in pomelo, developers can implement their own comp
 
 The life cycle of components are shown as follows:
 
-<center>
+
 ![components] (images/components.png)
-</center>
+
 
 All developers have to do is implementing all these interfaces: start, afterStart, stop, and then we can load it in app.js by:
 
