@@ -5,9 +5,9 @@ Typical Multi-process Architecture
 
 A typical runtime architecture of a multi-process MMO game server is shown as follows:
 
-<center>
-![MMOrunningArchitecture](images/mmo-arch.png)  
-</center>
+
+![MMO running Architecture](images/mmo-arch.png)
+
 
 Some Notes about the figure above:
 
