@@ -21,9 +21,9 @@ Proxy component will create a RPC client at startup and subscribe to master serv
 
 Here is the architecture of RPC client, it has several layer abstractions :
 
-<center>
+
 ![rpc client](http://pomelo.netease.com/resource/documentImage/rpc-client.png)
-</center>
+
 
 The bottom layer is mail box layer, it hides the underlying communication protocol details. A mail box corresponds to a remote server. Mail box provides a unified interface for upper layers, such as: connect, send, close, etc. The implementation of mail box can be various on the underlying transport protocol, message buffer queue , the data packing style, etc.. Developers can implement their own mail box to meet their own special demands on underlying protocol or buffered mechanism. Pomelo provides two implementations of mail box, with underlying protocol using native socket and socket.io, and the default is socket.io-based mail box.
 
