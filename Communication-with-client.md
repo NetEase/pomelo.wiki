@@ -4,21 +4,21 @@ For frontend server, Session component is a component wrapper for sessionService
 
 Server component will maintain the Handlers and HandlerFilters, when a request reaches frontend server, the frontend server will check whether the request is valid or not. If the request is valid and the frontend server has defined the corresponding Handler, that means the frontend server is able to handle the request, then the frontend server uses its filter-handler chain to handle it. Otherwise, the frontend server will forward the request to corresponding backend server by initiating an RPC invocation. Backend server will get the request from RPC remote, and handle it use its filter-handler chain. as shown :
 
-<center>
+
 ![request-flow](images/requst-flow.png)
-</center>
+
 
 The following class diagram roughly shows the relationship between these classes:
 
-<center>
+
 ![pomelo](images/server.png)
-</center>
+
 
 The following sequence-like diagram shows typical behavior of handling a request from client:
 
-<center>
+
 ![server](images/sd_server.png)
-</center>
+
 
 #### Initialization
 
