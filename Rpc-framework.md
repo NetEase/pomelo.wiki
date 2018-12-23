@@ -48,9 +48,9 @@ Remote component will create an RPC server when it starts, and load all remote s
 ### RPC Server
 
 The following is the architecuture of RPC server, being opposite to client architecture, it has several layer abstractions as well:
-<center>
+
 ![rpc server](http://pomelo.netease.com/resource/documentImage/rpc-server.png)
-</center>
+
 
 The bottom layer is the acceptor layer, it is opposite to mail box layer in client and it is mainly responsible for listening on configured port, receiving RPC request messages and parsing them. So mail box and acceptor must use the same underlying transport protocol and the same message encapsulation format for RPC request messages. If developers want to customize the transport protocol, it is required to implement a mail box for RPC client and a corresponding acceptor for RPC server. Pomelo provides two implemetations of acceptor according to mail box, and the default is socket.io-based acceptor. 
 
