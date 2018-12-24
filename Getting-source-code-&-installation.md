@@ -14,7 +14,7 @@ The source code of the distributed chat application is on github, using the foll
 
 This is a very simple application, and its source code structure is shown below:
 
-![Source Structure] (images/source.png)
+![Source Structure(images/source.png)
 
 #### game-server
 
