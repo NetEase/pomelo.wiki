@@ -89,6 +89,8 @@ Release Notes
 API Reference
 -----------------
 * [Pomelo API](http://pomelo.netease.com/api.html "pomelo API")
+* [Pomelo API wiki](https://github.com/NetEase/pomelo/wiki/pomelo-API "pomelo API wiki")
+
 * [Client API](wiki/Client-Development#wiki-clientAPI "pomelo client development ")
 
 Presentations & Slides
