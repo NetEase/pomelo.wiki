@@ -196,9 +196,7 @@ type: method
 Load Configure json file to settings.
 
 #### Source
-
-    Application.loadConfig = function (key, val) {  var env = this.get(Constants.Reserved.ENV);  val = require(val);  if (val[env]) {    val = val[env];  }  this.set(key, val);};
-
+`Application.loadConfig = function (key, val) {  var env = this.get(Constants.Reserved.ENV);  val = require(val);  if (val[env]) {    val = val[env];  }  this.set(key, val);};`
 ### route
 
 #### Application.route()
