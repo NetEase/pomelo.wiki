@@ -32,7 +32,7 @@ module.exports.getCurrentTime = function (arg1, arg2, cb) {
 
 // gateHandler.js
 var routeParam = Math.floor(Math.random()*10);
-app.rpc.time.timeRemote.getCurrentTime(routeParam, arg1, arg2,  function(hour, min, sec) {
+this.app.rpc.time.timeRemote.getCurrentTime(routeParam, arg1, arg2,  function(hour, min, sec) {
   // ...
 });
 
