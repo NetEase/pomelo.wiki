@@ -23,7 +23,7 @@ Therefore, we have chosen to develop a chat application as a tutorial example an
 Content
 ==============
 
-In the previous sections, we have seen the HelloWorld project and we should have an initial impression about how to develop applications using pomelo. In this tutorial, we will use pomelo to develope a real-time chat application as an example to show adding a filter, doing route compression, making rpc calls and using protobuf etc. These examples are just for demonstrating features of pomelo, so maybe they are not practical. And we hope that users could be familiar with the use of pomelo features through these examples, and this can give users an intuitive understanding, so that users can use the functionality provided by pomelo by the way of examples. Its general content includes following sections:
+In the previous sections, we have seen the HelloWorld project and we should have an initial impression about how to develop applications using pomelo. In this tutorial, we will use pomelo to develop a real-time chat application as an example to show adding a filter, doing route compression, making rpc calls and using protobuf etc. These examples are just for demonstrating features of pomelo, so maybe they are not practical. And we hope that users could be familiar with the use of pomelo features through these examples, and this can give users an intuitive understanding, so that users can use the functionality provided by pomelo by the way of examples. Its general content includes following sections:
 
 * Give a brief explanation for some common terminology in pomelo;
 * Analyze the source code of a distributed chat application developed by pomelo, and then let it run up;
@@ -38,4 +38,4 @@ In the previous sections, we have seen the HelloWorld project and we should have
 
 Upon completion of the above tutorial, we believe you have been able to skillfully use the various features provided pomelo to do some development, and this is to achieve the purpose of this tutorial. More in-depth discussion can be found in developer's Guide, or directly read the source code. 
 
-[Next, we will explain some of the terminology in pomelo] (Terminologies).
+Next, we will explain some of the terminology in pomelo ([Terminologies](https://github.com/NetEase/pomelo/wiki/Terminologies)).
