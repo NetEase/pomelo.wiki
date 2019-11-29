@@ -21,6 +21,7 @@ Then, go into HelloWorld directory, install its dependencies by:
     $ sh npm-install.sh
 
 if you are a windows user, you should run `npm-install.bat` instead.
+or you can npm install -d inside game-server and web-server
 
 Project Directory Structure
 =============================
