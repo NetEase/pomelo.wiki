@@ -88,7 +88,7 @@ Release Notes
 
 API Reference
 -----------------
-* [Pomelo API](https://shudingbo.github.io/sex-pomelo-doc/api/Application.html "pomelo API")
+* [Pomelo API](https://shudingbo.github.io/sex-pomelo-doc/api/index.html "pomelo API")
 * [Pomelo API wiki](https://github.com/NetEase/pomelo/wiki/pomelo-API "pomelo API wiki")
 
 * [Client API](wiki/Client-Development#wiki-clientAPI "pomelo client development ")
