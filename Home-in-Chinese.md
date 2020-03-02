@@ -90,7 +90,7 @@ pomelo使用参考手册
 
 API参考
 -----------------
-* [pomelo API](http://pomelo.netease.com/api.html "pomelo API")
+* [pomelo API](https://shudingbo.github.io/sex-pomelo-doc/api/index.html "pomelo API")
 * [客户端API](pomelo客户端开发#web端api简介 "pomelo 客户端开发")
 
 相关文章
