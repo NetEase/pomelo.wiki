@@ -17,9 +17,11 @@ Get application base path
 // cwd: /home/game/ pomelo start // app.getBase() -> /home/game
 
 #### Source
-
-    Application.getBase = function() {  return this.get(Constants.Reserved.BASE);};
-
+```js
+Application.getBase = function() {
+  return this.get(Constants.Reserved.BASE);
+};
+```
 ### filter
 
 #### Application.filter()
@@ -33,9 +35,12 @@ type: method
 add a filter to before and after filter
 
 #### Source
-
-    Application.filter = function (filter) {  this.before(filter);  this.after(filter);};
-
+```js
+Application.filter = function (filter) {
+  this.before(filter);
+  this.after(filter);
+};
+```
 ### before
 
 #### Application.before()
@@ -49,9 +54,11 @@ type: method
 Add before filter.
 
 #### Source
-
-    Application.before = function (bf) {  addFilter(this, Constants.KeyWords.BEFORE_FILTER, bf);};
-
+```js
+Application.before = function (bf) {
+  addFilter(this, Constants.KeyWords.BEFORE_FILTER, bf);
+};
+```
 ### after
 
 #### Application.after()
@@ -65,9 +72,11 @@ type: method
 Add after filter.
 
 #### Source
-
-    Application.after = function (af) {  addFilter(this, Constants.KeyWords.AFTER_FILTER, af);};
-
+```js
+Application.after = function (af) {
+  addFilter(this, Constants.KeyWords.AFTER_FILTER, af);
+};
+```
 ### globalFilter
 
 #### Application.globalFilter()
@@ -81,9 +90,12 @@ type: method
 add a global filter to before and after global filter
 
 #### Source
-
-    Application.globalFilter = function (filter) {  this.globalBefore(filter);  this.globalAfter(filter);};
-
+```js
+Application.globalFilter = function (filter) {
+  this.globalBefore(filter);
+  this.globalAfter(filter);
+};
+```
 ### globalBefore
 
 #### Application.globalBefore()
