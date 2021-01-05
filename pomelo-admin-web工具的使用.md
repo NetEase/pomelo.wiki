@@ -29,7 +29,7 @@ pomelo-admin-web 是 pomelo 框架中基于[pomelo-admin](https://github.com/Net
 * profiler  
 该模块集成了chrome控制台下面的 Profiles 性能分析工具，可以用来对Pomelo服务器端的代码进行性能分析  
 
-##adminConsole安装与使用  
+## adminConsole安装与使用  
 运行环境：linux or mac os x   
 
     $ git clone https://github.com/NetEase/pomelo-admin-web.git
@@ -40,7 +40,7 @@ pomelo-admin-web 是 pomelo 框架中基于[pomelo-admin](https://github.com/Net
 如果在此之前已经启动了 pomelo 项目，就可以在 adminConsole 上面进行监控了   
 如果端口有冲突，请在config/admin.json修改端口，访问的浏览器必须支持websocket，推荐使用chrome.  
 
-##scripts模块脚本编写注意事项  
+## scripts模块脚本编写注意事项  
 scripts模块使用了 node.js 中的 [vm](http://nodejs.org/api/vm.html) module 来执行脚本  
 内置提供了  
 app --- pomelo application 实例    
