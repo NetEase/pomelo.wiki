@@ -32,7 +32,7 @@ Messages from clients fall into two categories: *request* and *notification*. Th
 
 Requests are bidirectional similar to an HTTP GET request:
 
-		pomleo.request('connector.helloHandler.ask', {msg: 'What is your name?'}, function (resp) {
+		pomelo.request('connector.helloHandler.ask', {msg: 'What is your name?'}, function (resp) {
 		  // We can get the name from response
 		});
 
