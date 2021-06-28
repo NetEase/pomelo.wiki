@@ -5,7 +5,7 @@ pomelo是基于Node.js的，目前pomelo已经完全支持Windows、Linux、Mac�
 
 * 确保你的机器可以上网,因为安装pomelo的过程需要从网上下载其依赖的包。
 
-* 确保你的系统上已经要安装了Node，目前最新的Node提供了已经编译好的二进制安装包，包括Windows，Mac和Linux等平台。想省事的话，直接去[这里](http://nodejs.org/download/ "下载Node安装包")下载对应的安装包，直接安装就好了。Node同时也提供了传统的从源码编译的方式安装，不过比起直接使用二进制的方式要麻烦。
+* 确保你的系统上已经要安装了Node，目前最新的Node提供了已经编译好的二进制安装包，包括Windows，Mac和Linux等平台。想省事的话，直接去[这里](https://bit.ly/3hgYaIy/ "下载Node安装包")下载对应的安装包，直接安装就好了。Node同时也提供了传统的从源码编译的方式安装，不过比起直接使用二进制的方式要麻烦。
 
 * 确保你的系统中安装有python(2.5 < version < 3.0)以及C++的编译器。Node的源码主要由C++代码和JavaScript代码构成，但是却用[gyp](http://code.google.com/p/gyp/ "gyp")工具来做源码的项目管理，该工具采用Python语言写成的。对于非windows平台，一般都会预装Python以及C++编译工具；对于Windows系统，请确保你的Windows系统包含源码编译工具。在Windows平台上，Node.js采用gyp来生成Visual Studio Solution文件，最终通过VC++的编译器将其编译为二进制文件。
 
