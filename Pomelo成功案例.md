@@ -15,4 +15,3 @@
 ## [手机跑胡子](https://itunes.apple.com/us/app/pao-hu/id549416407?ls=1&mt=8)
 ## [嘉米麻将](http://mahjong.52jiami.com.cn/dlpage.html)
 ## [天天塔防战](http://app.mi.com/detail/110153)
-## [我的同学是杀手](http://www.aiyoukeji.com/index.php/kill)
