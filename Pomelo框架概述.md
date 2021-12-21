@@ -7,7 +7,8 @@
 
 <center>
 
-![runtime architecture of MMO](http://pomelo.netease.com/resource/documentImage/mmoArchitecture.png)
+
+![runtime architecture of MMO](https://github.com/NetEase/pomelo/wiki/images/mmo-arch.png)
 
 </center>
 
@@ -29,7 +30,7 @@ pomelo框架的组成如图所示：
 
 <center>
 
- ![pomelo framework](http://pomelo.netease.com/resource/documentImage/pomelo-arch.png)
+ ![pomelo framework](https://github.com/NetEase/pomelo/wiki/images/pomelo-arch.png)
 
 </center>
 
@@ -78,7 +79,7 @@ pomelo的架构设计目标
 
 <center>
 
-![server abstractions](http://pomelo.netease.com/resource/documentImage/serverAbstraction.png)
+![server abstractions](https://github.com/NetEase/pomelo/wiki/images/serverAbst.png)
 
 </center>
  
@@ -106,7 +107,7 @@ pomelo的架构设计目标
 
 <center>
 
-![directory structure](http://pomelo.netease.com/resource/documentImage/directory.png)
+![directory structure](https://github.com/NetEase/pomelo/wiki/images/serverAbsDir.png)
 
 </center>
 
@@ -140,7 +141,7 @@ pomelo的架构设计目标
  
 <center>
 
-![request example](http://pomelo.netease.com/resource/documentImage/request.png)
+![request example](https://github.com/NetEase/pomelo/wiki/images/req-resp.png)
 
 </center>
 
@@ -155,7 +156,7 @@ pomelo的框架里还实现了对request的filter机制，广播/组播机制，
  
 <center>
 
-![rpc invocation](http://pomelo.netease.com/resource/documentImage/rpcInterface.png)
+![rpc invocation](https://github.com/NetEase/pomelo/wiki/images/rpc.png)
 
 </center>
 
@@ -177,7 +178,7 @@ component是pomelo的核心，pomelo的核心功能都是由component完成，�
 以下是component的生命周期图：
 <center>
 
-![components](http://pomelo.netease.com/resource/documentImage/components.png)
+![components](https://github.com/NetEase/pomelo/wiki/images/components.png)
 
 </center>
 
