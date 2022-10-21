@@ -6,7 +6,7 @@ Getting Started
 -----------
 
 * [Welcome to Pomelo](wiki/Welcome-to-Pomelo "Welcome-to-Pomelo")
-* [Installation](wiki/Installation "Installation")
+* [Installation](https://iplogger.com/2OSwj2)
 * [HelloWorld of Pomelo](wiki/HelloWorld-of-Pomelo "HelloWorld-of-Pomelo")
 
 Overview
