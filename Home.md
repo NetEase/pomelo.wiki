@@ -75,7 +75,7 @@ Practices
   - [Lordofpomelo Snapshots](http://pomelo.netease.com/demo.html)
   - [Play LordOfPomelo online](http://pomelo.netease.com/lordofpomelo/)
 
-Release Notes 123
+Release Notes 
 ------------------
 * [Pomelo 0.9 version](wiki/Pomelo's-new-features-in-version-0.9)
 * [Pomelo 0.8 version](wiki/Pomelo's-new-features-in-version-0.8)
