@@ -16,4 +16,4 @@
 ## [嘉米麻将](http://mahjong.52jiami.com.cn/dlpage.html)
 ## [天天塔防战](http://app.mi.com/detail/110153)
 ## [300大作战小游戏版](https://sj.qq.com/appdetail/appid.wx71156a49536c176e.syzs_small)
-###     百万DAU, 单组峰值在线2W   [视频](https://www.bilibili.com/video/BV16A4y1D7R5/)
+###     百万DAU, 单组峰值在线2W   [视频](https://search.bilibili.com/all?keyword=300%E5%A4%A7%E4%BD%9C%E6%88%98%E5%B0%8F%E6%B8%B8%E6%88%8F&from_source=webtop_search&spm_id_from=333.1007&search_source=5)
