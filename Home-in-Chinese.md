@@ -7,10 +7,10 @@
 概述
 ----------
 
-* [设计动机](https://github.com/node-pinus/pinus/wiki/Pinus%E7%9A%84%E8%AE%BE%E8%AE%A1%E5%8A%A8%E6%9C%BA)
-* [pinus架构概览](https://github.com/node-pinus/pinus/wiki/pinus%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)
-* [工具和库介绍](https://github.com/node-pinus/pinus/wiki/Pinus%E5%B7%A5%E5%85%B7%E5%92%8C%E5%BA%93%E4%BB%8B%E7%BB%8D)
-* [客户端支持介绍](https://github.com/node-pinus/pinus/wiki/%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%94%AF%E6%8C%81%E4%BB%8B%E7%BB%8D)
+* [设计动机](https://github.com/NetEase/pomelo/wiki/Pomelo%E7%9A%84%E8%AE%BE%E8%AE%A1%E5%8A%A8%E6%9C%BA)
+* [pomelo架构概览](https://github.com/NetEase/pomelo/wiki/pomelo%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)
+* [工具和库介绍](https://github.com/NetEase/pomelo/wiki/NetEase/pomelo%E5%B7%A5%E5%85%B7%E5%92%8C%E5%BA%93%E4%BB%8B%E7%BB%8D)
+* [客户端支持介绍](https://github.com/NetEase/pomelo/wiki/%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%94%AF%E6%8C%81%E4%BB%8B%E7%BB%8D)
 
 
 教程
