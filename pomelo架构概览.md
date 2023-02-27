@@ -13,6 +13,7 @@ node.js自身特点与游戏服务器的特性惊人的吻合。 在node.js的�
 
 ### 一个典型的多进程MMO运行架构， 如下图所示：
 
+> 图丢了可以看这里,https://github.com/node-pinus/pinus/wiki/pinus%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88 ,  或者有大佬改下链接更新一下
 
  ![MMO运行架构](http://pomelo.netease.com/resource/documentImage/mmoArchitecture.png)
 
